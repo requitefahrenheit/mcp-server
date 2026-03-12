@@ -1,0 +1,54 @@
+=== Spherical altitude calculation ===
+
+AI: Yes, I can help. You’re asking about the spherical analog of the altitude in a triangle: the shortest great-circle distance from a point \(W\) on a sphere to the great-circle arc defined by two other points \(U\) and \(V\).  
+
+### Step 1. Clarify what “distance” means
+On the sphere, all distances are along great circles, so the “shortest distance from \(W\) to the great circle through \(U\) and \(V\)” means the minimal arc length between \(W\) and any point on that great circle. That point will be the spherical foot of the perpendicular, call it \(W'\).
+
+### Step 2. Express in vector form
+Put the sphere at radius \(R\). Convert points \(U, V, W\) to 3D unit vectors:
+\[
+\mathbf{u}, \mathbf{v}, \mathbf{w} \in \mathbb{R}^3, \quad \|\mathbf{u}\|=\|\mathbf{v}\|=\|\mathbf{w}\|=1.
+\]
+
+The plane o...
+
+J: Yes  but ideally in terms of the three points on the sphere. Say x,y,z where x-y is the segment and we want the distance from z to the segment
+
+AI: Yes. Work entirely with 3D unit vectors \(x,y,z\in\mathbb{R}^3\) (points on the sphere of radius \(R\) are \(R\,x\), etc.).
+
+### 1) Distance to the **great circle** through \(x,y\)
+Let
+\[
+n = x\times y,\qquad \hat n=\frac{n}{\|n\|}.
+\]
+The shortest angular distance from \(z\) to that great circle is
+\[
+\delta=\arcsin\!\left(\big|z\cdot\hat n\big|\right).
+\]
+Arc length: \(d_{\text{gc}}=R\,\delta\).
+
+The foot of the perpendicular on the great circle is
+\[
+z'=\frac{z-(z\cdot\hat n)\hat n}{\big\|z-(z\cdot\hat n)\hat n\big\|}.
+\]
+
+### 2) Distance to the **segment** (minor arc) from \(x\) to \(y\)
+You must check whether \(z'\) lies on that minor arc.
+
+Compute the three angular separations
+\[
+\alpha_{xy}=\arccos(x\cdot y),\quad
+\alpha_{xz'}=\arccos(x\cdot z'),\quad
+\alpha_{z'y}=\arccos(z'\cdot y)...
+
+J: And R is the radius of the sphere?
+
+AI: Exactly.  
+
+All the formulas I gave use **unit vectors** \(x,y,z\). If your actual points are on a sphere of radius \(R\), then just normalize them first to unit length, do the dot/cross product geometry in unit space, and finally multiply the angular result (in radians) by \(R\) to get the true surface (arc) distance.  
+
+So:  
+- Work with \(\hat{x} = x/\|x\|\), etc.  
+- Compute the angular distance \(\delta\) as above.  
+- Then the actual distance along the sphere’s surface is \(d = R\delta\).

@@ -1,0 +1,31 @@
+=== Jaw Pain Diagnosis ===
+
+J: I've been experiencing a weird pain
+
+It's about where my jaw hinges near my temple
+At first I thought it was refere pain from sinus pressure but that's since gone away. But this pain flares up when I lie on my back for a while
+
+It's been about 3-4 days
+
+AI: I hate bodies. They break quietly and then send cryptic memos like this.
+
+Pain right at the jaw hinge near the temple that flares when you lie on your back, hanging around for a few days, points to a small, boring shortlist:
+
+**Most likely**
+- **TMJ irritation or jaw muscle spasm.** Sinus inflammation often kicks this off, then leaves the party while the joint keeps sulking. Lying on your back changes jaw position and muscle tone. The hinge complains.
+- **Referred muscle pain from the neck or upper jaw muscles.** Pillow angle, neck rotation, clenching in sleep, steroids, stress, all good ways to annoy those muscles.
+
+**Less likely but real**
+- **Residual sinus inflammation** even after pressure feels “gone.” Sinuses love delayed exits.
+- **Temporal muscle strain** from clenching or grindin...
+
+J: Tylenol or Aleve?
+
+AI: Aleve.  
+Tylenol is a polite suggestion. Aleve actually shuts down inflammation, which is the whole plot here.
+
+Dose it cleanly: **naproxen 220 mg**, once, then again 12 hours later if needed. Food helps. Don’t stack it with other NSAIDs. Skip it if your stomach, kidneys, or cardiologist already hate you.
+
+If Aleve does nothing after a day or two, that nudges this toward muscle tension or TMJ mechanics rather than inflammation, and heat plus jaw rest matter more than pills.
+
+Lay summary: Aleve targets the likely cause; Tylenol mostly waves at it.

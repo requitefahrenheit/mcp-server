@@ -1,0 +1,93 @@
+“””
+Cortex Viz Route — add this to your cortex_server.py
+
+USAGE: Add these 2 lines to your cortex_server.py:
+
+1. At the top with other imports:
+   from cortex_viz_route import add_viz_route
+1. After you create your app/mcp object, before running:
+   add_viz_route(app)  # pass your Starlette/FastAPI app
+
+OR if your server uses raw Starlette, just copy the route below.
+
+ALTERNATIVE (zero changes to server): Run this file standalone:
+python cortex_viz_route.py
+→ serves viz at http://localhost:8081/viz
+→ proxies API calls to your main cortex server
+“””
+
+import os
+from pathlib import Path
+
+VIZ_HTML_PATH = Path(**file**).parent / “cortex_viz_premium.html”
+
+def add_viz_route(app):
+“”“Add /viz route to an existing Starlette/FastAPI app.”””
+from starlette.responses import HTMLResponse
+from starlette.routing import Route
+
+```
+async def serve_viz(request):
+    html = VIZ_HTML_PATH.read_text()
+    return HTMLResponse(html)
+
+# Insert route at beginning so it takes priority
+app.routes.insert(0, Route("/viz", serve_viz))
+print(f"[cortex] /viz route added — serving {VIZ_HTML_PATH.name}")
+```
+
+# — Standalone mode —
+
+if **name** == “**main**”:
+import asyncio
+import httpx
+from starlette.applications import Starlette
+from starlette.responses import HTMLResponse, Response
+from starlette.routing import Route, Mount
+from starlette.middleware.cors import CORSMiddleware
+import uvicorn
+
+```
+UPSTREAM = os.environ.get("CORTEX_UPSTREAM", "http://localhost:8000")
+
+async def serve_viz(request):
+    html = VIZ_HTML_PATH.read_text()
+    # Rewrite default server URL to point at this proxy
+    html = html.replace(
+        "https://cortex.fahrenheitrequited.dev",
+        f"http://localhost:8081"
+    )
+    return HTMLResponse(html)
+
+async def proxy_api(request):
+    """Proxy /api/* requests to the upstream cortex server."""
+    path = request.url.path
+    async with httpx.AsyncClient(timeout=30) as client:
+        upstream_url = f"{UPSTREAM}{path}"
+        if request.method == "GET":
+            resp = await client.get(upstream_url)
+        else:
+            body = await request.body()
+            resp = await client.request(
+                request.method, upstream_url,
+                content=body,
+                headers={"content-type": request.headers.get("content-type", "")}
+            )
+        return Response(
+            content=resp.content,
+            status_code=resp.status_code,
+            headers={"content-type": resp.headers.get("content-type", "application/json")},
+        )
+
+app = Starlette(routes=[
+    Route("/viz", serve_viz),
+    Route("/api/{path:path}", proxy_api, methods=["GET", "POST"]),
+    Route("/", lambda r: HTMLResponse("<a href='/viz'>→ Cortex Viz</a>")),
+])
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+print(f"Cortex Viz Server")
+print(f"  Viz:      http://localhost:8081/viz")
+print(f"  Upstream: {UPSTREAM}")
+uvicorn.run(app, host="0.0.0.0", port=8081)
+```

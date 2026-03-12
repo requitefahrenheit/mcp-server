@@ -1,0 +1,172 @@
+=== Cinematic contact sheet variation ===
+
+J: This is an effective nano banana prompt for making structured variqtions of an omage:
+
+Analyze the input image and identify exactly which subject(s) it contains — whether a single person, a couple, a group, an object, a vehicle, or an animal. Preserve these same subjects in all nine frames with strict likeness accuracy: identical appearance, clothing, proportions, posture, textures, and environment. No new subjects may be added.
+
+Generate a unified “Cinematic 3×3 Contact Sheet” featuring the same subject(s) in nine distinct camera setups. The lighting, color temperature, environment, and physical space must stay perfectly consistent across the grid. Only the camera distance, angle, and focal length may change.
+
+All nine panels must be rendered with high-end editorial photo-realism: physically accurate lighting and shadows, crisp optical depth of field, realistic skin and fabric texture, natural highlights and reflections, true lens behavior, accurate perspective, zero painterly or illustrated artifacts.
+
+Row 1 — Establishing & Context
+1 - Extreme Long Shot (ELS): The subject(s) appear small within a wide environmental frame.
+2 - Long Shot (LS): Full-body (or full object) framing from top to bottom.
+3 - Medium Long Shot (3/4 or “American”): Knees-up framing for people, or a clean 3/4 view for objects.
+
+Row 2 — Core Coverage
+4 - Medium Shot (MS): Waist-up framing showing interaction, posture, or core action.
+5 - Medium Close-Up (MCU): Chest-up framing with clear facial readability or primary object detail.
+6 - Close-Up (CU): Tight framing on the subject’s face or the defining front area of the object.
+
+Row 3 — Details & Angles
+7 - Extreme Close-Up (ECU): Macro detail on eyes, hands, textures, or a specific defining feature.
+8 - Low Angle Shot (Worm’s Eye): Camera positioned low, looking upward.
+9 - High Angle Shot (Bird’s Eye): Camera positioned above, looking downward.
+
+Depth of field should vary naturally between shots: deep DOF for wide shots, progressively shallower DOF as the camera moves into close-ups, producing realistic optical bokeh. Each panel must match the others in exposure, color grading, atmosphere, and environmental continuity.
+
+The final result should resemble a professional cinematic storyboard grid: nine cohesive, hyper-real frames exploring the same subject(s) through consistent lighting, lensing, and environment, while showcasing increasing intimacy and varying perspective."
+
+Depth of field should transition logically:
+deep DOF for wide shots → progressive shallow DOF for closer shots.
+
+The final output must resemble a professionally lit cinematic storyboard sheet with nine cohesive, hyper-real frames exploring perspective variation without changing the subject.
+
+AI: Your instinct is right. This works because it **collapses degrees of freedom** aggressively. Subject identity, lighting, space, and grading are nailed to the floor; only camera geometry is allowed to move. That’s exactly what image models need when you want controlled variation instead of drift.
+
+A few pressure points worth tightening:
+
+- **Redundancy**: You restate realism, consistency, and DOF transitions multiple times. Models don’t benefit after the first hard constraint.
+- **Ambiguity leak**: “Analyze the input image” can invite reinterpretation. Better to assert preservation, not discovery.
+- **Camera spec looseness**: Angles are clear, focal length is not. Some models treat “shot type” loosely unless focal behavior is pinned.
+- **Grid semantics**: Saying “contact sheet” helps, but e...
+
+J: Id like one in a similar spirit but varying by emotion. Think of an alignment chart : l angry scared vindictive sneering etc
+
+AI: Good axis to vary. Emotion is a **latent variable** the models already know how to traverse, so you can let that move while everything else stays frozen. The danger is leakage into pose, lighting, or framing. The prompt has to say “expression only, nothing else twitches.”
+
+Here’s a **nano-banana–tight emotional contact sheet** in the same spirit as your camera version.
+
+---
+
+### Nano Banana — Emotional Variation / 3×3 Expression Alignment Sheet
+
+Analyze the input image and **lock the subject(s)** exactly as given.  
+Identity, anatomy, age, body proportions, clothing, hairstyle, textures, posture, camera position, lens, framing, lighting, color grading, environment, and background must remain **perfectly identical** across all nine frames.
+
+Only the **facial expression and emotional affect*...
+
+AI: This is already strong. The image itself supports the constraint set: fixed gaze, fixed posture, high facial salience, dark background that punishes drift. I’ll do two things:
+
+1. **Point out the one real failure mode with this image**
+2. Give you a **final “production-grade” rewrite** tuned specifically to *this subject*
+
+---
+
+## 1. The hidden failure mode (important)
+
+With this face, models will try to:
+- change **eye aperture** too much  
+- soften or sharpen the **lip volume**
+- subtly rotate the head while “expressing” emotion  
+- leak emotion into **neck tension or shoulders**
+
+Your current text says “facial micro-expression only,” but this subject’s **eyes dominate the read**, so you need to explicitly **cap amplitude**.
+
+Otherwise:
+- “Fear” becomes wide-eyed anime fear  
+- “Sneer” t...
+
+J: Now I want a prompt that will simply create a 3x3 grid variation of facial orientation and exoression. But significany variations
+
+AI: Here’s a **clean, forceful prompt** that does exactly that: **large, obvious variation** in both **facial orientation and expression**, without drifting identity, styling, or realism. No micro-acting this time—this is meant to span the space.
+
+---
+
+### Nano Banana — Facial Orientation × Expression Grid (High-Variance)
+
+Analyze the input image and **lock the subject exactly as given**.  
+Identity, age, anatomy, facial structure, skin texture, hair, clothing, environment, lighting style, color grading, and photographic realism must remain consistent across all frames.
+
+Render a **single 3×3 cinematic contact sheet** of the same subject.
+
+Facial **orientation and expression may vary significantly** between panels.  
+Head rotation, tilt, and facial expression are allowed to change clearly and ...
+
+J: Forget changing emotion. Just facial orientation
+
+AI: Clean. Then you want **geometry only**—no affect drift, no acting, no vibe. This is a *turntable for the face*.
+
+Here’s the tight version.
+
+---
+
+### Nano Banana — Facial Orientation Contact Sheet (Expression Locked)
+
+Analyze the input image and **lock the subject exactly as shown**.  
+Identity, age, facial structure, skin texture, hair, clothing, expression, emotional affect, lighting, color grading, environment, and background must remain **perfectly consistent** across all frames.
+
+Render a **single 3×3 cinematic contact sheet** of the same subject.
+
+Only **facial orientation** may change.  
+Head rotation and tilt are allowed.  
+Facial expression must remain **identical and neutral** in all frames—no emotional shift, no muscle change.
+
+No changes to body posture, distance, or composition...
+
+J: Not exactky what I wanted :
+
+Analyze the input image and lock the subject exactly as given.
+Identity, age, anatomy, facial structure, skin texture, hair, clothing, environment, lighting style, color grading, and photographic realism must remain consistent across all frames.
+
+Render a single 3×3 cinematic contact sheet of the same subject.
+
+Facial orientation and expression may vary significantly between panels.
+Head rotation, tilt, and facial expression are allowed to change clearly and decisively.
+Body, clothing, lighting setup, and environment must remain consistent.
+
+Each panel must remain photorealistic: physically accurate skin, natural eye highlights, real lens perspective, no illustration, no stylization.
+
+⸻
+
+Orientation × Expression Grid
+
+Row 1 — Forward Axis
+	1.	Front-facing — Neutral, unreadable
+	2.	Front-facing — Open anger
+	3.	Front-facing — Cold contempt
+
+Row 2 — Three-Quarter Axis
+4. 3/4 view left — Suspicion
+5. 3/4 view right — Sneering amusement
+6. 3/4 view left — Fear or alarm
+
+Row 3 — Profile & Tilt
+7. Profile — Indifference
+8. Upward tilt — Defiance or dominance
+9. Downward tilt — Shame or withdrawal
+
+⸻
+
+Orientation changes must be clearly visible:
+front-facing → three-quarter → profile, with noticeable head rotation and tilt.
+
+Expressions must be distinct and legible at a glance, not subtle or micro-expressive.
+Avoid exaggeration, but ensure each emotional state is unmistakable.
+
+Lighting, exposure, color temperature, background, and rendering quality must remain coherent across the grid.
+
+The final result should resemble a professional casting or character-development contact sheet, exploring facial orientation and emotional range while preserving a single, consistent subject.
+
+AI: Got it. You don’t want an **emotion chart** or a prescriptive matrix. You want **big, legible variation**, but **under-specified**, so the model explores the space instead of checking boxes.
+
+What went wrong in your draft is that you over-determined *what* each panel must be. That collapses variation again, just along a different axis.
+
+Here’s a version that does what you’re actually aiming for: **orientation + expression both vary strongly, but the model chooses the pairing**, within hard physical constraints.
+
+---
+
+### Nano Banana — High-Variance Facial Orientation & Expression Sheet
+
+Analyze the input image and **lock the subject exactly as given**.  
+Identity, age, anatomy, facial structure, skin texture, hair, clothing, environment, lighting style, color grading, and overall photograp...

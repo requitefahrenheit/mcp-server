@@ -1,0 +1,55 @@
+=== AT&T settlement legitimacy ===
+
+J: Is this on the level : In Re: AT&T Inc. Customer Data Security Breach Litigation
+MDL Docket No. 3:24-md-03114-E
+ 
+To all Account Owners or Line or End Users whose AT&T 2 Data Elements were involved in the AT&T 2 Data Incident that was announced on July l2, 2024, you may be eligible to receive a Settlement Class Member Benefit from a class action Settlement.
+ 
+Name: JEREMY FISCHER
+Class Member ID: 83231KC6RG848
+You have been identified as a member of the: AT&T 2 Settlement Class
+Why am I receiving this Email Notice? On July 12, 2024, AT&T announced that certain call records of AT&T Account Owners and Line or End Users had been unlawfully downloaded from a third-party cloud platform known as Snowflake (“AT&T 2 Data Incident”). Following AT&T’s announcement of the AT&T 2 Data Incident, lawsuits were filed against AT&T in state and federal courts across the country. Those lawsuits were consolidated before Judge Ada E. Brown in the Northern District of Texas in June 2024 (captioned In re AT&T Inc. Customer Data Sec. Breach Litigation). Without any admission of liability or wrongdoing, the Parties to the Action have agreed to enter a Settlement.
+ 
+Who is a Settlement Class Member?
+You are an AT&T 2 Settlement Class Member and may be eligible to receive Settlement Class Member Benefits under this Settlement. There is also an AT&T 1 Settlement Class and that refers to individuals who may have been impacted in a separate data incident involving AT&T that occurred earlier. That incident is referred to as the AT&T 1 Data Incident and that action is being settled at the same time as this one.
+ 
+AT&T 2 Settlement Class Members include all AT&T Account Owners or Line or End Users whose Data Elements (telephone numbers of current and former AT&T customers, including, but not limited to, Account Owners or Line Users, as well as the telephone numbers with which those customers interacted, counts of those interactions, aggregate call durations for a day or month, and for a small subset of individuals, cell site identification numbers associated with the interactions), were involved in the AT&T 2 Data Incident that was announced on July 12, 2024.
+ 
+What does the Settlement provide? AT&T has agreed to pay $28,000,000.00 for the benefit of AT&T 2 Settlement Class Members to settle the claims arising from the AT&T 2 Data Incident (“AT&T 2 Settlement Fund”).
+ 
+All TYT 2 Settlement Class Members will be eligible to receive a Documented Loss Cash Payment of up to $2,500 for all documented losses fairly traceable to the AT&T 2 Data Incident. Alternatively, Account Owners may claim a Tiered Cash Payment, which is a pro ratashare of cash from the AT&T 2 Net Settlement Fund. Please visit here[e.emailksa.com] for a full description of the Settlement Class Member Benefits and documentation requirements.
+How do I submit a Claim Form for a Settlement Class Member Benefit? You must submit a Claim Form, available here[e.emailksa.com] to be eligible to receive a benefit. Your completed Claim Form must be submitted online or mailed to the Settlement Administrator at AT&T Data Incident Settlement, c/o Kroll Settlement Administration LLC, P.O. Box 5324, New York, NY 10150-5324 and postmarked, by November 18, 2025. You will need the Class Member ID located at the top of this email to submit a Claim.
+ 
+TO RECEIVE AN ELECTRONIC OR ACH PAYMENT, YOU MUST FILE A CLAIM FORM ONLINE AT WWW.TELECOMDATASETTLEMENT.COM [e.emailksa.com]
+ 
+What are my other options? If you Do Nothing, you will be legally bound by the terms of the Settlement, and you will release your claims against the Defendant and all other Released Parties as defined in the Settlement. You may Opt-Out of the Settlement by October 17, 2025,or file an Objection to the Settlement by October 17, 2025. Please visit www.telecomdatasettlement.com [e.emailksa.com] to view the Long Form Notice for more information on how to submit a request for exclusion from the Settlement or how to object to the Settlement.
+ 
+Do I have a lawyer in this case? Yes, the Court appointed Class Counsel to represent you and other Settlement Class Members. You will not be charged directly for these lawyers; instead, the attorneys’ fees and costs will be paid out of the AT&T 2 Settlement Fund, plus reimbursement of costs incurred in prosecuting and settling the Action. Class Counsel intend to seek up to one-third of the Settlement Fund. If you want to be represented by your own lawyer, you may hire one at your own expense.
+ 
+The Court’s Final Approval Hearing. The Court scheduled a Final Approval Hearing on December 3, 2025, at 9:00 a.m. CT, to consider whether to approve the Settlement, hear objections, determine if the Settlement is fair, adequate, and reasonable, and to consider Class Counsel’s Application for Attorneys’ Fees, Costs, and Service Awards. The Service Awards to the Class Representatives for serving as representative of the AT&T 2 Settlement Class are not to exceed $1,500 each. You and/or an attorney that you have hired to represent you at your own expense may appear at the hearing, but you don’t have to attend.
+ 
+This Email Notice is only a summary. For more information or to change your address, visit www.telecomdatasettlement.com [e.emailksa.com]or call toll-free (833) 890-4930.
+PLEASE DO NOT CONTACT THE COURT, CLERK OF THE COURT OR CLASS COUNSEL FOR INFORMATION ABOUT THE CLASS ACTION SETTLEMENT
+ 
+Please monitor https://www.telecomdatasettlement.com/ [e.emailksa.com] for updates or call (833) 890-4930.
+ 
+This email was sent to you because you are a Settlement Class Member.| Unsubscribe [e.emailksa.com]
+ 
+Please do not reply to this email, it is sent from an unmonitored mailbox.
+
+AI: Short answer: yes, it’s legit. The AT&T data-breach MDL (3:24-md-03114-E) is on the Northern District of Texas docket, and the official Kroll-run settlement site shows the same terms, dates, and hotline (833-890-4930). citeturn0search0turn2view2
+
+AT&T “2” (the July 12, 2024 Snowflake call-record incident) has a $28M fund with documented-loss payments up to $2,500; combined with AT&T “1” the total is $177M; deadlines: claims 11/18/2025, opt-out/objection 10/17/2025, final approval 12/3/2025. citeturn2view2turn1search4
+
+Do not click the tracking links in the email; instead go to the official site yourself or call the hotline and use your Class Member ID—claims are hosted on Kroll’s ksacms.com platform, which you should see when filing. citeturn2view2turn0search16turn1search1
+
+J: How much is at stake for me
+
+AI: It depends on which benefit you claim.  
+
+- **Documented Loss Cash Payment:** If you can show receipts or other proof that the breach directly cost you money, you can claim up to **$2,500**.  
+- **Tiered Cash Payment (no proof required):** This is a share of what’s left of the $28 million AT&T 2 fund after expenses and attorney fees. With millions of potential class members, that’s likely **a small payout—possibly in the tens of dollars** per person.  
+
+If you want the maximum possible, you’d need to document actual, traceable losses from the July 2024 AT&T 2 breach.
+
+AI: Then your realistic “do nothing” outcome is basically a token amount, if anything, and you’d still give up the right to sue AT&T separately over this breach. If you’re fine with that, it’s not worth the paperwork.

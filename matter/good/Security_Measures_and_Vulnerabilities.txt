@@ -1,0 +1,11 @@
+=== Security Measures and Vulnerabilities ===
+
+J: So in practice, you've recommended a lot of different options, but some of them are confusing to me. My big concern is that the same thing that happened to me a couple years ago starts happening again. So for instance, is it possible for somebody to still call in, provide some information that they got off the web, and effectively cancel all of these security arrangements? Do you see what I'm asking?
+
+AI: I get what you're asking. You're worried that someone could bypass all the security measures by just calling in with some info they found online, right? It’s a valid concern. These days, social engineering can be a big vulnerability, even with strong technical safeguards. The best defense is to layer security—like requiring multiple forms of verification, using unique identifiers, and being vigilant about who can authorize changes. It’s not foolproof, but it definitely raises the bar for anyone trying to mess with your setup.
+
+AI: To help prevent that, you can place a credit freeze with the major credit bureaus. That way, no one can open new
+
+J: Okay, that's fine.
+
+AI: No problem! A credit freeze makes it much harder for identity thieves to open accounts in your name. Just remember that you'll need to temporarily lift the freeze if you want to apply for credit yourself. It’s a small hassle but a big safeguard.

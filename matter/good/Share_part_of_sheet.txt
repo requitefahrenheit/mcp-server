@@ -1,0 +1,62 @@
+=== Share part of sheet ===
+
+J: I have some table data (rows Collins) in a tab in a Google sheet. Id like to share it with a colleague. But just it not the whole sheet 
+I suppose I could copy it into its own sheet alone and then share that...is there a better way?
+
+AI: Google Sheets doesn’t let you natively share just a tab fragment (like a few rows or columns) while hiding the rest. You’ve got three practical options:  
+
+1. **Move to its own sheet**  
+   Exactly as you suggested: copy the data into a new sheet and share only that. This is the cleanest if the colleague should never see the rest.
+
+2. **Publish a range**  
+   - Highlight the rows/columns.  
+   - Go to **File → Share → Publish to web**.  
+   - Choose “Range” instead of the whole sheet.  
+   - This generates a link with just that table. The link is view-only.
+
+3. **Protect + filter view**  
+   - Put the data in a filter view.  
+   - Share the sheet with “view only” permission.  
+   - Tell your colleague to open that filter view.  
+   Downsides: if they poke around, they can still see everyth...
+
+J: If I publish range what does the colleague see
+
+AI: When you **publish a range** in Google Sheets, your colleague sees only that exact block of cells you picked—nothing else from the sheet.  
+
+- It shows up as a clean, read-only HTML table (or you can give them a CSV/TSV link).  
+- It won’t update instantly if you make edits, but it *does* refresh automatically every few minutes.  
+- They can’t click around and discover other tabs; the rest of the sheet is invisible.  
+- You can later stop publishing or change the range without affecting your original sheet.  
+
+So the experience is: they click a link and land on a barebones page showing just that table, with no way to navigate outside it.  
+
+Do you want me to walk you through exactly where to click in Sheets to publish the range?
+
+AI: Here’s the click-by-click:  
+
+1. Open your sheet.  
+2. Highlight the rows/columns you want to share.  
+3. Go to **File → Share → Publish to web**.  
+4. In the dialog:  
+   - Under **Link**, change the dropdown from *Entire document* → *Range*.  
+   - Select the tab and range you highlighted.  
+   - Choose format: usually “Web page” (viewable in browser), but CSV/TSV works too.  
+5. Click **Publish**.  
+6. Copy the link and send it to your colleague.  
+
+That link only shows the chosen block, updates automatically, and keeps the rest of your sheet private.  
+
+Want me to also give you the quick steps to *unpublish* if you ever need to cut off access?
+
+J: If a month from now my colleague remebered what I sent them and asks a more detailed question but I forget where the data live, if they have me back the link to the range I shared, can I follow it back to it's origin?
+
+AI: Yes. The “publish range” link still points back to the original sheet, even though your colleague only sees the table. If you click your own link, you’ll see the published view—but because you’re the sheet’s owner, you can also trace it:  
+
+- In Google Sheets, go to **File → Share → Publish to web** again.  
+- You’ll see a list of all active published ranges for that sheet. Each one shows which tab and cell range it’s tied to.  
+- From there you can jump straight back to the live sheet and that exact range.  
+
+So if your colleague forwards you the link a month later, you can always re-open it, then check the “Publish to web” panel to see which part of which sheet it came from.  
+
+Do you want me to explain how to manage *multiple* published ranges at once (say you share different slices wit...

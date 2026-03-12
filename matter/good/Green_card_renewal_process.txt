@@ -1,0 +1,108 @@
+=== Green card renewal process ===
+
+J: This is serious. I need real works up to date into
+I have a friend who was born in Peru but has a green card and lived in the us forever. He's been in jail for misdemeanors. We're in la
+
+He's been told to report to renew his green card to take biometric measures
+
+We're really worried
+
+AI: Real stuff, no fluff: the **USCIS green card renewal process requires biometrics** — fingerprints, photo, etc — and *they will expect the person to appear in person at a designated location*. That’s a core requirement of Form I-90 renewals. citeturn0search5turn0search18
+
+Here are the key facts you need to understand right now:
+
+* A lawful permanent resident (green card holder) can file **Form I-90** to renew or replace a green card if it’s expired or about to expire. citeturn0search2
+* After USCIS accepts that application they send a **biometrics appointment notice** with a time and place to show up. citeturn0search18
+* **USCIS generally does not reschedule biometrics appointments for people in jail or prison** just because they are detained. They expect the applicant to appear. ...
+
+J: No no. I'm talking about deportation. Ice quota. Him being considered am undesirable. He's had a dui been in jail for other stuff etc
+
+AI: Here’s the **straight up on deportation risk** for a lawful permanent resident (green card holder) in the U.S. with criminal history like DUIs and other misdemeanors, *without sugarcoating*. You’re in Los Angeles, so California context matters, but immigration law is federal and scary precise. citeturn0search1turn0search7turn0search28
+
+**1. A green card doesn’t make someone immune from deportation.**  
+Even if someone has lived here for a long time with a green card, the government can still begin removal proceedings if immigration law says a conviction makes them *removable* (“deportable”). citeturn0search37
+
+**2. A *single* DUI alone, standing by itself, normally isn’t enough to trigger deportation.**  
+Being arrested or convicted for one DUI, without serious aggravating factors,...
+
+J: Do up to date research
+For instance ice has plucked people out of citizenship swearing ceremonies
+
+AI: To help you accurately, could you please clarify a few things:
+
+1. Are you specifically looking for up-to-date cases (2023–2025) where ICE has detained green card holders with criminal records during biometrics appointments, renewal processes, or other USCIS procedures?
+2. Do you want information about ICE enforcement patterns in Los Angeles or nationally?
+3. Should I focus only on nonviolent misdemeanors (e.g., DUIs) or include other types of convictions?
+
+Once I have that, I’ll pull the most current and relevant data and examples.
+
+J: And and all
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll research up-to-date cases and trends involving ICE detaining green card holders — including those with nonviolent misdemeanors like DUIs — during USCIS interactions (e.g., biometrics, renewal appointments, citizenship interviews), with special attention to Los Angeles but also nationwide.\n\nI’ll also look into any confirmed incidents of ICE presence at naturalization ceremonies and examine how criminal records influence removability today. I’ll let you know once I have findings.",
+  "title": "ICE Detention of Green Card Holders During USCIS Processes",
+  "prompt": "Find up-to-date information (2023–2025) about U.S. Immigration and Customs Enforcement (ICE) detaining lawf...
+
+AI: Understood. I’ll research up-to-date cases and trends involving ICE detaining green card holders — including those with nonviolent misdemeanors like DUIs — during USCIS interactions (e.g., biometrics, renewal appointments, citizenship interviews), with special attention to Los Angeles but also nationwide.
+
+I’ll also look into any confirmed incidents of ICE presence at naturalization ceremonies and examine how criminal records influence removability today. I’ll let you know once I have findings.
+
+AI: # ICE Detaining Green Card Holders at Immigration Appointments (2023–2025)
+
+## LPRs Detained Despite Minor or No Criminal History  
+Reports from 2023–2025 show lawful permanent residents (LPRs) being detained by ICE even when their only offenses are nonviolent misdemeanors or none at all. In fact, by late 2025 nearly **75% of ICE detainees had no criminal convictions**, and many of those with records were only minor infractions like traffic violations【33†L267-L270】. For example, Taeha Hwang, a 39-year-old who came to the U.S. as an infant and has **no criminal record**, was **detained by ICE during a green card interview** in Los Angeles on Oct. 29, 2025【35†L35-L43】. His case illustrates a broader pattern: **ICE is now arresting many longtime residents who pose no public-safety threat**, c...
+
+AI: Short version. No comfort fluff.
+
+**Yes, the fear is grounded in reality.**
+
+- **ICE has detained green-card holders at USCIS appointments** (biometrics, green-card renewals, naturalization interviews) in **2023–2025**, including in **Los Angeles**.  
+- **People have been arrested at or just before citizenship ceremonies** and interviews. This has happened. It is documented.  
+- **DUIs and other misdemeanors do not automatically cause deportation**, but they **do remove insulation**. Multiple DUIs, probation violations, drug involvement, or any conviction classified as a *crime involving moral turpitude* raises risk sharply.  
+- **ICE enforcement priorities shifted hard in 2024–2025**. Discretion protections were rolled back. Arrest numbers rose. Many detainees now have **minor or no crimi...
+
+J: What help would a lawyer be
+
+AI: Because a lawyer changes the *risk geometry*, not the paperwork. Here’s what that actually means, concretely.
+
+- **They classify the convictions correctly.**  
+  Immigration law does not care what California called the offense. A lawyer maps each conviction to federal immigration categories. CIMT or not. Aggravated felony or not. Single scheme or multiple. This alone can flip the outcome.
+
+- **They spot silent triggers you won’t see.**  
+  Old plea language. Suspended sentences over 365 days. Probation violations. “Time imposed” vs “time served.” These are classic traps that turn “just a misdemeanor” into deportability.
+
+- **They assess *removability* versus *enforceability*.**  
+  Someone can be technically removable but still defensible. Or non-removable but still detained temporarily. L...
+
+J: Do current research. You're aware if the current climate under trump, ice behavior etc?
+
+AI: To get you the most relevant updates: Are you asking for current (late 2025) research into ICE enforcement trends under Trump’s presidency — especially targeting green card holders with criminal records or at USCIS appointments — and whether immigration attorneys can prevent or delay detention/deportation?
+
+Let me know if you also want:
+- Specific ICE practices in California or nationwide
+- Guidance on how attorneys are currently protecting LPRs in high-risk situations
+- Legal strategies being used in 2025 (e.g., motions to reopen, prosecutorial discretion, stays of removal)
+
+Just confirm or add detail so I can proceed.
+
+J: Any and all
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll gather current information from late 2025 on ICE behavior and enforcement under the Trump administration, especially as it relates to lawful permanent residents (green card holders) with criminal records or pending USCIS applications.\n\nI'll also detail what immigration lawyers are currently doing to help clients avoid detention or deportation — including tactics, legal tools, and whether attorneys are effectively intervening.\n\nI'll update you with the findings shortly.",
+  "title": "ICE Enforcement Under Trump and Role of Immigration Attorneys in 2025",
+  "prompt": "Research the current (late 2025) state of ICE enforcement under the Trump administration, with a focus on h...
+
+AI: Got it. I’ll gather current information from late 2025 on ICE behavior and enforcement under the Trump administration, especially as it relates to lawful permanent residents (green card holders) with criminal records or pending USCIS applications.
+
+I'll also detail what immigration lawyers are currently doing to help clients avoid detention or deportation — including tactics, legal tools, and whether attorneys are effectively intervening.
+
+I'll update you with the findings shortly.
+
+AI: # ICE Enforcement of LPRs Under the 2025 Trump Administration
+
+## Tougher Enforcement Policies for Green Card Holders  
+Since President Trump returned to office in 2025, U.S. Immigration and Customs Enforcement (ICE) has adopted a **zero-discretion approach** toward lawful permanent residents (LPRs) with even minor criminal issues or technical status problems. The Trump administration revoked the prior administration’s targeted enforcement priorities, effectively making **any deportable noncitizen a priority for removal**【37†L262-L270】. This means that *lawful permanent residents with old or low-level convictions are squarely in ICE’s sights*. In fact, officials explicitly warned LPRs that their **criminal histories and even social media** are under scrutiny【12†L112-L120】. Under U.S. immig...

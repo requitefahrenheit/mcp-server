@@ -1,0 +1,17 @@
+=== English words with tl ===
+
+J: What English word has tl in sequence in it
+
+AI: Examples: **atlas**, **butler**, **outlet**, **motley**, **hotline**, **rattle**, **settle**, **cattle**, **subtle**, **setlist**.
+
+J: Compare send contrast : chortle, gufaw, titter
+
+AI: Three different registers of laughter:
+
+- **Chortle**: coined by Lewis Carroll, a blend of *chuckle* and *snort*. Suggests a pleased, muffled, almost self-satisfied laugh. Private rather than social. Amused delight rather than hilarity.  
+
+- **Guffaw**: loud, coarse, and uninhibited. Carried across the room. Public, often boisterous, sometimes vulgar. Less about subtle wit, more about gut reaction.  
+
+- **Titter**: nervous, restrained, high-pitched. Carries undertones of embarrassment or mockery. Not wholehearted amusement but suppressed, awkward laughter.  
+
+So the axis runs from subdued (chortle) to unrestrained (guffaw) to restrained again but tinged with unease (titter). Would you like me to map these against social perception—how each is judged when heard by others?

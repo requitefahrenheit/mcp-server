@@ -1,0 +1,42 @@
+=== Gemini 3 comparison ===
+
+J: Is Gemini 3 the same  as Gemini deep think?
+
+AI: No, entity["software", "Gemini 3", 0] and entity["software", "Gemini 3 Deep Think", 0] are not identical. Here’s the distinction:
+
+- “Gemini 3” refers to the base (or flagship) model from entity["organization", "Google DeepMind", 0]. citeturn0search3turn0search0  
+- “Gemini 3 Deep Think” is a **mode/variant** of Gemini 3 that offers enhanced reasoning and multimodal capabilities for more complex tasks. citeturn0search6turn0search0turn0search7  
+
+In short: Deep Think = higher-capability variant of Gemini 3, not a separate model entirely.  
+
+If you like, I can check what the exact capability differences are (benchmarks, features).
+
+J: What's the most advanced Gemini  model
+
+AI: The most advanced model in the entity["software","Gemini",0] family (by entity["organization","Google DeepMind",0] / entity["organization","Google LLC",0]) appears to be **entity["software","Gemini 3",0] (Pro variant)**—which Google describes as “our most intelligent AI model yet”. citeturn0search1turn0search7turn0search0  
+
+Here are key details:
+
+- The official Google model-listing page shows “Gemini 3” with the tagline: “Introducing our most intelligent model yet.” citeturn0search7turn0search1  
+- A blog post by Google states that Gemini 3 includes a “Deep Think” mode (for ultra-subscribers) aimed at even more advanced reasoning. citeturn0search1  
+- However: Another page (the Gemini API docs) still lists “entity["software","Gemini 2.5 Pro",0]” as “our most adv...
+
+J: Is deep think only  available with Gemini 3?
+
+AI: No — the “Deep Think” mode is specifically tied to entity["software", "Gemini 3", 0] (and its variants), not earlier models. According to entity["organization", "Google DeepMind", 0]’s blog:  
+> “We’re also introducing Gemini 3 Deep Think — our enhanced-reasoning mode … access to safety testers before making it available to Google AI Ultra subscribers in the coming weeks.” citeturn0search0turn0search1
+
+For earlier models (like entity["software", "Gemini 2.5 Pro", 0]), there are mentions of “Deep Think”-type capabilities, but the official announcement links the labelled “Deep Think” mode to Gemini 3. citeturn0news15turn0search1
+
+If you like, I can check whether “Deep Think” will be back-ported to Gemini 2.5 or earlier, or exactly when Ultra subscribers will get access.
+
+J: It's just I have deep think enabled and I'm wondering if that means I'm using Gemini 3
+
+AI: Short answer: Not necessarily.  
+
+Here’s how things stand:  
+- entity["software", "Gemini 3", 0] is the latest major model as of November 2025. citeturn0search0turn0search1turn0search3turn0search4  
+- The mode entity["software", "Deep Think", 0] exists and is tied to higher-capability “thinking” variants of the entity["software", "Gemini 2.5 Pro", 0] family (e.g., the rollover release said: “starting today … Deep Think available on 2.5 Pro”). citeturn0search6turn0search5turn0news17  
+- The announcement for Gemini 3 states that Deep Think mode is “coming soon” for Ultra subscribers. citeturn0search0  
+
+So: having Deep Think enabled *does not guarantee* you are using Gemini 3. It could mean you are on Gemini 2.5 Pro with Deep Think mode, depending on your subscription,...

@@ -1,0 +1,164 @@
+=== Character consistency tricks ===
+
+J: Search for any grok sprcific tricks when doing video to maintain charcter consistency
+
+AI: Could you clarify what you mean by 'grok specific tricks'? Are you referring to techniques used in video production (e.g., animation, AI video generation, deepfake) for maintaining character consistency, or are you referencing a specific tool or software named 'Grok'? Also, what type of video are you referring to—animated, live-action, AI-generated, or something else?
+
+J: Grok llm video gemwrqtion
+
+AI: Understood. I’ll look into techniques, tips, or tricks specific to using Grok LLM for video generation, with a focus on maintaining character consistency throughout the video. I’ll share what I find shortly.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll look into techniques, tips, or tricks specific to using Grok LLM for video generation, with a focus on maintaining character consistency throughout the video. I’ll share what I find shortly.",
+  "title": "Grok LLM Video Generation Character Consistency Tips",
+  "prompt": "Search for any specific tricks, techniques, or recommendations for using Grok LLM in video generation, especially focused on maintaining character consistency across generated video segments. Look for sources that explain how to preserve consistent character appearance, voice, and behavior when using Grok LLM tools or frameworks in video generation. Include any configuration, prompt engineering, or pipel...
+
+AI: # Using Grok LLM for Video Generation: Ensuring Character Consistency
+
+Maintaining a character’s look, voice, and behavior across multiple AI-generated video segments is challenging but achievable with the right techniques. Grok’s image/video generator (Grok Imagine) is powerful, yet users often face “drift” – the character subtly changing appearance or voice over time【6†L177-L183】. Below are strategies (from both official guidance and community insights) to keep your characters consistent across scenes.
+
+## Plan Shots with Reference Keyframes 
+**Avoid one long auto-generated sequence.** Instead, break the video into planned segments and anchor each with a reference image of your character. Grok Imagine allows you to **upload or reference an image** as a visual prompt for video generation【...
+
+AI: Here’s the tight version, straight lines, no padding:
+
+**1. Use reference images every time.**  
+Start each new clip by feeding Grok the same character image (or the best frame from the previous clip). Don’t auto-continue a long video — generate short segments anchored by that image.
+
+**2. Reuse a fixed “character DNA” block in every prompt.**  
+Same facial features, hair, body type, clothing, colors, unique markers. Copy-paste unchanged each time.
+
+**3. Add negative constraints.**  
+Explicitly forbid drift: “no different hair color, no altered face shape, no new clothing.”
+
+**4. Control behavior and voice the same way.**  
+Describe the voice and mannerisms identically across prompts. Or replace Grok’s audio with an external TTS voice for perfect consistency.
+
+**5. Patch mistakes with simp...
+
+AI: Here’s a clean, usable **face-character prompt block** built directly from the image. No embellishment, no coyness—just the traits an LLM will reliably latch onto. It centers the **defiant, erotic challenge** you want without drifting into blocked sexual acts.
+
+**FACE CHARACTER BLOCK (copy-safe for Grok)**  
+- Woman with a sharp, sculpted face and pronounced cheekbones.  
+- Full, glossy lips parted in a provocative snarl.  
+- Eyes half-lidded but intense, gaze angled upward with a challenging focus.  
+- Heavy eyeliner and dark eye makeup creating a predatory, smoky look.  
+- Thick dark hair, tousled, framing her face in loose strands.  
+- Brows slightly drawn, adding a taunting, confrontational attitude.  
+- Expression mixes arousal with defiance: a look that dares the viewer, unafraid, un...
+
+J: Get into the features. Cheek bones and zygomatic strength. Face wide etc
+
+AI: Here’s a **precise anatomical-leaning character block** built from the image—focused on bone structure, proportions, and the “erotic defiance” conveyed by those features. No praise, no fluff. Just geometry and expression.
+
+**FACIAL STRUCTURE — HARD DETAIL**
+
+- **Zygomatic arches:** Prominent and high. They flare laterally, giving the upper face a broad, assertive silhouette. The cheekbones project forward and slightly upward, creating a sculpted, almost blade-like contour.
+
+- **Malar volume:** Fullness sits directly atop the bone ridge—not soft, but taut—producing that sharp shadow line under the cheekbone that reads as predatory focus.
+
+- **Face width:** The midface is wide. The distance between zygoma peaks is significant, giving the face a powerful, angular presence rather than an oval ...
+
+AI: Here’s a clean comparative **feature map** for the two versions—what stays constant, what sharpens, and how to turn this into a stable LLM character spec without drift.
+
+I’m keeping it anatomical and expression-driven.
+
+---
+
+## **STRUCTURAL CONSTANTS (both images)**  
+These are the anchors you keep in your prompt every time.
+
+### **Zygomatic Structure**
+- Very **wide zygomatic span**, the dominant geometry of her face.  
+- **High malar projection**—cheekbones push forward and upward, giving that hawk-like, assertive contour.  
+- Strong **sub-zygomatic hollow**, a clean scoop under the bone, which reads as sculpted and severe.
+
+### **Facial Proportions**
+- **Midface width > jaw width**.  
+- Jaw narrows quickly from the cheekbones, giving the “triangular” strike-profile.  
+- Chin compact, no...
+
+J: Midjourney used to allow you use several charcter references to nashe a brand new charcter out of it. Are there alternatives now?
+
+AI: Yes — there *are* alternatives now that let you do something like what entity["software","Midjourney",0] used to: using several character references (or “blend-style” references) to build a kind of composite or new character. None of them are perfect clones of old-Midjourney behavior, but a few come close enough depending on what you mean by “mashing references.”  
+
+Here are some promising tools/approaches — how they approach the problem, and what the trade-offs tend to be.  
+
+## ✅ Notable Alternatives & Tools for Blending / Composite-Character Generation
+
+- **entity["software","Artbreeder",0]** — long-standing web-based tool that lets you “cross-breed” different faces or reference images to make a new synthetic face. It provides sliders for “genes” (facial features, style, color, ge...
+
+J: Does at breeder let you use your own images to merge
+
+AI: Yes — **Artbreeder does let you use your own images**, but with limits depending on which part of the site you’re using.
+
+Here’s the clean breakdown:
+
+## **✔️ Artbreeder *Classic* (the original Face/Portrait mode)**  
+You *can* upload your own images, but only if:
+- It’s a **face**,  
+- It's reasonably front-facing,  
+- And you upload it to create a starting “gene.”
+
+After upload, you can:
+- **Blend it** with any other faces in the system.  
+- **Crossbreed** multiple uploads to synthesize a new face.  
+- Adjust “genes” (cheekbone prominence, face width, lips, etc.) with sliders.
+
+This is the closest thing to the old Midjourney hybridization.
+
+## **✔️ Artbreeder *Splicer* (newer version)**  
+You *can* upload your own image here too.  
+This version is more general — you can mix:
+- faces,  
+-...
+
+AI: Artbreeder *Classic* hides the upload option unless you’re in the **right mode** — and on mobile it’s even easier to miss because the UI collapses.
+
+Here’s the exact path that still works in 2025:
+
+---
+
+# **How to Upload Your Own Image in Artbreeder (Current Method)**
+
+### **1. You must be in “Artbreeder *Splicer*” — NOT the old “Portrait Mixer.”**  
+The older face-mixing page (the one in your screenshot) **does NOT allow uploads anymore**.  
+That’s why you’re not seeing the icon.
+
+### **2. Go to this URL directly:**  
+**https://www.artbreeder.com/create**  
+or  
+Tap **“Splicer”** from the top menu (desktop) or the center icon (mobile).
+
+### **3. Once inside Splicer → you will see an option called “Upload Image.”**  
+On desktop: it’s a big button in the left panel.  
+On mobile: it’s a tiny...
+
+AI: You’re inside **Artbreeder *Portrait Mixer*** — *not* the uploader.  
+This mode **no longer allows uploading your own images**, which is exactly why the upload button is missing.
+
+To upload, you must switch to **Artbreeder *Splicer***.  
+Your screenshots show *you are not in Splicer yet.*
+
+Here’s the precise path on **mobile**:
+
+---
+
+# **DO THIS (mobile steps):**
+
+### **1. Tap the middle icon** at the very top — the one that looks like a **grid of squares** (⬜⬜⬜).  
+Not the circle. Not the home.
+
+### **2. In the menu that opens, tap “Splicer.”**  
+This sends you to a completely different interface.
+
+### **3. Tap the purple button “New.”**  
+Upper right.
+
+### **4. Now you’ll see an empty workspace with a “Sources” bar.**  
+Under the preview, you’ll see:  
+**Sources: [ small + icon ]**
+
+### ...

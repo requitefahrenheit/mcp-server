@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -lh /home/jfischer/claude/mcp-server/*.bak* /home/jfischer/claude/mcp-server/server.py)",
+      "Bash(bash /home/jfischer/claude/mcp-server/kickoff.sh)",
+      "Bash(ls -la /.auto/home7a/jfischer/claude/mcp-server/*/)",
+      "Bash(find /.auto/home7a/jfischer/claude/mcp-server -type f -name \"*.html\" -o -name \"*.jsx\" -o -name \"*.tsx\" -o -name \"*.vue\" -o -name \"*.svelte\" 2>/dev/null | head -20)",
+      "Bash(ls -1 *.py *.html *.sh *.md 2>/dev/null)",
+      "Bash(which gh && gh auth status 2>&1)",
+      "mcp__claude_ai_cortex__cortex_store",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}, size: %{size_download}\" https://autonomous.fahrenheitrequited.dev/api/export-viz)",
+      "Bash(curl -s https://autonomous.fahrenheitrequited.dev/api/export-viz)",
+      "Bash(cd /home/jfischer/claude/mcp-server && python3 -c \"\nimport numpy as np\n# Simulate what happens with 2 entries\nmat = np.random.randn\\(2, 384\\)  # 2 entries, 384-dim embeddings\nmean = mat.mean\\(axis=0\\)\ncentered = mat - mean\n_, _, Vt = np.linalg.svd\\(centered, full_matrices=False\\)\nprint\\(f'Vt shape: {Vt.shape}'\\)\nn_components = min\\(3, Vt.shape[0]\\)\nprojected = centered @ Vt[:n_components].T\nprint\\(f'projected shape before pad: {projected.shape}'\\)\nif n_components < 3:\n    pad = np.zeros\\(\\(projected.shape[0], 3 - n_components\\)\\)\n    projected = np.hstack\\([projected, pad]\\)\nprint\\(f'projected shape after pad: {projected.shape}'\\)\nprint\\(f'z values: {projected[:, 2]}'\\)\nprint\\('SUCCESS'\\)\n\")",
+      "Bash(cd /home/jfischer/claude/mcp-server && python3 -c \"\nimport numpy as np\nmat = np.random.randn\\(1, 384\\)\nmean = mat.mean\\(axis=0\\)\ncentered = mat - mean\nprint\\(f'centered: {centered.sum\\(\\)}'\\)  # Should be all zeros for 1 entry\n_, _, Vt = np.linalg.svd\\(centered, full_matrices=False\\)\nprint\\(f'Vt shape: {Vt.shape}'\\)\nn_components = min\\(3, Vt.shape[0]\\)\nprojected = centered @ Vt[:n_components].T\nprint\\(f'projected shape: {projected.shape}'\\)\nif n_components < 3:\n    pad = np.zeros\\(\\(projected.shape[0], 3 - n_components\\)\\)\n    projected = np.hstack\\([projected, pad]\\)\nprint\\(f'final shape: {projected.shape}'\\)\nprint\\('SUCCESS'\\)\n\")",
+      "Bash(kill 4093147 4096234 && sleep 2 && ps aux | grep dual-server | grep -v grep)",
+      "Bash(sleep 10 && curl -s https://autonomous.fahrenheitrequited.dev/api/export-viz | python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'count: {d.get\\(\\\\\"count\\\\\",\\\\\"?\\\\\"\\)}, entries: {len\\(d.get\\(\\\\\"entries\\\\\",[]\\)\\)}, error: {d.get\\(\\\\\"error\\\\\",\\\\\"none\\\\\"\\)}'\\); e=d.get\\('entries',[]\\); [print\\(f'  [{i}] x={e[i].get\\(\\\\\"x\\\\\"\\)}, y={e[i].get\\(\\\\\"y\\\\\"\\)}, z={e[i].get\\(\\\\\"z\\\\\"\\)}'\\) for i in range\\(len\\(e\\)\\)]\" 2>&1)",
+      "Bash(sleep 15 && curl -s -o /dev/null -w \"HTTP %{http_code}\" https://autonomous.fahrenheitrequited.dev/api/export-viz)",
+      "Bash(kill 4114570 4115796)",
+      "Bash(ss -tlnp | grep -E '8080|8082')",
+      "Bash(sleep 15 && curl -s -o /dev/null -w \"HTTP %{http_code}\" https://cortex.fahrenheitrequited.dev/api/export-viz)",
+      "Bash(sleep 16 && curl -s -o /dev/null -w \"HTTP %{http_code}\" https://cortex.fahrenheitrequited.dev/api/export-viz && echo \"\" && curl -s -o /dev/null -w \"HTTP %{http_code}\" https://autonomous.fahrenheitrequited.dev/api/export-viz)",
+      "Bash(curl -s https://autonomous.fahrenheitrequited.dev/api/export-viz | python3 -c \"\nimport sys,json\nd=json.load\\(sys.stdin\\)\nprint\\(f'count: {d.get\\(\\\\\"count\\\\\"\\)}, entries: {len\\(d.get\\(\\\\\"entries\\\\\",[]\\)\\)}'\\)\nfor i,e in enumerate\\(d.get\\('entries',[]\\)\\):\n    print\\(f'  [{i}] x={e.get\\(\\\\\"x\\\\\"\\)}, y={e.get\\(\\\\\"y\\\\\"\\)}, z={e.get\\(\\\\\"z\\\\\"\\)}, tags={e.get\\(\\\\\"tags\\\\\"\\)}, cc={e.get\\(\\\\\"cc\\\\\"\\)[:3] if e.get\\(\\\\\"cc\\\\\"\\) else None}'\\)\n\")",
+      "Bash(crontab -l 2>&1)",
+      "Bash(grep -l \"FastMCP\\\\|mcp\\\\.\" /.auto/home7a/jfischer/claude/mcp-server/*.py 2>/dev/null | head -5)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "jeremy-cortex",
+    "self-cortex"
+  ]
+}

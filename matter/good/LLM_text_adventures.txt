@@ -1,0 +1,68 @@
+=== LLM text adventures ===
+
+J: Text adventure like zork, etc.  There just be amazing llm generated ones based on comprehensive prompts
+
+AI: Yes. They exist. Quietly impressive, uneven, occasionally startling.
+
+The current state breaks into three buckets:
+
+**1. Prompt-driven, ephemeral adventures**  
+You give a long, structured prompt—world rules, tone, parser strictness, inventory logic, death policy—and the LLM runs a Zork-like game inline.  
+Strength: instant, infinitely malleable, responsive prose.  
+Weakness: state drift, soft puzzles, narrative compliance when it should resist. Models still cave when you push too hard.
+
+**2. Engine-anchored hybrids**  
+Classic IF engines (Inform, TADS, Ink) with an LLM bolted on for description, NPC dialogue, hint generation.  
+Strength: real state, real puzzles, real consequences.  
+Weakness: setup friction. Less magic out of the box.
+
+**3. Purpose-built LLM IF platforms (early, but real...
+
+J: Look up and see what the sota is
+
+AI: Could you clarify what specifically you'd like me to look into regarding state-of-the-art text adventure games? For example:
+
+1. Are you interested in LLM-powered interactive fiction platforms?
+2. Do you want commercial games, open-source engines, or research prototypes?
+3. Should the focus be on parser-based adventures like Zork or more freeform narrative?
+4. Are you looking for playable examples, tools for authoring, or technical papers on the systems?
+
+Let me know what direction you're most interested in so I can tailor the research accordingly.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll identify the current state-of-the-art platforms that deliver LLM-powered interactive fiction experiences, especially those that lean toward parser-based text adventures or Zork-style gameplay.\nI'll report back with a breakdown of the leading systems, how they work, and links to explore or try them out.",
+  "title": "State of the Art in LLM-Powered Interactive Fiction Platforms",
+  "prompt": "Investigate the current state-of-the-art platforms for LLM-powered interactive fiction (IF). Focus specifically on systems that use large language models to generate or drive parser-based or freeform interactive storytelling experiences, similar to classic text adventures like Zork. ...
+
+AI: Understood. I’ll identify the current state-of-the-art platforms that deliver LLM-powered interactive fiction experiences, especially those that lean toward parser-based text adventures or Zork-style gameplay.
+I'll report back with a breakdown of the leading systems, how they work, and links to explore or try them out.
+
+AI: # LLM-Powered Interactive Fiction Platforms (2025)
+
+LLM-driven interactive fiction (IF) has evolved beyond simple chatbot storytelling into rich text-adventure experiences reminiscent of Zork. Below we survey leading platforms that use large language models as the “game master” or narrator, maintaining world state, parsing player input, and enforcing game logic in real-time. We focus on systems delivering high-quality, playable IF with features like world modeling, memory management, puzzles, inventories, and action gating.
+
+## AI Dungeon (Latitude) – *Open-Ended AI Adventure*
+
+**AI Dungeon** is a pioneering AI text adventure platform where an LLM serves as an all-purpose dungeon master. It generates the story on the fly based on any player action, offering virtually unlimited freedom【19†L...
+
+AI: **SOTA, compressed:**
+
+- **Best pure LLM IF (sandbox):** **AI Dungeon**  
+  Max freedom, weakest logic. Moving toward RPG mechanics, not there yet.
+
+- **Best author-controlled narrative IF:** **NovelAI**  
+  Strong memory via lorebooks. No enforced puzzles or failure.
+
+- **Best structured narrative game:** **Hidden Door**  
+  AI constrained by world rules. Guided choices. Feels authored. Limited agency.
+
+- **Best hard-logic, Zork-adjacent play:** **AI Realm** / **Friends & Fables**  
+  Real inventories, stats, combat, failure. D&D-shaped. Less literary, more game.
+
+- **Closest to “Zork with an LLM brain”:** **Intra (open-source)**  
+  Explicit world state outside the model. Parser normalization. AI narrates but cannot cheat. This is the spine everyone else lacks.
+
+**Bottom line:**  
+LLMs a...

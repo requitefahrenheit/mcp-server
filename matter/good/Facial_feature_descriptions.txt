@@ -1,0 +1,29 @@
+=== Facial feature descriptions ===
+
+AI: Red first. Black second. I’ll keep it strictly to observable facial structure so an image-model prompt can anchor to them without drift.
+
+**Red (the red-haired woman)**  
+• Pale, even-toned skin with a light, peach undertone.  
+• Long, narrow face shape; soft jawline, not angular.  
+• High forehead; hair pulled back tight enough that her hairline reads clearly.  
+• Eyes: light blue, wide-set, round, and very open. The upper eyelids are smooth, almost no hooding.  
+• Brows: pale auburn, softly arched, relatively thin, sitting high above the eyes.  
+• Nose: straight, narrow bridge, small rounded tip.  
+• Mouth: full upper lip and slightly fuller lower lip; her mouth is open in the frame, showing straight upper teeth. Lips have a natural pale-pink tone.  
+• Cheeks: subtle natural flush; mild ...
+
+J: Condense to the essentials
+
+AI: **Red**  
+Pale-skinned woman with a long narrow face, high forehead, wide round light-blue eyes, thin pale-auburn brows, straight narrow nose, and full pink lips; hair pulled tightly back.
+
+**Black**  
+Tan-skinned woman with an oval face, strong cheekbones, almond dark-brown eyes, thick arched dark brows, straight medium nose, and full pink lips; long glossy black hair parted slightly off-center.
+
+J: Again but emphasize the parts that make them stunning and unique
+
+AI: **Red**  
+Pale, luminous skin; wide, striking light-blue eyes that dominate her face; long, elegant facial lines; high clean forehead; delicate straight nose; full naturally pink lips that give her an expressive, almost doll-like look; hair pulled back to reveal every contour.
+
+**Black**  
+Warm tan skin with strong, sculpted cheekbones; deep almond eyes with a sharp, magnetic gaze; bold dark brows with a precise arch; sleek straight nose; full, shaped lips in vivid pink; long glossy black hair framing her face like a curtain, amplifying the intensity of her expression.

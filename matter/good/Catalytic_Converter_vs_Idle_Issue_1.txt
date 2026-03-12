@@ -1,0 +1,27 @@
+=== Catalytic Converter vs Idle Issue ===
+
+J: In asked you about a catalytic converter
+
+AI: Right — you were asking whether a suddenly screaming, high-RPM idle could line up with a stolen catalytic converter.
+
+Short answer: no. A missing cat makes the car brutally loud and raspy, especially on acceleration, but it doesn’t make the engine rev high at idle. Idle speed is controlled upstream by air and fuel, not exhaust restriction.
+
+What does cause that symptom is unmetered air or a control fault. Common ones on an older Corolla are a stuck idle air control valve, a dirty or failing throttle body, a vacuum leak from a cracked hose, or a throttle plate that isn’t returning fully. Less often, a bad coolant temperature sensor can tell the ECU the engine is ice-cold and force fast idle indefinitely.
+
+If the catalytic converter were gone, you’d hear it immediately even at low RPM, and t...
+
+J: The cats gone. Mechanics says the part isn't manufactured anymore. He's gonna try a substitute. It's 2003 Toyota cam. What should that cost. Parts and labor
+
+AI: For a 2003 Toyota Camry catalytic converter replacement you’ll see a wide price range depending on part quality and where you take it.
+
+If the shop is having to fabric-fit or weld a substitute catalytic converter because the original isn’t available, parts alone can be **a few hundred to over a thousand dollars**. Aftermarket direct-fit cats for a 2003 Camry often list around **$180–$700** or more for better quality units, depending on emissions compliance and supplier, though cheap universal pieces are cheaper still if a shop will modify them to fit. citeturn0search7turn0search19
+
+Industry estimates for the total job (parts plus labor) on a Camry of that era tend to fall roughly in the **$1,800 to $3,400 range** at an independent shop. Labor itself is usually under a few hundred dolla...
+
+J: There's only 65k miles on it. I understand it's a much sought after model. Estimate resale value
+
+AI: Numbers pulled from used-car pricing guides suggest a 2003 Toyota Camry is generally worth **a few thousand dollars** these days.
+
+For a low-mile example like yours, typical **private-party resale values** (that is, what someone might pay you directly) are in the **$2,500–$3,500 range**, depending on trim, condition, engine, and local demand. A nicer XLE can push toward **$3,500 or a bit more**; base LE/SE trims tend lower. Trade-in value at a dealer is usually less, often around **$1,800–$2,200**. citeturn0search0turn0search1turn0search8
+
+Listings for 2003 Camrys on used-car sites show a wide range of asking prices, but most examples in the 150,000–200,000+ mile bracket sell for **roughly $2,000–$7,000**, with exceptional low-mile or well-maintained cars toward the top of that band. ...

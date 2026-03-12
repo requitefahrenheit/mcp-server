@@ -1,0 +1,864 @@
+=== Launch viewer in Chrome ===
+
+J: The viewer I wrote? Could we do somerhing like launch from the terminal in the my Mac with some args so it automatically pops up in a new tab on chrome and displays the files referred to by the args?
+
+AI: Yes, you can. The basic trick is:  
+
+1. Wrap your viewer in a Python (or shell) script that takes filenames as arguments.  
+2. That script serves the viewer locally (e.g., with `http.server` or Flask) and builds a URL query string (like `http://localhost:5000/viewer?file=foo.json`).  
+3. Use the `open` command on macOS with the `-a "Google Chrome"` flag and `--new-tab` to pop a tab immediately.  
+
+Example in Python:
+
+```python
+#!/usr/bin/env python3
+import sys
+import subprocess
+import urllib.parse
+
+def launch_viewer(files):
+    # Encode file list into URL params
+    file_args = "&".join(f"file={urllib.parse.quote(f)}" for f in files)
+    url = f"http://localhost:5000/viewer?{file_args}"
+    
+    # Launch Chrome in a new tab
+    subprocess.run([
+        "open",
+        "-a", "Google Chrome"...
+
+J: Im talkung about the purveyor recall curve viewer. It takes cvs files remember?
+
+AI: Got it—you mean your **Purveyor precision/recall curve viewer** that plots from CSVs. In that case you don’t need to mess with HTTP servers unless you want to. You can launch it directly with the CSVs as arguments, and have macOS open it in Chrome with one command.
+
+Here’s a skeleton you could adapt:
+
+```bash
+#!/bin/bash
+# purveyor-launch.sh
+# Usage: ./purveyor-launch.sh file1.csv file2.csv ...
+
+# Path to your viewer (assuming it’s a local HTML/JS app)
+VIEWER_PATH="/path/to/purveyor/index.html"
+
+# Build query string with all CSV args
+QUERY=""
+for f in "$@"; do
+  if [ -n "$QUERY" ]; then
+    QUERY="$QUERY&"
+  fi
+  QUERY="$QUERY$(printf "file=%s" "$(basename "$f")")"
+done
+
+# If the viewer loads files relative to its own dir, symlink or copy them there first
+for f in "$@"; do
+  cp "$f" /path/...
+
+J: I realy dint want to use a server. Does the viewer have to be changed to understand what to do with args?
+
+AI: Yes—if you don’t want a server, then the viewer itself has to understand query arguments (or some other way of being told which CSVs to plot). Right now your Purveyor viewer just loads CSVs you click on or drag in. To make `open -a "Google Chrome"` with a URL useful, you’d need to extend the viewer so that:
+
+1. **On load**, it looks at `window.location.search`.  
+   Example: `file://…/purveyor/index.html?file=run1.csv&file=run2.csv`.  
+
+2. **Parse those query params** into an array of filenames.  
+
+3. **Auto-load** those CSVs instead of waiting for manual input.  
+
+Something like this inside your viewer’s JS:
+
+```javascript
+function getQueryFiles() {
+  const params = new URLSearchParams(window.location.search);
+  return params.getAll("file"); // supports multiple file=file.csv
+}
+
+async fun...
+
+J: And I can list multiple cvs files?
+
+AI: Yes. You can list as many CSVs as you want—just pass multiple `file=` params in the URL.  
+
+For example, after adding the query-parsing code I sketched, you could open Chrome like this:
+
+```bash
+open -a "Google Chrome" --new --args --new-tab "file:///Users/you/purveyor/index.html?file=run1.csv&file=run2.csv&file=run3.csv"
+```
+
+Inside the viewer, `new URLSearchParams(window.location.search).getAll("file")` will return:
+
+```js
+["run1.csv", "run2.csv", "run3.csv"]
+```
+
+Your `autoLoadFiles()` function can then loop over that array and load each one, plotting them all in the same session.  
+
+So the only real change you need is teaching Purveyor’s JS to:  
+1. Look for multiple `file` params.  
+2. Loop and load each CSV.  
+
+No server required.  
+
+Want me to show you the exact drop-in `<script>` p...
+
+J: So you have the code  for the viewer memorized?
+
+AI: No—I don’t have your Purveyor viewer code memorized. What I can do is give you a **surgical patch** that you drop into your existing `index.html` (or equivalent entry point) so it gains the ability to accept multiple CSV files via URL arguments. That way you don’t have to rewrite or re-serve it.  
+
+Here’s the minimal snippet to add, right before your existing viewer logic runs:
+
+```html
+<script>
+function getQueryFiles() {
+  const params = new URLSearchParams(window.location.search);
+  return params.getAll("file");
+}
+
+async function autoLoadFiles() {
+  const files = getQueryFiles();
+  for (const f of files) {
+    try {
+      // adjust "data/" to wherever you normally keep CSVs
+      const path = `data/${f}`;
+      const response = await fetch(path);
+      if (!response.ok) {
+        console...
+
+J: Can i use new tab with multiple cvs files? How about multiple tabs each with their own cvs files?
+
+AI: Two different modes:
+
+**One tab, many CSVs:**  
+Yes—you can pass multiple `file=` params (`?file=run1.csv&file=run2.csv&file=run3.csv`). With the small patch I gave, the viewer will loop through all of them and plot them in the same tab.
+
+**Many tabs, each with their own CSV set:**  
+That’s just a matter of invoking `open` multiple times, once per URL. For example, a shell script like:
+
+```bash
+#!/bin/bash
+# launch-multi.sh
+
+VIEWER="file:///Users/you/purveyor/index.html"
+
+# first tab with two CSVs
+open -a "Google Chrome" --new --args --new-tab "$VIEWER?file=run1.csv&file=run2.csv"
+
+# second tab with three CSVs
+open -a "Google Chrome" --new --args --new-tab "$VIEWER?file=run3.csv&file=run4.csv&file=run5.csv"
+
+# third tab with one CSV
+open -a "Google Chrome" --new --args --new-tab "$VIEWER?f...
+
+J: Here's the code as is :
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PR Curves (Updated Button Layout)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 90vw;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      font-weight: 500;
+    }
+    .main-layout {
+      display: flex;
+      gap: 20px;
+    }
+    .datasets-container {
+      width: 240px;
+      min-width: 240px;
+      border-right: 1px solid #ddd;
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px; /* Controls gap between sections */
+    }
+    .file-input-area {
+      /* Area containing label, hidden input, and now Toggle All button */
+      display: flex;
+      flex-direction: column;
+      gap: 5px; /* Space between label/input and Toggle All */
+      margin-bottom: 10px; /* Space below this whole area */
+    }
+    .datasets-list {
+      flex: 1 1 auto; /* Takes up remaining space */
+      margin-bottom: 10px; /* Space below list before other buttons */
+    }
+    .dataset-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      margin-right: 6px;
+      border: 1px solid #aaa;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: transform 0.15s ease;
+    }
+    .color-swatch:hover {
+      transform: scale(1.06);
+    }
+
+    /* Common button styles */
+    .button-style {
+      margin-top: 5px; /* Consistent top margin for buttons */
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif; /* Ensure font consistency */
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: #fafafa;
+      cursor: pointer;
+      transition: background-color 0.15s;
+      text-align: center; /* Center text */
+      display: block; /* Make buttons block level for consistent width */
+      width: 100%; /* Make buttons take full width of container */
+      box-sizing: border-box; /* Include padding and border in width */
+    }
+    .button-style:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Apply common style to specific buttons */
+    #toggleAllBtn, #reverseBtn, #gradientBtn {
+      /* Inherits from .button-style, specific overrides if needed */
+    }
+
+    /* Styling the label for the file input to look like a button */
+    #fileInputLabel {
+      /* Use button styles */
+      margin-top: 5px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: #fafafa;
+      cursor: pointer;
+      transition: background-color 0.15s;
+      text-align: center;
+      display: block; /* Make it block */
+      width: 100%; /* Make it full width */
+      box-sizing: border-box;
+      color: #333; /* Default text color */
+    }
+    #fileInputLabel:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Visually hide the actual file input, but keep it accessible */
+    #fileInput {
+       width: 0.1px;
+       height: 0.1px;
+       opacity: 0;
+       overflow: hidden;
+       position: absolute;
+       z-index: -1;
+    }
+    /* Style the label text above the file input */
+    label[for="fileInput"] {
+       font-weight: 500;
+       display: block; /* Make label block level */
+       margin-bottom: 0; /* Remove default bottom margin */
+    }
+
+
+    #prCurveCanvas {
+      background-color: #fafafa;
+      border-radius: 4px;
+      width: 1400px; /* Consider using relative units or max-width */
+      height: 600px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    thead tr {
+      background-color: #f9f9f9;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #f0f0f0;
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover {
+      background-color: #e5e5e5;
+    }
+    th .sort-icon {
+      display: inline-block;
+      width: 10px;
+      margin-left: 4px;
+    }
+    tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+    td.numeric-cell {
+      font-weight: 500;
+    }
+    #helpOverlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.8);
+      color: #fff;
+      display: none;
+      z-index: 9999;
+      padding: 40px;
+      box-sizing: border-box;
+      font-size: 1.1rem;
+    }
+    #helpOverlay h2 {
+      font-weight: 500;
+      margin-top: 0;
+    }
+
+    #gradientColorPicker {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        width: 1px;
+        height: 1px;
+        top: -10px;
+        left: -10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PR Curves (Updated Button Layout)</h1>
+
+    <div class="main-layout">
+      <div class="datasets-container">
+        <div class="file-input-area">
+          <label for="fileInput">Add Data:</label>
+          <input
+            type="file"
+            id="fileInput"
+            multiple
+            accept=".csv"
+          />
+          <label for="fileInput" id="fileInputLabel" class="button-style">Choose Files</label>
+          <button id="toggleAllBtn" class="button-style">Toggle All</button>
+        </div>
+
+        <div class="datasets-list" id="datasetsList"></div>
+
+        <button id="reverseBtn" class="button-style">Reverse</button>
+        <button id="gradientBtn" class="button-style">Gradient</button>
+        <input type="color" id="gradientColorPicker" value="#4682B4"> </div>
+
+      <canvas id="prCurveCanvas" width="1400" height="600"></canvas>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th data-sort="color">Color</th>
+          <th data-sort="name">Dataset</th>
+          <th data-sort="precision">Precision</th>
+          <th data-sort="recall">Recall</th>
+          <th data-sort="threshold">Threshold</th>
+          <th data-sort="f1">F1</th>
+          <th data-sort="f05">F0.5</th>
+          <th data-sort="auc">AUC</th>
+        </tr>
+      </thead>
+      <tbody id="statsTableBody"></tbody>
+    </table>
+  </div>
+
+  <div id="helpOverlay">
+    <h2>Help / Explanation</h2>
+    <p>
+      <strong>Shift+F</strong>: Toggle best F1/F0.5 markers<br>
+      <strong>1</strong>: Jump all visible sets to F1<br>
+      <strong>0</strong>: Jump all visible sets to F0.5<br>
+      <strong>h</strong>: Show/hide this overlay<br>
+      <strong>Hover color square (top)</strong>: Hide all other curves<br>
+      <strong>Hover black point</strong>: Show tooltip with dataset name<br>
+      <strong>Gradient Button</strong>: Opens a color picker. The selected color sets the base hue for a gradient applied (live, if browser supports) to all checked datasets.
+    </p>
+  </div>
+
+  <script>
+  // Wrap entire logic in window.onload to ensure DOM is ready
+  window.onload = function() {
+
+    // --- State Variables ---
+    let showFpoints = false;
+    let hoveredDataset = null;
+    let dataSets = [];
+    let hoveredSelectedPoint = null;
+    let currentGradientBaseHue = 220; // Default base hue
+
+    // Sorting state
+    let currentSortColumn = null;
+    let currentSortDirection = null;
+
+    // --- DOM Element References ---
+    const fileInput = document.getElementById('fileInput');
+    // Note: We might interact with fileInputLabel now for visual feedback if needed
+    // const fileInputLabel = document.getElementById('fileInputLabel');
+    const datasetsList = document.getElementById('datasetsList');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const reverseBtn = document.getElementById('reverseBtn');
+    const gradientBtn = document.getElementById('gradientBtn');
+    const gradientColorPicker = document.getElementById('gradientColorPicker');
+    const prCurveCanvas = document.getElementById('prCurveCanvas');
+    const prCtx = prCurveCanvas.getContext('2d');
+    const statsTableBody = document.getElementById('statsTableBody');
+    const helpOverlay = document.getElementById('helpOverlay');
+
+    // --- Initial Setup ---
+    setupTableSorting();
+
+    // --- Event Listeners ---
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.key === 'F' && e.shiftKey) { showFpoints = !showFpoints; updateCanvasAndTable(); }
+      else if (e.key === '1') { setSelectionToFscore('F1'); }
+      else if (e.key === '0') { setSelectionToFscore('F0.5'); }
+      else if (e.key === 'h') { helpOverlay.style.display = 'block'; }
+    });
+    document.addEventListener('keyup', e => {
+      if (e.key === 'h') { helpOverlay.style.display = 'none'; }
+    });
+
+    // Mouse interactions on canvas
+    let isMouseDown = false;
+    prCurveCanvas.addEventListener('mousedown', e => { isMouseDown = true; updateSelectedPoints(e); });
+    prCurveCanvas.addEventListener('mousemove', e => { if (isMouseDown) updateSelectedPoints(e); updateHoveredSelectedPoint(e); updateCanvasAndTable(); });
+    prCurveCanvas.addEventListener('mouseup', ()=>{ isMouseDown=false; });
+    prCurveCanvas.addEventListener('mouseleave', ()=>{ isMouseDown = false; hoveredSelectedPoint = null; updateCanvasAndTable(); });
+
+    // Control button listeners
+    fileInput.addEventListener('change', handleFilesSelected);
+    toggleAllBtn.addEventListener('click', handleToggleAll);
+    reverseBtn.addEventListener('click', handleReverse);
+
+    // Gradient Button: Triggers the hidden color picker
+    gradientBtn.addEventListener('click', ()=> {
+      if (dataSets.some(ds => ds.visible)) {
+         try {
+             gradientColorPicker.value = hslToHex(currentGradientBaseHue, 90, 50); // Set initial value
+         } catch {
+             gradientColorPicker.value = "#4682B4"; // Fallback default
+         }
+         gradientColorPicker.click();
+      }
+    });
+
+    // Gradient Color Picker: Listens for changes ('input' event) and applies the gradient
+    gradientColorPicker.addEventListener('input', (event) => {
+        const newColorHex = event.target.value;
+        let newHue;
+        try {
+            newHue = hexToHslHue(newColorHex);
+            currentGradientBaseHue = newHue; // Store this hue as the new base
+        } catch (err) {
+            console.error("Error calculating hue from hex:", newColorHex, err);
+            newHue = currentGradientBaseHue; // Fallback to previous hue on error
+        }
+        applyGlobalGradient(newHue); // Apply gradient with the new hue
+        updateCanvasAndTable(); // Redraw
+    });
+
+
+    // --- Core Functions ---
+
+    // Simple Hex to HSL Hue calculation
+    function hexToHslHue(hex) {
+        hex = hex.replace(/^#/, '');
+        if (hex.length === 3) { hex = hex.split('').map(char => char + char).join(''); }
+        if (hex.length !== 6) { throw new Error("Invalid hex color format"); }
+        const r = parseInt(hex.substring(0, 2), 16) / 255;
+        const g = parseInt(hex.substring(2, 4), 16) / 255;
+        const b = parseInt(hex.substring(4, 6), 16) / 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0; const delta = max - min;
+        if (delta === 0) { h = 0; }
+        else if (max === r) { h = ((g - b) / delta) % 6; }
+        else if (max === g) { h = (b - r) / delta + 2; }
+        else { h = (r - g) / delta + 4; }
+        h = Math.round(h * 60);
+        if (h < 0) { h += 360; }
+        return h;
+    }
+
+    // Helper to convert HSL to Hex (for setting initial picker value)
+    function hslToHex(h, s, l) {
+        s /= 100; l /= 100;
+        let c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c/2, r = 0, g = 0, b = 0;
+        if (0 <= h && h < 60) { r = c; g = x; b = 0; } else if (60 <= h && h < 120) { r = x; g = c; b = 0; } else if (120 <= h && h < 180) { r = 0; g = c; b = x; } else if (180 <= h && h < 240) { r = 0; g = x; b = c; } else if (240 <= h && h < 300) { r = x; g = 0; b = c; } else if (300 <= h && h < 360) { r = c; g = 0; b = x; }
+        r = Math.round((r + m) * 255).toString(16); g = Math.round((g + m) * 255).toString(16); b = Math.round((b + m) * 255).toString(16);
+        if (r.length == 1) r = "0" + r; if (g.length == 1) g = "0" + g; if (b.length == 1) b = "0" + b;
+        return "#" + r + g + b;
+    }
+
+
+    // Toggle visibility of all datasets
+    function handleToggleAll() {
+      const anyOff = dataSets.some(ds => !ds.visible);
+      const newState = anyOff;
+      dataSets.forEach(ds => {
+        ds.visible = newState;
+        if (ds.listCheckbox) { ds.listCheckbox.checked = newState; }
+      });
+      // Don't reapply gradient, just update display
+      updateCanvasAndTable();
+    }
+
+    // Reverse visibility of all datasets
+    function handleReverse() {
+      dataSets.forEach(ds => {
+        ds.visible = !ds.visible;
+        if (ds.listCheckbox) { ds.listCheckbox.checked = ds.visible; }
+      });
+      renderDataSetList(); // Update list checks visually
+      // Don't reapply gradient, just update display
+      updateCanvasAndTable();
+    }
+
+    // Set selected point on all visible curves to max F1 or F0.5
+    function setSelectionToFscore(which) {
+      for (let ds of dataSets) {
+        if (!ds.visible || !ds.prPoints.length) continue;
+        let target = (which === 'F1') ? ds.maxF1Point : ds.maxF05Point;
+        if (target && target.index >= 0 && target.index < ds.prPoints.length) {
+            ds.selectedIndex = target.index;
+        }
+      }
+      updateCanvasAndTable();
+    }
+
+    // Handle file selection for adding new datasets
+    function handleFilesSelected(e) {
+      const files = e.target.files;
+      if (!files || !files.length) return;
+      let filesProcessed = 0;
+      const totalFiles = files.length;
+
+      // Optional: Update label text to show number of files selected
+      // const fileInputLabel = document.getElementById('fileInputLabel');
+      // if (fileInputLabel) {
+      //    fileInputLabel.textContent = files.length > 1 ? `${files.length} files selected` : files[0].name;
+      // }
+
+
+      for (let file of files) {
+        if (!file.name.toLowerCase().endsWith('.csv')) {
+            console.warn(`Skipping non-CSV file: ${file.name}`);
+            filesProcessed++;
+            if (filesProcessed === totalFiles) checkAndUpdateAfterAllFiles();
+            continue;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+              const contents = ev.target.result;
+              const name = file.name.replace(/\.csv$/i, '');
+              if (dataSets.some(ds => ds.name === name)) {
+                  console.warn(`Dataset with name "${name}" already exists. Skipping.`);
+                  return;
+              }
+              const ds = { name, color: '#000000', visible: true, listCheckbox: null, tableColorSwatch: null, colorPicker: null, dataPoints: [], prPoints: [], maxF1Point: null, maxF05Point: null, selectedIndex: 0, auc: 0 };
+              parseCSV(contents, ds);
+              computePRCurve(ds);
+              dataSets.push(ds);
+          } catch (readErr) { console.error(`Error processing file ${file.name}:`, readErr); }
+          finally {
+              filesProcessed++;
+              if (filesProcessed === totalFiles) checkAndUpdateAfterAllFiles();
+          }
+        };
+        reader.onerror = (err) => {
+            console.error(`Error reading file ${file.name}:`, err);
+            filesProcessed++;
+            if (filesProcessed === totalFiles) checkAndUpdateAfterAllFiles();
+        };
+        reader.readAsText(file);
+      }
+       // Reset file input value so selecting the same file again triggers 'change'
+       e.target.value = '';
+    }
+
+    // Helper function called after attempting to process all selected files
+    function checkAndUpdateAfterAllFiles() {
+        dataSets.sort((a, b) => a.name.localeCompare(b.name));
+        renderDataSetList(); // Render list first
+        applyGlobalGradient(currentGradientBaseHue); // Apply gradient to newly added/remaining files
+        updateCanvasAndTable(); // Update display
+
+        // Optional: Reset file input label text after processing
+        // const fileInputLabel = document.getElementById('fileInputLabel');
+        // if (fileInputLabel) {
+        //     fileInputLabel.textContent = 'Choose Files';
+        // }
+    }
+
+
+    // Update the hovered point state based on mouse position over canvas
+    function updateHoveredSelectedPoint(event) {
+      const rect = prCurveCanvas.getBoundingClientRect();
+      const mx = event.clientX - rect.left;
+      const my = event.clientY - rect.top;
+      hoveredSelectedPoint = null;
+      const { minP, maxP, minR, maxR } = computeVisiblePRRanges();
+      const padding = 40;
+      const chartWidth = prCurveCanvas.width - 2*padding;
+      const chartHeight= prCurveCanvas.height - 2*padding;
+      if (maxP <= minP || maxR <= minR) return;
+      let closestDistSq = 36;
+      let foundHover = null;
+      for (let ds of dataSets) {
+        if (!ds.visible || !ds.prPoints || ds.prPoints.length === 0 || ds.selectedIndex < 0 || ds.selectedIndex >= ds.prPoints.length) continue;
+        const sel = ds.prPoints[ds.selectedIndex];
+        if (!sel) continue;
+        const selX = padding + (sel.precision - minP)/(maxP - minP)* chartWidth;
+        const selY = padding + ((maxR - sel.recall)/(maxR - minR))* chartHeight;
+        const distSq = (mx - selX)**2 + (my - selY)**2;
+        if (distSq < closestDistSq) {
+           closestDistSq = distSq;
+           foundHover = { ds, x: selX, y: selY };
+        }
+      }
+      hoveredSelectedPoint = foundHover;
+    }
+
+    // Apply improved HSL gradient
+    function applyGlobalGradient(baseHue = currentGradientBaseHue) {
+        const visibleSets = dataSets.filter(ds => ds.visible).sort((a, b) => a.name.localeCompare(b.name));
+        if (!visibleSets.length) return;
+        const hue = baseHue; const n = visibleSets.length;
+        const minLight = 30, maxLight = 80, minSat = 70, maxSat = 95; // Ranges for interpolation
+        for(let i = 0; i < n; i++) {
+            const ds = visibleSets[i];
+            const linearFrac = (n === 1) ? 0.5 : (i / (n - 1));
+            const easedFrac = 1 - Math.pow(1 - linearFrac, 2); // Ease-out quadratic
+            const light = minLight + easedFrac * (maxLight - minLight);
+            const saturation = maxSat - easedFrac * (maxSat - minSat); // Interpolate saturation inversely
+            const color = `hsl(${hue}, ${saturation.toFixed(0)}%, ${light.toFixed(0)}%)`;
+            ds.color = color;
+            if (ds.listColorSwatch) ds.listColorSwatch.style.backgroundColor = color;
+            if (ds.tableColorSwatch) ds.tableColorSwatch.style.backgroundColor = color;
+        }
+    }
+
+    // Parse CSV text into data points
+    function parseCSV(csvText, ds) {
+      const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(l => l); const points = []; let headerSkipped = false;
+      for(let line of lines){
+        const parts = line.split(','); if (parts.length !== 2) { console.warn(`Skipping malformed CSV line in ${ds.name}: ${line}`); continue; }
+        const [actualLabelStr, scoreStr] = parts; if (!headerSkipped && isNaN(Number(scoreStr))) { headerSkipped = true; continue; }
+        const predicted = Number(scoreStr); if(isNaN(predicted)) { console.warn(`Skipping line with non-numeric score in ${ds.name}: ${line}`); continue; }
+        let actual = /^(1|true|yes|good|positive|pos)$/i.test(actualLabelStr) ? 1 : 0; points.push({ actual, predicted });
+      } ds.dataPoints = points; if (points.length === 0) { console.warn(`No valid data points parsed for dataset "${ds.name}".`); }
+    }
+
+    // Compute Precision-Recall curve points
+    function computePRCurve(ds) {
+      ds.prPoints = []; ds.auc = 0; ds.maxF1Point = { index: -1, point: null, score: -1 }; ds.maxF05Point = { index: -1, point: null, score: -1 };
+      if(!ds.dataPoints || ds.dataPoints.length === 0) { ds.selectedIndex = 0; return; }
+      const sorted = [...ds.dataPoints].sort((a,b) => b.predicted - a.predicted); const totalPos = sorted.reduce((acc, d) => acc + d.actual, 0); const totalNeg = sorted.length - totalPos;
+      if (totalPos === 0) { ds.prPoints.push({ precision: 0, recall: 0, threshold: (sorted[0]?.predicted ?? 1) + 1 }); ds.selectedIndex = 0; return; }
+      if (totalNeg === 0) { ds.prPoints.push({ precision: 1, recall: 1, threshold: sorted[sorted.length-1]?.predicted ?? 0 }); ds.selectedIndex = 0; ds.auc = 1; ds.maxF1Point = findMaxFScorePoint(ds.prPoints, 1); ds.maxF05Point = findMaxFScorePoint(ds.prPoints, 0.5); return; }
+      let tp = 0, fp = 0; let prevScore = sorted[0].predicted + 1; const EPS = 1e-9; ds.prPoints.push({ precision: 1, recall: 0, threshold: prevScore });
+      for(let i = 0; i < sorted.length; i++) { const currentPoint = sorted[i]; const currentScore = currentPoint.predicted; if (currentScore < prevScore - EPS || i === sorted.length - 1) { if (tp + fp > 0) { const precision = tp / (tp + fp); const recall = tp / totalPos; const lastPoint = ds.prPoints[ds.prPoints.length - 1]; if (Math.abs(precision - lastPoint.precision) > EPS || Math.abs(recall - lastPoint.recall) > EPS) { ds.prPoints.push({ precision, recall, threshold: prevScore }); } } if (i === sorted.length - 1) { if(currentPoint.actual === 1) tp++; else fp++; } prevScore = currentScore; } if (i < sorted.length - 1) { if(currentPoint.actual === 1) tp++; else fp++; } }
+      if (tp + fp === sorted.length) { const finalPrecision = tp / (tp + fp); const finalRecall = tp / totalPos; const lastPoint = ds.prPoints[ds.prPoints.length - 1]; if (Math.abs(finalPrecision - lastPoint.precision) > EPS || Math.abs(finalRecall - lastPoint.recall) > EPS || Math.abs(1.0 - finalRecall) < EPS) { const recallToAdd = (tp === totalPos) ? 1.0 : finalRecall; ds.prPoints.push({ precision: finalPrecision, recall: recallToAdd, threshold: sorted[sorted.length-1].predicted }); } else if (Math.abs(1.0 - lastPoint.recall) > EPS && tp === totalPos) { lastPoint.recall = 1.0; } }
+      ds.prPoints = ds.prPoints.filter((p, i, arr) => { if (i === 0) return true; const prev = arr[i-1]; return Math.abs(p.precision - prev.precision) > EPS || Math.abs(p.recall - prev.recall) > EPS; });
+      ds.auc = computeAUC(ds.prPoints); ds.maxF1Point = findMaxFScorePoint(ds.prPoints, 1); ds.maxF05Point = findMaxFScorePoint(ds.prPoints, 0.5); ds.selectedIndex = ds.maxF1Point.index !== -1 ? ds.maxF1Point.index : (ds.prPoints.length ? ds.prPoints.length - 1 : 0);
+    }
+
+    // Compute Area Under the PR Curve
+    function computeAUC(points){ let area = 0; if (!points || points.length < 2) return 0; for(let i = 1; i < points.length; i++){ const x1=points[i-1].recall, x2=points[i].recall, y1=points[i-1].precision, y2=points[i].precision; const dX=x2-x1; if(dX > 0) area+=dX*(y1+y2)/2; } return area; }
+
+    // Find point with maximum F-score
+    function findMaxFScorePoint(points, beta) { let max=-1, idx=-1, pt=null; if (!points || points.length === 0) { return { index: -1, point: null, score: -1 }; } const b2=beta*beta; for (let i=0; i<points.length; i++){ const p=points[i]; if(p.precision===0 && p.recall===0) continue; const den=(b2*p.precision+p.recall); const f=(den>0)?(1+b2)*(p.precision*p.recall)/den:0; if(f>max){ max=f; idx=i; pt=p; } } return { index:idx, point:pt, score:max }; }
+
+    // Render the list of datasets
+    function renderDataSetList(){
+      datasetsList.innerHTML='';
+      for(let ds of dataSets){
+        const div=document.createElement('div'); div.className='dataset-item';
+        const cp=document.createElement('input'); cp.type='color'; cp.style.display='none'; try { cp.value = ds.color.startsWith('hsl') ? hslToHex(...parseHslString(ds.color)) : ds.color; } catch { cp.value = '#000000'; }
+        cp.addEventListener('input', ()=>{ ds.color=cp.value; if(ds.listColorSwatch) ds.listColorSwatch.style.backgroundColor=ds.color; if(ds.tableColorSwatch) ds.tableColorSwatch.style.backgroundColor=ds.color; updateCanvasAndTable(); });
+        ds.colorPicker=cp; div.appendChild(cp);
+        const cs=document.createElement('div'); cs.className='color-swatch'; cs.style.backgroundColor=ds.color; cs.addEventListener('mouseenter', ()=>{ hoveredDataset=ds; updateCanvasAndTable(); }); cs.addEventListener('mouseleave', ()=>{ hoveredDataset=null; updateCanvasAndTable(); }); cs.addEventListener('click', ()=>{ cp.click(); });
+        ds.listColorSwatch=cs; div.appendChild(cs);
+        const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=ds.visible; cb.style.marginRight='6px';
+        // Checkbox listener NO LONGER applies gradient
+        cb.addEventListener('change', ()=>{ ds.visible=cb.checked; updateCanvasAndTable(); });
+        ds.listCheckbox=cb; div.appendChild(cb);
+        const lbl=document.createElement('label'); lbl.textContent=ds.name; lbl.style.cursor='pointer'; lbl.addEventListener('click', ()=>{ cb.checked=!cb.checked; cb.dispatchEvent(new Event('change')); }); div.appendChild(lbl);
+        const rmv=document.createElement('button'); rmv.textContent='Remove'; rmv.style.marginLeft='auto'; rmv.style.fontSize='0.8rem'; rmv.style.padding='2px 5px'; rmv.style.cursor='pointer';
+        // Keep applyGlobalGradient here, as removing changes the set
+        rmv.addEventListener('click', ()=>{ dataSets=dataSets.filter(d=>d!==ds); renderDataSetList(); applyGlobalGradient(); updateCanvasAndTable(); });
+        div.appendChild(rmv); datasetsList.appendChild(div);
+      }
+    }
+    // Helper to parse HSL string
+    function parseHslString(hslStr) { const m = hslStr.match(/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/); return m ? [parseInt(m[1]), parseFloat(m[2]), parseFloat(m[3])] : [0, 0, 0]; }
+
+    // Update selected points based on mouse drag/click
+    function updateSelectedPoints(event){
+      const rect=prCurveCanvas.getBoundingClientRect(); const x=event.clientX-rect.left; const y=event.clientY-rect.top; const {minP,maxP,minR,maxR}=computeVisiblePRRanges(); const pad=40; const cw=prCurveCanvas.width-2*pad; const ch=prCurveCanvas.height-2*pad;
+      if(maxP<=minP || maxR<=minR) return; const fx=Math.max(0,Math.min(1,(x-pad)/cw)); const gp=minP+fx*(maxP-minP); const fy=Math.max(0,Math.min(1,(y-pad)/ch)); const gr=maxR-fy*(maxR-minR);
+      for(let ds of dataSets){ if(!ds.visible || !ds.prPoints || ds.prPoints.length===0) continue; let minDsq=Infinity; let bestIdx=ds.selectedIndex; for(let i=0; i<ds.prPoints.length; i++){ const p=ds.prPoints[i]; const dx=p.precision-gp; const dy=p.recall-gr; const dsq=dx*dx+dy*dy; if(dsq<minDsq){ minDsq=dsq; bestIdx=i; } } if (bestIdx>=0 && bestIdx<ds.prPoints.length){ ds.selectedIndex=bestIdx; } }
+      if(isMouseDown) updateCanvasAndTable();
+    }
+
+    // Compute visible PR ranges
+    function computeVisiblePRRanges(){ let minP=1, maxP=0, minR=1, maxR=0, hasData=false; for(let ds of dataSets){ if(!ds.visible || !ds.prPoints || ds.prPoints.length===0) continue; hasData=true; for(let pt of ds.prPoints){ minP=Math.min(minP,pt.precision); maxP=Math.max(maxP,pt.precision); minR=Math.min(minR,pt.recall); maxR=Math.max(maxR,pt.recall); } } if(!hasData){ return {minP:0,maxP:1,minR:0,maxR:1}; } let rp=maxP-minP; let rr=maxR-minR; const minRange=1e-6; if(rp<minRange) rp=minRange; if(rr<minRange) rr=minRange; const mp=0.05*rp; const mr=0.05*rr; let nMinP=Math.max(0,minP-mp); let nMaxP=Math.min(1,maxP+mp); let nMinR=Math.max(0,minR-mr); let nMaxR=Math.min(1,maxR+mr); if(nMinP>nMaxP) nMinP=nMaxP=(minP+maxP)/2; if(nMinR>nMaxR) nMinR=nMaxR=(minR+maxR)/2; if(maxP-minP<minRange){ nMinP=Math.max(0,minP-0.05); nMaxP=Math.min(1,maxP+0.05); } if(maxR-minR<minRange){ nMinR=Math.max(0,minR-0.05); nMaxR=Math.min(1,maxR+0.05); } return {minP:nMinP, maxP:nMaxP, minR:nMinR, maxR:nMaxR}; }
+
+    // Draw the PR curve chart
+    function drawPRCurves(){
+      prCtx.clearRect(0,0,prCurveCanvas.width,prCurveCanvas.height); const pad=40; const cw=prCurveCanvas.width-2*pad; const ch=prCurveCanvas.height-2*pad; const {minP,maxP,minR,maxR}=computeVisiblePRRanges();
+      if(maxP<=minP || maxR<=minR || cw<=0 || ch<=0){ prCtx.strokeStyle='#333'; prCtx.lineWidth=1; prCtx.strokeRect(pad,pad,cw,ch); return; }
+      prCtx.strokeStyle='#eee'; prCtx.lineWidth=1; prCtx.font='11px Inter, sans-serif'; prCtx.fillStyle='#555'; prCtx.textAlign='center'; prCtx.textBaseline='middle'; const nt=5;
+      for(let i=0; i<=nt; i++){ const fr=i/nt; const v=minP+fr*(maxP-minP); const x=pad+fr*cw; prCtx.beginPath(); prCtx.moveTo(x,pad); prCtx.lineTo(x,pad+ch); prCtx.stroke(); prCtx.beginPath(); prCtx.moveTo(x,pad+ch); prCtx.lineTo(x,pad+ch+5); prCtx.strokeStyle='#333'; prCtx.lineWidth=1; prCtx.stroke(); prCtx.fillText(v.toFixed(2),x,pad+ch+15); }
+      prCtx.textAlign='right'; for(let i=0; i<=nt; i++){ const fr=i/nt; const v=minR+fr*(maxR-minR); const y=pad+(1-fr)*ch; prCtx.beginPath(); prCtx.moveTo(pad,y); prCtx.lineTo(pad+cw,y); prCtx.strokeStyle='#eee'; prCtx.lineWidth=1; prCtx.stroke(); prCtx.beginPath(); prCtx.moveTo(pad-5,y); prCtx.lineTo(pad,y); prCtx.strokeStyle='#333'; prCtx.lineWidth=1; prCtx.stroke(); prCtx.fillText(v.toFixed(2),pad-8,y); }
+      prCtx.beginPath(); prCtx.moveTo(pad,pad); prCtx.lineTo(pad,pad+ch); prCtx.lineTo(pad+cw,pad+ch); prCtx.strokeStyle='#333'; prCtx.lineWidth=1; prCtx.stroke();
+      prCtx.fillStyle='#333'; prCtx.font='13px Inter, sans-serif'; prCtx.textAlign='center'; prCtx.fillText('Precision',pad+cw/2,pad+ch+30); prCtx.save(); prCtx.translate(15,pad+ch/2); prCtx.rotate(-Math.PI/2); prCtx.fillText('Recall',0,0); prCtx.restore();
+      for(let ds of dataSets){ if(!ds.visible || !ds.prPoints || ds.prPoints.length<1) continue; let alpha=(hoveredDataset && hoveredDataset!==ds)?0.15:1.0; prCtx.save(); prCtx.globalAlpha=alpha; prCtx.strokeStyle=ds.color; prCtx.lineWidth=1.5;
+        const toCoords=(p)=>{ const cP=Math.max(minP,Math.min(maxP,p.precision)); const cR=Math.max(minR,Math.min(maxR,p.recall)); const sX=(maxP>minP)?(cP-minP)/(maxP-minP):0; const sY=(maxR>minR)?(maxR-cR)/(maxR-minR):0; return {x:pad+sX*cw, y:pad+sY*ch}; };
+        prCtx.beginPath(); let firstCoords=toCoords(ds.prPoints[0]); if(!isNaN(firstCoords.x) && !isNaN(firstCoords.y)){ prCtx.moveTo(firstCoords.x,firstCoords.y); if(ds.prPoints.length===1){ prCtx.arc(firstCoords.x,firstCoords.y,2,0,2*Math.PI); prCtx.fillStyle=ds.color; prCtx.fill(); }else{ for(let i=1; i<ds.prPoints.length; i++){ const pCoords=toCoords(ds.prPoints[i]); if(!isNaN(pCoords.x) && !isNaN(pCoords.y)){ prCtx.lineTo(pCoords.x,pCoords.y); } } prCtx.stroke(); } }
+        prCtx.globalAlpha=alpha; if(showFpoints){ drawFScoreMarker(ds.maxF1Point,'F1',toCoords); drawFScoreMarker(ds.maxF05Point,'F0.5',toCoords); }
+        if(ds.selectedIndex>=0 && ds.selectedIndex<ds.prPoints.length){ const sel=ds.prPoints[ds.selectedIndex]; const selCoords=toCoords(sel); if(!isNaN(selCoords.x) && !isNaN(selCoords.y)){ prCtx.beginPath(); prCtx.arc(selCoords.x,selCoords.y,5,0,2*Math.PI); prCtx.fillStyle='black'; prCtx.fill(); prCtx.strokeStyle='#fff'; prCtx.lineWidth=1.5; prCtx.stroke(); } }
+        prCtx.restore();
+      } if(hoveredSelectedPoint){ drawTooltip(hoveredSelectedPoint); }
+    }
+
+    // Helper to draw F-score markers
+    function drawFScoreMarker(fData, lbl, toCoords) { if(fData && fData.point){ const c=toCoords(fData.point); if(!isNaN(c.x) && !isNaN(c.y)){ prCtx.beginPath(); prCtx.arc(c.x,c.y,6,0,2*Math.PI); prCtx.fillStyle='white'; prCtx.fill(); prCtx.strokeStyle='black'; prCtx.lineWidth=1.5; prCtx.stroke(); } } }
+
+    // Draw tooltip for hovered point
+    function drawTooltip(hObj) { const {ds,x,y}=hObj; if(ds.selectedIndex<0 || ds.selectedIndex>=ds.prPoints.length) return; const sel=ds.prPoints[ds.selectedIndex]; if(!sel) return; const lines=[`Dataset: ${ds.name}`,`Precision: ${sel.precision.toFixed(3)}`,`Recall: ${sel.recall.toFixed(3)}`,`Threshold: ${sel.threshold.toFixed(3)}`]; prCtx.save(); prCtx.font='11px Inter, sans-serif'; prCtx.textBaseline='top'; prCtx.textAlign='left'; const lh=14; const pad=6; let maxW=0; lines.forEach(l=>{maxW=Math.max(maxW,prCtx.measureText(l).width);}); const bw=maxW+2*pad; const bh=lines.length*lh+2*pad; const offX=15; let boxX=x+offX; let boxY=y-bh/2; const cRect=prCurveCanvas.getBoundingClientRect(); if(boxX+bw>cRect.width){boxX=x-bw-offX;} if(boxY<0){boxY=pad;} if(boxY+bh>cRect.height){boxY=cRect.height-bh-pad;} boxX=Math.max(pad,Math.min(boxX,cRect.width-bw-pad)); prCtx.fillStyle='rgba(0,0,0,0.75)'; prCtx.beginPath(); if(prCtx.roundRect){prCtx.roundRect(boxX,boxY,bw,bh,4);}else{prCtx.rect(boxX,boxY,bw,bh);} prCtx.fill(); prCtx.fillStyle='white'; lines.forEach((l,i)=>{prCtx.fillText(l,boxX+pad,boxY+pad+i*lh);}); prCtx.restore(); }
+
+    // Update both canvas and table
+    function updateCanvasAndTable(){ drawPRCurves(); drawStatsTable(); }
+
+    // Populate the statistics table
+    function drawStatsTable(){ statsTableBody.innerHTML=''; let visSets=dataSets.filter(d=>d.visible); if(currentSortColumn && currentSortDirection){visSets=sortDatasets(visSets,currentSortColumn,currentSortDirection);} for(let ds of visSets){ const row=document.createElement('tr'); let tdCol=document.createElement('td'); let cs=document.createElement('div'); cs.className='color-swatch'; cs.style.backgroundColor=ds.color; cs.style.margin='0 auto'; cs.style.cursor='pointer'; cs.addEventListener('click',()=>{if(ds.colorPicker)ds.colorPicker.click();}); ds.tableColorSwatch=cs; tdCol.appendChild(cs); row.appendChild(tdCol); let tdNm=document.createElement('td'); tdNm.textContent=ds.name; tdNm.style.textAlign='left'; row.appendChild(tdNm); if(!ds.prPoints || ds.prPoints.length===0 || ds.selectedIndex<0 || ds.selectedIndex>=ds.prPoints.length){for(let i=0;i<6;i++){const td=document.createElement('td'); td.textContent='--'; td.className='numeric-cell'; row.appendChild(td);}} else{const sel=ds.prPoints[ds.selectedIndex]; const f1=fScore(sel.precision,sel.recall,1); const f05=fScore(sel.precision,sel.recall,0.5); row.appendChild(createNumericCell(sel.precision,3)); row.appendChild(createNumericCell(sel.recall,3)); row.appendChild(createNumericCell(sel.threshold,3)); row.appendChild(createNumericCell(f1,3)); row.appendChild(createNumericCell(f05,3)); row.appendChild(createNumericCell(ds.auc,3));} statsTableBody.appendChild(row); } }
+
+    // Helper to create a formatted numeric table cell
+    function createNumericCell(v,p=3){ const td=document.createElement('td'); td.className='numeric-cell'; td.textContent=(typeof v==='number' && !isNaN(v))?v.toFixed(p):'--'; td.dataset.value=(typeof v==='number' && !isNaN(v))?v:''; return td; }
+
+    // Sort datasets based on column and direction
+    function sortDatasets(dts, col, dir) { const cmp=(a,b)=>{ let vA,vB; if(col==='name'){vA=a.name;vB=b.name;} else if(col==='color'){vA=a.color;vB=b.color;} else if(col==='auc'){vA=a.auc??-Infinity;vB=b.auc??-Infinity;} else{const sA=(a.prPoints&&a.selectedIndex>=0&&a.selectedIndex<a.prPoints.length)?a.prPoints[a.selectedIndex]:null; const sB=(b.prPoints&&b.selectedIndex>=0&&b.selectedIndex<b.prPoints.length)?b.prPoints[b.selectedIndex]:null; switch(col){ case 'precision':vA=sA?.precision??-1;vB=sB?.precision??-1;break; case 'recall':vA=sA?.recall??-1;vB=sB?.recall??-1;break; case 'threshold':vA=sA?.threshold??-Infinity;vB=sB?.threshold??-Infinity;break; case 'f1':vA=sA?fScore(sA.precision,sA.recall,1):-1;vB=sB?fScore(sB.precision,sB.recall,1):-1;break; case 'f05':vA=sA?fScore(sA.precision,sA.recall,0.5):-1;vB=sB?fScore(sB.precision,sB.recall,0.5):-1;break; default:vA=0;vB=0;} } let comp=0; if(typeof vA==='string'&&typeof vB==='string'){comp=vA.localeCompare(vB);} else if(typeof vA==='number'&&typeof vB==='number'){if(isNaN(vA)&&!isNaN(vB))comp=-1; else if(!isNaN(vA)&&isNaN(vB))comp=1; else if(isNaN(vA)&&isNaN(vB))comp=0; else comp=vA-vB;} else{if(typeof vA==='number')comp=-1; else if(typeof vB==='number')comp=1; else comp=String(vA).localeCompare(String(vB));} return dir==='asc'?comp:-comp; }; return [...dts].sort(cmp); }
+
+    // Set up table header sorting
+    function setupTableSorting() { const hs=document.querySelectorAll('th[data-sort]'); hs.forEach(h=>{ const si=document.createElement('span'); si.className='sort-icon'; h.appendChild(si); h.addEventListener('click',()=>{ const col=h.dataset.sort; hs.forEach(h2=>{if(h2!==h){h2.querySelector('.sort-icon').textContent=''; h2.classList.remove('sort-asc','sort-desc');}}); if(currentSortColumn===col){if(currentSortDirection==='asc'){currentSortDirection='desc';si.textContent=' ↓';h.classList.remove('sort-asc');h.classList.add('sort-desc');}else{currentSortColumn=null;currentSortDirection=null;si.textContent='';h.classList.remove('sort-desc');}}else{currentSortColumn=col;currentSortDirection='asc';si.textContent=' ↑';h.classList.add('sort-asc');h.classList.remove('sort-desc');} drawStatsTable(); }); }); }
+
+    // Calculate F-score
+    function fScore(p,r,b){ if(typeof p!=='number'||typeof r!=='number'||isNaN(p)||isNaN(r)||p<0||r<0){return 0;} if(p===0&&r===0)return 0; const b2=b*b; const den=(b2*p+r); return (den>0)?(1+b2)*(p*r)/den:0; }
+
+    // --- Initial Draw ---
+    applyGlobalGradient(); updateCanvasAndTable();
+
+  }; // End of window.onload
+  </script>
+</body>
+</html>
+
+￼
+
+AI: Thanks, this helps. Right now your viewer only supports file uploads (`<input type="file">` with a `FileReader`). That works when you manually pick CSVs, but it cannot load CSVs just from query params in the URL. Chrome’s `file://` context doesn’t allow you to hand off local file paths in query strings and automatically read them with `FileReader`.  
+
+Two options:  
+
+### 1. Minimal patch for query params (multiple files in **one tab**)  
+If you’re willing to copy your CSVs into a known subfolder (`data/`) alongside the viewer, you can add a small script that checks `window.location.search` on page load, and uses `fetch` to load each `file=...` CSV. For example, add this right after your existing `<script>`:
+
+```html
+<script>
+window.addEventListener("DOMContentLoaded", async () => {
+  const...
+
+J: Yes please!
+
+AI: Perfect. You already have `handleFilesSelected(e)` wired up to take a `FileList` from the `<input>`. We just need a helper that, on page load, fakes a `FileList` from the query string and calls that same handler.  
+
+Here’s a drop-in patch: add this block **inside your `<script>` after `window.onload = function() { … }` begins, but before you exit that function**:
+
+```javascript
+// --- Auto-load via query params ---
+(async function autoLoadFromQuery() {
+  const params = new URLSearchParams(window.location.search);
+  const files = params.getAll("file"); // supports ?file=a.csv&file=b.csv
+  if (files.length === 0) return;
+
+  // For each file, fetch its contents from ./data/
+  const fakeFiles = [];
+  for (const f of files) {
+    try {
+      const response = await fetch(`data/${f}`);
+      if (...
+
+J: Can you write a wrapper script  to launch in a new tab and tabs a wildcard from the cmd line that specifies the files I want to view
+
+AI: Yes. On macOS you can write a Bash wrapper that expands a shell glob (`*.csv`), builds query strings, and opens Chrome tabs pointing to your viewer.  
+
+Here’s a script (`purveyor.sh`) that does exactly that:
+
+```bash
+#!/bin/bash
+# purveyor.sh
+# Launch Purveyor PR curve viewer in Chrome with CSV files.
+# Usage examples:
+#   ./purveyor.sh *.csv          # all CSVs in one tab
+#   ./purveyor.sh file1.csv file2.csv : file3.csv file4.csv
+#     -> two tabs: first with file1+file2, second with file3+file4
+
+VIEWER="file:///Users/you/purveyor/index.html"  # adjust path
+
+make_query() {
+  local q=""
+  for f in "$@"; do
+    # basename, since viewer loads from ./data/
+    base=$(basename "$f")
+    q="${q}&file=${base}"
+    # copy into ./data/ so viewer can fetch it
+    cp "$f" "$(dirname "$VIEWER" | sed...
+
+J: Actuaky this is fine. I can work with this : ./purveyor.sh data/*.csv
+
+AI: Good. With that form (`./purveyor.sh data/*.csv`) the shell expands the glob, the script copies them into your viewer’s `data/` directory, builds the `?file=…&file=…` string, and opens them all in one new Chrome tab.  
+
+So you can just drop new CSVs into `data/`, run the command, and you’re straight in the viewer without clicking through file pickers.  
+
+Do you want me to tighten the script so it **always cleans `data/` before copying**, meaning you only ever see the files you passed on the command line? Or do you prefer it accumulates whatever’s already in `data/`?

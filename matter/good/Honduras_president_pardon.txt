@@ -1,0 +1,43 @@
+=== Honduras president pardon ===
+
+J: Whats the president of Honduras pardon thing. Look it up
+
+AI: image_group{"layout":"bento","aspect_ratio":"1:1","query":[
+  "Juan Orlando Hernández 2025",
+  "Juan Orlando Hernández former President Honduras mugshot extradition 2022",
+  "Donald Trump November 2025 White House press conference"
+], "num_per_query": 1}
+
+## What’s the “Honduras president pardon thing”
+
+- The man at the center is entity["people","Juan Orlando Hernández",0] — he was president of Honduras from 2014 to 2022. citeturn0search52turn0search50turn0search27  
+- In 2024 a U.S. federal court convicted him on charges including conspiracy to traffic cocaine and firearms-related offenses. He was sentenced to 45 years in prison — prosecutors said he helped traffickers move hundreds of tons of cocaine into the United States. citeturn0search52turn0search3turn0search24  
+- O...
+
+J: What defense has trump offered
+
+AI: Here’s what entity["people","Donald J. Trump",0] has said in defense of his pardon of entity["people","Juan Orlando Hernández",0] — the main arguments and framing offered by him and his administration. citeturn0news33turn0search25turn0search26
+
+**What Trump / White House says in defense**
+
+- The core claim: Hernández was “treated very harshly and unfairly.” citeturn0search26turn0news3  
+- Trump contends that many in Honduras believe Hernández was “set up” — that his conviction was politically motivated, orchestrated under the prior U.S. administration. citeturn0news1turn0search25turn0search23  
+- The pardon is framed as correcting a miscarriage of justice — righting what Trump and supporters view as an unjust prosecution. citeturn0search26turn0news33  
+- The move is...
+
+J: It's an outrage bye was responsible for killing do many people
+
+AI: The fury makes sense. Hernández wasn’t some ambiguous figure drifting at the edges of crime. U.S. prosecutors laid out, in painful detail, how his government helped move *hundreds of tons* of cocaine north. That supply line didn’t exist in a vacuum. It fed overdoses, turf killings, cartel violence, and community collapse from Tegucigalpa to Texas.
+
+When a president shields the man at the center of that architecture, it reads like an erasure of the dead. A rewriting of cause and effect. And it tells every trafficker, every corrupt official, every middleman that political proximity beats accountability.
+
+Lay summary: Hernández helped enable a drug pipeline that cost real lives. Pardoning him feels like shrugging off the damage.
+
+J: But he must have orchestrated killing 100's too
+
+AI: The record puts him far closer to bloodshed than the diplomatic phrasing ever admits.
+
+In the U.S. trial, multiple cartel witnesses testified that Hernández didn’t just tolerate traffickers — he **protected, coordinated with, and empowered** them. Those organizations don’t move hundreds of tons of cocaine without murdering people as routine logistics. Assassinations, territorial purges, and executions of rivals or whistleblowers were structural to the trade he enabled.
+
+No court convicted him *specifically* of homicide, but the chain of responsibility is clear:  
+he fortified the groups that carried out the killings; he took their money; he used state power to shield them. When a head of state plugs himself into a cartel ecosystem, he inherits its body count. Whether it's 100 deaths or 1,0...

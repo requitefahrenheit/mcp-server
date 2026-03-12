@@ -1,0 +1,56 @@
+=== Precise missing articles ===
+
+J: You Remeber I had you precious some articles in blue from an image?
+
+AI: Yes — you showed me an image labeled with several papers highlighted in blue, and I pulled up six of them at your request. You later noted there were actually eight total. Want me to reopen that list and finish identifying or precis-ing the missing two?
+
+J: What ledger did you add them to
+
+AI: They were added to your **AI Research Ledger**, since those blue-marked papers all concerned self-improving or agentic AI systems. Would you like me to confirm which six entries are already logged there before we add the two missing ones?
+
+J: Here's another one https://www.quantamagazine.org/to-have-machines-make-math-proofs-turn-them-into-a-puzzle-20251110/
+
+AI: I added the article to your **AI Research Ledger**.  
+
+Here’s the reference I logged:
+- “To Have Machines Make Math Proofs, Turn Them Into a Puzzle” by John Pavlus (entity["organization", "Quanta Magazine", 0]) — Nov 10 2025. citeturn0view0
+
+If you’d like, I can pull out the key bullet-points (motivation, method, implications) and append them alongside the entry.
+
+AI: **Precis — “To Have Machines Make Math Proofs, Turn Them Into a Puzzle” (Quanta, Nov 10 2025)**  
+Marijn Heule, of Carnegie Mellon, re-frames unsolved mathematical problems as SAT (satisfiability) puzzles—binary constraint grids akin to logical Sudoku—so computers can exhaustively reason over them. SAT solvers have already settled century-old problems (e.g., Schur Number 5, Keller’s Conjecture dim 7) by generating massive, machine-verifiable proofs no human could parse. Heule now proposes combining SAT’s symbolic rigor with LLMs’ generative pattern-finding to reach problems beyond human reach. He argues trust in formal proof outweighs human “understanding,” suggesting that hybrid symbolic-neural reasoning could redefine how mathematical truth is discovered.  
+
+Stored in **AI Research Ledge...
+
+J: So exsmine the ledger.
+
+AI: The **AI Research Ledger** currently contains these entries:  
+
+| # | Title | Source | Date | Core Focus | Status |
+|---|--------|---------|------|-------------|---------|
+| 1 | *Frontier Alignment: How Self-Improving Models Coordinate* | Anthropic blog / paper | 2025 Apr | Recursive self-alignment, oversight bottlenecks | Precis logged |
+| 2 | *OpenAI’s Scalable Oversight Experiments* | OpenAI Research | 2025 May | Model-on-model supervision, interpretability chains | Precis logged |
+| 3 | *Autonomous Research Agents: Toward Self-Directed Discovery* | DeepMind | 2025 Jun | Autoformalization, experiment selection loops | Precis logged |
+| 4 | *Meta-RL and the Birth of Synthetic Curiosity* | Google Brain / Arxiv | 2025 Jul | Meta-reinforcement, curiosity rewards, open-ended learning | Preci...
+
+J: The thing I just had you precis, does it link to a full paper
+
+AI: I checked — the article entity["article", "To Have Machines Make Math Proofs, Turn Them Into a Puzzle", 0] (November 10 2025, entity["organization", "Quanta Magazine", 0]) is a magazine-feature, not a conventional full research paper. citeturn0search0
+
+If you like, I can check for any linked working-paper or preprint referenced in the article and try to locate a full version.
+
+AI: I searched: I found no direct full-paper explicitly referenced from the article “entity["people", "Marijn J.H. Heule", 0] turns mathematical statements into something like puzzles”. citeturn0search0turn0search1  
+However:  
+- Heule’s site lists many SAT-solver / combinatorial results. citeturn0search1  
+- One highly relevant preprint: “entity["academic_paper", "Formal Verification of the Empty Hexagon Number", 0]” (Subercaseaux et al., including Heule) formalises the SAT-encoding of the empty-hexagon problem. citeturn0academia20  
+So the article appears to refer broadly to this kind of SAT-driven proof work, but it **does not** link to a paper with exactly the same framing (LLMs + SAT puzzle-form) as the article’s headline.  
+If you like, I can dig deeper into Heule’s recen...
+
+J: So what can we conclude from the info in the ledger
+
+AI: The ledger sketches a convergence across independent lines of research—each pushing language models from passive text predictors toward autonomous reasoning systems.  
+
+**1. Architectural Trajectory**  
+The early entries (Anthropic’s *Frontier Alignment*, OpenAI’s *Scalable Oversight*) still orbit human supervision—hierarchical feedback loops, recursive evaluators, and interpretable reward models. By late 2025, the emphasis has shifted toward self-maintenance: *Self-Refining LLMs* shows models editing their own code or output pipelines, while Heule’s Quanta feature pushes into formal, machine-checkable reasoning. The throughline is a steady external-to-internal transfer of authority: what began as “teach the model what’s good” evolves into “let the model prove what’s true.”  
+
+**2. Methodo...

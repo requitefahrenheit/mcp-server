@@ -1,0 +1,25 @@
+=== SceneBuilder Flow Navigation ===
+
+J: im trying to use scenebuilder in flow from google gemini. when i leave i cant figure out how to return to it
+
+AI: Ah, yeah—Scene Builder in Flow (Google's Gemini interface) can be weirdly opaque. Here's the trick:
+
+To **get back into Scene Builder** after leaving it:
+
+1. **Click the "+" (plus) button** in the input field at the bottom of the Flow interface.
+2. From the options that appear, choose **“Scene”** or **"Create scene"** — this opens Scene Builder again.
+3. If it shows a blank canvas, it might not auto-load your previous scene. In that case, you have to **re-select it from your history** or **re-create the setup manually** unless it was saved in a project.
+
+**Tip:** If you're working on something persistent, consider clicking the **“⋮” menu** on a scene and saving it to a project before you exit. Otherwise, it can vanish into the void.
+
+Let me know if it's showing the plus but no Scene option...
+
+J: im trying to use scenebuilder in flow from google gemini. when i leave i cant figure out how to return to it
+
+AI: In Flow, Scene Builder isn’t a separate app window you “go back to” — it’s tied to your FXML file. To reopen it:
+
+1. **In the Project pane**, find your `.fxml` (e.g. `MainView.fxml`).  
+2. **Right-click** it and choose **Open With → Scene Builder** (or click the little Scene-Builder icon in the editor tab).  
+3. If you’ve closed that editor tab, just double-click the FXML again and hit the “Open in Scene Builder” button that appears above the code view.  
+
+Voilà — you’re back in the WYSIWYG designer.

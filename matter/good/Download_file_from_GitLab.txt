@@ -1,0 +1,153 @@
+=== Download file from GitLab ===
+
+J: git is set up on my box. i rarely use it. i have a link :
+http://git.admin.rws.internal/lw-research/corenlp/-/blob/prod-model-metrics/python/quality_estimation/production_model_metrics.jsonl
+
+how do i get it?
+
+AI: That link is to a specific file *in a GitLab repository* hosted internally. To download it, follow these steps depending on what you want:
+
+---
+
+### 🔹 **Option A: Download the File Directly (No Git Needed)**
+
+If you're just trying to grab the file, you don’t need Git at all:
+
+1. Change `/blob/` in the URL to `/raw/`:
+
+   ```
+   http://git.admin.rws.internal/lw-research/corenlp/-/raw/prod-model-metrics/python/quality_estimation/production_model_metrics.jsonl
+   ```
+
+2. Then, use `curl` or `wget`:
+
+```bash
+curl -O http://git.admin.rws.internal/lw-research/corenlp/-/raw/prod-model-metrics/python/quality_estimation/production_model_metrics.jsonl
+```
+
+Or:
+
+```bash
+wget http://git.admin.rws.internal/lw-research/corenlp/-/raw/prod-model-metrics/python/quality_estimation/production_model_metrics.j...
+
+J: i need jq to pretty prnt some jsonl
+
+AI: To pretty-print a `.jsonl` file (JSON Lines) using `jq`, you can do the following:
+
+---
+
+### ✅ **Quick command**
+```bash
+jq . production_model_metrics.jsonl
+```
+
+This will print each JSON object prettified on its own, line by line.
+
+---
+
+### 📦 **If `jq` isn't installed**
+Install it via Homebrew (on your Mac):
+```bash
+brew install jq
+```
+
+---
+
+### 🧪 **Optional: save prettified output**
+```bash
+jq . production_model_metrics.jsonl > pretty_output.json
+```
+
+That writes a pretty version to a standard JSON file. Not strictly necessary, but useful if piping into a viewer or script.
+
+---
+
+Let me know if you're trying to filter keys or inspect something inside the objects.
+
+J: hmm. i think the wget cmd got an html page:
+
+<!DOCTYPE html>
+<html class="devise-layout-html">
+<head prefix="og: http://ogp.me/ns#">
+<meta charset="utf-8">
+<title>Sign in · GitLab</title>
+<link rel="preload" href="/assets/application_utilities-08432cf9120e4223aaf60df81aa67b3a688203198905c5ee86fc3c7e2133dd8b.css" as="style" type="text/css">
+<link rel="preload" href="/assets/application-b1bf30dd8b5a69c9d3a8daa3c88da77db3707a1e61063616e599f10b3a23547e.css" as="style" type="text/css">
+<link rel="preload" href="/assets/highlight/themes/white-557ba28a0d83a177dd5f4cdaa59e208f666e026683c63c59f494ece39cb34f98.css" as="style" type="text/css">
+
+<meta content="IE=edge" http-equiv="X-UA-Compatible">
+
+AI: Right—that’s an HTML login page, not the raw file. This confirms GitLab is behind auth. `wget` or `curl` won’t work without a session token or login cookie.
+
+---
+
+### ✅ Options:
+
+#### **Option A: Use your browser session**
+If you’re logged into GitLab in your browser:
+
+1. Open the file in your browser.
+2. Click **"Download"** (upper right) — or replace `/blob/` with `/raw/` in the URL.
+3. If it still tries to preview, right-click → **Save As**.
+4. Done.
+
+---
+
+#### **Option B: Use `git clone` with access**
+If you have repo access and Git is set up:
+
+```bash
+git clone http://git.admin.rws.internal/lw-research/corenlp.git
+cd corenlp
+git checkout prod-model-metrics
+```
+
+Then just:
+```bash
+cat python/quality_estimation/production_model_metrics.jsonl | jq .
+```
+
+---
+
+#### **Option C: Use a priva...
+
+J: how can i reset my git login/pw
+
+AI: To reset or update your Git credentials, the right method depends on what auth method you're using: username/password (legacy), Personal Access Token (PAT), or SSH key.
+
+---
+
+### 🔹 1. **Clear saved credentials (if you're being auto-logged-in)**
+
+Git may be caching your old credentials. To reset:
+
+```bash
+git credential-osxkeychain erase
+host=git.admin.rws.internal
+protocol=http
+```
+
+Or just run:
+
+```bash
+git credential-osxkeychain erase
+```
+
+Then hit return when prompted. Git will ask for your username/password next time.
+
+---
+
+### 🔹 2. **Reset global credentials manually**
+```bash
+git config --global --unset credential.helper
+```
+
+Then set it back to Keychain helper if you want:
+```bash
+git config --global credential.helper osxkeychain
+```
+
+---
+
+### 🔹 3. **Force Git to prompt again**
+Next...

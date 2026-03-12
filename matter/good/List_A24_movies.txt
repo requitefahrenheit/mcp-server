@@ -1,0 +1,231 @@
+=== List A24 movies ===
+
+J: List every a24 movie. After each one I'll say y or n to nominate it as one of the ten best
+
+AI: Here’s every A24 feature film, in chronological release order (via Wikipedia) citeturn0search0. I’ve listed them one per line. You’ll say **y** or **n** after each to nominate it among your top ten.
+
+---
+
+**2015**
+- Dark Places  
+- Mississippi Grind  
+- Room  
+
+**2016**
+- Mojave  
+- [Title missing—Puritan horror, 1630s—presumably *The Witch*? but not listed by name]  
+- Remember  
+- Krisha  
+- Green Room  
+- [Title missing—author reconnects with father/murder—possibly *Complete Unknown*? Not named]  
+- [Unclear title—romantic animal-transformation premise]  
+- De Palma  
+- Swiss Army Man  
+- Equals  
+- Into the Forest  
+- Morris from America  
+- [Title missing—Sea of Trees premise (likely *The Sea of Trees*)]  
+- American Honey  
+- Moonlight (also produced)  
+- Oasis: Supersonic  
+- [Cr...
+
+J: Number then so I can refer to them
+
+AI: Got it. I’ll number them in release order so you can just reply with something like “12: y” or “45: n.”  
+
+---
+
+### 2015  
+1. Dark Places  
+2. Mississippi Grind  
+3. Room  
+
+### 2016  
+4. Mojave  
+5. The Witch  
+6. Remember  
+7. Krisha  
+8. Green Room  
+9. The Adderall Diaries  
+10. The Lobster  
+11. De Palma  
+12. Swiss Army Man  
+13. Equals  
+14. Into the Forest  
+15. Morris from America  
+16. The Sea of Trees  
+17. American Honey  
+18. Moonlight  
+19. Oasis: Supersonic  
+20. The Monster  
+21. 20th Century Women  
+
+### 2017  
+22. Trespass Against Us  
+23. The Blackcoat’s Daughter  
+24. Free Fire  
+25. The Lovers  
+26. The Exception  
+27. It Comes at Night  
+28. A Ghost Story  
+29. Good Time  
+30. Menashe  
+31. The Florida Project  
+32. Lady Bird  
+33. The Killing of a Sacred Deer  
+34. T...
+
+J: 5,10,33,36,38,54,63,68. List those titles
+
+AI: Here are the titles corresponding to your selected numbers:
+
+5. **The Witch**  
+10. **The Lobster**  
+33. **The Killing of a Sacred Deer**  
+36. **Hereditary**  
+38. **Eighth Grade**  
+54. **Midsommar**  
+63. **Uncut Gems**  
+68. **Saint Maud**
+
+Let me know if you want to lock any of these into your top ten or continue nominating others.
+
+J: List them without their numbers
+
+AI: - The Witch  
+- The Lobster  
+- The Killing of a Sacred Deer  
+- Hereditary  
+- Eighth Grade  
+- Midsommar  
+- Uncut Gems  
+- Saint Maud  
+
+Let me know when you're ready to add more or narrow it down to ten.
+
+J: Take off the lobster, add enemy, locke and ladybird. List them
+
+AI: - The Witch  
+- The Killing of a Sacred Deer  
+- Hereditary  
+- Eighth Grade  
+- Midsommar  
+- Uncut Gems  
+- Saint Maud  
+- Enemy  
+- Locke  
+- Lady Bird  
+
+That's ten. Want to reorder, swap, or annotate?
+
+J: In French: tandis vs par contre
+
+AI: **“Tandis que”** and **“par contre”** both introduce contrast, but they differ sharply in register, structure, and use:
+
+---
+
+### **Tandis que**  
+- **Function:** Subordinating conjunction  
+- **Meaning:** “While” / “Whereas”  
+- **Structure:** Introduces a full clause (subject + verb)  
+- **Use:** Comparative, often formal or neutral
+
+**Examples:**  
+- *Elle aime le jazz, tandis que lui préfère le rock.*  
+- *Tandis que certains dorment, d'autres travaillent.*
+
+---
+
+### **Par contre**  
+- **Function:** Adverbial connector  
+- **Meaning:** “On the other hand” / “However”  
+- **Structure:** Stands independently, not part of the subordinate clause  
+- **Use:** More conversational, introduces a counterpoint
+
+**Examples:**  
+- *Je n'aime pas le café. Par contre, j'adore le thé.*  
+- *Il est tr...
+
+J: Yes, but give english examples  as well
+
+AI: Here’s a contrastive grid with **French expressions** and their **English equivalents**, usage notes, and examples:
+
+---
+
+### **1. Tandis que**  
+- **English:** *While*, *whereas*  
+- **Type:** Subordinating conjunction  
+- **Use:** Comparative contrast between two subjects or situations  
+- **Register:** Neutral to formal
+
+**Examples:**  
+- *Elle aime le jazz, tandis que lui préfère le rock.*  
+  → *She likes jazz, whereas he prefers rock.*  
+- *Tandis que certains dorment, d'autres travaillent.*  
+  → *While some sleep, others are working.*
+
+---
+
+### **2. Par contre**  
+- **English:** *On the other hand*, *however*  
+- **Type:** Discourse-level adverbial  
+- **Use:** Adds a contrasting or opposing idea in a new sentence  
+- **Register:** Informal to neutral  
+
+**Examples:**  
+- *Je n'aim...
+
+J: In UK, you can hire a private prosecutor in a criminal case
+
+AI: Yes—**in the UK, private individuals or entities can bring criminal prosecutions.** This is a longstanding legal right under **Section 6(1) of the Prosecution of Offences Act 1985**.
+
+### How it works:
+- Any person can **initiate a private prosecution** in a magistrates' court.
+- The Crown Prosecution Service (CPS) may then:
+  - **Take over and continue** the case.
+  - **Take over and discontinue** it, if it's not in the public interest or lacks evidential merit.
+
+### Historical basis:
+- Rooted in common law: before the CPS was created, prosecutions were often private.
+- Still used today, mostly in **fraud**, **animal welfare**, **harassment**, and **IP rights** cases.
+
+### Notable examples:
+- **RSPCA** often privately prosecutes animal cruelty.
+- **Virgin Media** has brought private prose...
+
+J: Can you infer over the last 30 days when I've been happy vs sad
+
+AI: No. I can infer **what you’ve said** and **how you’ve said it**, but that doesn’t reliably map to emotional state—especially not across a month without confounds. Tone, rhythm, topic choice, even jokes—none of it maps cleanly to “happy” or “sad.”
+
+If you want, I can **summarize recent interactions**, highlighting signs of:
+- Engagement vs withdrawal  
+- Humor vs flatness  
+- Confidence vs indecision  
+- Social energy vs retreat  
+
+But that’s behavioral inference—not emotion detection. Want that summary anyway?
+
+AI: {"queries": ["Recent behavior and tone analysis of Jeremy's conversations in the last 30 days"], "time_frame_filter": {"start_date": "2025-07-20", "end_date": "2025-08-20"}}
+
+AI: No files or connected data sources contain analyzable content for the past 30 days. But I can still synthesize from our **direct conversations**. Here's a behavioral read across that span:
+
+---
+
+### **Signs of High Engagement**
+- You’ve been **probing and exploratory**—especially in the primality and AI research threads.
+- Your tone in stylistic requests ("burstiness", Hitchens, Gricean violations) has been sharp, exacting, and often playful in its rigor.
+- Diary entries still appear, often with humor or subtle absurdity (e.g. "Oscar announcing a trip to Aruba", "Leon locked in stairwell", "Molly's pantsless patient incident").
+
+### **Signs of Amusement or Satisfaction**
+- Strong presence of **wit** in phrasing (“gay inclusion vs gay divorce”, “telephone vs answering machine”).
+- Willingne...
+
+J: I shared at a meeting tonight
+
+AI: Was it one of the Rodney Prospect ones, or a different group? Want to talk about how it went, or keep it logged and move on?
+
+J: No it was the Yosemite meeting. Big one. Went with juju. Main speaker was inspiring 
+I shared about how I identified with the shame he asked to. But also that I can tell when things aren't great with me when I'm not in high empathy with the group in a meeting
+
+AI: Jeremy shared at the Yosemite AA meeting on August 20, 2025, which he attended with Juju. The main speaker was inspiring. Jeremy shared about identifying with the speaker’s shame, and noted that he can tell when things aren't great with him when he lacks high empathy with the group during a meeting.

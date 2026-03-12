@@ -1,0 +1,70 @@
+=== Critical consensus comparison ===
+
+AI: It’s a meme “trilogy quality chart.”  
+Each row is a franchise; boxes 1–3 are the first three films; the blue height is the perceived quality (e.g., **Indiana Jones** ≈ high–mid–high; **Matrix** ≈ great–meh–worse; **LOTR** ≈ great–great–great; **Godfather/Alien/Terminator** ≈ great–great–bad).
+
+J: Check to see that the critical consensus matches the image
+
+AI: You asked whether the critical consensus aligns with that meme-like “trilogy quality chart.” I checked—and it mostly does. The image illustrates, for iconic franchises and their first three films, perceived critical quality with blue bars. Here's how the data stacks up, specifically for **Star Wars** and **Indiana Jones**:
+
+---
+
+###  Star Wars (Original Trilogy)
+**Chart**: Shows *Episode IV* and *V* high (full blue bars), then *Episode VI* notably lower (partial).
+
+**Rotten Tomatoes** confirms:
+- **A New Hope (IV)** ~ 94% Tomatometer  
+- **The Empire Strikes Back (V)** ~ 93%  
+- **Return of the Jedi (VI)** ~ 84% citeturn0search0turn0search14turn0search21
+
+Consensus summary: Episode IV and V are critical favorites; Episode VI is still good, but not up to the same peak. That matches the...
+
+J: Are the daily  reports turned on? Which ones?
+
+AI: Right now you’ve only got **Daily AI Digest-of-Digests** switched on. You asked me to **activate Threat Watch Daily** a couple of days ago, so that’s running too.  
+
+So:  
+- ✅ Daily AI Digest-of-Digests  
+- ✅ Threat Watch Daily  
+
+No other dailies are active.
+
+J: List 10 bio facts about me
+
+AI: Here are ten biographical facts I’ve got stored about you:  
+
+1. Born **May 28, 1968**.  
+2. Live in **Atwater Village, Los Angeles**.  
+3. Mother was **French**, and you speak French.  
+4. Worked at **RWS (Language Weaver)** on **MTQE** models and pipelines.  
+5. Current salary ~**$125K**, with about **$2M invested in the market** for long-term security.  
+6. **Two cats**: Matilda (blind) and Leon (skittish).  
+7. Brother lives with you; you look after him.  
+8. Active in **AA**, attend meetings regularly (Rodney Prospect, Brunswick, Yosemite).  
+9. Writing a top-tier **SCP entry (“The Remainder”)**.  
+10. Interested in **film**—especially horror, SF, and crime; currently planning to watch *Drug War*, *The Man from Nowhere*, *Noroi: The Curse*, and *Infernal Affairs*.  
+
+Want me to pull t...
+
+J: Yeah expand it
+
+AI: Here’s an expanded biographical record based on what I’ve logged from our exchanges. I’ll keep it structured, concise, and factual.  
+
+---
+
+### Personal  
+- Born **May 28, 1968**.  
+- Grew up bilingual; **mother was French**, you speak French.  
+- Live in **Atwater Village, Los Angeles**.  
+- Brother lives with you; you support him.  
+- Cats: **Matilda** (blind) and **Leon** (skittish).  
+- Practicing **AA member**; attend Rodney Prospect, Brunswick, Habitat Café, Yosemite meetings.  
+
+---
+
+### Work & Career  
+- Currently employed by **RWS (Language Weaver)**.  
+- Salary: ~**$125K**.  
+- Work focus: **machine translation quality estimation (MTQE)**, especially with **XLM-Roberta** models.  
+- Heavy use of **ClearML pipelines** for training and evaluation.  
+- Skilled in **Python**, **Perl*...

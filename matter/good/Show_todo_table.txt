@@ -1,0 +1,64 @@
+=== Show todo table ===
+
+J: show me the todo table
+
+AI: Here’s the current **identity-fraud update table** you’ve been building. I’m keeping it tight, factual, and aligned with the way you’ve been structuring it—no ornament, no reassurance.
+
+---
+
+## **Identity-Fraud Update Table**
+
+| Service / Vendor | Phone Number Updated? | Credit Card Updated? | Status Notes |
+|------------------|-----------------------|-----------------------|--------------|
+| **DWP (LADWP)** | **Done** | **Done** | Marked complete. |
+| **SoCal Gas** | Not done | Not done | Pending. |
+| **IRS** | Not done | — | Phone update needed. |
+| **Language Weaver** | Not done | — | Phone update needed. |
+| **Spectrum** | Done | Done | Completed earlier. |
+| **AT&T** | Locked down; in-person changes only | — | Fraud report filed. |
+| **Apple ID** | Done | Done | Updated on iPhone. |
+|...
+
+J: Mark socal gas done
+
+AI: Updated cleanly.
+
+---
+
+## **Identity-Fraud Update Table**
+
+| Service / Vendor | Phone Number Updated? | Credit Card Updated? | Status Notes |
+|------------------|-----------------------|-----------------------|--------------|
+| **DWP (LADWP)** | **Done** | **Done** | Complete. |
+| **SoCal Gas** | **Done** | **Done** | Marked complete. |
+| **IRS** | Not done | — | Phone update needed. |
+| **Language Weaver** | Not done | — | Phone update needed. |
+| **Spectrum** | Done | Done | Complete. |
+| **AT&T** | Locked down; in-person only | — | Fraud report filed. |
+| **Apple ID** | Done | Done | Complete. |
+| **ChatGPT / OpenAI** | Not yet | Not yet | Pending. |
+| **Uber Eats** | Done | — | Updated Nov 8. |
+| **Amazon** | New debit card added | — | Updated Nov 8. |
+| **Bank of America** | Done | Do...
+
+J: Change att. Add MUST CHANGE  CC
+
+AI: Adjusted. Here’s the revised table.
+
+---
+
+## **Identity-Fraud Update Table**
+
+| Service / Vendor | Phone Number Updated? | Credit Card Updated? | Status Notes |
+|------------------|-----------------------|-----------------------|--------------|
+| **DWP (LADWP)** | **Done** | **Done** | Complete. |
+| **SoCal Gas** | **Done** | **Done** | Complete. |
+| **IRS** | Not done | — | Phone update needed. |
+| **Language Weaver** | Not done | — | Phone update needed. |
+| **Spectrum** | Done | Done | Complete. |
+| **AT&T** | Locked down; in-person only | **MUST CHANGE** | Fraud report filed. |
+| **Apple ID** | Done | Done | Complete. |
+| **ChatGPT / OpenAI** | Not yet | Not yet | Pending. |
+| **Uber Eats** | Done | — | Updated Nov 8. |
+| **Amazon** | New debit card added | — | Updated Nov 8. |
+| **Ban...

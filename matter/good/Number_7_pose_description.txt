@@ -1,0 +1,55 @@
+=== Number 7 pose description ===
+
+AI: Here’s a clean, prompt-ready description of the **“number-7” pose** shown, phrased in a way an LLM will understand without drifting:
+
+**Prompt:**
+“Woman in a sharp number-7 pose: upper body bent forward at a deep angle, torso almost horizontal, hips high, legs straight. One hand braced on her thigh, the other extended toward the floor. Head turned toward the camera, hair falling downward. Weight shifted onto long boots, creating the clean angled silhouette.”
+
+If you want variations—more concise, more clinical, or geared to video-continuity—say so.
+
+J: I'm getting them too bent over. Their legs are skunk and their torso leans down one side
+
+AI: You need language that **forces** the geometry:  
+**upright legs**, **a straight angled torso**, and **no deep fold-over**.  
+Here’s a prompt that locks that in.
+
+**Prompt:**  
+“Number-7 pose: legs tall and vertical, knees straight, stance firm. Torso angled forward in a clean diagonal, *not folded*, making a crisp seven-shape. Back stays long, not curled. One hand resting lightly on a thigh, the other hanging. Head turned toward camera, hair falling with gravity.”
+
+If you want, I can also give you an even more rigid geometric version that LLMs obey more reliably.
+
+J: Add stupports herself with hands on legs
+
+AI: Here’s the adjusted version, tightened so models don’t collapse forward or bend too deeply:
+
+**Prompt:**  
+“Number-7 pose: legs long, straight, fully upright. Torso angled forward in a clean diagonal, not folded. She supports herself by placing both hands on her legs—light pressure on thighs or shins—keeping her back long and stable. Head turned toward the camera, hair falling naturally. The silhouette reads as a crisp seven-shape.”
+
+J: Add that the total is exactky horizontal
+
+AI: Here’s the revised line, built to pin the geometry down hard:
+
+**Prompt:**  
+“Number-7 pose: legs long, straight, fully vertical. Torso held **exactly horizontal**, forming a clean seven-shape. She supports herself with both hands on her legs—light pressure on thighs or shins—so the back stays level and un-folded. Head turned toward the camera, hair hanging straight with gravity.”
+
+J: Anatomically you can't be in a 7 shape unless one of the legs is slightly back
+
+AI: Here’s a version that hard-codes that anatomical offset so the model stops giving impossible geometry:
+
+**Prompt:**  
+“Number-7 pose: one leg slightly stepped back for balance, both legs straight and upright. Torso held **exactly horizontal**, creating the clean seven-angle. She supports herself with both hands on her legs—light pressure on thighs or shins—to keep the back level and un-folded. Head turned toward the camera, hair dropping straight down.”
+
+J: Yoga instructional video 
+She assumes this pose: standing, bent at the waist, hands supporting herself by grasping her knees, back arched. Her body is in profile, not head on?
+
+AI: Use this—simple, anatomical, and locked to the profile view:
+
+**Prompt:**  
+“Yoga instructional video. Woman in a standing forward-bend variant: body shown in profile. She bends at the waist, back arched and held firm, torso nearly horizontal. Both hands grasp her knees to support herself. Legs straight, stance steady, head angled slightly forward.”
+
+J: Add shot in profile, heat looking at camera
+
+AI: Here’s the tightened version with those two constraints locked in:
+
+**Prompt:**  
+“Yoga instructional video. Shot in strict profile. She stands and bends at the waist, torso held nearly horizontal, back arched. Both hands grasp her knees for support. Legs straight, stance steady. Her head turns toward the camera while the body stays in profile.”

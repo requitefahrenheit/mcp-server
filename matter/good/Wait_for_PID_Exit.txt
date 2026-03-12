@@ -1,0 +1,44 @@
+=== Wait for PID Exit ===
+
+J: There's a proc running.  I know its pid. I need a routine in a script to loop til it disappeaes
+
+AI: Here’s a simple shell loop to wait until a process with a given PID disappears:
+
+```bash
+wait_for_pid_to_exit() {
+  local pid="$1"
+  while kill -0 "$pid" 2>/dev/null; do
+    sleep 1
+  done
+}
+```
+
+### Usage:
+```bash
+wait_for_pid_to_exit 12345
+echo "Process 12345 has exited."
+```
+
+### Notes:
+- `kill -0` doesn’t actually kill the process; it just checks if it exists.
+- `sleep 1` keeps CPU usage low. You can lower it if you want tighter polling.
+
+Want it in Python or another language instead?
+
+J: Kill -0 pid returns true if it exist
+
+AI: Correct — `kill -0 $pid` **returns success (exit code 0)** if the process exists and you have permission to signal it.
+
+So in the loop:
+
+```bash
+while kill -0 "$pid" 2>/dev/null; do
+  sleep 1
+done
+```
+
+…it keeps sleeping **while the process still exists**, and exits when it’s gone.
+
+If you want to flip the logic (i.e., do something only *while it doesn't exist*), you’d use `! kill -0 "$pid"`.
+
+Want a timeout added, or should it wait forever?

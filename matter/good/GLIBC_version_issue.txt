@@ -1,0 +1,1712 @@
+=== GLIBC version issue ===
+
+J: im ha ing trouble running q binary, library issues?
+
+./ets-standalone 
+./ets-standalone: /lib64/libm.so.6: version `GLIBC_2.27' not found (required by ./ets-standalone)
+./ets-standalone: /lib64/libc.so.6: version `GLIBC_2.27' not found (required by ./ets-standalone)
+./ets-standalone: /lib64/libc.so.6: version `GLIBC_2.24' not found (required by ./ets-standalone)
+./ets-standalone: /lib64/libc.so.6: version `GLIBC_2.25' not found (required by ./ets-standalone)
+./ets-standalone: /lib64/libm.so.6: version `GLIBC_2.27' not found (required by /home/nbuild/pub/xmt-server-master/tools/libxmt_shared.so)
+./ets-standalone: /lib64/libm.so.6: version `GLIBC_2.23' not found (required by /home/nbuild/pub/xmt-server-master/tools/libxmt_shared.so)
+./ets-standalone: /lib64/libc.so.6: version `GLIBC_2.24' not found (required by /home/nbuild/pub/xmt-server-master/tools/libxmt_shared.so)
+
+
+i thikn i know where older ones or their lirbaries might be:
+
+ll /home/nbuild/pub/aws/xmt
+total 3676
+drwxr-xr-x   3 nbuild lw   4096 Oct 18  2021 10.0.8
+drwxr-xr-x   3 nbuild lw   4096 Oct 20  2021 10.0.9
+drwxr-xr-x   3 nbuild lw   4096 Oct 25  2021 10.0.11
+drwxr-xr-x   3 nbuild lw   4096 Oct 26  2021 10.0.12
+drwxr-xr-x   3 nbuild lw   4096 Oct 26  2021 10.0.13
+drwxr-xr-x   3 nbuild lw   4096 Nov  1  2021 10.0.14
+drwxr-xr-x   6 nbuild lw   4096 Nov 16  2021 10.0.17
+drwxr-xr-x   3 nbuild lw   4096 Nov 18  2021 10.0.18
+drwxr-xr-x   3 nbuild lw   4096 Nov 21  2021 10.0.19
+drwxr-xr-x   3 nbuild lw   4096 Nov 24  2021 10.0.21
+drwxr-xr-x   3 nbuild lw   4096 Nov 30  2021 10.0.22
+drwxr-xr-x   4 nbuild lw   4096 Dec  4  2021 10.0.23
+drwxr-xr-x   4 nbuild lw   4096 Dec  6  2021 10.0.24
+drwxr-xr-x   3 nbuild lw   4096 Dec 14  2021 10.0.25
+drwxr-xr-x   4 nbuild lw   4096 Dec 15  2021 11.0.0
+drwxr-xr-x   4 nbuild lw   4096 Dec 16  2021 11.0.1
+drwxr-xr-x   3 nbuild lw   4096 Dec 17  2021 10.0.26
+drwxr-xr-x   4 nbuild lw   4096 Dec 18  2021 11.0.2
+drwxr-xr-x   4 nbuild lw   4096 Dec 21  2021 10.0.27
+lrwxrwxrwx   1 nbuild lw      6 Dec 23  2021 latest-9 -> 9.0.21
+drwxr-xr-x   4 nbuild lw   4096 Dec 24  2021 10.0.7
+drwxr-xr-x   4 nbuild lw   4096 Dec 24  2021 11.0.3
+drwxr-xr-x   3 nbuild lw   4096 Jan  3  2022 11.0.4
+drwxr-xr-x   4 nbuild lw   4096 Jan  6  2022 11.0.5
+drwxr-xr-x   4 nbuild lw   4096 Jan  7  2022 9.0.21
+drwxr-xr-x   4 nbuild lw   4096 Jan 15  2022 10.0.28
+drwxr-xr-x   4 nbuild lw   4096 Jan 19  2022 11.0.6
+drwxr-xr-x   3 nbuild lw   4096 Jan 19  2022 10.0.29
+drwxr-xr-x   4 nbuild lw   4096 Jan 20  2022 11.0.7
+drwxr-xr-x   4 nbuild lw   4096 Jan 26  2022 11.0.8
+drwxr-xr-x   4 nbuild lw   4096 Jan 27  2022 11.0.9
+drwxr-xr-x   3 nbuild lw   4096 Jan 27  2022 10.0.31
+drwxr-xr-x   4 nbuild lw   4096 Feb  1  2022 11.0.11
+drwxr-xr-x   4 nbuild lw   4096 Feb  2  2022 11.0.12
+drwxr-xr-x   4 nbuild lw   4096 Feb  4  2022 11.0.13
+drwxr-xr-x   4 nbuild lw   4096 Feb  5  2022 11.0.14
+drwxr-xr-x   4 nbuild lw   4096 Feb  8  2022 11.0.15
+drwxr-xr-x   3 nbuild lw   4096 Feb 15  2022 10.0.32
+drwxr-xr-x   3 nbuild lw   4096 Feb 16  2022 11.0.16
+drwxr-xr-x   4 nbuild lw   4096 Feb 17  2022 10.0.33
+drwxr-xr-x   4 nbuild lw   4096 Feb 17  2022 11.0.17
+drwxr-xr-x   4 nbuild lw   4096 Feb 18  2022 11.0.18
+drwxr-xr-x   3 nbuild lw   4096 Feb 24  2022 11.0.19
+drwxr-xr-x   4 nbuild lw   4096 Feb 25  2022 10.0.16
+drwxr-xr-x   4 nbuild lw   4096 Feb 26  2022 11.0.20
+drwxr-xr-x   4 nbuild lw   4096 Mar  1  2022 11.0.21
+drwxr-xr-x   4 nbuild lw   4096 Mar  9  2022 11.0.22
+-rw-r--r--   1 nbuild lw   1291 Mar 16  2022 translation_metrics_tracker_wtambellini1.tsv
+drwxr-xr-x   3 nbuild lw   4096 Mar 17  2022 11.0.23
+drwxr-xr-x   3 nbuild lw   4096 Mar 18  2022 11.0.24
+drwxr-xr-x   3 nbuild lw   4096 Mar 21  2022 11.0.25
+drwxr-xr-x   3 nbuild lw   4096 Mar 23  2022 11.0.26
+drwxr-xr-x   3 nbuild lw   4096 Mar 23  2022 11.0.27
+drwxr-xr-x   4 nbuild lw   4096 Apr  5  2022 11.0.28
+drwxr-xr-x   4 nbuild lw   4096 Apr  7  2022 11.0.29
+drwxr-xr-x   4 nbuild lw   4096 Apr 19  2022 11.0.30
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2022 10.0.37
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2022 11.0.31
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2022 11.0.32
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2022 11.0.33
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2022 11.0.34
+drwxr-xr-x   4 nbuild lw   4096 Apr 26  2022 11.0.35
+-rw-r--r--   1 nbuild lw  17726 Apr 28  2022 translation_metrics_tracker.tsv.old
+drwxr-xr-x   4 nbuild lw   4096 Apr 28  2022 11.0.36
+drwxr-xr-x   4 nbuild lw   4096 Apr 29  2022 11.0.10
+drwxr-xr-x   3 nbuild lw   4096 Apr 29  2022 11.0.37
+drwxr-xr-x   4 nbuild lw   4096 May  1  2022 11.0.38
+drwxr-xr-x   4 nbuild lw   4096 May  3  2022 11.0.39
+drwxr-xr-x   4 nbuild lw   4096 May  4  2022 11.0.40
+drwxr-xr-x   4 nbuild lw   4096 May  4  2022 10.0.30
+drwxr-xr-x   4 nbuild lw   4096 May  5  2022 10.0.20
+drwxr-xr-x   4 nbuild lw   4096 May  5  2022 10.0.10
+drwxr-xr-x   4 nbuild lw   4096 May  5  2022 10.0.15
+drwxr-xr-x   5 nbuild lw   4096 May  9  2022 10.0.36
+lrwxrwxrwx   1 nbuild lw      7 May  9  2022 latest-10 -> 10.0.37
+drwxr-xr-x   4 nbuild lw   4096 May  9  2022 11.0.41
+drwxr-xr-x   4 nbuild lw   4096 May 10  2022 11.0.42
+drwxr-xr-x   4 nbuild lw   4096 May 10  2022 11.0.43
+drwxr-xr-x   4 nbuild lw   4096 May 11  2022 11.0.44
+drwxr-xr-x   4 nbuild lw   4096 May 16  2022 11.0.45
+drwxr-xr-x   4 nbuild lw   4096 May 18  2022 11.0.46
+drwxr-xr-x   4 nbuild lw   4096 May 19  2022 11.0.47
+drwxr-xr-x   4 nbuild lw   4096 May 21  2022 11.0.48
+drwxr-xr-x   4 nbuild lw   4096 May 25  2022 11.0.49
+drwxr-xr-x   4 nbuild lw   4096 May 26  2022 11.0.50
+drwxr-xr-x   4 nbuild lw   4096 May 26  2022 11.0.51
+drwxr-xr-x   4 nbuild lw   4096 May 28  2022 11.0.52
+drwxr-xr-x   4 nbuild lw   4096 Jun  1  2022 11.0.53
+drwxr-xr-x   4 nbuild lw   4096 Jun  2  2022 11.0.54
+drwxr-xr-x   4 nbuild lw   4096 Jun  3  2022 11.0.55
+drwxr-xr-x   4 nbuild lw   4096 Jun 13  2022 11.0.56
+drwxr-xr-x   4 nbuild lw   4096 Jun 17  2022 11.0.57
+drwxr-xr-x   4 nbuild lw   4096 Jun 22  2022 11.0.58
+drwxr-xr-x   4 nbuild lw   4096 Jun 23  2022 11.0.59
+drwxr-xr-x   4 nbuild lw   4096 Jun 29  2022 10.0.34
+drwxr-xr-x   3 nbuild lw   4096 Jun 30  2022 12.0.0
+drwxr-xr-x   4 nbuild lw   4096 Jul  2  2022 12.0.1
+drwxr-xr-x   4 nbuild lw   4096 Jul  8  2022 12.0.2
+drwxr-xr-x   5 nbuild lw   4096 Jul  8  2022 11.0.60
+drwxr-xr-x   4 nbuild lw   4096 Jul  9  2022 11.0.61
+drwxr-xr-x   4 nbuild lw   4096 Jul 11  2022 11.0.62
+drwxr-xr-x   4 nbuild lw   4096 Jul 12  2022 12.0.3
+drwxr-xr-x   2 nbuild lw   4096 Jul 12  2022 tmp
+drwxr-xr-x   4 nbuild lw   4096 Jul 20  2022 11.0.63
+drwxr-xr-x   4 nbuild lw   4096 Jul 21  2022 12.0.4
+drwxr-xr-x   4 nbuild lw   4096 Jul 21  2022 11.0.64
+drwxr-xr-x   4 nbuild lw   4096 Jul 30  2022 12.0.5
+drwxr-xr-x   4 nbuild lw   4096 Aug  1  2022 12.0.6
+drwxr-xr-x   4 nbuild lw   4096 Aug  1  2022 12.0.7
+drwxr-xr-x   4 nbuild lw   4096 Aug  2  2022 12.0.8
+drwxr-xr-x   4 nbuild lw   4096 Aug  2  2022 12.0.9
+drwxr-xr-x   4 nbuild lw   4096 Aug  3  2022 12.0.10
+drwxr-xr-x   4 nbuild lw   4096 Aug  3  2022 12.0.11
+drwxr-xr-x   4 nbuild lw   4096 Aug  4  2022 11.0.65
+drwxr-xr-x   4 nbuild lw   4096 Aug  4  2022 12.0.12
+drwxr-xr-x   4 nbuild lw   4096 Aug  4  2022 12.0.13
+drwxr-xr-x   4 nbuild lw   4096 Aug  5  2022 12.0.14
+drwxr-xr-x   4 nbuild lw   4096 Aug  5  2022 12.0.15
+drwxr-xr-x   4 nbuild lw   4096 Aug  5  2022 12.0.17
+drwxr-xr-x   4 nbuild lw   4096 Aug  8  2022 12.0.18
+drwxr-xr-x   4 nbuild lw   4096 Aug  9  2022 12.0.19
+drwxr-xr-x   4 nbuild lw   4096 Aug  9  2022 12.0.20
+drwxr-xr-x   4 nbuild lw   4096 Aug  9  2022 12.0.21
+drwxr-xr-x   4 nbuild lw   4096 Aug 10  2022 12.0.22
+drwxr-xr-x   4 nbuild lw   4096 Aug 10  2022 12.0.23
+drwxr-xr-x   4 nbuild lw   4096 Aug 11  2022 12.0.24
+drwxr-xr-x   4 nbuild lw   4096 Aug 14  2022 11.0.67
+drwxr-xr-x   4 nbuild lw   4096 Aug 16  2022 12.0.25
+drwxr-xr-x   4 nbuild lw   4096 Aug 17  2022 12.0.26
+drwxr-xr-x   4 nbuild lw   4096 Aug 22  2022 12.0.27
+drwxr-xr-x   4 nbuild lw   4096 Aug 23  2022 12.0.28
+drwxr-xr-x   4 nbuild lw   4096 Aug 25  2022 11.0.69
+drwxr-xr-x   4 nbuild lw   4096 Aug 26  2022 12.0.29
+drwxr-xr-x   4 nbuild lw   4096 Aug 26  2022 12.0.30
+drwxr-xr-x   4 nbuild lw   4096 Aug 27  2022 11.0.70
+drwxr-xr-x   4 nbuild lw   4096 Aug 30  2022 12.0.31
+drwxr-xr-x   4 nbuild lw   4096 Sep  1  2022 11.0.71
+drwxr-xr-x   4 nbuild lw   4096 Sep  2  2022 12.0.32
+drwxr-xr-x   4 nbuild lw   4096 Sep  2  2022 12.0.33
+drwxr-xr-x   4 nbuild lw   4096 Sep  3  2022 12.0.34
+drwxr-xr-x   4 nbuild lw   4096 Sep  3  2022 11.0.72
+drwxr-xr-x   3 nbuild lw   4096 Sep  9  2022 genconstraint
+drwxr-xr-x   4 nbuild lw   4096 Sep  9  2022 12.0.35
+drwxr-xr-x   4 nbuild lw   4096 Sep 10  2022 12.0.36
+drwxr-xr-x   4 nbuild lw   4096 Sep 13  2022 11.0.74
+drwxr-xr-x   4 nbuild lw   4096 Sep 13  2022 12.0.37
+drwxr-xr-x   4 nbuild lw   4096 Sep 14  2022 11.0.75
+drwxr-xr-x   4 nbuild lw   4096 Sep 14  2022 12.0.38
+drwxr-xr-x   4 nbuild lw   4096 Sep 16  2022 12.0.39
+drwxr-xr-x   4 nbuild lw   4096 Sep 19  2022 11.0.76
+drwxr-xr-x   4 nbuild lw   4096 Sep 20  2022 12.0.40
+drwxr-xr-x   4 nbuild lw   4096 Sep 20  2022 11.0.77
+drwxr-xr-x   4 nbuild lw   4096 Sep 21  2022 12.0.41
+drwxr-xr-x   4 nbuild lw   4096 Sep 22  2022 11.0.78
+drwxr-xr-x   4 nbuild lw   4096 Sep 23  2022 12.0.42
+drwxr-xr-x   4 nbuild lw   4096 Sep 23  2022 12.0.43
+drwxr-xr-x   4 nbuild lw   4096 Sep 27  2022 12.0.44
+drwxr-xr-x   4 nbuild lw   4096 Sep 28  2022 11.0.79
+drwxr-xr-x   4 nbuild lw   4096 Sep 28  2022 12.0.45
+drwxr-xr-x   4 nbuild lw   4096 Oct 11  2022 12.0.46
+drwxr-xr-x   4 nbuild lw   4096 Oct 12  2022 12.0.47
+drwxr-xr-x   4 nbuild lw   4096 Oct 15  2022 11.0.80
+drwxr-xr-x   4 nbuild lw   4096 Oct 20  2022 12.0.48
+drwxr-xr-x   4 nbuild lw   4096 Oct 21  2022 11.0.81
+drwxr-xr-x   4 nbuild lw   4096 Oct 25  2022 11.0.82
+drwxr-xr-x   3 nbuild lw   4096 Nov  1  2022 11.0.83
+drwxr-xr-x   4 nbuild lw   4096 Nov  7  2022 12.0.49
+drwxr-xr-x   3 nbuild lw   4096 Nov 11  2022 11.0.84
+drwxr-xr-x   3 nbuild lw   4096 Nov 17  2022 12.0.51
+drwxr-xr-x   3 nbuild lw   4096 Nov 18  2022 12.0.50
+-rw-rw-r--   1 nbuild lw    299 Nov 21  2022 metrics_summary_path.csv
+drwxr-xr-x   4 nbuild lw   4096 Nov 22  2022 11.0.85
+drwxr-xr-x   4 nbuild lw   4096 Nov 28  2022 12.0.52
+drwxr-xr-x   4 nbuild lw   4096 Nov 29  2022 11.0.86
+drwxr-xr-x   4 nbuild lw   4096 Nov 30  2022 12.0.53
+drwxr-xr-x   4 nbuild lw   4096 Dec  5  2022 11.0.87
+drwxr-xr-x   4 nbuild lw   4096 Dec  6  2022 12.0.54
+drwxr-xr-x   4 nbuild lw   4096 Dec  7  2022 12.0.55
+drwxr-xr-x   4 nbuild lw   4096 Dec  8  2022 12.0.56
+drwxr-xr-x   4 nbuild lw   4096 Dec  9  2022 12.0.57
+drwxr-xr-x   4 nbuild lw   4096 Dec 10  2022 12.0.58
+drwxr-xr-x   4 nbuild lw   4096 Dec 10  2022 12.0.59
+drwxr-xr-x   4 nbuild lw   4096 Dec 15  2022 12.0.60
+drwxr-xr-x   4 nbuild lw   4096 Dec 16  2022 11.0.88
+drwxr-xr-x   4 nbuild lw   4096 Dec 22  2022 12.0.61
+drwxr-xr-x   4 nbuild lw   4096 Jan  3  2023 11.0.89
+drwxr-xr-x   4 nbuild lw   4096 Jan  4  2023 12.0.62
+drwxr-xr-x   4 nbuild lw   4096 Jan  4  2023 12.0.63
+drwxr-xr-x   4 nbuild lw   4096 Jan 10  2023 12.0.64
+drwxr-xr-x   4 nbuild lw   4096 Jan 18  2023 12.0.65
+drwxr-xr-x   4 nbuild lw   4096 Jan 20  2023 11.0.90
+drwxr-xr-x   3 nbuild lw   4096 Feb  7  2023 12.0.67
+drwxr-xr-x   3 nbuild lw   4096 Feb 16  2023 12.0.68
+drwxr-xr-x   3 nbuild lw   4096 Feb 16  2023 12.0.69
+drwxr-xr-x   3 nbuild lw   4096 Feb 16  2023 12.0.70
+drwxr-xr-x   3 nbuild lw   4096 Feb 17  2023 12.0.71
+drwxr-xr-x   3 nbuild lw   4096 Feb 17  2023 11.0.91
+drwxr-xr-x   3 nbuild lw   4096 Feb 21  2023 12.0.72
+drwxr-xr-x   3 nbuild lw   4096 Feb 21  2023 12.0.73
+drwxr-xr-x   3 nbuild lw   4096 Feb 23  2023 12.0.74
+drwxr-xr-x   3 nbuild lw   4096 Feb 24  2023 12.0.75
+drwxr-xr-x   3 nbuild lw   4096 Feb 28  2023 12.0.76
+drwxr-xr-x   3 nbuild lw   4096 Mar  1  2023 12.0.77
+drwxr-xr-x   3 nbuild lw   4096 Mar  1  2023 12.0.78
+drwxr-xr-x   3 nbuild lw   4096 Mar  6  2023 11.0.92
+drwxr-xr-x   3 nbuild lw   4096 Mar  6  2023 12.0.79
+drwxr-xr-x   3 nbuild lw   4096 Mar  7  2023 12.0.80
+drwxr-xr-x   3 nbuild lw   4096 Mar  7  2023 11.0.93
+drwxr-xr-x   3 nbuild lw   4096 Mar  9  2023 12.0.81
+drwxr-xr-x   3 nbuild lw   4096 Mar 13  2023 12.0.82
+drwxr-xr-x   3 nbuild lw   4096 Mar 14  2023 11.0.94
+drwxr-xr-x   3 nbuild lw   4096 Mar 14  2023 12.0.83
+drwxr-xr-x   3 nbuild lw   4096 Mar 20  2023 12.0.84
+drwxr-xr-x   3 nbuild lw   4096 Mar 22  2023 12.0.85
+drwxr-xr-x   3 nbuild lw   4096 Mar 27  2023 12.0.86
+drwxr-xr-x   3 nbuild lw   4096 Mar 30  2023 12.0.87
+drwxr-xr-x   3 nbuild lw   4096 Apr 10  2023 12.0.88
+drwxr-xr-x   3 nbuild lw   4096 Apr 11  2023 12.0.89
+drwxr-xr-x   3 nbuild lw   4096 Apr 11  2023 12.0.90
+drwxr-xr-x   3 nbuild lw   4096 Apr 11  2023 12.0.91
+drwxr-xr-x   3 nbuild lw   4096 Apr 12  2023 12.0.92
+drwxr-xr-x   3 nbuild lw   4096 Apr 12  2023 12.0.93
+drwxr-xr-x   3 nbuild lw   4096 Apr 17  2023 12.0.94
+drwxr-xr-x   3 nbuild lw   4096 Apr 19  2023 12.0.95
+drwxr-xr-x   4 nbuild lw   4096 Apr 24  2023 12.0.96
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2023 12.0.97
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2023 12.0.98
+drwxr-xr-x   4 nbuild lw   4096 Apr 26  2023 12.0.99
+drwxr-xr-x   4 nbuild lw   4096 Apr 26  2023 12.0.100
+drwxr-xr-x   4 nbuild lw   4096 Apr 26  2023 12.0.101
+drwxr-xr-x   4 nbuild lw   4096 May  2  2023 12.0.103
+drwxr-xr-x   4 nbuild lw   4096 May  2  2023 12.0.102
+drwxr-xr-x   4 nbuild lw   4096 May  2  2023 12.0.104
+drwxr-xr-x   4 nbuild lw   4096 May  4  2023 12.0.105
+drwxr-xr-x   4 nbuild lw   4096 May  9  2023 12.0.106
+drwxr-xr-x   3 nbuild lw   4096 May 10  2023 11.0.95
+drwxr-xr-x   4 nbuild lw   4096 May 15  2023 12.0.107
+drwxr-xr-x   4 nbuild lw   4096 May 17  2023 12.0.108
+drwxr-xr-x   4 nbuild lw   4096 May 17  2023 12.0.109
+drwxr-xr-x   4 nbuild lw   4096 May 24  2023 12.0.110
+drwxr-xr-x   4 nbuild lw   4096 May 24  2023 12.0.111
+drwxr-xr-x   4 nbuild lw   4096 May 25  2023 12.0.112
+drwxr-xr-x   4 nbuild lw   4096 May 25  2023 12.0.113
+drwxr-xr-x   4 nbuild lw   4096 May 28  2023 12.0.114
+drwxr-xr-x   4 nbuild lw   4096 May 31  2023 12.0.115
+drwxr-xr-x   4 nbuild lw   4096 May 31  2023 12.0.116
+drwxr-xr-x   4 nbuild lw   4096 Jun  2  2023 12.0.117
+drwxr-xr-x   4 nbuild lw   4096 Jun  5  2023 12.0.118
+drwxr-xr-x   4 nbuild lw   4096 Jun  5  2023 12.0.119
+drwxr-xr-x   4 nbuild lw   4096 Jun  5  2023 12.0.120
+drwxr-xr-x   4 nbuild lw   4096 Jun  6  2023 12.0.121
+drwxr-xr-x   4 nbuild lw   4096 Jun  7  2023 12.0.122
+drwxr-xr-x   4 nbuild lw   4096 Jun  8  2023 12.0.123
+drwxr-xr-x   4 nbuild lw   4096 Jun  8  2023 12.0.124
+drwxr-xr-x   4 nbuild lw   4096 Jun  8  2023 12.0.125
+drwxr-xr-x   4 nbuild lw   4096 Jun 12  2023 12.0.127
+drwxr-xr-x   4 nbuild lw   4096 Jun 12  2023 12.0.126
+drwxr-xr-x   4 nbuild lw   4096 Jun 13  2023 12.0.128
+drwxr-xr-x   4 nbuild lw   4096 Jun 14  2023 12.0.129
+drwxr-xr-x   4 nbuild lw   4096 Jun 14  2023 12.0.130
+drwxr-xr-x   4 nbuild lw   4096 Jun 15  2023 12.0.131
+drwxr-xr-x   4 nbuild lw   4096 Jun 15  2023 11.0.96
+drwxr-xr-x   4 nbuild lw   4096 Jun 15  2023 12.0.132
+drwxr-xr-x   4 nbuild lw   4096 Jun 16  2023 12.0.133
+drwxr-xr-x   4 nbuild lw   4096 Jun 20  2023 12.0.134
+drwxr-xr-x   4 nbuild lw   4096 Jun 22  2023 12.0.135
+drwxr-xr-x   4 nbuild lw   4096 Jun 23  2023 12.0.136
+drwxr-xr-x   4 nbuild lw   4096 Jun 27  2023 12.0.137
+drwxr-xr-x   4 nbuild lw   4096 Jun 28  2023 12.0.139
+drwxr-xr-x   4 nbuild lw   4096 Jun 28  2023 12.0.138
+drwxr-xr-x   4 nbuild lw   4096 Jun 29  2023 12.0.140
+drwxr-xr-x   4 nbuild lw   4096 Jun 29  2023 12.0.141
+drwxr-xr-x   4 nbuild lw   4096 Jul  5  2023 12.0.142
+drwxr-xr-x   4 nbuild lw   4096 Jul  5  2023 12.0.143
+lrwxrwxrwx   1 nbuild lw      7 Jul  6  2023 latest-11 -> 11.0.97
+drwxr-xr-x   4 nbuild lw   4096 Jul  6  2023 11.0.97
+drwxr-xr-x   4 nbuild lw   4096 Jul 10  2023 12.0.145
+drwxr-xr-x   4 nbuild lw   4096 Jul 10  2023 13.0.0
+drwxr-xr-x   4 nbuild lw   4096 Jul 11  2023 13.0.1
+drwxr-xr-x   4 nbuild lw   4096 Jul 14  2023 13.0.2
+drwxr-xr-x   4 nbuild lw   4096 Jul 19  2023 13.0.3
+drwxr-xr-x   4 nbuild lw   4096 Jul 20  2023 13.0.4
+drwxr-xr-x   4 nbuild lw   4096 Jul 21  2023 13.0.5
+drwxr-xr-x   4 nbuild lw   4096 Jul 25  2023 12.0.146
+drwxr-xr-x   4 nbuild lw   4096 Jul 27  2023 13.0.6
+drwxr-xr-x   4 nbuild lw   4096 Jul 30  2023 13.0.7
+drwxr-xr-x   4 nbuild lw   4096 Jul 30  2023 13.0.8
+drwxr-xr-x   4 nbuild lw   4096 Jul 31  2023 13.0.9
+drwxr-xr-x   4 nbuild lw   4096 Aug  1  2023 12.0.147
+drwxr-xr-x   4 nbuild lw   4096 Aug  9  2023 12.0.148
+drwxr-xr-x   4 nbuild lw   4096 Aug 10  2023 13.0.10
+drwxr-xr-x   4 nbuild lw   4096 Aug 14  2023 13.0.11
+drwxr-xr-x   4 nbuild lw   4096 Aug 15  2023 13.0.12
+drwxr-xr-x   4 nbuild lw   4096 Aug 15  2023 13.0.13
+drwxr-xr-x   4 nbuild lw   4096 Aug 16  2023 12.0.149
+drwxr-xr-x   4 nbuild lw   4096 Aug 17  2023 13.0.14
+drwxr-xr-x   4 nbuild lw   4096 Aug 24  2023 13.0.15
+drwxr-xr-x   4 nbuild lw   4096 Aug 28  2023 13.0.16
+drwxr-xr-x   4 nbuild lw   4096 Aug 31  2023 13.0.17
+drwxr-xr-x   4 nbuild lw   4096 Sep  1  2023 13.0.18
+drwxr-xr-x   4 nbuild lw   4096 Sep  5  2023 12.0.150
+drwxr-xr-x   4 nbuild lw   4096 Sep  6  2023 12.0.151
+drwxr-xr-x   4 nbuild lw   4096 Sep  7  2023 13.0.19
+drwxr-xr-x   4 nbuild lw   4096 Sep 11  2023 13.0.20
+drwxr-xr-x   4 nbuild lw   4096 Sep 12  2023 13.0.21
+drwxr-xr-x   4 nbuild lw   4096 Sep 12  2023 13.0.22
+drwxr-xr-x   4 nbuild lw   4096 Sep 12  2023 13.0.23
+drwxr-xr-x   4 nbuild lw   4096 Sep 14  2023 13.0.24
+drwxr-xr-x   4 nbuild lw   4096 Sep 14  2023 13.0.25
+drwxr-xr-x   4 nbuild lw   4096 Sep 18  2023 13.0.26
+drwxr-xr-x   4 nbuild lw   4096 Sep 19  2023 13.0.27
+drwxr-xr-x   4 nbuild lw   4096 Sep 23  2023 12.0.152
+drwxr-xr-x   4 nbuild lw   4096 Sep 25  2023 13.0.28
+drwxr-xr-x   4 nbuild lw   4096 Sep 25  2023 13.0.29
+drwxr-xr-x   4 nbuild lw   4096 Sep 26  2023 13.0.30
+drwxr-xr-x   4 nbuild lw   4096 Sep 28  2023 13.0.31
+drwxr-xr-x   4 nbuild lw   4096 Oct  2  2023 13.0.32
+drwxr-xr-x   4 nbuild lw   4096 Oct  3  2023 13.0.33
+drwxr-xr-x   3 nbuild lw   4096 Oct  4  2023 13.0.34-previous
+drwxr-xr-x   4 nbuild lw   4096 Oct  4  2023 13.0.34
+drwxr-xr-x   4 nbuild lw   4096 Oct  4  2023 13.0.35
+drwxr-xr-x   4 nbuild lw   4096 Oct 10  2023 13.0.36
+drwxr-xr-x   4 nbuild lw   4096 Oct 10  2023 13.0.37
+drwxr-xr-x   4 nbuild lw   4096 Oct 11  2023 13.0.38
+-rw-r--r--   1 nbuild lw      0 Oct 11  2023 c6i_cpu_avg_wpm_tracker.csv
+drwxr-xr-x   4 nbuild lw   4096 Oct 12  2023 13.0.39
+drwxr-xr-x   4 nbuild lw   4096 Oct 18  2023 13.0.40
+drwxr-xr-x   4 nbuild lw   4096 Oct 19  2023 12.0.153
+lrwxrwxrwx   1 nbuild lw      8 Oct 19  2023 latest-12 -> 12.0.154
+drwxr-xr-x   4 nbuild lw   4096 Oct 19  2023 12.0.154
+drwxr-xr-x   4 nbuild lw   4096 Oct 19  2023 13.0.41
+drwxr-xr-x   4 nbuild lw   4096 Oct 21  2023 13.0.42
+drwxr-xr-x   4 nbuild lw   4096 Oct 25  2023 13.0.43
+drwxr-xr-x   4 nbuild lw   4096 Oct 31  2023 13.0.44
+drwxr-xr-x   4 nbuild lw   4096 Nov  1  2023 13.0.45
+drwxr-xr-x   4 nbuild lw   4096 Nov  4  2023 13.0.46
+drwxr-xr-x   4 nbuild lw   4096 Nov  6  2023 13.0.47
+drwxr-xr-x   4 nbuild lw   4096 Nov  7  2023 13.0.48
+drwxr-xr-x   4 nbuild lw   4096 Nov  7  2023 13.0.49
+drwxr-xr-x   4 nbuild lw   4096 Nov  8  2023 13.0.50
+drwxr-xr-x   4 nbuild lw   4096 Nov  8  2023 13.0.51
+drwxr-xr-x   4 nbuild lw   4096 Nov 10  2023 13.0.52
+drwxr-xr-x   4 nbuild lw   4096 Nov 11  2023 13.0.53
+drwxr-xr-x   4 nbuild lw   4096 Nov 13  2023 13.0.54
+drwxr-xr-x   4 nbuild lw   4096 Nov 18  2023 13.0.56
+drwxrwxr-x   2 nbuild lw   4096 Nov 21  2023 trackers
+drwxr-xr-x   4 nbuild lw   4096 Nov 21  2023 13.0.57
+drwxr-xr-x   4 nbuild lw   4096 Nov 21  2023 13.0.58
+drwxr-xr-x   4 nbuild lw   4096 Nov 26  2023 13.0.59
+drwxr-xr-x   4 nbuild lw   4096 Nov 29  2023 13.0.61
+drwxr-xr-x   4 nbuild lw   4096 Nov 29  2023 13.0.62
+drwxr-xr-x   4 nbuild lw   4096 Dec  1  2023 13.0.63
+drwxr-xr-x   6 nbuild lw   4096 Dec  1  2023 ..
+drwxr-xr-x   4 nbuild lw   4096 Dec  2  2023 13.0.64
+drwxr-xr-x   4 nbuild lw   4096 Dec  6  2023 13.0.65
+drwxr-xr-x   4 nbuild lw   4096 Dec  7  2023 13.0.66
+drwxr-xr-x   4 nbuild lw   4096 Dec  7  2023 13.0.67
+drwxr-xr-x   4 nbuild lw   4096 Dec 15  2023 13.0.68
+drwxr-xr-x   4 nbuild lw   4096 Dec 16  2023 13.0.69
+drwxr-xr-x   4 nbuild lw   4096 Dec 19  2023 13.0.70
+drwxr-xr-x   4 nbuild lw   4096 Dec 20  2023 13.0.71
+drwxr-xr-x   4 nbuild lw   4096 Dec 22  2023 13.0.72
+drwxr-xr-x   4 nbuild lw   4096 Dec 27  2023 13.0.73
+drwxr-xr-x   4 nbuild lw   4096 Dec 27  2023 13.0.74
+drwxr-xr-x   4 nbuild lw   4096 Dec 28  2023 13.0.75
+drwxr-xr-x   4 nbuild lw   4096 Jan  3  2024 13.0.76
+drwxr-xr-x   4 nbuild lw   4096 Jan  3  2024 13.0.77
+drwxr-xr-x   4 nbuild lw   4096 Jan  4  2024 13.0.78
+drwxr-xr-x   4 nbuild lw   4096 Jan  8  2024 13.0.79
+drwxr-xr-x   4 nbuild lw   4096 Jan 11  2024 13.0.80
+drwxr-xr-x   4 nbuild lw   4096 Jan 11  2024 13.0.81
+drwxr-xr-x   4 nbuild lw   4096 Jan 12  2024 13.0.82
+drwxr-xr-x   4 nbuild lw   4096 Jan 12  2024 13.0.83
+drwxr-xr-x   4 nbuild lw   4096 Jan 12  2024 13.0.84
+drwxr-xr-x   4 nbuild lw   4096 Jan 16  2024 13.0.85
+drwxr-xr-x   4 nbuild lw   4096 Jan 18  2024 13.0.86
+drwxr-xr-x   4 nbuild lw   4096 Jan 18  2024 14.0.0
+drwxr-xr-x   4 nbuild lw   4096 Jan 19  2024 13.0.87
+drwxr-xr-x   4 nbuild lw   4096 Jan 22  2024 14.0.1
+drwxr-xr-x   4 nbuild lw   4096 Jan 22  2024 14.0.2
+drwxr-xr-x   4 nbuild lw   4096 Jan 23  2024 14.0.3
+drwxr-xr-x   4 nbuild lw   4096 Jan 23  2024 14.0.4
+drwxr-xr-x   4 nbuild lw   4096 Jan 25  2024 14.0.5
+drwxr-xr-x   4 nbuild lw   4096 Jan 25  2024 13.0.88
+drwxr-xr-x   4 nbuild lw   4096 Jan 26  2024 14.0.6
+drwxr-xr-x   4 nbuild lw   4096 Jan 29  2024 13.0.90
+drwxr-xr-x   4 nbuild lw   4096 Jan 29  2024 14.0.7
+drwxr-xr-x   4 nbuild lw   4096 Feb  1  2024 13.0.91
+drwxr-xr-x   4 nbuild lw   4096 Feb  1  2024 14.0.8
+drwxr-xr-x   4 nbuild lw   4096 Feb  2  2024 14.0.9
+drwxr-xr-x   4 nbuild lw   4096 Feb  6  2024 14.0.10
+drwxr-xr-x   4 nbuild lw   4096 Feb  7  2024 13.0.92
+drwxr-xr-x   4 nbuild lw   4096 Feb  9  2024 13.0.94
+drwxr-xr-x   4 nbuild lw   4096 Feb  9  2024 13.0.93
+drwxr-xr-x   4 nbuild lw   4096 Feb 13  2024 13.0.96
+drwxr-xr-x   4 nbuild lw   4096 Feb 14  2024 13.0.97
+drwxr-xr-x   4 nbuild lw   4096 Feb 14  2024 14.0.13
+drwxr-xr-x   4 nbuild lw   4096 Feb 15  2024 14.0.14
+drwxr-xr-x   4 nbuild lw   4096 Feb 16  2024 13.0.98
+drwxr-xr-x   4 nbuild lw   4096 Feb 20  2024 14.0.15
+drwxr-xr-x   4 nbuild lw   4096 Feb 20  2024 14.0.16
+drwxr-xr-x   4 nbuild lw   4096 Feb 21  2024 13.0.101
+drwxr-xr-x   4 nbuild lw   4096 Feb 21  2024 13.0.102
+drwxr-xr-x   4 nbuild lw   4096 Feb 22  2024 14.0.17
+drwxr-xr-x   4 nbuild lw   4096 Feb 25  2024 13.0.100
+drwxr-xr-x   4 nbuild lw   4096 Feb 26  2024 14.0.18
+drwxr-xr-x   4 nbuild lw   4096 Feb 27  2024 13.0.103
+drwxr-xr-x   4 nbuild lw   4096 Feb 27  2024 14.0.19
+drwxr-xr-x   4 nbuild lw   4096 Feb 28  2024 14.0.20
+drwxr-xr-x   4 nbuild lw   4096 Mar  4  2024 14.0.21
+drwxr-xr-x   5 nbuild lw   4096 Mar  5  2024 13.0.104
+drwxr-xr-x   4 nbuild lw   4096 Mar  5  2024 14.0.22
+drwxr-xr-x   4 nbuild lw   4096 Mar  5  2024 14.0.23
+drwxr-xr-x   4 nbuild lw   4096 Mar  5  2024 14.0.24
+drwxr-xr-x   4 nbuild lw   4096 Mar  5  2024 14.0.25
+drwxr-xr-x   5 nbuild lw   4096 Mar  6  2024 13.0.105
+drwxr-xr-x   4 nbuild lw   4096 Mar  6  2024 13.0.106
+drwxr-xr-x   4 nbuild lw   4096 Mar  7  2024 13.0.108
+drwxr-xr-x   4 nbuild lw   4096 Mar  8  2024 13.0.109
+drwxr-xr-x   4 nbuild lw   4096 Mar  8  2024 14.0.26
+drwxr-xr-x   4 nbuild lw   4096 Mar 11  2024 14.0.27
+drwxr-xr-x   4 nbuild lw   4096 Mar 12  2024 14.0.28
+drwxr-xr-x   4 nbuild lw   4096 Mar 12  2024 14.0.29
+drwxr-xr-x   4 nbuild lw   4096 Mar 13  2024 14.0.30
+drwxr-xr-x   4 nbuild lw   4096 Mar 13  2024 14.0.31
+drwxr-xr-x   4 nbuild lw   4096 Mar 18  2024 13.0.111
+drwxr-xr-x   4 nbuild lw   4096 Mar 19  2024 14.0.32
+drwxr-xr-x   4 nbuild lw   4096 Mar 20  2024 13.0.112
+drwxr-xr-x   4 nbuild lw   4096 Mar 20  2024 14.0.33
+drwxr-xr-x   4 nbuild lw   4096 Mar 22  2024 14.0.34
+drwxr-xr-x   3 nbuild lw   4096 Mar 22  2024 13.0.113-previous
+drwxr-xr-x   4 nbuild lw   4096 Mar 26  2024 14.0.35
+drwxr-xr-x   6 nbuild lw   4096 Mar 27  2024 13.0.107
+drwxr-xr-x   6 nbuild lw   4096 Mar 27  2024 13.0.110
+drwxr-xr-x   5 nbuild lw   4096 Mar 27  2024 13.0.113
+drwxr-xr-x   5 nbuild lw   4096 Mar 27  2024 13.0.114
+drwxr-xr-x   4 nbuild lw   4096 Mar 27  2024 14.0.36
+drwxr-xr-x   4 nbuild lw   4096 Mar 28  2024 14.0.37
+drwxr-xr-x   4 nbuild lw   4096 Apr  1  2024 14.0.38
+drwxr-xr-x   4 nbuild lw   4096 Apr  3  2024 14.0.39
+drwxr-xr-x   5 nbuild lw   4096 Apr  4  2024 13.0.115
+drwxr-xr-x   4 nbuild lw   4096 Apr  4  2024 14.0.40
+drwxr-xr-x   4 nbuild lw   4096 Apr  8  2024 14.0.41
+drwxr-xr-x   5 nbuild lw   4096 Apr 10  2024 13.0.116
+drwxr-xr-x   4 nbuild lw   4096 Apr 10  2024 14.0.42
+drwxr-xr-x   5 nbuild lw   4096 Apr 11  2024 13.0.118
+drwxr-xr-x   5 nbuild lw   4096 Apr 13  2024 13.0.119
+drwxr-xr-x   5 nbuild lw   4096 Apr 15  2024 13.0.120
+drwxr-xr-x   5 nbuild lw   4096 Apr 16  2024 13.0.121
+drwxr-xr-x   5 nbuild lw   4096 Apr 17  2024 13.0.122
+drwxr-xr-x   4 nbuild lw   4096 Apr 17  2024 14.0.44
+drwxr-xr-x   5 nbuild lw   4096 Apr 18  2024 13.0.123
+drwxr-xr-x   4 nbuild lw   4096 Apr 20  2024 14.0.45
+drwxr-xr-x   4 nbuild lw   4096 Apr 23  2024 14.0.46
+drwxr-xr-x   4 nbuild lw   4096 Apr 23  2024 14.0.47
+drwxr-xr-x   4 nbuild lw   4096 Apr 23  2024 14.0.48
+drwxr-xr-x   4 nbuild lw   4096 Apr 24  2024 14.0.49
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2024 14.0.50
+drwxr-xr-x   4 nbuild lw   4096 Apr 25  2024 14.0.51
+drwxr-xr-x   4 nbuild lw   4096 Apr 29  2024 14.0.53
+drwxr-xr-x   4 nbuild lw   4096 Apr 29  2024 14.0.54
+drwxr-xr-x   4 nbuild lw   4096 May  1  2024 14.0.55
+drwxr-xr-x   4 nbuild lw   4096 May  2  2024 14.0.56
+drwxr-xr-x   4 nbuild lw   4096 May  3  2024 14.0.57
+drwxr-xr-x   4 nbuild lw   4096 May  6  2024 14.0.58
+drwxr-xr-x   4 nbuild lw   4096 May 15  2024 14.0.59
+drwxr-xr-x   4 nbuild lw   4096 May 16  2024 14.0.61
+drwxr-xr-x   4 nbuild lw   4096 May 16  2024 14.0.62
+drwxr-xr-x   4 nbuild lw   4096 May 20  2024 14.0.63
+drwxr-xr-x   4 nbuild lw   4096 May 20  2024 14.0.64
+drwxr-xr-x   4 nbuild lw   4096 May 21  2024 14.0.65
+drwxr-xr-x   4 nbuild lw   4096 May 22  2024 14.0.66
+drwxr-xr-x   4 nbuild lw   4096 May 22  2024 14.0.68
+drwxr-xr-x   4 nbuild lw   4096 May 28  2024 14.0.71
+drwxr-xr-x   4 nbuild lw   4096 May 28  2024 14.0.72
+drwxr-xr-x   4 nbuild lw   4096 May 29  2024 14.0.73
+drwxr-xr-x   4 nbuild lw   4096 May 30  2024 14.0.74
+drwxr-xr-x   4 nbuild lw   4096 May 31  2024 14.0.75
+drwxr-xr-x   4 nbuild lw   4096 Jun  2  2024 14.0.76
+drwxr-xr-x   4 nbuild lw   4096 Jun  4  2024 14.0.77
+drwxr-xr-x   4 nbuild lw   4096 Jun  4  2024 14.0.78
+drwxr-xr-x   4 nbuild lw   4096 Jun  4  2024 14.0.79
+drwxr-xr-x   4 nbuild lw   4096 Jun  6  2024 14.0.80
+drwxr-xr-x   4 nbuild lw   4096 Jun  7  2024 14.0.81
+drwxr-xr-x   4 nbuild lw   4096 Jun 10  2024 14.0.82
+drwxr-xr-x   4 nbuild lw   4096 Jun 12  2024 14.0.83
+drwxr-xr-x   4 nbuild lw   4096 Jun 13  2024 14.0.84
+drwxr-xr-x   4 nbuild lw   4096 Jun 14  2024 14.0.85
+drwxr-xr-x   4 nbuild lw   4096 Jun 17  2024 14.0.86
+drwxr-xr-x   4 nbuild lw   4096 Jun 18  2024 14.0.87
+drwxr-xr-x   4 nbuild lw   4096 Jun 20  2024 14.0.89
+-rw-rw-r--   1 nbuild lw   1540 Jun 20  2024 cpu_avg_wpm_tracker.csv
+drwxr-xr-x   4 nbuild lw   4096 Jun 21  2024 14.0.90
+drwxr-xr-x   4 nbuild lw   4096 Jun 24  2024 14.0.91
+drwxr-xr-x   4 nbuild lw   4096 Jun 25  2024 14.0.93
+drwxr-xr-x   4 nbuild lw   4096 Jun 28  2024 14.0.94
+drwxr-xr-x   4 nbuild lw   4096 Jul  1  2024 14.0.95
+drwxr-xr-x   4 nbuild lw   4096 Jul  2  2024 14.0.96
+drwxr-xr-x   4 nbuild lw   4096 Jul  3  2024 14.0.97
+drwxr-xr-x   4 nbuild lw   4096 Jul  3  2024 14.0.98
+drwxr-xr-x   4 nbuild lw   4096 Jul  3  2024 14.0.99
+drwxr-xr-x   4 nbuild lw   4096 Jul  3  2024 14.0.100
+drwxr-xr-x   5 nbuild lw   4096 Jul  9  2024 13.0.124
+drwxr-xr-x   5 nbuild lw   4096 Jul 10  2024 14.0.101
+drwxr-xr-x   5 nbuild lw   4096 Jul 16  2024 14.0.102
+drwxr-xr-x   5 nbuild lw   4096 Jul 16  2024 14.0.103
+drwxr-xr-x   5 nbuild lw   4096 Jul 16  2024 14.0.104
+drwxr-xr-x   5 nbuild lw   4096 Jul 18  2024 14.0.105
+drwxr-xr-x   5 nbuild lw   4096 Jul 18  2024 14.0.106
+drwxr-xr-x   5 nbuild lw   4096 Jul 30  2024 14.0.107
+drwxr-xr-x   5 nbuild lw   4096 Aug  5  2024 14.0.108
+drwxr-xr-x   5 nbuild lw   4096 Aug  5  2024 14.0.109
+drwxr-xr-x   5 nbuild lw   4096 Aug  6  2024 14.0.110
+drwxr-xr-x   5 nbuild lw   4096 Aug 12  2024 14.0.111
+drwxr-xr-x   5 nbuild lw   4096 Aug 22  2024 14.0.112
+drwxr-xr-x   5 nbuild lw   4096 Aug 22  2024 14.0.113
+drwxr-xr-x   5 nbuild lw   4096 Aug 22  2024 15.0.0
+drwxr-xr-x   5 nbuild lw   4096 Aug 28  2024 15.0.1
+drwxr-xr-x   5 nbuild lw   4096 Aug 29  2024 15.0.2
+drwxr-xr-x   5 nbuild lw   4096 Sep  6  2024 15.0.3
+drwxr-xr-x   4 nbuild lw   4096 Sep  9  2024 14.0.114
+drwxr-xr-x   5 nbuild lw   4096 Sep  9  2024 15.0.4
+drwxr-xr-x   4 nbuild lw   4096 Sep  9  2024 14.0.115
+lrwxrwxrwx   1 nbuild lw      8 Sep 12  2024 latest-13 -> 13.0.125
+drwxr-xr-x   5 nbuild lw   4096 Sep 12  2024 15.0.5
+drwxr-xr-x   4 nbuild lw   4096 Sep 12  2024 13.0.125
+drwxr-xr-x   4 nbuild lw   4096 Sep 16  2024 14.0.116
+drwxr-xr-x   5 nbuild lw   4096 Sep 17  2024 15.0.9
+drwxr-xr-x   4 nbuild lw   4096 Sep 17  2024 14.0.117
+drwxr-xr-x   5 nbuild lw   4096 Sep 24  2024 15.0.10
+drwxr-xr-x   5 nbuild lw   4096 Sep 24  2024 15.0.11
+drwxr-xr-x   5 nbuild lw   4096 Sep 24  2024 15.0.12
+drwxr-xr-x   4 nbuild lw   4096 Oct  2  2024 14.0.118
+drwxr-xr-x   5 nbuild lw   4096 Oct  3  2024 15.0.13
+-rw-r--r--   1 nbuild lw 363302 Oct  4  2024 translation_metrics_tracker.tsv
+drwxr-xr-x   3 nbuild lw   4096 Oct  5  2024 qacheck_trackers
+drwxr-xr-x   5 nbuild lw   4096 Oct  8  2024 15.0.14
+drwxr-xr-x   4 nbuild lw   4096 Oct  8  2024 14.0.119
+drwxr-xr-x   5 nbuild lw   4096 Oct  9  2024 15.0.15
+drwxr-xr-x   5 nbuild lw   4096 Oct 10  2024 15.0.16
+drwxr-xr-x   5 nbuild lw   4096 Oct 17  2024 15.0.18
+drwxr-xr-x   5 nbuild lw   4096 Oct 21  2024 15.0.19
+drwxr-xr-x   5 nbuild lw   4096 Oct 24  2024 15.0.21
+drwxr-xr-x   5 nbuild lw   4096 Oct 24  2024 15.0.23
+drwxr-xr-x   5 nbuild lw   4096 Oct 26  2024 15.0.24
+drwxr-xr-x   5 nbuild lw   4096 Oct 28  2024 15.0.25
+drwxr-xr-x   5 nbuild lw   4096 Nov  5  2024 15.0.26
+drwxr-xr-x   4 nbuild lw   4096 Nov  5  2024 14.0.121
+drwxr-xr-x   5 nbuild lw   4096 Nov  6  2024 15.0.28
+drwxr-xr-x   5 nbuild lw   4096 Nov 12  2024 15.0.29
+drwxr-xr-x   4 nbuild lw   4096 Nov 12  2024 14.0.122
+drwxr-xr-x   5 nbuild lw   4096 Nov 13  2024 15.0.31
+drwxr-xr-x   4 nbuild lw   4096 Nov 13  2024 15.0.32
+drwxr-xr-x   4 nbuild lw   4096 Nov 19  2024 15.0.34
+drwxr-xr-x   4 nbuild lw   4096 Nov 21  2024 15.0.35
+drwxr-xr-x   4 nbuild lw   4096 Nov 22  2024 15.0.36
+drwxr-xr-x   3 nbuild lw   4096 Nov 26  2024 14.0.123
+drwxr-xr-x   3 nbuild lw   4096 Dec  4  2024 15.0.37
+drwxr-xr-x   4 nbuild lw   4096 Dec 16  2024 15.0.38
+drwxr-xr-x   4 nbuild lw   4096 Dec 18  2024 15.0.39
+drwxr-xr-x   4 nbuild lw   4096 Dec 23  2024 15.0.40
+drwxr-xr-x   4 nbuild lw   4096 Dec 30  2024 15.0.41
+drwxr-xr-x   4 nbuild lw   4096 Dec 31  2024 15.0.42
+drwxr-xr-x   4 nbuild lw   4096 Dec 31  2024 15.0.43
+drwxr-xr-x   4 nbuild lw   4096 Jan  8  2025 15.0.44
+drwxr-xr-x   4 nbuild lw   4096 Jan 10  2025 15.0.45
+drwxr-xr-x   4 nbuild lw   4096 Jan 10  2025 15.0.46
+drwxr-xr-x   4 nbuild lw   4096 Jan 10  2025 15.0.47
+drwxr-xr-x   4 nbuild lw   4096 Jan 10  2025 15.0.48
+drwxr-xr-x   4 nbuild lw   4096 Jan 15  2025 15.0.49
+drwxr-xr-x   4 nbuild lw   4096 Jan 16  2025 15.0.50
+drwxr-xr-x   4 nbuild lw   4096 Jan 23  2025 15.0.51
+drwxr-xr-x   4 nbuild lw   4096 Jan 31  2025 15.0.53
+drwxr-xr-x   4 nbuild lw   4096 Feb  3  2025 15.0.56
+drwxr-xr-x   4 nbuild lw   4096 Feb  4  2025 15.0.57
+drwxr-xr-x   4 nbuild lw   4096 Feb  5  2025 15.0.58
+drwxr-xr-x   4 nbuild lw   4096 Feb 12  2025 15.0.60
+drwxr-xr-x   4 nbuild lw   4096 Feb 18  2025 15.0.61
+drwxr-xr-x   4 nbuild lw   4096 Feb 18  2025 15.0.62
+drwxr-xr-x   4 nbuild lw   4096 Feb 18  2025 15.0.63
+drwxr-xr-x   4 nbuild lw   4096 Feb 24  2025 15.0.64
+drwxr-xr-x   4 nbuild lw   4096 Feb 25  2025 15.0.65
+drwxr-xr-x   2 nbuild lw   4096 Feb 26  2025 test_lps
+drwxr-xr-x   3 nbuild lw   4096 Mar  3  2025 14.0.124
+drwxr-xr-x   4 nbuild lw   4096 Mar  3  2025 15.0.67
+drwxr-xr-x   4 nbuild lw   4096 Mar  7  2025 15.0.68
+drwxr-xr-x   4 nbuild lw   4096 Mar 11  2025 16.0.1
+drwxrwxr-x   4 nbuild lw   8192 Mar 20  2025 16.0.2
+drwxrwxr-x   4 nbuild lw   8192 Mar 21  2025 16.0.3
+drwxr-xr-x   4 nbuild lw   4096 Mar 21  2025 15.0.71
+drwxr-xr-x   3 nbuild lw   4096 Mar 24  2025 15.0.72
+drwxrwxr-x   4 nbuild lw   8192 Mar 27  2025 16.0.4
+drwxr-xr-x   3 nbuild lw   4096 Mar 31  2025 15.0.73
+drwxrwxr-x   4 nbuild lw   8192 Apr  4 18:39 16.0.5
+drwxrwxr-x   4 nbuild lw   8192 Apr  7 22:26 16.0.6
+drwxrwxr-x   3 nbuild lw   8192 Apr  9 14:02 16.0.7
+drwxrwxr-x   4 nbuild lw   8192 Apr  9 19:51 16.0.8
+drwxrwxr-x   3 nbuild lw   8192 Apr 14 11:11 16.0.9
+drwxrwxr-x   3 nbuild lw   8192 Apr 14 12:35 16.0.10
+drwxrwxr-x   3 nbuild lw   8192 Apr 18 13:03 16.0.11
+drwxrwxr-x   3 nbuild lw   8192 Apr 21 11:58 16.0.12
+drwxrwxr-x   3 nbuild lw   8192 Apr 21 16:29 16.0.13
+drwxrwxr-x   3 nbuild lw   8192 Apr 22 12:28 16.0.14
+drwxr-xr-x   3 nbuild lw   4096 Apr 22 18:31 15.0.76
+drwxrwxr-x   3 nbuild lw   8192 Apr 23 17:18 16.0.15
+drwxrwxr-x   3 nbuild lw   8192 Apr 24 10:47 16.0.16
+drwxrwxr-x   3 nbuild lw   8192 Apr 24 13:17 16.0.17
+drwxrwxr-x   3 nbuild lw   8192 Apr 25 10:00 16.0.18
+drwxrwxr-x   3 nbuild lw   8192 Apr 28 08:37 16.0.19
+drwxrwxr-x   3 nbuild lw   8192 Apr 29 09:33 16.0.20
+drwxrwxr-x   3 nbuild lw   8192 Apr 30 10:09 16.0.21
+drwxrwxr-x   3 nbuild lw   8192 May  1 13:05 16.0.22
+drwxrwxr-x   3 nbuild lw   8192 May  1 13:50 16.0.23
+drwxrwxr-x   3 nbuild lw   8192 May  5 11:14 16.0.24
+drwxrwxr-x   3 nbuild lw   8192 May  5 11:32 16.0.25
+drwxrwxr-x   3 nbuild lw   8192 May  7 15:02 16.0.26
+drwxrwxr-x   3 nbuild lw   8192 May  9 13:38 16.0.27
+drwxr-xr-x   3 nbuild lw   4096 May 12 15:25 15.0.77
+drwxrwxr-x   3 nbuild lw   8192 May 13 11:54 16.0.28
+drwxr-xr-x   3 nbuild lw   4096 May 13 13:32 15.0.78
+drwxrwxr-x   3 nbuild lw   8192 May 13 14:30 16.0.29
+drwxrwxr-x   3 nbuild lw   8192 May 14 14:47 16.0.30
+drwxrwxr-x   3 nbuild lw   8192 May 15 08:54 16.0.31
+drwxrwxr-x   3 nbuild lw   8192 May 15 14:08 16.0.32
+drwxr-xr-x   3 nbuild lw   4096 May 15 19:13 15.0.79
+drwxrwxr-x   3 nbuild lw   8192 May 16 11:21 16.0.33
+drwxrwxr-x   3 nbuild lw   8192 May 19 10:54 16.0.34
+drwxrwxr-x   3 nbuild lw   8192 May 19 14:44 16.0.35
+drwxr-xr-x   3 nbuild lw   4096 May 28 11:20 15.0.80
+drwxrwxr-x   3 nbuild lw   8192 May 28 12:49 16.0.36
+drwxr-xr-x   3 nbuild lw   4096 May 28 16:59 15.0.81
+drwxrwxr-x   3 nbuild lw   8192 May 29 07:41 16.0.37
+drwxrwxr-x   3 nbuild lw   8192 May 29 12:24 16.0.38
+drwxrwxr-x   3 nbuild lw   8192 Jun  2 09:14 16.0.39
+drwxrwxr-x   3 nbuild lw   8192 Jun  3 09:55 16.0.40
+drwxrwxr-x   3 nbuild lw   8192 Jun  4 13:58 16.0.41
+drwxrwxr-x   3 nbuild lw   8192 Jun 10 09:13 16.0.42
+drwxrwxr-x   3 nbuild lw   8192 Jun 12 10:52 16.0.43
+drwxrwxr-x   3 nbuild lw   8192 Jun 17 09:40 16.0.44
+drwxr-xr-x   3 nbuild lw   4096 Jun 17 14:21 15.0.83
+drwxr-xr-x   3 nbuild lw   4096 Jun 18 11:10 15.0.82
+drwxrwxr-x   3 nbuild lw   8192 Jun 24 08:45 16.0.45
+drwxrwxr-x   3 nbuild lw   8192 Jun 24 10:37 16.0.46
+drwxrwxr-x   3 nbuild lw   8192 Jun 24 13:22 16.0.47
+drwxrwxr-x   3 nbuild lw   8192 Jun 25 14:21 16.0.48
+drwxrwxr-x   3 nbuild lw   8192 Jul  2 09:59 16.0.49
+drwxrwxr-x   3 nbuild lw   8192 Jul  2 14:31 16.0.50
+drwxrwxr-x   3 nbuild lw   8192 Jul  3 11:45 17.0.1
+drwxrwxr-x   3 nbuild lw   8192 Jul  7 16:38 17.0.3
+drwxrwxr-x   3 nbuild lw   8192 Jul  9 17:04 17.0.4
+drwxrwxr-x   3 nbuild lw   8192 Jul 10 15:44 17.0.5
+drwxr-xr-x   3 nbuild lw   8192 Jul 15 14:44 16.0.53
+drwxr-xr-x   3 nbuild lw   4096 Jul 16 10:41 15.0.84
+drwxrwxr-x   3 nbuild lw   8192 Jul 21 10:47 17.0.6
+drwxrwxr-x   3 nbuild lw   8192 Jul 21 12:08 I45900c6c67f9d8d102502983d3f67cbbe18848ba
+drwxrwxr-x   3 nbuild lw   8192 Jul 22 13:48 16.0.54
+drwxrwxr-x   3 nbuild lw   8192 Jul 23 09:46 16.0.55
+drwxrwxr-x   3 nbuild lw   8192 Jul 23 15:21 17.0.7
+drwxr-xr-x   3 nbuild lw   4096 Jul 24 12:17 15.0.85
+drwxrwxr-x   3 nbuild lw   8192 Jul 29 17:16 17.0.8
+drwxrwxr-x   3 nbuild lw   8192 Jul 29 19:46 17.0.9
+drwxrwxr-x   3 nbuild lw   8192 Jul 30 13:30 17.0.10
+drwxrwxr-x   3 nbuild lw   8192 Jul 30 15:10 16.0.57
+drwxrwxr-x   3 nbuild lw   8192 Jul 30 17:16 17.0.11
+drwxrwxr-x   3 nbuild lw   8192 Aug  1 09:22 16.0.58
+drwxr-xr-x   3 nbuild lw   4096 Aug  1 22:48 15.0.86
+lrwxrwxrwx   1 nbuild lw      7 Aug  1 22:48 latest-15 -> 15.0.86
+drwxrwxr-x   3 nbuild lw   8192 Aug  4 09:46 17.0.12
+drwxrwxr-x   3 nbuild lw   8192 Aug  4 14:42 17.0.13
+drwxrwxr-x   3 nbuild lw   8192 Aug  4 16:29 16.0.59
+lrwxrwxrwx   1 nbuild lw      9 Aug  5 15:44 stable -> latest-16
+drwxrwxr-x   3 nbuild lw   8192 Aug  5 17:09 17.0.14
+drwxrwxr-x   3 nbuild lw   8192 Aug  6 07:55 16.0.60
+drwxrwxr-x   3 nbuild lw   8192 Aug  6 09:15 17.0.15
+drwxrwxr-x   3 nbuild lw   8192 Aug  6 14:01 17.0.16
+drwxrwxr-x   3 nbuild lw   8192 Aug  7 09:47 16.0.61
+drwxrwxr-x   3 nbuild lw   8192 Aug  7 13:00 16.0.62
+drwxrwxr-x   3 nbuild lw   8192 Aug  7 16:13 17.0.17
+drwxrwxr-x   3 nbuild lw   8192 Aug  7 16:39 17.0.18
+drwxrwxr-x   3 nbuild lw   8192 Aug  7 16:52 17.0.19
+drwxrwxr-x   3 nbuild lw   8192 Aug 11 15:08 16.0.63
+drwxrwxr-x   3 nbuild lw   8192 Aug 12 08:58 17.0.20
+drwxrwxr-x   3 nbuild lw   8192 Aug 13 08:47 17.0.21
+drwxrwxr-x   3 nbuild lw   8192 Aug 13 15:14 17.0.22
+drwxrwxr-x   3 nbuild lw   8192 Aug 14 13:40 16.0.64
+drwxrwxr-x   3 nbuild lw   8192 Aug 15 08:56 17.0.23
+drwxrwxr-x   3 nbuild lw   8192 Aug 19 15:54 17.0.24
+drwxrwxr-x   3 nbuild lw   8192 Aug 20 00:26 17.0.25
+drwxrwxr-x   3 nbuild lw   8192 Aug 20 10:16 17.0.26
+drwxrwxr-x   3 nbuild lw   8192 Aug 20 11:29 17.0.27
+drwxrwxr-x   3 nbuild lw   8192 Sep  3 15:28 17.0.31
+drwxrwxr-x   3 nbuild lw   8192 Sep  9 12:01 16.0.66
+drwxrwxr-x   3 nbuild lw   8192 Sep 10 10:54 17.0.36
+drwxrwxr-x   3 nbuild lw   8192 Sep 10 13:54 17.0.37
+drwxr-xr-x   3 nbuild lw   4096 Sep 10 17:52 14.0.125
+lrwxrwxrwx   1 nbuild lw      8 Sep 10 17:52 latest-14 -> 14.0.125
+-rw-rw-r--   1 nbuild lw    308 Sep 11 04:51 metrics_summary.csv
+drwxrwxr-x   3 nbuild lw   8192 Sep 11 16:20 16.0.67
+drwxrwxr-x   3 nbuild lw   8192 Sep 12 10:59 17.0.38
+drwxrwxr-x   3 nbuild lw   8192 Sep 12 11:48 16.0.68
+drwxrwxr-x   3 nbuild lw   8192 Sep 12 12:05 16.0.69
+drwxr-xr-x   7 nbuild lw   4096 Sep 12 20:10 qa
+drwxrwxr-x   3 nbuild lw   8192 Sep 15 10:47 17.0.39
+drwxrwxr-x   3 nbuild lw   8192 Sep 15 15:10 17.0.40
+drwxrwxr-x   3 nbuild lw   8192 Sep 18 08:28 17.0.41
+drwxrwxr-x   3 nbuild lw   8192 Sep 23 12:52 16.0.71
+drwxrwxr-x   3 nbuild lw   4096 Sep 24 11:00 qacheck_lists
+drwxrwxr-x   3 nbuild lw   8192 Sep 25 09:05 17.0.42
+drwxrwxr-x   2 nbuild lw   4096 Sep 27 00:44 weekend_jobs_memory_tests_tmp
+drwxrwxr-x   3 nbuild lw   8192 Sep 29 12:15 17.0.43
+drwxrwxr-x   3 nbuild lw   8192 Sep 30 11:56 17.0.44
+drwxr-xr-x   4 nbuild lw   4096 Sep 30 14:45 15.0.74
+drwxrwxr-x   3 nbuild lw   8192 Oct  2 09:17 16.0.72
+lrwxrwxrwx   1 nbuild lw      7 Oct  2 09:17 latest-16 -> 16.0.72
+drwxrwxr-x   3 nbuild lw   8192 Oct  2 10:06 17.0.45
+drwxrwxr-x   3 nbuild lw   8192 Oct  3 08:09 17.0.46
+lrwxrwxrwx   1 nbuild lw      7 Oct  3 08:09 latest-17 -> 17.0.46
+lrwxrwxrwx   1 nbuild lw      9 Oct  3 08:09 latest -> latest-17
+
+AI: You're trying to run `./ets-standalone`, but it's failing due to missing `GLIBC` versions:
+
+```
+version `GLIBC_2.27' not found
+version `GLIBC_2.24' not found
+version `GLIBC_2.25' not found
+version `GLIBC_2.23' not found
+```
+
+That’s not a “missing file” issue. It means your system’s **glibc version is too old**. The binary was compiled against a newer glibc (>= 2.27), but your runtime has something earlier (likely < 2.23).
+
+---
+
+### Options
+
+#### ✅ 1. **Use a newer system or container**
+If you can run this inside a Docker container with Ubuntu 18.04+ or any system with glibc ≥ 2.27:
+
+```bash
+docker run --rm -it ubuntu:20.04 bash
+# Inside container
+apt update && apt install -y libstdc++6
+# Copy your binary in and run
+```
+
+#### ✅ 2. **Run against a newer glibc manually**
+If you're stuck on an...
+
+J: LD_LIBRARY_PATH=/home/nbuild/pub/aws/xmt/11.0.0/lib ./ets-standalone
+./ets-standalone: error while loading shared libraries: libSimpleAmqpClient.so.7: cannot open shared object file: No such file or directory
+
+AI: Now we're getting somewhere.
+
+You resolved the glibc issue (or at least pushed it far enough to hit the next wall), and now the loader is complaining about this:
+
+```
+error while loading shared libraries: libSimpleAmqpClient.so.7: cannot open shared object file: No such file or directory
+```
+
+That’s a missing **RabbitMQ C++ client** library. It’s looking for `libSimpleAmqpClient.so.7`, which wraps `rabbitmq-c` and Boost.
+
+---
+
+### Immediate Actions
+
+#### 🔍 1. **Locate the missing .so**
+See if it’s already somewhere under your known tree:
+
+```bash
+find /home/nbuild/pub/aws/xmt -name 'libSimpleAmqpClient.so*'
+```
+
+If you find it, say under:
+
+```
+/home/nbuild/pub/aws/xmt/11.0.0/lib/libSimpleAmqpClient.so.7
+```
+
+Then just append that to `LD_LIBRARY_PATH`:
+
+```bash
+LD_LIBRARY_PATH=/home/nbuild/...
+
+J: ll /home/nbuild/pub/aws/xmt/latest/
+total 272064
+-rw-rw-r--   1 nbuild lw     6063 Sep  3 15:12 launch_server.py
+-rwxr-xr-x   1 nbuild lw  5221216 Oct  3 08:09 xmt
+-rwxrwxr-x   1 nbuild lw      306 Oct  3 08:09 xmt.sh
+-rwxr-xr-x   1 nbuild lw  4196808 Oct  3 08:09 Testxmt
+-rwxrwxr-x   1 nbuild lw      310 Oct  3 08:09 Testxmt.sh
+-rwxr-xr-x   1 nbuild lw  4933080 Oct  3 08:09 Utf8Normalize
+-rwxrwxr-x   1 nbuild lw      316 Oct  3 08:09 Utf8Normalize.sh
+-rwxr-xr-x   1 nbuild lw  1865168 Oct  3 08:09 Optimize
+-rwxrwxr-x   1 nbuild lw      311 Oct  3 08:09 Optimize.sh
+-rwxr-xr-x   1 nbuild lw  7050672 Oct  3 08:09 RuleSerializer
+-rwxrwxr-x   1 nbuild lw      317 Oct  3 08:09 RuleSerializer.sh
+-rwxr-xr-x   1 nbuild lw  3838272 Oct  3 08:09 EditDistance
+-rwxrwxr-x   1 nbuild lw      315 Oct  3 08:09 EditDistance.sh
+-rwxr-xr-x   1 nbuild lw 12483064 Oct  3 08:09 hyp
+-rwxrwxr-x   1 nbuild lw      306 Oct  3 08:09 hyp.sh
+-rwxr-xr-x   1 nbuild lw 65444776 Oct  3 08:09 xnn-bench
+-rwxrwxr-x   1 nbuild lw      312 Oct  3 08:09 xnn-bench.sh
+-rwxr-xr-x   1 nbuild lw  8693656 Oct  3 08:09 xnn-test
+-rwxrwxr-x   1 nbuild lw      311 Oct  3 08:09 xnn-test.sh
+-rwxr-xr-x   1 nbuild lw  2899728 Oct  3 08:09 TestLinAlg
+-rwxrwxr-x   1 nbuild lw      313 Oct  3 08:09 TestLinAlg.sh
+-rwxr-xr-x   1 nbuild lw   530984 Oct  3 08:09 NeuralTrainerShell
+-rwxrwxr-x   1 nbuild lw      321 Oct  3 08:09 NeuralTrainerShell.sh
+-rwxr-xr-x   1 nbuild lw  4210768 Oct  3 08:09 Bleu
+-rwxrwxr-x   1 nbuild lw      307 Oct  3 08:09 Bleu.sh
+-rwxr-xr-x   1 nbuild lw   152616 Oct  3 08:09 fast_align
+-rwxrwxr-x   1 nbuild lw      313 Oct  3 08:09 fast_align.sh
+-rwxr-xr-x   1 nbuild lw   126112 Oct  3 08:09 atools
+-rwxrwxr-x   1 nbuild lw      309 Oct  3 08:09 atools.sh
+-rwxr-xr-x   1 nbuild lw  3780848 Oct  3 08:09 ProcessYAML
+-rwxrwxr-x   1 nbuild lw      314 Oct  3 08:09 ProcessYAML.sh
+-rwxr-xr-x   1 nbuild lw  5200216 Oct  3 08:09 RegexTokenizerDemo
+-rwxrwxr-x   1 nbuild lw      321 Oct  3 08:09 RegexTokenizerDemo.sh
+-rwxr-xr-x   1 nbuild lw  3796224 Oct  3 08:09 CapList
+-rwxrwxr-x   1 nbuild lw      310 Oct  3 08:09 CapList.sh
+-rwxr-xr-x   1 nbuild lw  4467560 Oct  3 08:09 AlignmentSerializer
+-rwxrwxr-x   1 nbuild lw      322 Oct  3 08:09 AlignmentSerializer.sh
+-rwxr-xr-x   1 nbuild lw  4189480 Oct  3 08:09 BytePairLearner
+-rwxrwxr-x   1 nbuild lw      318 Oct  3 08:09 BytePairLearner.sh
+-rwxr-xr-x   1 nbuild lw  4147008 Oct  3 08:09 Encrypt
+-rwxrwxr-x   1 nbuild lw      310 Oct  3 08:09 Encrypt.sh
+-rwxr-xr-x   1 nbuild lw  5513128 Oct  3 08:09 HypDemo
+-rwxrwxr-x   1 nbuild lw      310 Oct  3 08:09 HypDemo.sh
+-rwxr-xr-x   1 nbuild lw  5142536 Oct  3 08:09 PosTaggerTrainer
+-rwxrwxr-x   1 nbuild lw      319 Oct  3 08:09 PosTaggerTrainer.sh
+-rwxr-xr-x   1 nbuild lw  8417832 Oct  3 08:09 SpellCheckerStandalone
+-rwxrwxr-x   1 nbuild lw      325 Oct  3 08:09 SpellCheckerStandalone.sh
+-rwxr-xr-x   1 nbuild lw  3827976 Oct  3 08:09 SimpleClient
+-rwxrwxr-x   1 nbuild lw      315 Oct  3 08:09 SimpleClient.sh
+-rwxr-xr-x   1 nbuild lw  8472832 Oct  3 08:09 SpellCheckerServer
+-rwxrwxr-x   1 nbuild lw      321 Oct  3 08:09 SpellCheckerServer.sh
+-rwxr-xr-x   1 nbuild lw  4119280 Oct  3 08:09 trainBTGParserPreorderer
+-rwxrwxr-x   1 nbuild lw      327 Oct  3 08:09 trainBTGParserPreorderer.sh
+-rwxr-xr-x   1 nbuild lw  3534184 Oct  3 08:09 filterByBTGParser
+-rwxrwxr-x   1 nbuild lw      320 Oct  3 08:09 filterByBTGParser.sh
+-rwxr-xr-x   1 nbuild lw  4032096 Oct  3 08:09 computeBTGParserCrossingScore
+-rwxrwxr-x   1 nbuild lw      332 Oct  3 08:09 computeBTGParserCrossingScore.sh
+-rwxr-xr-x   1 nbuild lw  8639520 Oct  3 08:09 RuleFeatures
+-rwxrwxr-x   1 nbuild lw      315 Oct  3 08:09 RuleFeatures.sh
+-rwxr-xr-x   1 nbuild lw  6853432 Oct  3 08:09 StatisticalTokenizerTrain
+-rwxrwxr-x   1 nbuild lw      328 Oct  3 08:09 StatisticalTokenizerTrain.sh
+-rwxr-xr-x   1 nbuild lw  9848640 Oct  3 08:09 StatisticalTokenizer
+-rwxrwxr-x   1 nbuild lw      323 Oct  3 08:09 StatisticalTokenizer.sh
+-rwxr-xr-x   1 nbuild lw  8507008 Oct  3 08:09 xnn-graph
+-rwxrwxr-x   1 nbuild lw      312 Oct  3 08:09 xnn-graph.sh
+-rwxr-xr-x   1 nbuild lw 18363904 Oct  3 08:09 RuleDumper
+-rwxrwxr-x   1 nbuild lw      313 Oct  3 08:09 RuleDumper.sh
+-rwxr-xr-x   1 nbuild lw 19015704 Oct  3 08:09 CreateBloomFilter
+-rwxrwxr-x   1 nbuild lw      320 Oct  3 08:09 CreateBloomFilter.sh
+-rwxr-xr-x   1 nbuild lw  3546168 Oct  3 08:09 MrwaText2BinaryModel
+-rwxrwxr-x   1 nbuild lw      323 Oct  3 08:09 MrwaText2BinaryModel.sh
+-rwxr-xr-x   1 nbuild lw  3582672 Oct  3 08:09 MrwaBinary2TextModel
+-rwxrwxr-x   1 nbuild lw      323 Oct  3 08:09 MrwaBinary2TextModel.sh
+-rwxr-xr-x   1 nbuild lw   122480 Oct  3 08:09 mert2
+-rwxrwxr-x   1 nbuild lw      308 Oct  3 08:09 mert2.sh
+-rwxr-xr-x   1 nbuild lw  3557208 Oct  3 08:09 LabelScore
+-rwxrwxr-x   1 nbuild lw      313 Oct  3 08:09 LabelScore.sh
+-rwxr-xr-x   1 nbuild lw  4376024 Oct  3 08:09 AlignmentDumper
+-rwxrwxr-x   1 nbuild lw      318 Oct  3 08:09 AlignmentDumper.sh
+-rwxr-xr-x   1 nbuild lw   313048 Oct  3 08:09 MrwaStripPartitionIdFromModel
+-rwxrwxr-x   1 nbuild lw      332 Oct  3 08:09 MrwaStripPartitionIdFromModel.sh
+-rw-rw-r--   1 nbuild lw      512 Oct  3 08:09 README
+drwxrwxr-x   3 nbuild lw     8192 Oct  3 08:09 .
+-rw-rw-r--   1 nbuild lw      189 Oct  3 08:09 env.sh
+drwxrwxr-x   5 nbuild lw    24576 Oct  3 08:10 lib
+drwxrwxr-x 701 nbuild lw    57344 Oct  3 09:31 ..
+
+AI: Perfect. You’ve got a `/home/nbuild/pub/aws/xmt/latest/lib` directory. That’s your dynamic linker goldmine.
+
+Now you’re *very likely* just missing the right `LD_LIBRARY_PATH` entry. Let's fix the whole thing end-to-end.
+
+---
+
+### ✅ Launch `ets-standalone` with patched LD_LIBRARY_PATH
+
+Assuming `ets-standalone` lives in `/home/nbuild/pub/xmt-server-master/tools`, try:
+
+```bash
+LD_LIBRARY_PATH=/home/nbuild/pub/aws/xmt/latest/lib:$LD_LIBRARY_PATH \
+  /home/nbuild/pub/xmt-server-master/tools/ets-standalone
+```
+
+That should resolve the `libSimpleAmqpClient.so.7` issue if it’s in there.
+
+---
+
+### 🔍 Still broken? Confirm `libSimpleAmqpClient` is present
+
+Just to be sure:
+
+```bash
+ls -l /home/nbuild/pub/aws/xmt/latest/lib/libSimpleAmqpClient.so*
+```
+
+If it’s missing, you’ll need to locate it under...
+
+J: LD_LIBRARY_PATH=/home/nbuild/pub/aws/xmt/latest/lib:$LD_LIBRARY_PATH \
+>   /home/nbuild/pub/xmt-server-master/tools/ets-standalone
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone: /lib64/libm.so.6: version `GLIBC_2.27' not found (required by /home/nbuild/pub/xmt-server-master/tools/ets-standalone)
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone: /lib64/libc.so.6: version `GLIBC_2.27' not found (required by /home/nbuild/pub/xmt-server-master/tools/ets-standalone)
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone: /lib64/libc.so.6: version `GLIBC_2.24' not found (required by /home/nbuild/pub/xmt-server-master/tools/ets-standalone)
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone: /lib64/libc.so.6: version `GLIBC_2.25' not found (required by /home/nbuild/pub/xmt-server-master/tools/ets-standalone)
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone: /lib64/libm.so.6: version `GLIBC_2.27' not found (required by /.auto/home5/nbuild/pub/aws/xmt-server-master/tools/libxmt_shared.so)
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone: /lib64/libm.so.6: version `GLIBC_2.23' not found (required by /.auto/home5/nbuild/pub/aws/xmt-server-master/tools/libxmt_shared.so)
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone: /lib64/libc.so.6: version `GLIBC_2.24' not found (required by /.auto/home5/nbuild/pub/aws/xmt-server-master/tools/libxmt_shared.so)
+
+AI: You’re back to the **glibc version mismatch**, meaning the binary wants symbols from `GLIBC_2.24` to `2.27` but your **system glibc is too old**.
+
+Setting `LD_LIBRARY_PATH` only finds **user-space shared libraries** (like Boost, AMQP). It **doesn't override the glibc version** used by the loader (`ld-linux.so`).
+
+---
+
+## 🧨 Bottom Line
+
+Your binary **was compiled against a newer glibc** than what your system has. There are only **three viable paths forward**:
+
+---
+
+### ✅ Option 1: **Run it in a container with newer glibc**
+
+If you can use Docker or Singularity:
+
+```bash
+docker run --rm -it ubuntu:20.04 bash
+# Then copy in your binary and run it:
+apt update && apt install -y libstdc++6
+LD_LIBRARY_PATH=. ./ets-standalone
+```
+
+This is the **cleanest, safest** option.
+
+---
+
+### ✅ Option 2: **Fi...
+
+J: theres a lot:
+
+ls  /home/nbuild/pub/aws/xmt
+10.0.10  11.0.93   12.0.65            13.0.61   14.0.64  16.0.24
+10.0.11  11.0.94   12.0.67            13.0.62   14.0.65  16.0.25
+10.0.12  11.0.95   12.0.68            13.0.63   14.0.66  16.0.26
+10.0.13  11.0.96   12.0.69            13.0.64   14.0.68  16.0.27
+10.0.14  11.0.97   12.0.7             13.0.65   14.0.7   16.0.28
+10.0.15  12.0.0    12.0.70            13.0.66   14.0.71  16.0.29
+10.0.16  12.0.1    12.0.71            13.0.67   14.0.72  16.0.3
+10.0.17  12.0.10   12.0.72            13.0.68   14.0.73  16.0.30
+10.0.18  12.0.100  12.0.73            13.0.69   14.0.74  16.0.31
+10.0.19  12.0.101  12.0.74            13.0.7    14.0.75  16.0.32
+10.0.20  12.0.102  12.0.75            13.0.70   14.0.76  16.0.33
+10.0.21  12.0.103  12.0.76            13.0.71   14.0.77  16.0.34
+10.0.22  12.0.104  12.0.77            13.0.72   14.0.78  16.0.35
+10.0.23  12.0.105  12.0.78            13.0.73   14.0.79  16.0.36
+10.0.24  12.0.106  12.0.79            13.0.74   14.0.8   16.0.37
+10.0.25  12.0.107  12.0.8             13.0.75   14.0.80  16.0.38
+10.0.26  12.0.108  12.0.80            13.0.76   14.0.81  16.0.39
+10.0.27  12.0.109  12.0.81            13.0.77   14.0.82  16.0.4
+10.0.28  12.0.11   12.0.82            13.0.78   14.0.83  16.0.40
+10.0.29  12.0.110  12.0.83            13.0.79   14.0.84  16.0.41
+10.0.30  12.0.111  12.0.84            13.0.8    14.0.85  16.0.42
+10.0.31  12.0.112  12.0.85            13.0.80   14.0.86  16.0.43
+10.0.32  12.0.113  12.0.86            13.0.81   14.0.87  16.0.44
+10.0.33  12.0.114  12.0.87            13.0.82   14.0.89  16.0.45
+10.0.34  12.0.115  12.0.88            13.0.83   14.0.9   16.0.46
+10.0.36  12.0.116  12.0.89            13.0.84   14.0.90  16.0.47
+10.0.37  12.0.117  12.0.9             13.0.85   14.0.91  16.0.48
+10.0.7   12.0.118  12.0.90            13.0.86   14.0.93  16.0.49
+10.0.8   12.0.119  12.0.91            13.0.87   14.0.94  16.0.5
+10.0.9   12.0.12   12.0.92            13.0.88   14.0.95  16.0.50
+11.0.0   12.0.120  12.0.93            13.0.9    14.0.96  16.0.53
+11.0.1   12.0.121  12.0.94            13.0.90   14.0.97  16.0.54
+11.0.10  12.0.122  12.0.95            13.0.91   14.0.98  16.0.55
+11.0.11  12.0.123  12.0.96            13.0.92   14.0.99  16.0.57
+11.0.12  12.0.124  12.0.97            13.0.93   15.0.0   16.0.58
+11.0.13  12.0.125  12.0.98            13.0.94   15.0.1   16.0.59
+11.0.14  12.0.126  12.0.99            13.0.96   15.0.10  16.0.6
+11.0.15  12.0.127  13.0.0             13.0.97   15.0.11  16.0.60
+11.0.16  12.0.128  13.0.1             13.0.98   15.0.12  16.0.61
+11.0.17  12.0.129  13.0.10            14.0.0    15.0.13  16.0.62
+11.0.18  12.0.13   13.0.100           14.0.1    15.0.14  16.0.63
+11.0.19  12.0.130  13.0.101           14.0.10   15.0.15  16.0.64
+11.0.2   12.0.131  13.0.102           14.0.100  15.0.16  16.0.66
+11.0.20  12.0.132  13.0.103           14.0.101  15.0.18  16.0.67
+11.0.21  12.0.133  13.0.104           14.0.102  15.0.19  16.0.68
+11.0.22  12.0.134  13.0.105           14.0.103  15.0.2   16.0.69
+11.0.23  12.0.135  13.0.106           14.0.104  15.0.21  16.0.7
+11.0.24  12.0.136  13.0.107           14.0.105  15.0.23  16.0.71
+11.0.25  12.0.137  13.0.108           14.0.106  15.0.24  16.0.72
+11.0.26  12.0.138  13.0.109           14.0.107  15.0.25  16.0.8
+11.0.27  12.0.139  13.0.11            14.0.108  15.0.26  16.0.9
+11.0.28  12.0.14   13.0.110           14.0.109  15.0.28  17.0.1
+11.0.29  12.0.140  13.0.111           14.0.110  15.0.29  17.0.10
+11.0.3   12.0.141  13.0.112           14.0.111  15.0.3   17.0.11
+11.0.30  12.0.142  13.0.113           14.0.112  15.0.31  17.0.12
+11.0.31  12.0.143  13.0.113-previous  14.0.113  15.0.32  17.0.13
+11.0.32  12.0.145  13.0.114           14.0.114  15.0.34  17.0.14
+11.0.33  12.0.146  13.0.115           14.0.115  15.0.35  17.0.15
+11.0.34  12.0.147  13.0.116           14.0.116  15.0.36  17.0.16
+11.0.35  12.0.148  13.0.118           14.0.117  15.0.37  17.0.17
+11.0.36  12.0.149  13.0.119           14.0.118  15.0.38  17.0.18
+11.0.37  12.0.15   13.0.12            14.0.119  15.0.39  17.0.19
+11.0.38  12.0.150  13.0.120           14.0.121  15.0.4   17.0.20
+11.0.39  12.0.151  13.0.121           14.0.122  15.0.40  17.0.21
+11.0.4   12.0.152  13.0.122           14.0.123  15.0.41  17.0.22
+11.0.40  12.0.153  13.0.123           14.0.124  15.0.42  17.0.23
+11.0.41  12.0.154  13.0.124           14.0.125  15.0.43  17.0.24
+11.0.42  12.0.17   13.0.125           14.0.13   15.0.44  17.0.25
+11.0.43  12.0.18   13.0.13            14.0.14   15.0.45  17.0.26
+11.0.44  12.0.19   13.0.14            14.0.15   15.0.46  17.0.27
+11.0.45  12.0.2    13.0.15            14.0.16   15.0.47  17.0.3
+11.0.46  12.0.20   13.0.16            14.0.17   15.0.48  17.0.31
+11.0.47  12.0.21   13.0.17            14.0.18   15.0.49  17.0.36
+11.0.48  12.0.22   13.0.18            14.0.19   15.0.5   17.0.37
+11.0.49  12.0.23   13.0.19            14.0.2    15.0.50  17.0.38
+11.0.5   12.0.24   13.0.2             14.0.20   15.0.51  17.0.39
+11.0.50  12.0.25   13.0.20            14.0.21   15.0.53  17.0.4
+11.0.51  12.0.26   13.0.21            14.0.22   15.0.56  17.0.40
+11.0.52  12.0.27   13.0.22            14.0.23   15.0.57  17.0.41
+11.0.53  12.0.28   13.0.23            14.0.24   15.0.58  17.0.42
+11.0.54  12.0.29   13.0.24            14.0.25   15.0.60  17.0.43
+11.0.55  12.0.3    13.0.25            14.0.26   15.0.61  17.0.44
+11.0.56  12.0.30   13.0.26            14.0.27   15.0.62  17.0.45
+11.0.57  12.0.31   13.0.27            14.0.28   15.0.63  17.0.46
+11.0.58  12.0.32   13.0.28            14.0.29   15.0.64  17.0.5
+11.0.59  12.0.33   13.0.29            14.0.3    15.0.65  17.0.6
+11.0.6   12.0.34   13.0.3             14.0.30   15.0.67  17.0.7
+11.0.60  12.0.35   13.0.30            14.0.31   15.0.68  17.0.8
+11.0.61  12.0.36   13.0.31            14.0.32   15.0.71  17.0.9
+11.0.62  12.0.37   13.0.32            14.0.33   15.0.72  9.0.21
+11.0.63  12.0.38   13.0.33            14.0.34   15.0.73  I45900c6c67f9d8d102502983d3f67cbbe18848ba
+11.0.64  12.0.39   13.0.34            14.0.35   15.0.74  c6i_cpu_avg_wpm_tracker.csv
+11.0.65  12.0.4    13.0.34-previous   14.0.36   15.0.76  cpu_avg_wpm_tracker.csv
+11.0.67  12.0.40   13.0.35            14.0.37   15.0.77  genconstraint
+11.0.69  12.0.41   13.0.36            14.0.38   15.0.78  latest
+11.0.7   12.0.42   13.0.37            14.0.39   15.0.79  latest-10
+11.0.70  12.0.43   13.0.38            14.0.4    15.0.80  latest-11
+11.0.71  12.0.44   13.0.39            14.0.40   15.0.81  latest-12
+11.0.72  12.0.45   13.0.4             14.0.41   15.0.82  latest-13
+11.0.74  12.0.46   13.0.40            14.0.42   15.0.83  latest-14
+11.0.75  12.0.47   13.0.41            14.0.44   15.0.84  latest-15
+11.0.76  12.0.48   13.0.42            14.0.45   15.0.85  latest-16
+11.0.77  12.0.49   13.0.43            14.0.46   15.0.86  latest-17
+11.0.78  12.0.5    13.0.44            14.0.47   15.0.9   latest-9
+11.0.79  12.0.50   13.0.45            14.0.48   16.0.1   metrics_summary.csv
+11.0.8   12.0.51   13.0.46            14.0.49   16.0.10  metrics_summary_path.csv
+11.0.80  12.0.52   13.0.47            14.0.5    16.0.11  qa
+11.0.81  12.0.53   13.0.48            14.0.50   16.0.12  qacheck_lists
+11.0.82  12.0.54   13.0.49            14.0.51   16.0.13  qacheck_trackers
+11.0.83  12.0.55   13.0.5             14.0.53   16.0.14  stable
+11.0.84  12.0.56   13.0.50            14.0.54   16.0.15  test_lps
+11.0.85  12.0.57   13.0.51            14.0.55   16.0.16  tmp
+11.0.86  12.0.58   13.0.52            14.0.56   16.0.17  trackers
+11.0.87  12.0.59   13.0.53            14.0.57   16.0.18  translation_metrics_tracker.tsv
+11.0.88  12.0.6    13.0.54            14.0.58   16.0.19  translation_metrics_tracker.tsv.old
+11.0.89  12.0.60   13.0.56            14.0.59   16.0.2   translation_metrics_tracker_wtambellini1.tsv
+11.0.9   12.0.61   13.0.57            14.0.6    16.0.20  weekend_jobs_memory_tests_tmp
+11.0.90  12.0.62   13.0.58            14.0.61   16.0.21
+11.0.91  12.0.63   13.0.59            14.0.62   16.0.22
+11.0.92  12.0.64   13.0.6             14.0.63   16.0.23
+
+AI: That’s a goldmine, but we only care about **which `ets-standalone` binaries don’t demand GLIBC ≥ 2.24**.
+
+Here’s what to do next:
+
+---
+
+### 🧪 Step 1: Search for all `ets-standalone` binaries
+
+```bash
+find /home/nbuild/pub/aws/xmt -type f -name ets-standalone
+```
+
+That will give you a list like:
+
+```
+/home/nbuild/pub/aws/xmt/10.0.21/bin/ets-standalone
+/home/nbuild/pub/aws/xmt/11.0.0/bin/ets-standalone
+...
+```
+
+---
+
+### 🧪 Step 2: Run `ldd` on each
+
+You want a script like this to **batch check** which ones are compatible:
+
+```bash
+for bin in $(find /home/nbuild/pub/aws/xmt -type f -name ets-standalone); do
+    echo "Checking: $bin"
+    ldd "$bin" | grep GLIBC_ | sed "s/^/    /"
+done
+```
+
+Look for ones that **do not** mention `GLIBC_2.24` or higher. The one that tops out at `GLIBC_2.23` is you...
+
+J: can we tgry to find the ets-standalone per dir, and not use find
+
+AI: Yes—cleaner and more predictable. We’ll just check each directory manually (from the list you showed) and look for `ets-standalone` inside known subdirs like `bin/`, `tools/`, or directly in the version dir.
+
+Here’s a minimal shell script that loops through likely candidates using just `ls`/`test`, no `find`:
+
+---
+
+### 🧪 **Try this script**:
+
+```bash
+for dir in /home/nbuild/pub/aws/xmt/10.* /home/nbuild/pub/aws/xmt/11.*; do
+  for sub in "$dir" "$dir/bin" "$dir/tools"; do
+    bin="$sub/ets-standalone"
+    if [ -x "$bin" ]; then
+      echo "=== Found: $bin"
+      ldd "$bin" | grep GLIBC_ | sed 's/^/    /'
+    fi
+  done
+done
+```
+
+---
+
+### 🧾 Output will look like:
+
+```
+=== Found: /home/nbuild/pub/aws/xmt/10.0.14/bin/ets-standalone
+    libc.so.6 => /lib64/libc.so.6 (0x00007f...)
+        GLIBC_2...
+
+J: hmm: 
+find  /home/nbuild/pub/aws/xmt/latest/ | grep ets-st
+(train-model) /home/jfischer/eng-all/work>
+
+AI: If that `find` returned nothing, then there’s **no `ets-standalone`** binary in:
+
+```
+/home/nbuild/pub/aws/xmt/latest/
+```
+
+That confirms it’s **not part of the latest release line**. You’ll need to go back to earlier versioned dirs, like `10.0.*` or `11.0.*`, where it was actually included.
+
+---
+
+### Try this instead (only checking versioned dirs):
+
+Run this snippet:
+
+```bash
+for v in /home/nbuild/pub/aws/xmt/10.* /home/nbuild/pub/aws/xmt/11.*; do
+  for sub in "$v" "$v/bin" "$v/tools"; do
+    b="$sub/ets-standalone"
+    if [ -x "$b" ]; then
+      echo "FOUND: $b"
+      ldd "$b" | grep GLIBC_ | sed 's/^/    /'
+    fi
+  done
+done
+```
+
+That will:
+- Skip `latest/` entirely.
+- Only scan 10.x and 11.x (likely vintage for a glibc 2.23–safe binary).
+- Show the full glibc symbols required per bina...
+
+AI: Alright. If none of the binaries in `10.*` or `11.*` contain `ets-standalone`, or all of them demand `GLIBC_2.24+`, then here's your situation:
+
+---
+
+### 🧨 Summary
+
+- Your current `ets-standalone` binary **requires GLIBC ≥ 2.27**
+- Your system **only provides ≤ GLIBC_2.23** (likely CentOS 7 or similar)
+- `LD_LIBRARY_PATH` cannot override glibc itself
+- No older `ets-standalone` binary is available in `/home/nbuild/pub/aws/xmt/10.*` or `/11.*`
+
+---
+
+### 🧯 Your Next Move
+
+#### ✅ **Option 1: Run it inside a modern container**
+
+If you can use Docker, Podman, or Singularity:
+
+```bash
+docker run -it ubuntu:20.04 bash
+apt update && apt install -y libstdc++6
+# Copy your ets-standalone binary in
+LD_LIBRARY_PATH=. ./ets-standalone
+```
+
+> This is clean, future-proof, and doesn’t mess with your system...
+
+J: for docker, lets run some diagnostivs to makes sure your assumptio ns are right
+
+AI: Good. Let’s confirm system details and verify the container path is viable.
+
+### 🧪 1. Check current glibc version
+
+Run this to confirm the system glibc:
+
+```bash
+ldd --version | head -n1
+```
+
+Expected output for legacy systems:
+
+```
+ldd (GNU libc) 2.17
+```
+
+---
+
+### 🧪 2. Confirm architecture (should be x86_64)
+
+```bash
+uname -m
+```
+
+You want:
+
+```
+x86_64
+```
+
+If it's `aarch64` or something else, you'll need a different container base image.
+
+---
+
+### 🧪 3. Confirm Docker availability
+
+Check if Docker is installed and usable:
+
+```bash
+docker --version
+docker run --rm hello-world
+```
+
+If `hello-world` works, you're greenlit for container-based rescue.
+
+---
+
+Run those and paste the output. Then I’ll tailor the Dockerfile to your system.
+
+J: ldd --version | head -n1
+ldd (GNU libc) 2.17
+(train-model) /home/jfischer/eng-all/work>
+(train-model) /home/jfischer/eng-all/work>ldd (GNU libc) 2.17
+-bash: syntax error near unexpected token `GNU'
+(train-model) /home/jfischer/eng-all/work>uname -m
+x86_64
+(train-model) /home/jfischer/eng-all/work>docker --version
+Docker version 1.13.1, build 7d71120/1.13.1
+(train-model) /home/jfischer/eng-all/work>docker run --rm hello-world
+/usr/bin/docker-current: Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post http://%2Fvar%2Frun%2Fdocker.sock/v1.26/containers/create: dial unix /var/run/docker.sock: connect: permission denied.
+See '/usr/bin/docker-current run --help'.
+
+AI: Got it. Here's what your diagnostics confirm:
+
+---
+
+### 🧪 System Recap
+
+| Check                        | Result                |
+|-----------------------------|------------------------|
+| **glibc version**           | `2.17` ✅ too old      |
+| **CPU architecture**        | `x86_64` ✅ OK         |
+| **Docker version**          | `1.13.1` ⚠️ ancient    |
+| **Docker usable by you?**   | ❌ **Permission denied** |
+
+---
+
+### 🔥 What's Broken
+
+- Your binary **requires glibc 2.27+**
+- Your system only has **glibc 2.17**
+- You **do not have permission to run Docker** (`dial unix /var/run/docker.sock: permission denied`)
+- Even if you *did*, Docker 1.13.1 is from ~2017—likely too outdated for modern container images
+
+---
+
+### 💉 Options to Fix
+
+#### ✅ **A. Use Podman or Singularity (if available)**
+
+A...
+
+J: i found a working one.
+help me figure out the args.
+i have some script that show its usage:
+
+see ets_translate.condor condor_translate.pl 
+ets_translate.condor:
+Executable = /usr/bin/perl
+Arguments = /c08_data/jnavoraphan/Questel/051922/evals/TRANS-111622/condor_translate.pl $(Process)                                        
+Error = Err/err.$(Process)                                                
+Output = Out/out.$(Process)                                                
+Log = condor.log                                                                       
+Queue 1000
+
+____________________________________________________
+condor_translate.pl:
+#!/usr/bin perl -w
+
+if (scalar(@ARGV) != 1) { die "Should receive one argument, but received ".scalar(@ARGV)."\n"; }
+
+my $index = shift;
+$index = sprintf("%05d", $index);
+my $fileName = `/c08_data/jnavoraphan/Questel/051922/evals/map_file.sh $index`;
+chomp($fileName);
+my $inputFileName = "/c08_data/jnavoraphan/Questel/051922/evals/JP.sample.1000.IN/$fileName";
+my $outputFileName = "/c08_data/jnavoraphan/Questel/051922/evals/TRANS-111622/JP.sample.1000.OUT/$fileName";
+
+$etsBinary = "/home/nbuild/pub/xmt-server-master/tools/ets-standalone";
+my $engineDir = "/.aws/aws-dev-lps/JpnEng_Questel_SRV_TNMV_8_5_x_1";
+
+my $cmd = "$etsBinary translate --input $inputFileName --lp-path $engineDir --output $outputFileName --custom-attribute 'jobEngine.customConversion.inputConverter.path:/home/jihan/src/miniconda3/envs/corprep/bin/python3.8' --custom-attribute 'jobEngine.customConversion.inputConverter.arguments:/c08_data/jnavoraphan/Questel/051922/evals/python-converter/converter_v3.7.py' --custom-attribute 'jobEngine.customConversion.inputConverter.allowedFormats:all' --custom-attribute 'jobEngine.customConversion.outputConverter.path:/home/jihan/src/miniconda3/envs/corprep/bin/python3.8' --custom-attribute 'jobEngine.customConversion.outputConverter.arguments:/c08_data/jnavoraphan/Questel/051922/evals/python-converter/converter_v3.7.py' --custom-attribute 'jobEngine.customConversion.outputConverter.allowedFormats:all' --decoder-threads 16 --external-filter /c08_data/jnavoraphan/Questel/051922/evals/TRANS-101722/xclass-filter.xml --dict-paths /c08_data/jnavoraphan/Questel/051922/evals/TRANs-091222/dict.xml";
+
+warn $cmd."\n";
+system("$cmd") == 0 or die "Translation failed\n";
+
+____________________________________________________
+(train-model) /home/jfischer/eng-all/work>
+
+AI: You've got all the pieces—now let’s decode and reconstruct the full `ets-standalone translate` command line from the scripts.
+
+---
+
+## 🧩 What `condor_translate.pl` does:
+
+For each job index (`$index`), it:
+
+1. Converts it to a 5-digit string (e.g. `00017`)
+2. Calls `/c08_data/.../map_file.sh` to get a filename
+3. Defines:
+   - **Input** file: `/c08_data/.../JP.sample.1000.IN/$fileName`
+   - **Output** file: `/c08_data/.../JP.sample.1000.OUT/$fileName`
+4. Calls the `ets-standalone` binary like this:
+
+---
+
+### ✅ Full reconstructed command
+
+```bash
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone translate \
+  --input /c08_data/jnavoraphan/Questel/051922/evals/JP.sample.1000.IN/XXXXX \
+  --lp-path /.aws/aws-dev-lps/JpnEng_Questel_SRV_TNMV_8_5_x_1 \
+  --output /c08_data/jnavoraphan/Ques...
+
+J: in theory i should be able to merelu specify a language pair model and an inout fule
+
+AI: Yes—in theory, and often in practice—the **minimal viable `ets-standalone translate` invocation** requires just:
+
+1. `--input <file>`
+2. `--lp-path <language pair model>`
+3. `--output <file>`
+
+Everything else—filters, converters, dicts, custom attributes—is additive.
+
+---
+
+### ✅ Minimal Working Command
+
+```bash
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone translate \
+  --input /path/to/input.txt \
+  --lp-path /path/to/language_pair_model \
+  --output /path/to/output.txt
+```
+
+This should succeed if:
+- The `input.txt` is plain text in a format the engine expects (one sentence per line, UTF-8).
+- The `--lp-path` points to a valid model directory (e.g., something like `EngJpn_Questel_SRV_TNMV_8_5_x_1`).
+- No conversion steps are needed (i.e., the engine expects raw text, not JSON or...
+
+J: hmm
+
+./ets-standalone --input in --lp-path ./lp --output out
+Arguments did not match expected patterns
+Use --help to see usage information.
+(train-model) /home/jfischer/eng-all/work>./ets-standalone --help                                
+
+ETS Standalone
+
+Usage:
+  ets-standalone align (--input=<path> | --stdin) [--output=<path>] [--ifmt=<fmt>] [--ofmt=<fmt>] [--model-path=<path>]
+                 [--log-level=<level>] [--log-file=<path>] [--log-max-file-size=<size>] [--log-max-backups=<count>]
+                 [--log-config-file=<path>] [--yml-log-level=<level>] [--yml-log-file=<path>] [--header-output=<path>]
+                 [--decoder-metrics-output=<path>] [--decoder-threads=<count>] [--job-threads=<count>]
+                 [--decoder-timeout=<seconds>] [--pipeline=<name>] [--xnn-backend=<index>] [--xnn-device-id=<id>]
+                 [--repeat=<count>] [--custom-attribute=<value>...] [--option=<key:value>...] [--request-id=<id>]
+  ets-standalone apply-realignments (--input=<path> | --stdin) [--ifmt=<fmt>] [--output=<path>] [--ofmt=<fmt>]
+                 --alignments=<path> --src=<lang> --tgt=<lang> [--log-file=<path>]
+                 [--functional-reformatter|--structural-reformatter] [--log-level=<level>] [--log-max-file-size=<size>]
+                 [--log-max-backups=<count>] [--log-config-file=<path>]
+  ets-standalone convert-format (--input=<path> | --stdin) [--output=<path>] [--ifmt=<fmt>] [--ofmt=<fmt>]
+                 [--log-level=<level>] [--log-file=<file>] [--src=<lang>]  [--disable-coredump] [--license-path=<path>]
+                 [--pdf-converter=<name>] [--option=<key:value>...] [--job-stats-output=<path>] [--profiler-file=<path>]
+                 [--custom-attribute=<value>...]
+  ets-standalone convert-dictionary (--input=<path>) (--output=<path>) (--src=<lang>) [--log-level=<level>]
+                 [--log-file=<file>] [--option=<key:value>...]
+  ets-standalone detect-language (--input=<path> | --stdin) [--output=<path>] [--ifmt=<fmt>] [--langid-data=<path>]
+                 [--return-all-detectors] [--log-level=<level>] [--log-file=<file>] [--option=<key:value>...]
+                 [--langid-context=<num>] [--encoding=<encoding>] [--save-config=<path>]  [--disable-coredump]
+                 [--repeat=<count>] [--job-threads=<count>] [--license-path=<path>]
+                 [--job-stats-output=<path>] [--profiler-file=<path>] [--custom-attribute=<value>...]
+  ets-standalone detect-language train (--output=<path>) [--langid-data=<path>] [--min-frequency-per-word=<num>]
+                 [--max-words-per-langid=<num>] [--log-level=<level>] [--log-file=<file>] [--option=<key:value>...]
+                 [--save-config=<path>] [--disable-coredump] [--license-path=<path>] [--profiler-file=<path>]
+                 [--job-threads=<count>]
+  ets-standalone encrypt (--input=<path> | --stdin) [--output=<path>] [--decrypt] [--log-level=<level>] [--log-file=<file>]
+                 [--key=<value> | --keyBase64=<value> | --main-config-file=<file>]
+  ets-standalone estimate-quality --lp-path=<path> (--input=<path> | --stdin) [--ifmt=<fmt>] [--output=<path>]
+                 [--ofmt=<fmt>] [--src=<lang>] [--tgt=<lang>]  [--preload-lp] [--request-id=<id>]
+                 [--log-level=<level>] [--log-file=<path>] [--log-max-file-size=<size>] [--log-max-backups=<count>]
+                 [--log-config-file=<path>] [--yml-log-level=<level>] [--yml-log-file=<path>] [--header-output=<path>]
+                 [--decoder-metrics-output=<path>] [--decoder-threads=<count>] [--job-threads=<count>]
+                 [--decoder-timeout=<seconds>] [--pipeline=<name>] [--xnn-backend=<index>] [--xnn-device-id=<id>]
+                 [--repeat=<count>] [--custom-attribute=<value>...]
+  ets-standalone filter (--input=<path> | --stdin) [--output=<path>] [--job-context=<path>|--original-decoder-output=<path>]
+                 [--updated-segments=<path>] [--ifmt=<fmt>] [--ofmt=<fmt>] [--job-type=<type>] [--src=<lang>] [--tgt=<lang>]
+                 [--encoding=<enc>] [--lp-path=<path>] [--log-level=<level>] [--log-file=<file>] [--external-filter=<path>]
+                 [--filter-profile=<profile>] [--option=<key:value>...] [--repeat=<count>] [--job-threads=<count>]
+                 [--license-path=<path>] [--feedback-editor-input=<path>] [--decoder-output=<path>] [--save-config=<path>]
+                 [--job-context-version=<value>] [--request-id=<id>] [--job-stats-output=<path>] [--profiler-file=<path>]
+                 [--tesseract-data-path=<path>] [--disable-coredump] [--custom-attribute=<value>...]
+                 [--functional-reformatter|--structural-reformatter] [--return-all-detectors] [--watermark=<value>]
+                 [--alternative-translations=<count>]
+  ets-standalone generate-constraints (--input=<path> | --stdin) (--src=<lang> | --lp-path=<path>) [--output=<path>]
+                 [--ifmt=<fmt>] [--encoding=<enc>] [--log-level=<level>] [--log-file=<file>]
+                 [--repeat=<count>] [--dict-paths=<paths>] [--inflections-path=<path>] [--license-path=<path>]
+                 [--job-stats-output=<path>] [--profiler-file=<path>] [--option=<key:value>...]
+                 [--custom-attribute=<value>...][--disable-coredump]
+  ets-standalone inflections list (--term=<word>) [--inflections-path=<path>] (--src=<lang>) [--output=<path>]
+                 [--log-file=<path> --log-level=<path>] [--option=<key:value>...] [--repeat=<count>]
+  ets-standalone inflections train (--inflections-path=<path>) [--output=<path>] [--log-file=<path> --log-level=<path>]
+                 [--option=<key:value>...]
+  ets-standalone list-cpu-features [--log-level=<level>] [--log-file=<file>] [--license-path=<path>]
+                 [--profiler-file=<path>]
+  ets-standalone list-encodings [--log-level=<level>] [--log-file=<file>] [--license-path=<path>]
+                 [--profiler-file=<path>]
+  ets-standalone list-lp-features --lp-path=<path> [--log-level=<level>] [--log-file=<file>]
+  ets-standalone list-lp-info [--lp-path=<path>]
+  ets-standalone list-pipelines --lp-path=<path>
+                 [--log-level=<level>] [--log-file=<path>] [--log-config-file=<path>] [--license-path=<path>]
+                 [--option=<key:value>...] [--save-config=<path>]  [--disable-coredump] [--profiler-file=<path>]
+  ets-standalone llm --model-path=<path>... (--input=<path> | --stdin) [--ifmt=<fmt>] [--output=<path>]
+                 [--ofmt=<fmt>] [--src=<lang>] [--tgt=<lang>]  [--preload-lp] [--request-id=<id>]
+                 [--log-level=<level>] [--log-file=<path>] [--log-max-file-size=<size>] [--log-max-backups=<count>]
+                 [--log-config-file=<path>] [--yml-log-level=<level>] [--yml-log-file=<path>] [--header-output=<path>]
+                 [--decoder-metrics-output=<path>] [--decoder-threads=<count>] [--job-threads=<count>]
+                 [--decoder-timeout=<seconds>] [--pipeline=<name>] [--xnn-backend=<index>] [--xnn-device-id=<id>]
+                 [--repeat=<count>] [--custom-attribute=<value>...] [--pre-prompt-file=<filename>]
+                 [--post-prompt-file=<filename>] [--license-path=<path>]
+  ets-standalone phrasebook list (--src=<lang>) (--tgt=<lang>) (--term=<phrase>) [--phrasebook-path=<path>]
+                 [--log-file=<path> --log-level=<path>] [--option=<key:value>...]
+  ets-standalone phrasebook train (--phrasebook-path=<path>) (--output=<path>) [--log-file=<path> --log-level=<path>]
+                 [--option=<key:value>...]
+  ets-standalone quality-metrics (--input=<path>) [--reference=<path>] [--output=<path>] [--lp-path=<path>]
+                 [--src=<lang>] [--tgt=<lang>] [--ifmt=<fmt>] [--log-level=<level>] [--log-file=<file>]
+                 [--disable-coredump] [--license-path=<path>] [--profiler-file=<path>] [--option=<key:value>...]
+                 [--log-config-file=<name>]
+  ets-standalone rename-lp (--lp-path=<path>) (--new-lp-id=<lpid>) [--output-lp-path=<path>] [--log-level=<level>]
+                 [--log-file=<file>]
+  ets-standalone segment (--input=<path> | --stdin) (--segmenter-config-file=<path> | --src=<lang> )
+                 [--segmenter-data-path=<path>] [--output=<path>] [--ifmt=<fmt>] [--ofmt=<fmt>] [--log-file=<name>]
+                 [--log-level=<level>] [--log-config-file=<name>] [--job-threads=<count>] [--license-path=<path>]
+                 [--option=<key:value>...] [--save-config=<path>]  [--disable-coredump] [--job-stats-output=<path>]
+                 [--profiler-file=<path>] [--custom-attribute=<value>...] [--repeat=<count>]
+  ets-standalone tokenize (--input=<path> | --stdin) [--output=<path>] (--src=<lang>) [--ofmt=<fmt>]
+                 [--log-level=<level>] [--log-file=<file>] [--log-config-file=<file>] [--yml-log-level=<level>]
+                 [--yml-log-file=<path>] [--strip-glue-strings] [--break-on-all-punctuation] [--option=<key:value>...]
+                 [--save-config=<path>] [--disable-coredump] [--license-path=<path>] [--xnn-backend=<index>]
+                 [--xnn-device-id=<id>] [--profiler-file=<path>]
+  ets-standalone train-lp (--lp-path=<path>) (--training-data-source-path=<path>) (--training-data-target-path=<path>)
+                 (--training-directory=<path>) (--adapted-lp-id=<name>)
+                 [--test-data-source-path=<path>] [--test-data-target-path=<path>] [--dev-data-source-path=<path>]
+                 [--dev-data-target-path=<path>] [--continuous-training-setup] [--training-steps=<count>]
+                 [--training-max-count=<count>] [--log-level=<level>] [--log-file=<path>] [--log-config-file=<path>]
+                 [--license-path=<path>] [--disable-coredump] [--profiler-file=<path>] [--option=<key:value>...]
+                 [--verify-segmentation] [--request-id=<id>] [--skip-quality-metrics] [--adaptation-mode=<am>]
+  ets-standalone translate --lp-path=<path>... (--input=<path> | --job-context=<path> | --stdin) [--ifmt=<fmt>]
+                 [--ofmt=<fmt>] [--src=<lang>] [--tgt=<lang>] [--encoding=<enc>] [--output=<path>] [--preload-lp]
+                 [--log-level=<level>] [--log-file=<path>] [--log-max-file-size=<size>] [--log-max-backups=<count>]
+                 [--log-config-file=<path>] [--yml-log-level=<level>] [--yml-log-file=<path>] [--header-output=<path>]
+                 [--metadata-output=<path>] [--decoder-metrics-output=<path>] [--alignment-output=<path>]
+                 [--decoder-threads=<count>] [--job-threads=<count>] [--decoder-timeout=<seconds>] [--pipeline=<name>]
+                 [--filter-profile=<profile>] [--external-filter=<path>] [--job-type=<type>] [--hide-unknown]
+                 [--mark-unknown] [--hide-transliterated] [--mark-transliterated] [--show-transliterated-source]
+                 [--mark-dict] [--dict-paths=<paths>] [--inflections-path=<path>] [--phrasebook-path=<path>]
+                 [--mark-segments] [--source-requested] [--mark-brand] [--mark-feedback] [--custom-attribute=<value>...]
+                 [--dict-expiration=<duration>] [--license-path=<path>] [--segmenter-data-path=<path>]
+                 [--xnn-backend=<index>] [--xnn-device-id=<id>] [--save-config=<path>] [--repeat=<count>]
+                 [--processing-units-count=<pus>] [--processing-units-wpm=<wpm>] [--option=<key:value>...]
+                 [--tesseract-path=<path>] [--tesseract-data-path=<path>] [--tesseract-library-path=<path>]
+                 [--pdf-converter=<name>] [--pdf-converter-path=<path>] [--pdf-fonts-db-path=<path>]
+                 [--pdf-use-system-fonts] [--request-id=<id>] [--job-stats-output=<path>] [--profiler-file=<path>]
+                 [--disable-coredump] [--assert-on-exit] [--env-var=<key:value>...] [--job-context-version=<value>]
+                 [--feedback-editor-input=<path>] [--decoder-output=<path>] [--updated-segments=<path>]
+                 [--original-decoder-output=<path>] [--functional-reformatter|--structural-reformatter]
+                 [--watermark=<value>] [--alternative-translations=<count>]
+  ets-standalone (-h | --help)
+  ets-standalone (-v | --version) [--verbose]
+
+Options:
+  --lp-path=<path>                    Path to LP directory e.g /build/data/AraEng_Generic_SRV_PB_5_4_x_1 or to XMTConfig.yml file
+                                       For translate multiple lp-paths are allowed for LP chain translation.  LPs are chained in order
+                                       listed and must match up correctly to constitute a valid LP chain.
+  --model-path=<path>                 Alias of --lp-path
+  --segmenter-config-file=<path>      Path to the xml config file used by the Segmenter e.g. seg.eng.xml
+  --segmenter-data-path=<path>        Path to an xml file containing a one or more segmenter definitions, e.g. segmenters.data
+  --decoder-timeout=<duration>        Maximum time in seconds to wait for a segment to complete translation/tokenization.
+                                       [default: 300]
+  --option=<key:value>                One or more application configuration key:values to override. Repeat this option multiple times
+                                       for each key:value.
+  --env-var=<key:value>               One or more environment variables. Repeat this flag for each key:value
+  --external-filter=<path>            Filter configuration file for the JobEngine filters.
+  --filter-profile=<profile>          Filter configuration profile to use.
+  --preload-lp                        Preload the LP resources -- will cause the model to be loaded on startup.
+  --stdin                             Read input from stdin.
+  --input=<path>                      Input file path. If translating, a directory path can be specified for batch translation.
+  --output=<path>                     Output file or directory; if none is specified, the output will be written to the console
+                                       when possible except when training the language detector. An output directory has to be
+                                       specified if performing batch translation.
+  --feeback-editor-input=<path>       File that will contain the source and target segments from translation in a format
+                                       that can be input to the Feedback Editor
+  --decoder-output=<path>             File that will contain the original decoder chunk data (Feedback Editor support)
+  --updated-segments=<path>           File containing updated segments to be incorporated into the pipeline flow. If --job-type is
+                                       DecoderRaw these are understood to be source segment updates, otherwise target segment updates
+  --original-decoder-output=<path>    File containing decoder output (DecoderChunks) from a prior translation.  Pair with --updated-segments
+                                       to produce a new version of the output document with edits to the target segments, e.g. from
+                                       Feedback Editor
+  --reference=<path>                  Path to reference translation when computing quality metrics. Not needed for TMX input.
+  --ifmt=<fmt>                        Format of the input file(s): text/plain, text/x-line, text/x-tmx, application/x-xliff,
+                                       application/x-ooxml, application/x-yaml.
+  --ofmt=<fmt>                        Format of the output file(s), optional -- the default value is the default output format for ifmt.
+                                       Currently supported formats include: text/x-line, application/x-xliff, text/xml, application/json
+                                       format string "auto" explicitly requests default output format for ifmt.
+                                       For segmenting, only text/x-line and application/json are
+                                       recognized.   All others are treated as text/x-line.
+  --src=<lang>                        Source language (3 letter code). Default to LP's src if available, else 'auto'.
+  --tgt=<lang>                        Target language (3 letter code). Default to LP's tgt if available.
+  --encoding=<enc>                    Encoding of the input; if not specified, it will be auto-detected.
+  --request-id=<id>                   Id added to error log messages to make it easier to track their origin
+  --job-type=<type>                   Optional job type to use; supported: Decode, DecodeWithoutSegmenter, Custom, Segment, LangIdJob
+  --decoder-threads=<count>           Number of decoder threads to use. 0 will auto-select all cpu-cores detected. [default: 0]
+  --job-threads=<count>               Number of job threads to use. [default: 1]
+  --custom-attribute=<value>          Job specific key:val attributes, e.g. "translationEngine.decoder.enabled:false".
+                                       Repeat this option multiple times for each key:value.
+  --log-file=<path>                   File to save the log to. If not specified, defaults to STDERR.
+  --log-config-file=<path>            Log4cxx config file
+  --log-level=<level>                 Log level: 0=Fatal, 1=Error, 2=Warning, 3=Info, 4=Debug, 5=Trace [default: 2]
+  --log-max-file-size=<size>          Log rolling max file size in KB [default: 10000]
+  --log-max-backups=<count>           Log rolling max backup files [default: 2]
+  --yml-log-file=<path>...            Yaml log filename: log individual segments received into a Yaml format
+  --yml-log-level=<level>             Log level: 0=Disabled, 1=Source segments with errors/warnings (after translation),
+                                       2=All source segments (before translation), 3=All source segments and their
+                                       translations (after translation). [default: 0]
+  --job-stats-output=<path>           File to write job statistics to. (default: none, do not collect job stats)
+  --profiler-file=<path>              Enable XMT style profiling, path is file to write data to or "1" to use default path.
+                                       Default behavior is no profiling.
+  --pipeline=<name>                   Pipeline to run
+  --hide-unknown                      Hide unknown words. (default: false)
+  --mark-unknown                      Mark unknown words.
+  --hide-transliterated               Show transliterated words (applies only if !hide-unknown). [default: false]
+  --mark-transliterated               Mark transliterated words (applies only if show-transliterated=true).
+  --show-transliterated-source        Show source of transliterated words (applies only if show-transliterated=true).
+  --mark-dict                         Mark dictionary matches.
+  --mark-brand                        Mark brand matches.
+  --mark-feedback                     Mark feedback matches.
+  --mark-segments                     Mark source segments (for HTML).
+  --metadata-output=<path>            Serialize the metadata to JSON at the provided path
+  --header-output=<path>              Serialize the job-header to JSON at the provided path
+  --decoder-metrics-output=<path>     Serialize the decoder translation stats to JSON at the provided path
+  --alignment-output=<path>           Serialize source-target alignments to DOT at the provided folder
+  --alternative-translations=<count>  Generate the specified number of alternative translations.
+                                       Output format must be either HTML or XLIFF. [default: 0]
+  --dict-paths=<paths>                Comma-separated list of paths to XML or JSON dictionary files to be applied during translation, i.e.
+                                       dict-paths=/path/to/dict1.xml,/path/to/dict2.xml,/path/to/dict3.json or /path/to/dict1.db when using db storage with
+                                       option="jobEngine.dictionaryManager.storageType:Database" option="jobEngine.dictionaryManager.dbEncryptionEnabled:true"
+                                       option="jobEngine.dictionaryManager.dbEncryptionKey:key" option="jobEngine.dictionaryManager.dbPath:/tmp/sdl/ets/dictionaries"
+  --dict-expiration=<duration>        Duration in seconds for how long cached dictionaries are kept in memory. [default: 600]
+  --phrasebook-path=<path>            Phrasebook data path. Either a folder with raw data files or a file with a cached trained archive.
+  --inflections-path=<path>           Folder path to inflection data or source (text) files.
+  --term=<word>                       Inflection word
+  --repeat=<count>                    Repeat the operation this number of times. [default: 0]
+  --license-path=<path>               Path to license file if running a licensed build.
+  --processing-units-count=<pus>      Number of processing units to limit to. (defaults to 0 if unlicensed, and 1 otherwise)
+  --processing-units-wpm=<wpm>        Word per minute rate that each processing unit represents. [default: 2000]
+  --job-context=<path>                Path to serialized JobContext protobuf file to continue job.
+  --job-context-version=<version>     When using protobuf inputs, the version of the serialized job-context.
+  --xnn-backend=<index>               Backend to use if using NMT: 0=EigenMatrix, 1=ArrayFireAuto, 2=ArrayFireGpu, 4=ArrayFireCpu,
+                                       5=EigenTensor (51=EigenTensorVS, 52=EigenTensorVSSpeed, 53=EigenTensorSpeed),
+                                       8=OneDNN (81=OneDNNVS, 82=OneDNNVSSpeed, 83=OneDNNSpeed), 9=GgmlCpu, 10=GgmlCuda,
+                                       13=OneDNNOmp (131=OneDNNOmpVS, 132=OneDNNOmpVSSpeed, 133=OneDNNOmpSpeed),
+                                       22=ArrayFireGpuSpeed, 100=Auto, 101=None [default: 100]
+  --xnn-device-id=<id>                GPU device to run on if using NMT: 0=the first CPU/GPU, -1 = Auto-assign [default: -1]
+  --return-all-detectors              Return the results of every language detector (default is to return just the highest scoring detector)
+  --langid-data=<path>                LangId data path. Either a folder with raw data files or a file with a cached trained data.
+  --min-frequency-per-word=<num>      Minimum frequency required for word to be added to the word frequency trained data. [default: 0]
+  --max-words-per-langid=<num>        Maximum number of words added to the word frequency trained data for each language. [default: 100000]
+  --langid-context=<num>              Number of segments to use as context for language detection. [default: 0]
+  --save-config=<path>                Save the effective json application configuration to the specified path.
+  --strip-glue-strings                When performing tokenization, don't include glue strings.
+  --break-on-all-punctuation          When tokenizing, break on all punctation characters
+  --tesseract-path=<path>             Path to the tesseract binary used for extracting data from images.
+  --tesseract-library-path=<path>     Path to the folder containing the tesseract libraries used by the tesseract binary.
+  --tesseract-data-path=<path>        Path to the tesseract data folder used for extracting data from images.
+  --pdf-converter=<name>              Name of pdf-converter to use; example: Auto, Abbyy, Solid [default: Auto]
+  --pdf-converter-path=<path>         Path to pdf-converter binary.
+  --pdf-fonts-db-path=<path>          Path to pdf fonts database file (fonts.pdf).
+  --pdf-use-system-fonts              Use the system fonts instead of the fonts.pdf database file. (default: false)
+  --training-data-source-path=<path>  Path to training data set source xline file
+  --training-data-target-path=<path>  Path to training data target xline file
+  --dev-data-source-path=<path>       Path to dev data set source xline file
+  --dev-data-target-path=<path>       Path to dev data target xline file
+  --test-data-source-path=<path>      Path to training test data source xline file
+  --test-data-target-path=<path>      Path to training test target xline file
+  --training-directory=<path>         Path to directory to hold the staged adapted LP and intermediate training files [default: .]
+  --adaptation-mode=<am>              Flexible adaptation options: Generic, Balanced, DomainSpecific [default: Balanced]
+  --verify-segmentation               Whether to verify that each line in the xline documents contains one segment
+  --skip-quality-metrics              Whether to skip quality metrics computation during adaptation; same as not providing test-data
+  --adapted-lp-id=<name>              The LPID to use for the new trained/adapted LP
+  --continuous-training-setup         Set up parameters for continuous training, Dev set required.
+  --training-steps=<count>            Number of times to iterate over training data. Default in xmt: 6-21K depending on TU count.
+  --training-max-count=<count>        Maximum number of TUs used from training data. Default in xmt: 3M.
+  --new-lp-id=<lpid>                  Change the Language Pair name to the new Language Pair ID
+  --output-lp-path=<path>             Path where to put the new LP's XMTConfig.yml
+  --disable-coredump                  Disable coredump generation on Linux
+  --assert-on-exit                    Generate an assertion when exiting. For testing purpose only.
+  --structural-reformatter            Use the old reformatting method that does not follow word reordering.
+  --functional-reformatter            Use the new reformatting method that follows word reordering.
+                                       Ignored for input formats that do not support it yet.
+  --pre-prompt-file=<filename>        Filename of pre-prompt file to run with an LLM model
+  --post-prompt-file=<filename>       Filename of post-prompt file to run with an LLM model
+  --watermark=<value>                 Text to use for a watermark added to the final output document.
+                                       Ignored for input formats that do not support it yet.
+  --main-config-file=<path>           Path to Edge's main-config.json file
+  --key=<value>                       Encryption key to use
+  --keyBase64=<value>                 Encryption key to use encoded in base64
+  --decrypt                           Decrypt the provided input
+  --alignments=<path>                 JSON file containing AwesomeAligner output for input file.
+  -h --help                               Show this screen.
+  -v --version                            Show version.
+  --verbose                               Display additional information when available.
+
+Commands:
+  apply-realignments  Apply new alignments to document. XLIFF input/output required.
+  convert-format   Converts one input format to another; limited to certain mime-types.
+  convert-dictionary Converts XML dictionary to Database dictionary
+  detect-language  Detects the language and/or encoding of the input; or to train the NGram or Dictionary detector.
+  encrypt          Encrypt or decrypt the specified input
+  estimate-quality Computes the quality of one or more segments using a QE model. Input must be in yaml format.
+  llm              Runs llm query on input with given pre and post processing
+  filter           Extracts the translatable text from the input.
+  generate-constraints  Generate entity or dictionary constraints from a parsed input.
+  inflections      List terms from the inflections database, or train the database
+  list-cpu-features  List the currently detected CPU architecture specs.
+  list-lp-features List lp features (linguistic options) of specified language pair.
+  list-lp-info     List LP information of the system installed LPs, or a specified LP.
+  list-encodings   List the currently supported character encodings
+  list-pipelines   Parses a provided LP and shows the available xmt pipelines it contains.
+  phrasebook       List terms from the phrasebook database, or train the database
+  quality-metrics  Computes quality metrics for a given dataset in tmx or txt format.
+  rename-lp        Update the LP's XMTConfig.yml with the new language pair ID.
+  segment          Filters the translatable text from the input and then segments it based on the language.
+  tokenize         Tokenizes the input based on the provided LP and generates space separated tokens.
+  train-lp         Train and create an adapted LP from a specified baseline LP.
+  translate        Translates the input using the specified LP.
+Examples:
+  ets-standalone convert-format --input input.doc --output out.odt
+  ets-standalone convert-dictionary --input dict.xml --output dict.db --src eng --option="jobEngine.dictionaryManager.storageType:Database" --option="jobEngine.dictionaryManager.dbEncryptionEnabled:true" --option="jobEngine.dictionaryManager.dbEncryptionKey:key"
+  ets-standalone detect-language --input test.txt --option "jobEngine.languageDetection.detectors:[NGram,CLD2,Dictionary,CLD3]"
+  ets-standalone detect-language train --langid-data $SDL_EXTERNALS_PATH/../Shared/resources/language-detection/ngram-detector
+                 --output ngram-detector.data --option "jobEngine.languageDetection.detectors:[NGram]"
+  ets-standalone encrypt --input plain.data --output encrypted.data --key password123
+  ets-standalone encrypt --decrypt --input encrypted.data --output plain.data --key password123
+  ets-standalone estimate-quality --lp-path /lps/EngFra_Generic_SRV_QE_8_6_x_0 --input input.yml
+  ets-standalone filter --input test.txt --ifmt text/plain
+  ets-standalone generate-constraints --input test.txt --src eng
+  ets-standalone inflections list --src eng --term walk
+  ets-standalone inflections train --inflections-path $SDL_EXTERNALS_PATH/../Shared/resources/inflections
+  ets-standalone list-cpu-features
+  ets-standalone list-encodings
+  ets-standalone list-lp-features --lp-path /build/data/EngJpn_GenericWithFormality_SRV_TNMV_8_5_x_0
+  ets-standalone list-lp-info --lp-path /opt/sdl/ets/lps/EngJpn_Generic_SRV_TNMV_8_5_x_0
+  ets-standalone list-pipelines --lp-path "C:\Program Files\SDL\SDL ETS\lps\EngSpa_Generic_SRV_PB_7_1_x_0"
+  ets-standalone llm --xnn-backend 9 --input input.json --model-path /llms/fauxLLM --output output.json --pre-prompt-file preprompt-1shot-engfra.txt --post-prompt-file postprompt-translate-to-fra.txt
+  ets-standalone phrasebook list --src eng --tgt fra --term "Hello world."
+  ets-standalone phrasebook train --phrasebook-path $SDL_EXTERNALS_PATH/../Shared/resources/phrasebook --output phrasebook.data
+  ets-standalone rename-lp --lp-path /opt/sdl/ets/lps/EngJpn_Generic_SRV_TNMV_8_5_x_0 --new-lp-id EngJpn_GenericWithFormality_SRV_TNMV_8_5_x_0
+  ets-standalone segment --input input.txt --src eng
+  ets-standalone tokenize --input input.txt --src chi
+  ets-standalone train-lp --lp-path /build/data/EngFra --training-data-source-path train.src --training-data-target-path train.dst --test-data-source-path test.src --test-data-target-path test.dst --training-directory ./tmp/ --adapted-lp-id EngFra_Adapted-NuggetLP_SRV_TNM --verify-segmentation
+  ets-standalone translate --lp-path /build/data/EngFra --input testSet.Tmx  --ifmt text/x-line --option="common.log.level:5"

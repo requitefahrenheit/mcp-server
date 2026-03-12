@@ -1,0 +1,20 @@
+=== Can you hear me ===
+
+J: Can you hear me?
+
+AI: Loud and clear! How's it going? Let me know if there's anything I can help with today.
+
+AI: The dev data, or development data,
+
+AI: Sure! The dev data, or development data, is basically used to evaluate how well your model is performing during training. It helps you tune your model and avoid overfitting by giving you a benchmark to compare
+
+J: What percentage of Los angeles is undocumented
+
+AI: About **9–10%** of Los Angeles County residents are undocumented immigrants. Here's the breakdown:
+
+- In 2019, the Migration Policy Institute estimated roughly **951,000** undocumented individuals in the county, which at the time represented about **9%** of its nearly 10 million residents citeturn0search8turn0search16.  
+- Recent reports from the Associated Press (June 2025) round that to roughly **10%**, aligning with earlier figures of about **950,000 to 1 million** people without legal status citeturn0news10turn0news11.
+
+These numbers remain consistent across multiple reliable sources. If you're interested in how this compares nationwide or across other California counties, just say the word.
+
+navlistRecent coverage on undocumented immigration in LAturn0news10,turn0news11

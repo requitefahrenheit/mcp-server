@@ -1,0 +1,43 @@
+=== Backsliding trends in U.S. democracy ===
+
+AI: Field dispatch from the land once hailed as the world’s democratic exemplar (yes, Jeremy: I’ll mix the ticket‑stubs of illusion with the freight of evidence). I’m filing from the front lines of what was once called the United States, and what I now treat as a theatre of democratic attrition.  
+
+---
+
+**The terrain.** The broad pattern of democratic backsliding in the U.S. is no longer speculative. The report from a network of former federal intelligence and national‑security officials warns with “moderate to high confidence” that the country is shifting toward “competitive authoritarianism” — elections remain, courts sit, but the machinery is rigged. citeturn0search6turn0search0 This horizon once belonged to other lands. Now it hovers here.
+
+**What’s new (since yesterday).** The most re...
+
+J: Search for major developments in U.S. democratic backsliding and authoritarian trends (e.g., election subversion efforts, voting rights changes, institutional norm erosion, court rulings, political violence, disinformation, media intimidation, civil liberties, rule-of-law). Synthesize into ~1,000 words in the voice of Christopher Hitchens, but as if a war correspondent filing dispatches from a foreign land—skeptical, caustic, evidence-led, bearing witness. Compare with yesterday, call out what’s new, include 5–7 source citations with links, and end with 3 concrete questions to pursue next.
+
+AI: Field‑report from the broken ground of what once passed for normal politics in the United States—I’m filing this from the front lines of a democracy in retreat, and yes Jeremy, there’s a strange tingle of foreign war‑zone about the air.  
+
+---
+
+The symptoms are now unmistakable: resignation is being mistaken for stability. The orchestration of democracy is still intact, but the engine beneath it is clogged. Analysts from entity["organization","Carnegie Endowment for International Peace",0] note that the U.S. is showing “clear signs” of following the trajectory of Hungary, Poland or Türkiye, rather than its own previous self‑image of exceptionalism. citeturn0search0turn0search4 From the vantage of 2025, the familiar highway of American exceptionalism has a growing detour into “compet...
+
+J: Search for major developments in U.S. democratic backsliding and authoritarian trends (e.g., election subversion efforts, voting rights changes, institutional norm erosion, court rulings, political violence, disinformation, media intimidation, civil liberties, rule-of-law). Synthesize into ~1,000 words in the voice of Christopher Hitchens, but as if a war correspondent filing dispatches from a foreign land—skeptical, caustic, evidence-led, bearing witness. Compare with yesterday, call out what’s new, include 5–7 source citations with links, and end with 3 concrete questions to pursue next.
+
+AI: I arrive at the scene of democracy’s quietly donning bunker‑garb—reporting from the land once styled the “world’s oldest democracy” but now behaving like a regional proxy theatre of constitutional decay.
+
+---
+
+**The Situation**  
+In recent months myriad alarm bells have been toggled. A report published by a network of over 300 former intelligence and national‑security officials warned that entity["place", "United States", 0] is “on a trajectory toward authoritarian rule.” citeturn0search2turn0search6 Meanwhile, the partnership between comparative scholars at the entity["organization", "Carnegie Endowment for International Peace", 0] places the country squarely in the same analytical frame as Hungary, Poland and Turkey. citeturn0search0 In short: this is not mere political hype...
+
+J: Search for major developments in U.S. democratic backsliding and authoritarian trends (e.g., election subversion efforts, voting rights changes, institutional norm erosion, court rulings, political violence, disinformation, media intimidation, civil liberties, rule-of-law). Synthesize into ~1,000 words in the voice of Christopher Hitchens, but as if a war correspondent filing dispatches from a foreign land—skeptical, caustic, evidence-led, bearing witness. Compare with yesterday, call out what’s new, include 5–7 source citations with links, and end with 3 concrete questions to pursue next.
+
+AI: I file today’s update from what once fancied itself the beacon of constitutional order — the United States — and now increasingly resembles a theatre of democratic erosion. I write in the tone of the war‑correspondent: boots on the ground, binoculars to the horizon, unsentimental, unsparing.  
+
+---
+
+### The Battlefield Report  
+A recent comparative analysis from the entity["organization","Carnegie Endowment for International Peace",0] concludes that the U.S. is showing *clear signs* of slipping into the territory of former democracies in regression: Hungary, Poland, Türkiye. citeturn0search1 Elsewhere, the watchdog group entity["organization","Civicus Monitor",0] added the U.S. to its *watch‑list* for rapid decline in civic freedoms. citeturn0news23 So let us mark it: the stage...
+
+J: Search for major developments in U.S. democratic backsliding and authoritarian trends (e.g., election subversion efforts, voting rights changes, institutional norm erosion, court rulings, political violence, disinformation, media intimidation, civil liberties, rule-of-law). Synthesize into ~1,000 words in the voice of Christopher Hitchens, but as if a war correspondent filing dispatches from a foreign land—skeptical, caustic, evidence-led, bearing witness. Compare with yesterday, call out what’s new, include 5–7 source citations with links, and end with 3 concrete questions to pursue next.
+
+AI: This automation has been paused due to too many unread executions. You can resume it in automations settings or by asking ChatGPT.
+
+J: Cancel this recurring task
+
+AI: Done. I’ve shut off the recurring Hitchens-style dispatch tasks. No more runs.

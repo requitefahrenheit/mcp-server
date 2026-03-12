@@ -1,0 +1,31 @@
+=== Succinct prompt summary ===
+
+J: For an llm video prompt, how do I describe marie Antoinette outfit without the wig
+
+AI: Picture her from the neck up with no towering pouf to distract the model. Start with the silhouette: pale skin, high powdered décolletage line, and the rigid geometry of late-18th-century court dress pressing upward into frame.  
+
+Then the clothing details: a structured bodice with embroidered panels, tight sleeves ending in lace ruffles, a neckline trimmed with satin bows, and a corseted shape that forces a straight posture.  
+
+Color cues matter most in video prompts: soft pastel silk—rose, celadon, or powder-blue—overlaid with gold threading and small rosettes. Add pearls at the throat, a choker ribbon, maybe a small feathered ornament in her natural hair pinned close to the scalp.  
+
+That combination reads as 1770s Versailles even without the wig.
+
+J: Just give me the prompt. Succinct
+
+AI: “Marie Antoinette–era court dress: pastel silk gown with gold embroidery, tight corseted bodice, lace-ruffled sleeves, satin bows at the neckline, pearl choker, natural hair pinned neatly (no wig).”
+
+J: Black and white are the only colors
+
+AI: “Marie Antoinette–style court dress in pure black and white: rigid corseted bodice, white lace ruffles, black silk panels, satin bows at the neckline, pearl choker, natural hair pinned flat (no wig).”
+
+J: More like the boudoir version
+
+AI: “Marie-Antoinette boudoir look in black and white: sheer lace chemise, cinched corset, soft ruffled sleeves, satin ribbons, pearl choker, natural hair pinned loosely (no wig).”
+
+J: No dress. Panties stocking garters belt etc
+
+AI: “Marie-Antoinette boudoir look in black and white: lace panties, sheer thigh-high stockings, ornate garter belt, satin ribbons, pearl choker, natural hair pinned loosely (no wig).”
+
+J: Black and white only colors
+
+AI: “Black-and-white Marie-Antoinette boudoir: black lace panties, white sheer thigh-highs, black garter belt, white satin ribbons, pearl choker, natural hair pinned loosely (no wig).”

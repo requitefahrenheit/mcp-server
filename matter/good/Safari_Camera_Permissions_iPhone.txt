@@ -1,0 +1,111 @@
+=== Safari Camera Permissions iPhone ===
+
+J: On iPhone where in settings can I get safari to ask me to use my camera if prompted to
+
+AI: On iPhone, this lives in two places, and both matter.
+
+First, go to Settings → Safari → Camera. Set it to **Ask**. If it’s on Deny, Safari will never prompt. If it’s on Allow, it won’t ask—it’ll just grant access silently.
+
+Second, check site-specific permissions. Open Settings → Safari → Advanced → Website Data. If the site already asked once and you answered, Safari cached that decision. You’ll need to remove that site’s data, then reload the page so it can prompt again.
+
+Also worth a quick glance: Settings → Privacy & Security → Camera. Make sure Safari itself is enabled there. If it’s off at the system level, no website prompt will ever appear.
+
+That’s the whole path.
+
+J: On my version there is no camera under safari
+
+AI: That’s expected on newer iOS. Apple moved it.
+
+On current iOS, Safari no longer has a global Camera toggle in its own settings. Camera permission is handled per-site and at the system privacy layer.
+
+Here’s the actual path that works now.
+
+Go to **Settings → Privacy & Security → Camera**. Make sure **Safari** is enabled. If Safari is off here, it will never ask, ever.
+
+Then handle the site itself. Open **Safari**, load the website, tap the **aA** icon in the address bar, tap **Website Settings**, then set **Camera** to **Ask** (or Allow, if you want). If it’s set to Deny, Safari will silently block and never prompt.
+
+If you previously denied it and want to reset everything, go to **Settings → Safari → Advanced → Website Data**, find the site, delete it, then reload the page. That clears th...
+
+J: Safari doesn't show up under camera
+
+AI: Then it’s almost certainly **Screen Time**, not Safari, blocking the path.
+
+When Safari doesn’t appear under **Privacy & Security → Camera**, iOS is enforcing a higher-level restriction. Safari can’t even request access, so it never registers as an app eligible for camera permissions.
+
+Do this, in this order.
+
+Go to **Settings → Screen Time**.  
+If Screen Time is on, tap **Content & Privacy Restrictions**.  
+Tap **Camera** and make sure it’s set to **Allow**.  
+Also check **App Privacy Report** isn’t locking it down via a profile.
+
+Next, still under **Content & Privacy Restrictions**, go to **Allowed Apps** and confirm **Safari** itself is allowed.
+
+If this is a managed phone (work profile, MDM, parental controls), the restriction may be coming from a configuration profile. Check **Setting...
+
+J: Camera doesn't she up under there either
+
+AI: Good. That narrows it cleanly.
+
+If **Camera is missing entirely** from **Screen Time → Content & Privacy Restrictions**, that means **Content & Privacy Restrictions are OFF**. When they’re off, iOS hides those controls altogether. So Screen Time is not the blocker.
+
+At this point there are only **three remaining causes**, and they’re mutually exclusive.
+
+First: **Safari has never attempted camera access on this device**.  
+iOS only lists apps under Privacy → Camera after they *actually request* access once. Until a site triggers `getUserMedia`, Safari will not appear anywhere. No entry. No toggle. Nothing to flip.
+
+To force the request, go to a site that *definitely* asks for camera access. Examples:
+- meet.google.com  
+- webcamtests.com  
+- any QR-scanner web app
+
+Open the site in Safari,...
+
+AI: This screenshot actually gives the answer.
+
+That error is **not a permissions UI problem**. It’s a **Safari-on-iOS capability limit**.
+
+On iOS, Safari does **not** fully support arbitrary webcam access the way desktop browsers do. Specifically:
+
+• `getUserMedia()` is **restricted**  
+• Many webcam test sites assume desktop WebRTC semantics  
+• iOS Safari only allows camera access in **very specific contexts** (inline video, user-initiated, HTTPS, correct constraints)
+
+So what’s happening here:
+
+Safari is *technically* exposing a `videoinput` device (`videoinput#1`),  
+but when the page tries to open a raw webcam stream, WebKit rejects it at the platform layer.  
+Hence:  
+**“NotAllowedError … user agent or platform in the current context”**
+
+No prompt appears because Safari never even reach...
+
+J: Google meet demands I create an account. I don't want to
+
+AI: Fair. Then don’t use Meet. The point is to hit a site that uses **iOS-supported camera paths** without forcing an account.
+
+Here are **three concrete, no-login tests** that actually exercise Safari’s camera permission on iPhone.
+
+First, the **built-in iOS capture path** (this proves camera access end-to-end).  
+Open Safari and go to any page with an upload button, then tap it. When Safari shows **Camera / Photo Library**, choose **Camera**. If the camera opens, system permissions are intact. This uses the only camera path Apple fully guarantees.
+
+Second, a WebRTC site that explicitly supports iOS Safari:  
+Go to **https://webrtc.github.io/samples/src/content/getusermedia/gum/**  
+Tap **Start**. This is the canonical WebKit test page. If anything will prompt, this will.
+
+Third, Apple’s own ...
+
+AI: Yeah, this should be two taps. The reason it’s “hard” is that iOS hides the control in two different places, and if you ever hit “Don’t Allow” once, Safari remembers per-site and then quietly fails with **NotAllowedError** exactly like your screenshot.
+
+Do this:
+
+1) In Safari, while you’re on that WebRTC page, tap **aA** (left side of the address bar).  
+2) Tap **Website Settings**.  
+3) Set **Camera = Allow** and **Microphone = Allow** (or “Ask” if you want prompts).  
+4) Reload the page and tap **Open camera** again.
+
+If “Website Settings” doesn’t show Camera/Mic, force-reset the site’s remembered decision:
+
+1) **Settings → Safari → Advanced → Website Data**  
+2) Search **webrtc.github.io** (and webcamtests.com) → **Delete**  
+3) Reopen Safari → revisit the page → tap **Open camera** → y...

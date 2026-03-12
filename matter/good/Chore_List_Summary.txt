@@ -1,0 +1,127 @@
+=== Chore List Summary ===
+
+J: list chores
+
+AI: Here’s your current chore list:
+
+- Pay parking ticket  
+- Call allergist  
+- Reschedule Dr. Wu  
+- Get back in touch with Melody at Withers Bergman about Fidelity  
+
+Let me know if any need to be marked complete or if you want to add new ones.
+
+J: what about drivers license?
+
+AI: You haven't added anything about a driver's license yet. Want me to put something on the list—like *Renew driver’s license*, *Schedule DMV appointment*, or something more specific?
+
+J: add to chores: drivers license
+
+AI: Done. Here’s your updated chore list:
+
+- Pay parking ticket  
+- Call allergist  
+- Reschedule Dr. Wu  
+- Get back in touch with Melody at Withers Bergman about Fidelity  
+- Driver’s license
+
+J: add to chores: registration
+
+AI: Added. Here’s the updated list:
+
+- Pay parking ticket  
+- Call allergist  
+- Reschedule Dr. Wu  
+- Get back in touch with Melody at Withers Bergman about Fidelity  
+- Driver’s license  
+- Registration
+
+J: list all lists
+
+AI: You currently have the following lists:
+
+1. **Chores**
+2. **Medi-Cal** (for Q&A about Medi-Cal benefits and related issues)
+
+Let me know if you want to create a new list or move items between them.
+
+J: lists projects
+
+AI: Here are your current saved **project reminders**:
+
+- Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?
+
+Let me know if you want to review or update project items.
+
+J: list medications
+
+AI: Here’s your current list of medications:
+
+- **Presugrel**  
+- **Rosuvastatin**  
+- **Valsartan**  
+- **Paxil**  
+- **Lamictal**  
+- **Montelukast**  
+- **Trelegy**  
+- **Melatonin**  
+- **Albuterol** (as needed)  
+- **Longevity supplement**  
+- **Cognitive supplement**
+
+Let me know if any have changed or need notes added.
+
+J: whats my encrypted bday
+
+AI: Your encrypted birthday is: **Xobqoj-cigcof-5cyfca**.
+
+J: list medications
+
+AI: Here’s your current list of medications:
+
+- Presugrel  
+- Rosuvastatin  
+- Valsartan  
+- Paxil  
+- Lamictal  
+- Montelukast  
+- Trelegy  
+- Melatonin  
+- Albuterol (as needed)  
+- Longevity supplement  
+- Cognitive supplement
+
+Want to add dosage, timing, or any recent changes?
+
+J: stress/echo july 23 wed 1pm (1245pm)
+
+AI: Got it. I’ve noted:
+
+**Stress/Echo appointment**  
+- 📅 **July 23 (Wednesday)**  
+- 🕐 **1:00 PM** (arrive by 12:45 PM)
+
+Let me know if you want this added to a specific list or tied to a reminder.
+
+AI: Added to your chore list. Here's the updated list:
+
+- Pay parking ticket  
+- Call allergist  
+- Reschedule Dr. Wu  
+- Get back in touch with Melody at Withers Bergman about Fidelity  
+- Driver’s license  
+- Registration  
+- Stress/Echo appointment – July 23, 1:00 PM (arrive by 12:45 PM)
+
+J: aug 7 2pm thursdat dr wu. also to chores
+
+AI: Noted and added. Here's your updated chore list:
+
+- Pay parking ticket  
+- Call allergist  
+- Reschedule Dr. Wu  
+- Get back in touch with Melody at Withers Bergman about Fidelity  
+- Driver’s license  
+- Registration  
+- Stress/Echo appointment – July 23, 1:00 PM (arrive by 12:45 PM)  
+- Dr. Wu – August 7, 2:00 PM (Thursday)

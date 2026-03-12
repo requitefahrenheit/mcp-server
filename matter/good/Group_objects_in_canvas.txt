@@ -1,0 +1,17 @@
+=== Group objects in canvas ===
+
+J: In the canvas app I have two objects on a canvas. I was to fuse them so I can move them as one
+
+AI: Select both objects (tap one, then tap the other while holding “Shift” on desktop or using the multi-select handle on mobile). A toolbar appears; hit **Group**. They’ll now move, resize, and animate as a single unit, and you can ungroup anytime from the same menu.
+
+J: Multi select handle?
+
+AI: On the Canva **iOS app**, here’s the exact move:
+
+1. Tap the first object.  
+2. At the bottom, tap **•••** (the “More” menu).  
+3. Tap **Select multiple**.  
+4. Now tap the second object.  
+5. A small toolbar appears → hit **Group**.
+
+No special “handle” — it’s hidden under **••• → Select multiple**.

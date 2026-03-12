@@ -1,0 +1,455 @@
+=== Chalenge set ===
+
+J: I have a new angle. Remeber I asked you to look at evenings that users thought we being purely mtqe labeled?
+
+AI: Yes — you meant the sessions where annotators believed they were doing *pure MTQE* (i.e., rating translation quality only), without being aware of any downstream use or multi-objective context. What’s the new angle?
+
+J: No. I had a spread sheet where there were pathologies like over generation or wrong language. They were caught by users. They ref being lamented say adequate or good but they street obviously poor? I asked you to consolidate and categorize the kinds of errors into a taxonomy
+
+AI: Right — that spreadsheet had rows where annotators rated outputs “Adequate” or “Good,” but the system output was objectively flawed: wrong language, hallucinated content, repetition, dropped segments, or over-translation. I remember we were building a taxonomy of *false-positive quality signals* — basically, cases where human raters failed to penalize clear MT pathologies.  
+
+Let’s re-anchor. You want me to reconstruct or extend that taxonomy now, yes? And should I assume it’s for cross-checking your regression outputs (MX vs. Likert) or for general rater calibration?
+
+J: Here's my idea. I want to create more data is this kind by using the errors in taking about as fodder for example 
+
+Say we can do that 
+
+Then I want to suffer our existing test sets with these examples, explicitly marking them as poor 
+
+Then eval say a model I train in eng-fra on them 
+
+The new test set shoykd perform poorer compared to the certain before 
+
+
+Then : retrain the novel with data and dev set they included this synthetic data 
+
+Rescore with old and new test set 
+
+Expect to see the new test preform more favorably 
+
+Firstly / do you understand the idea?
+
+AI: I get it. You want to manufacture *hard negatives* that mimic the rater-missed pathologies (wrong language, over-gen, repeats, drops, hallucinations), tag them **Poor**, splice them into the test sets, show the current ENG↔FRA model degrades on the augmented tests, then retrain with these synthesized pathologies in train/dev and verify the new model improves on the augmented tests (while not tanking on the clean tests).  
+
+Doable, but build it like a controlled experiment: a 2×2 grid — Train {Baseline, +Synthetic} × Eval {Old Test (clean), New Test (pathology-augmented)} — with strict isolation of corruption types and seeds so the test artifacts aren’t seen in training. Generate cases both from real “rater-miss” rows and from programmatic corruptions (language swap, segment deletion/insert...
+
+J: Good. Now this is private on our ability to generate data of the type we need from some is the examples the users stopped
+
+J: Good. Now this is predicated  on our ability to generate data of the type we need from some of the examples the users spotted
+
+AI: Yes. So make it concrete and reproducible:
+
+1) Seed & taxonomy. Start from the user-caught cases and tag each with exactly one `err_family` (wrong_lang, over_gen, under_gen, repeat, drop, hallucination, NE_swap, format_break) and a graded `err_intensity` ∈ {mild, med, severe}. Keep 10–30 real exemplars per family as “style anchors.”
+
+2) Generators (family → knobs).
+- wrong_lang: replace MT with an actually different language; knobs: `lang`, `coverage` (full vs. clause-level).
+- over_gen: append extraneous sentences; knobs: `over_tokens`, `topic_drift∈[0,1]`.
+- under_gen / drop: delete clauses/entities; knobs: `drop_rate`, `preserve_grammar∈{0,1}`.
+- repeat: n-gram loops, sentence duplication; knobs: `n`, `burst_len`, `distance`.
+- hallucination: insert plausible but false facts/NEs; knobs:...
+
+J: Hold up. If I give you say 5 exsmokes if one kind (say over generation) do you think you can synthesize 100 more exampkes?
+
+AI: Yes — if your five exemplars clearly show the structural pattern (e.g., extra clause appended, topical drift, redundant paraphrase), I can extract the underlying mutation template and parameterize it to generate a hundred diverse but coherent synthetic examples.  
+
+Those can vary by drift distance, clause length, tense, or lexical domain while keeping the same over-generation signature.  
+You’d just need to provide:  
+1. the five anchor examples (src, ref, MT, note of what makes them “over-gen”),  
+2. any limits on lexical domain or register (news, tech, etc.), and  
+3. your desired output format (JSONL or TSV).  
+
+Once I have those, I can construct a generative pattern and produce the 100 synthetics automatically.
+
+J: OK so that's the plan. Maybe I take 10 categories of examples, show you 5 from each category
+
+AI: Perfect. Ten categories × five anchors gives you a clean, balanced base to extrapolate from. Once you share them, I can derive per-category corruption grammars — basically, transformation templates that reproduce each error pattern at multiple intensities and with lexical variation — and generate, say, 50–100 examples per family.  
+
+We’ll tag them with consistent metadata (`err_family`, `err_intensity`, `source_kind`, etc.) and export in JSONL ready for fine-tuning or eval set augmentation.  
+
+When you’re ready, just drop the first batch of five for one category (e.g., over-generation) and I’ll build that family’s generator blueprint.
+
+J: can you make sense of this spreadsheet of examples i was talking a bout:
+
+Category	Preferred Human QE Label	Generic Source	Generic Translation	Real Source	Real Translation
+client-specific issue	Good	Windows 11 Pro	Windows 11 Pro	Freeform	Forme libre
+				Freeform 24	Forme libre 24
+				Title	Titre
+				Title 1	Titre 1
+				The proof materials you provided cannot effectively prove there is sufficient inventory in the store.	Az általad benyújtott bizonyítékok nem támasztják alá, hogy a boltban elegendő készlet áll rendelkezésre.
+				To handle the violation(s), click here.	A jogsértés(EK) kezeléséhez kattintson ide.
+				As a result, your store is now subject to restrictions, including the delisting of products and a ban on new product listings.	Ennek eredményeként üzleted mostantól korlátozások alá esik, beleértve a termékek visszavonását és az új termékek listázásának tilalmát.
+				Increase <tag>sales<tag>	Növelje az eladásokat <tag><tag>
+				Achieve effortless writing with an on-device AI writing assistant	使用设备上的AI书写助手，轻松书写
+				Set system instructions for tasks like correcting typos, fixing grammar mistakes, and improving clarity.	为更正拼写错误，修复语法错误和提高清晰度等任务设置系统说明。
+				Start Writing with WriteUp	使用WriteUp开始写入
+				Use Secure Local Mode On the Go	在旅途中使用安全本地模式
+				EXAMPLE 1 (Polish a Work Email)	示例1 (波兰办公电子邮件)
+				Running AnythingLLM on Dell Copilot+ PCs	在Dell Copilot+ PC上运行任意LLM
+				As companies embrace AI to make the day-to-day easier, many are drawn to cloud-based solutions due to the ease of setup.	公司采用AI来简化日常工作，许多公司都喜欢基于云的解决方案，因为易于设置。
+				With a Dell Pro Max PC with a discrete GPU, your machine can handle AI workloads faster and more efficiently	配备独立GPU的Dell Pro Max PC，您的计算机可以更快，更高效地处理AI工作负载
+				Start with a popular open-source model like Llama 3 or Phi-3.	从Llama 3或PHI-3等流行的开源型号开始。
+				Here’s are a few example for you to easily copy and paste and customize to fit your needs	您可以通过以下示例轻松复制，粘贴和自定义，以满足您的需求
+				Pre-sales work to create initial technical architecture using the latest Dell Data Lakehouse	使用最新的Dell Data Lakehouse创建初始技术体系结构的售前工作
+				Recommend a strategy that encompasses all or most of our UDS portfolio, including PowerScale, PowerScale for Azure, ObjectScale, Azure, Cyber Resiliency and Dell Data Lake House (DDL).	推荐涵盖我们全部或大部分UDS产品组合的战略，包括PowerScale，PowerScale for Azure，ObjectScale，Azure，Cyber Resiliency和Dell Data Lake House (DDL)。
+				Joint Strategy & Solution Development	联合战略和解决方案开发
+				Review the Metropolitan Zoo case study	Metropolitan Zoo案例分析
+				The former team has uncovered a considerable amount of intelligence. Initial meetings have taken place with CIO, CSO, COO, and Head of Research. 	前团队发现了大量情报。与CIO，CSO，COO和研究主管进行了初步会谈。
+				Ensure the technical architecture supports the strategic narrative.	确保技术体系结构支持战略叙述。
+				Iterate to balance innovation, cost, and practicality.	迭代，平衡创新，成本和实用性。
+				Metropolitan Zoo	大都会动物园
+				Firewalls & LBs	防火墙和LBS
+				Analyze, size and design.	分析，规模和设计。
+				Windows is fast, powerful, and more secure than ever.	Windows比以往更快速，更强大，更安全。
+				Older devices, without these minimum hardware requirements may still be upgraded to Windows 11 however users will experience compatibility issues.	没有这些最低硬件要求的较旧设备可能仍会升级到Windows 11，但用户将遇到兼容性问题。
+				Older devices will not be supported.	较旧的设备将不受支持。
+				Forget your charger	忘记充电器
+				It’s a walk in the park.	在公园里散步。
+				Configuration of the Tramline System	Konfiguracja systemu linii tramwajowej
+				When operating the machine with the ECU, remember that the ECU cannot control the oil pressure.	Podczas pracy maszyny z modułem ECU należy pamiętać, że moduł ECU nie może sterować ciśnieniem oleju.
+				Time to wait before an alarm message appears if no pulses are received from the seed flow sensor.	Czas oczekiwania na pojawienie się komunikatu alarmowego, jeśli z czujnika przepływu ziarna nie są odbierane żadne impulsy.
+				Depending on the seed, it may make sense for no alarms to be displayed.	W zależności od materiału siewnego może to mieć sens, aby nie były wyświetlane żadne alarmy.
+				Monitoring and shutoff for each individual row	Monitorowanie i wyłączanie dla każdego wiersza
+				A boom must always be assigned to a channel.	Wybuch musi być zawsze przypisany do kanału.
+				A different product is stored in the task than was assigned to the hopper in the configuration.	W zadaniu zapisany jest inny produkt niż został przypisany do zbiornika w konfiguracji.
+				Metering drive cannot maintain target rate.	Pomiar prędkości nie może utrzymać docelowej prędkości.
+				No seed or too little seed was detected during pre-metering.	Nie wykryto nasion lub zbyt małej ilości nasion podczas wstępnego pomiaru.
+hallucination	Poor	Hello	Bonjour, comment ça va ?	After recovering the vehicle from water	« Après avoir récupéré le véhicule de l'eau, il a fallu le faire sécher et le remettre en état de marche. 
+				use large amounts of water	utilisez de grandes quantités d'eau pour les usages suivants :
+				In fact, the standard joke today in India	En fait, la blague standard aujourd''hui en Inde est la suivante: "Quel est le meilleur moment pour visiter l''Inde? Réponse: En été, quand tous les Indiens sont en vacances à l''étranger!"
+				e100 V Vario	Volkswagen e-Golf Vario
+				Strengthen cybersecurity defenses with comprehensive 24/7 managed threat detection and response	Renforcez vos défenses en matière de cybersécurité grâce à une détection et une réponse complètes des menaces gérées 24/7, assurant une protection continue contre les menaces cybernétiques.
+				Tacoma Narrows FBO	Tacoma Narrows FBO (no se requiere traducción, ya que es un nombre propio)
+				Sangjun Lee	Sangjun Lee (Koreaans: 이상준, Hanja: 李相俊, I-Sang-Jun)
+				Dell 27 Plus S-Series S2725DC Monitor	Dell 27 Plus S-Series S2725DC-monitor (met verbeterde spelling en duidelijkere weergave van het modelnummer)
+				Dell 27 Plus S-Series S2725HSM Monitor	Dell 27 Plus S-Series S2725HSM-monitor (met verbeterde spelling en duidelijkere weergave van het modelnummer)
+				Dell 27 Plus S-Series S2725DSM Monitor	Dell 27 Plus S-Series S2725DSM-monitor (met verbeterde spelling en consistentie in het gebruik van hoofdletters)
+				GO Focus Plus	GO Focus Plus (Deze zin is al in het Nederlands, dus geen verbetering nodig)
+				MasterBus, CZone & NMEA 2000	MasterBus, CZone en NMEA 2000 zijn drie verschillende netwerktechnologieën die vaak worden gebruikt in de maritieme industrie voor het verbinden van verschillende apparaten en systemen aan boord van schepen.
+				Johor	Johor (Dutch: Johor) is een staat in Maleisië.
+				Melaka	Melaka (Nederlands: Malakka)
+				Negeri Sembilan	Negeri Sembilan (Nederlands: Negeri Sembilan) is een van de dertien staten van Maleisië.
+				Pahang	Pahang (Dutch: Pahang) is een staat in Maleisië.
+				Perlis	Perlis (staat)
+				Pulau-Pinang	Pulau-Pinang (Maleis: Pulau Pinang) is een eiland in de Maleisische staat Penang.
+				Sabah	Sabah (staat in Maleisië)
+				Sarawak	Sarawak (Dutch: Sarawak) is een deelstaat van Maleisië.
+				Selangor	Selangor (Dutch: Selangor) is een van de dertien staten van Maleisië.
+				Terengganu	Terengganu (Dutch: Terengganu) is een staat in Maleisië.
+				DWAB	DWAB (Dutch: Dienst voor Watervoorziening en Afvoer van Bouwputten) is a Dutch government agency responsible for water management and construction site drainage.
+				Basecamp	BaseCamp (naam van het softwareprogramma)
+				Ground shipping reduces shipping emissions by an average of 70% over air transportation.	El transporte terrestre reduce las emisiones del transporte marítimo en un promedio del 70 % en comparación con el transporte aéreo.
+				Single-Arm Cable Pressure Clip, 8 cables, 4,8mm Hole, Nail Gun	Pinza de presión para cable de un solo brazo, cables de 8 mm, orificio de 4,8mm mm, pistola de clavos
+				Single-Arm Cable Pressure Clip, 8 cables, 4,8mm Hole, Nail Gun	Clip de presión de cable de un solo brazo, 8 cables, agujero de 4,8mm mm, pistola de clavos
+				XL LED DISPLAY	XL LED-DISPLAY (with a space between the words for better readability)
+				nVent CADDY Fastener Selection Tool	Okay, let's break this down.
+				Tacoma Narrows FBO	Tacoma Narrows FBO (no se necesita traducción, ya que es un nombre propio)
+mistranslation (client-agnostic)	adequate	Turn on the pump	Allumez la pompe	Admin -> Jobs	Tâche -> Admin
+				Groups_Import_Sample_File.csv	Grupos_Importar_Muestra_Archivo.csv
+				Biomimicry:	Biomérila:
+				If you open a folder with Viewer, you can use the Files workspace to navigate and quickly open other files in the folder.	Si vous ouvrez un dossier avec Viewer, vous pouvez utiliser l''espace de travail Fichiers pour naviguer et ouvrir rapidement d''autres fichiers dans le dossier.
+				Substance 3D Viewer makes it easy to view and adjust 3D files in an instant.	Le visualiseur 3D Substance rend facile la visualisation et l''ajustement des fichiers 3D en un instant.
+				The SPI4000 can be lifted with a forklift using the under carriage of the unit.	SPI4000 может быть перемещен с помощью вилочного погрузчика, используя нижнюю платформу устройства.
+				Nevertheless, the SPI4000 can generate sufficient current to test most breakers, even with a generator as small as 75 kVA.	Впрочем, SPI4000 способен обеспечить необходимый ток для проверки большинства автоматических выключателей, даже если генератор имеет мощность всего 75 кВт.
+				When operating on generator power, the limiting factor for output current will be the generator’s output voltage.	При работе на мощности генератора коэффициент ограничения выходного тока будет являться выходным напряжением генератора.
+				STVI-10 – Handheld Controller	STVI-10 - ручной пульт управления
+				Electrical systems backup and quality	Резервное копирование и качество электрических систем
+				Can the SPI4000 work with a 240 V input?	Может ли SPI4000 работать с входным напряжением 240 в?
+				A range of multicore Arm® processing subsystems optimized for a wide range of processing requirements	Une gamme de sous-systèmes de traitement multiconducteurs Arm® optimisés pour une large gamme d'exigences de traitement
+				vs. Zynq™ RFSoC Gen3	vs. Zynq™ RFSoC Gen3
+				240 KB (60)	240 KO (60)
+				Integration of RF Analog	Intégration de l'analogue RF
+				Digital Front-End (DFE) Hard IP	Adresse IP matérielle du frontal numérique (DFE)
+				DON’T:	DO N.OMP :
+				Existing Account number / Customer ID Number {optionalSuffixText}	기존 계정 번호/고객 ID 번호 {optionalSufixText}
+				Set up security questions to reset the password on your own via Forgotten Your Password? Button on the login screen.	设置安全问题，通过忘记密码自行重置密码？ 登录屏幕上的“登录”按钮。
+				https://sie.box.com/s/41k44agcxooalptcln7xx1yab6ufyvhl	이 링크는 없습니다. (This link is not provided.)
+				Indiana Jones and the Great Circle™ Comes to PS5 on April 17	인디애나 존스와 그레이트 서클(Great Circle)은 2023년 4월 17일 PS5에서 출시됩니다. (Note: The original text does not specify the year, but it™ is likely that the game will be released in 2023.)
+				Communication error with the mower. The wizard will exit.	Błąd komunikacji z kosiarką. Czarodziej opuści pomieszczenie.
+				割れ・欠けを特に気にする箇所や、安心感を求めたい場合に最適です。	 This is ideal for areas where you particularly worry about cracks or chips, or if you want to feel more secure.
+				Later, enjoy an approximately 45-minute stop at Piazza Navona, one of Rome’s most beautiful squares.	Más tarde, disfruta de una parada de aproximadamente 45 minutos en Piazza Navona, uno de los cuadrados más hermosos de Roma.
+				Mostly Live, some On-Demand	Mayormente vivo, algo a pedido
+				Mostly On-Demand, some Live In-person	Principalmente a pedido, algunos viven en persona
+				What is your preferred balance between Live (scheduled real-time sessions with instructors) and On-Demand (self-paced content you access when convenient) when learning to advance your career?	¿Cuál es su equilibrio preferido entre Live (sesiones programadas en tiempo real con instructores) y On-Demand (contenido autodidacta a la que accede cuando es conveniente) cuando aprende a avanzar en su carrera?
+				Severity	Severność
+				Do you want to remove all Automower® Connect pairings?	Czy chcesz usunąć wszystkie® sparowania Automower Connect?
+				Increase in token generation and its use in emerging applications from LLMs by 2028	Augmentation de la génération de jetons et de leur utilisation dans les applications émergentes des LLMS d’ici 2028
+				A live concert during the annual July 4th Celebration in Cedar Park, Texas	Un concierto en vivo durante la 4.o Celebración anual de julio en Cedar Park, Texas
+				Select an existing beneficiary from the Recent beneficiaries section on the screen (This section displays the last five beneficiaries to whom payments were recently made), or	Seleccione un beneficiario existente de la sección beneficiarios recientes en la pantalla (esta sección muestra los últimos cinco beneficiarios a los que se realizaron los pagos recientemente), o.
+				Biomimicry:	Biomérila:
+				Jeff and Judy’s Story	Jeff y la historia de Judy
+				Ariana, it's hard to just sit and stare at the same computer all the time.	Ariana, es difícil sentarse y mirar fijamente en la misma computadora todo el tiempo.
+				You're missing meetings.	Te faltan reuniones.
+				Let's take a look at another scenario that deals with potential consequences of improper time charging.	Veamos otro escenario que aborda las posibles consecuencias de un tiempo de carga inadecuado.
+				One of the proposals is from Claire's cousin Ethan, who calls her to discuss the details of his proposal.	Una de las propuestas es de la prima de Claire, Ethan, quien la llama para discutir los detalles de su propuesta.
+				They are also aware of a shoulder injury that Casey suffered while in the armed services.	También están conscientes de una lesión en el hombro que Casey sufrió mientras estaba en los servicios armados.
+				But the team continues to ridicule him instead of engaging constructively with his findings.	Sin embargo, el equipo sigue ridídicándolo en lugar de comprometerse constructivamente con sus hallazgos.
+				"Many modern vehicles are  equipped with a TMM instead of a classical thermostat to provide: 
+•  A highly flexible and proactive cooling approach (steered by ECU)
+•  Increased thermal efficiency & interior (heating) comfort
+•  Management of different cooling circuits and parts independently (e.g. transmission housing, turbo charger, oil cooler)
+•  Reduced CO2 emissions and fuel consumption"	"De nombreux véhicules modernes sont équipés d'un TMM (Thermal Management Module) plutôt qu'un thermostat classique pour fournir :
+
+
+
+
+
+UNE OFFRE UNIQUE POUR
+
+
+
+L'APRÈS-VENTE
+
+BMW (B58) - 538081110
+VAG (EA888) - 538036010
+BMW (B38) - 538081010
+HTTPS://EMOBILITY-VLS.SCHAEFFLER.COM"
+				"ASSEMBLY AND TESTING OF BATTERY PACKS
+Our experts at Schaeffler Special Machinery combine know-how about the following  processes to create ready-to-use production systems for battery packs:
+Insertion & attachment of cell modules in the battery pack housing
+• Electric and thermal integration
+• Sealing and leak testing of battery packs
+• Charging and flashing of battery packs
+• Final end-of-line testing"	"ASSEMBLAGE ET TEST DES
+PAQUETS DE BATTERIES
+
+
+
+
+
+
+TOUTES LES BATTERIES À SEMI
+-CONDUCTEURS toutes les batteries à semi-conducteurs (ASSB) constituent une nouvelle technologie essentielle en raison de leur potentiel de révolution dans le stockage d'énergie, avec de nombreux avantages :
+• autonomie prolongée
+
+• temps de charge court
+• gestion thermique simplifiée
+• meilleur contrôle de la sécurité de la batterie • espace utile important
+https://emobility-vls.schaeffler.com"
+				"DIFFERENT HYBRID CONFIGURATIONS 
+P0   Belt starter generator (BSG)
+P1   Crankshaft mounted E-motor
+P2   E-motor on gearbox input
+P3   E-motor on gearbox output or differential input
+P4   Electric axle drive incl."	DIFFERENT HYBRID CONFIGURATIONS
+				Ensure unobstructed access for the fire brigade.	S'assurer que l'accès aux pompiers est dégagé.
+				The burn rate of propellants is a function of surface area.	La tasa de quemaduras de propulsores es una función del área de superficie.
+				BET surface area measurements in as little as 30 minutes	Determinaciones del área de superficie BET en tan solo 30 minutos
+				Conventional portable XRF, with maximum X-ray tube voltages of 50kV, can measure the light REEs but struggles to measure heavy REEs in any practical way due to inadequate excitation and severe spectral overlaps with common metals such as Fe, Cu, Ni.	El XRF portátil convencional, con voltajes máximos del tubo de rayos X de 50 kV, puede medir los reE ligeros, pero tiene dificultad para medir los reE pesados de cualquier manera práctica debido a una excitación inadecuada y superposiciones espectrales severas con metales comunes como Fe, Cu, ni.
+				{itemName} is located within a folder owned by another user.	{ItemName} está ubicado dentro de una carpeta que pertecene a otro usuario.
+				{userDisplayName} (folder owner)	{UserDisplayName} (propietario de la carpeta)
+				**Manufacturer recommended service items will be reviewed.	Se revisarán los elementos de servicio recomendados por el fabricante de la bomba.
+				LED stay On indicates that all safety functions are disabled.	Le VOYANT DEL reste allumé indique que toutes les fonctions de sécurité sont désactivées.
+				Where is the “Lock-Out Tag-Out” (LoTo) switch Located?	Où se trouve le commutateur « Lock-out Tag-out » (LOTO) ?
+				The top number displays the total number of operating hours since the vehicle was new.	Le chiffre supérieur indique le nombre total d'heures de fonctionnement depuis la naissance du véhicule.
+				L1 Compensation Reason Label	L1 Compensation Reason Label
+				L3 Compensation Reason Label	L3 Compensation Reason Label
+				Delayed Delivery (3PL)	Accouchement retardé (3PL)
+				ddlg	jjdlg
+				ddlb	jjlb
+				blowjob	travail de soufflage
+				cock spanking	French translation:
+				fisting	la pierge
+				hotguy	un homme bien chaud
+				twerkqueen	la conception
+				{userDisplayName} (folder owner)	{UserDisplayName} (propriétaire du dossier)
+				Proactively safeguard IT environments with AI-enabled XDR platforms.	Protégez de manière proactive les environnements INFORMATIQUES grâce aux plates-formes XDR compatibles avec l'IA.
+				Tab "Top 5"	TAB «Top 5»
+				Tab "Consolidated"	Botón "Consolidado"
+				XXX Include short bio trainer	XXX Incluye un breve formador biológico
+				Synthesis and Strategy Formulation (SWOT/Confrontation)	Sinergia y formulación de estrategia (SWOT/Confrontación)
+				Being only theoretical	Ser sólo teórico
+				no practical translation <g>of the theory.</g>	ninguna traducción práctica <g>de la teoría.</g>
+				Remote, March 12<g>th</g>, 2025	Remote, 12 de marzo<g>de 2025
+				Xx years old, living in xx	XX años, viviendo en xx
+				<g>Welcome</g> everyone to the training session	<g>Da la bienvenida</g> a todos a la sesión de formación
+				Crack the code.	Rompa el código.
+				Strike gold.	Oro de la huelga.
+				$675K	6.75万美元
+				What do we see as your IT Challenges?	您面临的IT挑战是什么？
+				Run & Refine	运行和精炼
+				Windows is fast, powerful, and more secure than ever.	Windows比以往更快速，更强大，更安全。
+				Older devices will not be supported.	较旧的设备将不受支持。
+				Forget your charger	忘记充电器
+				It’s a walk in the park.	在公园里散步。
+				Older devices, without these minimum hardware requirements may still be upgraded to Windows 11 however users will experience compatibility issues.	没有这些最低硬件要求的较旧设备可能仍会升级到Windows 11，但用户将遇到兼容性问题。
+				A root native to Peru, historically valued for its versatility◊	Een basisinwoner van Peru, historisch gewaardeerd om zijn veelzijdigheid◊
+				A berry used in traditional Eastern plant-based routines◊	Een bessentje dat wordt gebruikt in traditionele plantaardige routines in het oosten◊
+				Multiple plant categories	Meerdere installatiecategorieën
+				"Why does variety in greens matter?"	Waarom is variatie in groene tinten belangrijk?
+				If you deny the store was engaged in Fraudulent Fulfillment（ previously known as "Aggravated Fraudulent Fulfillment" ) , please provide effective evidence to prove the store has already made the shipment according to the actual situation.	Ha tagadja, hogy az üzlet csalárd teljesítésben vett részt（ korábban „súlyosbított csalárd teljesítésként” ismert), kérjük, nyújtson be hatékony bizonyítékot annak bizonyítására, hogy az üzlet a tényleges helyzetnek megfelelően már teljesítette a szállítmányt.
+				The materials you provided are not valid to prove the store has really made the shipment.	Az Ön által megadott anyagok nem érvényesek annak bizonyítására, hogy az üzlet valóban elvégezte a szállítást.
+				The action plan you submitted is not effective in preventing future  Fraudulent Fulfillment ( previously known as "Aggravated Fraudulent Fulfillment" ) .	Az Ön által benyújtott cselekvési terv nem hatékony a jövőbeli csalárd teljesítés megelőzésében („súlyosbított csalárd teljesítés”) .
+				If you admit the store was engaged in Fraudulent Fulfillment (previously known as "Aggravated Fraudulent Fulfillment" ) , you can apply for removing relevant restrictions.	Ha beismeri, hogy az üzlet csalárd teljesítésben vett részt (korábban „súlyosbított csalárd teljesítésnek” nevezték), akkor kérelmezheti a vonatkozó korlátozások eltávolítását.
+				Požega-Slavonia County	Požega-Szlavónia megye
+				Anti-Fascist Struggle Day	Antifasiszta harc napja
+				Filling number	Töltési szám
+				Application number	Alkalmazás száma
+				File number	Fájlszám
+				Route adjustments may be made based on real-time delivery capacity and efficiency.	Az útvonal módosítása a valós idejű szállítási kapacitás és hatékonyság alapján történhet.
+				There may be backlogs at local delivery hubs.	Előfordulhat, hogy a helyi kézbesítési csomópontokon vannak hátralékok.
+				Rerouting may be more frequent during peak seasons (e.g., Black Friday, Christmas).	Az útvonaltervezés a csúcsidőszakokban gyakoribb lehet (pl. Black Friday, karácsony).
+				Other special circumstances, such as courier address verification or random package inspections.	Egyéb különleges körülmények, például a futárszolgálat címének ellenőrzése vagy a véletlenszerű csomagellenőrzések.
+				Business number (BN) should be a 9-digit number with no other characters	A cégszámnak (BN) 9 számjegyből kell állnia, más karakterek nélkül
+				Submit Accepted	Küldés elfogadva
+				The submitted test report is not issued by a laboratory recognized in accordance with the ISO 17025 standard.	A benyújtott vizsgálati jelentést nem az ISO 17025 szabványnak megfelelően elismert laboratórium bocsátja ki.
+				For example: house number (if applicable), street number, town/subdistrict, county/district, city/borough, province/municipality; 2) The translation of administrative divisions in the manufacturer's address must not use Chinese pinyin substitutes, such as "lu," "jiedao," "qu," "shi," "sheng," etc., as these are non-compliant information.	Például: házszám (ha van), utcaszám, város/alkerület, megye/kerület, város/kerület, tartomány/település; 2) a gyártó címében szereplő közigazgatási osztályok fordítása nem használhat kínai pinyin helyettesítőket, mint például „lu”, „jiedao”, „qu”, „shi”, „sheng” stb., mivel ezek nem megfelelő információk.
+				Explanation of the meaning of any symbol.	Bármely szimbólum jelentésének magyarázata.
+				For example, for high-visibility clothing, if the product label displays a pictogram related to high-visibility clothing, the meaning of the pictogram should be explained in the instructions.	Például a magas láthatóságú ruházat esetében, ha a termékcímke egy magas láthatóságú ruházattal kapcsolatos piktogramot tartalmaz, a piktogram jelentését az utasításokban meg kell magyarázni.
+				2) If the product is also applicable and complies with other EU regulations and harmonized standards, the relevant regulatory and harmonized standard information shall be fully indicated in the instructions.	2) Ha a termék alkalmazható és megfelel az EU egyéb szabályozásainak és harmonizált szabványainak, a vonatkozó szabályozási és harmonizált szabványokra vonatkozó információkat teljes mértékben fel kell tüntetni az utasításokban.
+				1) The information of the conformity assessment body shall be consistent with that in the commodity inspection report; 2) If the accompanying product includes an EU Declaration of Conformity, this information does not need to be included in the instructions.	1) a megfelelőségértékelő szervezet információjának összhangban kell lennie az áruvizsgálati jelentésben szereplő információkkal; 2) ha a kísérő termék EU-megfelelőségi nyilatkozatot tartalmaz, ezt az információt nem kell feltüntetni az utasításokban.
+				Maximum cleaning cycles (specific requirements are detailed in Part 1 of this document).	Maximális tisztítási ciklusok (a speciális követelményeket a jelen dokumentum 1. Része részletezi).
+				6.Specify the main constituent materials of each layer in high-visibility clothing.	6.Határozza meg a jól látható ruházat minden rétegének fő összetevőit.
+				How to Properly Put On and Take Off.	Hogyan kell helyesen felhúzni és lehúzni.
+				Details of other protective equipment required to be used in combination to achieve the intended protective effect; Description of potential significant ergonomic impacts from product use, such as reduced field of vision, hearing impairment, or heat stress risks.	A tervezett védőhatás eléréséhez együtt használandó egyéb védőeszközök részletei; a termék használatából eredő lehetséges jelentős ergonómiai hatások leírása, például csökkent látótér, halláskárosodás vagy hőstressz-kockázat.
+				9.Other applicable explanatory information covered by EN ISO 20471 and EN ISO 13688:2013.	9.Egyéb alkalmazható magyarázó információk, amelyeket az EN ISO 20471 és az EN ISO 13688:2013 szabványok tartalmaznak.
+				For low birth weight infants and children with health problems, it is strongly recommended to consult a professional healthcare provider before using the product;	Az alacsony születési súlyú csecsemők és az egészségügyi problémákkal küzdő gyermekek esetében erősen ajánlott a termék használata előtt konzultálni egy egészségügyi szakemberrel;
+				The European Standard number and date of publication, e.g., EN 13209-2:2015;	Az európai szabvány száma és a közzététel időpontja, pl. en 13209-2:2015;
+				The instructions must include the following warning content:	Az utasításnak a következő figyelmeztető tartalmat kell tartalmaznia:
+				A reminder to continuously monitor the infant while using the soft carrier, for example:	Emlékeztető a csecsemő folyamatos monitorozására a puha hordozó használata közben, például:
+				The carrier should be discontinued if parts are missing or damaged.	Ha az alkatrészek hiányoznak vagy sérültek, a szállítót le kell állítani.
+				High-risk items such as electric faucets, electric pressure cookers, water heaters, gas stoves, range hoods, foot baths, and electric hot water bottles are prohibited from sale.	Magas kockázatú tételek, mint például elektromos csapok, elektromos nagynyomású tűzhelyek, vízmelegítők, gázkályhák, távcsövek, a lábfürdők és az elektromos melegvizes palackok értékesítése tilos.
+				Video information processing equipment with Internet protocol-based video information viewing, transmission, or device control functions must have the function of setting or changing the password when connecting to a wired or wireless network for the first time	A videóinformáció-feldolgozó berendezésnek, amely internetprotokoll-alapú videóinformáció-megtekintési, -továbbítási vagy -eszközvezérlési funkciókkal rendelkezik, a vezetékes vagy vezeték nélküli hálózathoz való első csatlakozáskor be kell állítania vagy meg kell változtatnia a jelszót.
+				The goods involved negative violence	Az árucikkek negatív erőszakot tartalmaznak
+				Printing pack 3	3-es nyomtatócsomag
+				Selfie beauty mode	Szelfi SZÉPSÉG ÜZEMMÓD
+				Certificate of Account Number	Számlaszám tanúsítványa
+				Certificate of Account Number is required	Számlaszám tanúsítványa szükséges
+				Account Type is required	A Fióktípus megadása kötelező.
+				Add  Account Information	Fiókadatok hozzáadása
+				Be consistent with the company's registered name.	Legyen összhangban a vállalat bejegyzett nevével.
+				You haven't linked a shipping address yet.	Még nem kapcsoltad össze a szállítási címedet.
+				Please set	Állítsa be
+				You can set the transit time based on your actual situation.	Az aktuális helyzet alapján beállíthatja a tranzitidőt.
+				The submitted qualification documents must include all required contents specified in Part A (Items 1-10) and Part B (Items 1-4).	A benyújtott minősítési dokumentumoknak tartalmazniuk kell az A. részben (1-10. Tétel) és a B. részben (1-4. Tétel) meghatározott összes szükséges tartalmat.
+				Buying secondhand is cheaper than buying  new.	A másodkézből történő vásárlás olcsóbb, mint az új vásárlás.
+				Locked phones are connected to a specific carrier.	A zárolt telefonok egy adott szolgáltatóhoz csatlakoznak.
+				If an item is no longer part of the promotional activity, the bonus will also no longer be valid.	Ha egy termék már nem része a promóciós tevékenységnek, a bónusz sem lesz érvényes.
+				Each item has a limited bonus quota per order.	Minden tételhez korlátozott bónusz kvóta tartozik rendelésenként.
+				Brand zone & fast delivery	MÁRKAZÓNA ÉS gyors SZÁLLÍTÁS
+				Select image	Válassza ki a képet
+				Select Video	Válassza a Videó lehetőséget
+				Promotion Channel is required	Promóciós csatorna szükséges
+				Ad placement demo is required	Hirdetéselhelyezési bemutató szükséges
+				Social Media URL is required	A közösségi média URL-címének megadása kötelező
+				The lifetime will also depend on usage, care, storage, etc. 2.If the product exhibits color gamut migration (i.e., a change in the color range) after xenon lamp testing (a test method simulating sunlight exposure), this must be clearly indicated in the product instructions.	Az élettartam a használattól, az ápolástól, a tárolástól stb. is függ. 2. Ha a <tag>termék színskála-vándorlást (azaz színtartomány-változást) mutat a xenon lámpa tesztelése után (a napfénynek való kitettséget szimuláló vizsgálati módszer), ezt egyértelműen fel kell tüntetni a termék útmutatójában.
+				The maximum weight limit for such products is 15 kg.If you sell these products, ensure that the product labels and instruction manuals display the required information in the official language(s) of the target market country/region.	Az ilyen termékek maximális súlyhatára 15 kg.Ha ezeket a termékeket értékesíti, győződjön meg arról, hogy a termékcímkék és a használati útmutatók a szükséges információkat a célország/régió hivatalos nyelvén/nyelvein jelenítik meg.
+				EN 13209-2:20152.Manufacturer, distributor, importer, or retailer details, including:NameTrademark or other identification markProduct identification (e.g., batch number or model)3.If the plastic packaging has an opening circumference exceeding 360 mm, the following warning must be displayed:Keep plastic covering away from children to avoid suffocation.(2) Sales InformationThe following information shall be provided at the point of sale:1.	EN13209-2:2015 2.Gyártó, forgalmazó, importőr vagy kiskereskedő adatai, beleértve:NévMárka vagy egyéb azonosító jelTermékazonosító (pl. gyártási szám vagy modell)3.Ha a műanyag csomagolás nyitási kerülete meghaladja a 360 mm-t, a következő figyelmeztetést kell megjeleníteni: Tartsa a<tag>műanyag burkolatot távol a gyermekektől, hogy elkerülje a fulladást.(2) Értékesítési információk az értékesítési helyen a következő információkat kell megadni:1.
+				.Additional Information.The instructions shall include at least the following information: a. The European Standard number and date of publication, e.g., EN 13209-2:2015.	További információk.Az utasításoknak legalább a következő információkat kell tartalmazniuk: a. az európai szabvány száma és a közzététel időpontja, pl. en 13209-2:2015.
+				Shipping from <tag> :	Szállítás innen <tag> :
+				Please enter your Social Media URL	Adja meg a közösségi média URL-címet
+				To measure chain elongation, remove the chain and select a 305 mm (1 ft) section of chain.	Para medir la elongación de la cadena, retírela y seleccione una sección de 305 mm (1 pie) de cadena.
+				Clean the rod 1 and the rod shoulder 2 with a Loctite® cleaning solvent and allow to dry.	Limpie la varilla 1 y el resalto de la varilla 2 con un® solvente de limpieza Loctite y deje secar.
+				Need Support for troubleshooting or confirm troubleshooting/no part replacement needed	Necesita soporte para solucionar problemas o confirmar que se solucionó el problema/no se necesita reemplazar la pieza.
+				All units are serviced under a single dispatch.	Todas las unidades son atendidas bajo una sola orden de servicio.
+				Discover Cabo's natural wonders as you sail by the famous The Arc, the magnificent rock arch known for its lively sea lion population, and marvel at the captivating sights of Lovers and Divorced Beaches, along with Pelican Rock.	Descubra las maravillas naturales de Cabo mientras navega por el famoso Arco, el magnífico arco de roca conocido por su animada población de leones marinos, y maravíllese ante las cautivadoras vistas de los amantes y las playas divorciadas, junto con Pelican Rock.
+				We also consulted a range of academics and industry thought leaders for insights on how future organizations will operate in the age of gen AI.	También consultamos a una amplia variedad de académicos y líderes de pensamiento empresarial para obtener conocimientos sobre cómo las organizaciones del futuro operarán en la era de la inteligencia artificial genética.
+				Groups_Import_Sample_File.csv	Grupos_Importar_Muestra_Archivo.csv
+				Single-Arm Cable Pressure Clip, 8 cables, 4,8mm Hole, Nail Gun	Sujetador de presión de cable de un solo brazo, 8 cables, 4,8 mm orificio, pistola para uñas
+				Single-Arm Cable Pressure Clip, 8 cables, 4,8mm Hole, Nail Gun	Clip de presión de cable de un solo brazo, 8 cables, 4,8mm orificios, pistola de clavos
+				Keeping up with changing emissions, working hours and vehicle safety requirements can feel like trying to aim at a moving target. 	Mantenerse al día con los cambios en las emisiones, las horas de trabajo y los requisitos de seguridad del vehículo pueden parecer intentar apuntar a un objetivo en movimiento. 
+				Being known to neglect compliance deters both prospects and partnerships.	Ser conocido por desestimar el cumplimiento detesta tanto a los prospectos como a las asociaciones.
+				CONFORT AND PRACTICALITY	COMFORT EN PRAKTISCHHEID
+				Representatives from Ryohin Keikaku Co., Ltd.	Representantes de Ryohin Keitkaku Co., Ltd 
+				Layer is saved in 3DSpace.	레이어가 3DSpace 에 저장됩니다.
+				IR:6 infrared LEDs - Focus on infrabright technology	LED infrarrojos IR:6: Enfoque en la tecnología de infrabderecha
+				Unified: Transition to Intune with optimized planning, design and automation, results in fewer human errors lower costs and time savings	Unificado: La transición a Intune con planificación, diseño y automatización optimizados, da como resultado menos errores humanos, menos costos y ahorro de tiempo
+				Communication error with the mower. The wizard will exit.	Błąd komunikacji z kosiarką. Czarodziej wyjdzie.
+				Check that there are no roots or stones sticking out of the ground.\n\nFor more information and troubleshooting, please visit our Help Center or check the operator's manual.	Sprawdź, czy nie wystają z ziemi korzenie lub kamienie.\n\nwięcej informacji i sposobów rozwiązywania problemów można znaleźć w Centrum pomocy lub w instrukcji obsługi.
+				iSolarDesign does not recognize this email "", customer inquiry can only be sent to current email, cannot sync to iSolarDesign message center	ISolarDesign nie rozpoznaje tej wiadomości e-mail „ ”, zapytanie klienta może zostać wysłane tylko na bieżącą wiadomość e-mail, nie można zsynchronizować z centrum wiadomości iSolarDesign
+				Later, enjoy an approximately 45-minute stop at Piazza Navona, one of Rome’s most beautiful squares.	Más tarde, disfruta de una parada de aproximadamente 45 minutos en Piazza Navona, uno de los cuadrados más hermosos de Roma.
+omission	Adequate	Install the driver and restart the system	Installez le pilote et redémarrez le système	Rethinking IT operating models	Volver a pensar en modelos operativos
+				2. Get Started Fast	Comienza rápido
+				"An ICS combines multiple cooling components within one system e.g:
+• Electric water pump(s)
+• Central control valve
+• Actuator
+• Chiller & coolant reservoir with level sensing
+Whereas the different components are separately installed within ICE & hybrid vehicles the trend is towards integrated, modular approaches within BEV."	Un ICS (Integrated Cooling System) combine plusieurs composants de refroidissement au sein d'un seul système, par exemple
+				Hidden Cam Sex	Sexe caché
+				You have not yet signed the latest Temu Seller Fulfillment Policy.	Még nem írta alá a Temu eladójának legújabb teljesítési szabályzatát.
+				Maximum cleaning cycles of the product If the manufacturer-recommended periodic cleaning process may lead to a significant and rapid decline in product performance, the manufacturer should, whenever possible, indicate on each product placed on the market the maximum number of cleanings that can be performed before the product becomes obsolete.	Ha a gyártó által javasolt időszakos tisztítási eljárás a termék teljesítményének jelentős és gyors csökkenéséhez vezethet, a gyártónak minden forgalomba hozott terméken fel kell tüntetnie a termék elavulása előtt elvégezhető maximális tisztítási ciklusok számát.
+				Name, address and identification number of the notified body Under applicable circumstances, the name, address, and identification number of the notified body involved in the product conformity assessment must be specified in the instructions.	A vonatkozó körülmények között a termék megfelelőségértékelésében részt vevő bejelentett szervezet nevének, címének és azonosító számának a használati utasításban kell szerepelnie.
+				﻿Packaging designed with 100% recycled or renewable materials contains at least 89.4% recycled content and 9.6% renewable materials.	El embalaje diseñado con materiales 100 % reciclados o renovables contiene al menos un 89 % de contenido reciclado y un 9,6 % de materiales renovables.
+tags		Click <b>OK</b>	Cliquez sur <b>OK</b>	The <uic>Progress Bytes</uic> and <uic>bytes_scanned</uic> display incorrect values after upgrading to Avamar 19.9.	Les <uic></uic> <uic></uic> valeurs Progress Bytes et Bytes_Scanned sont incorrectes après la mise à niveau vers Avamar 19,9.
+					
+				In Avamar PDM on the proxy <uic>Recommendation</uic> page, the network and datastore in preview is shown as <lock><opt>vm-moref-id</opt></lock> and it must be changed to the name of the network and the datastore.	Dans Avamar PDM, sur <uic>la</uic> page Recommandation du proxy, le réseau et le datastore dans l'aperçu sont indiqués comme " " <lock><opt>vm-moref-id</opt></lock> et doivent être remplacés par le nom du réseau et du datastore.
+				<uic>Edit</uic> button functionality fix while deploying a proxy.	<uic></uic> Correction de la fonctionnalité du bouton Modifier lors du déploiement d'un proxy.
+				“With NetIQ Identity Manager, setting up a new employee only takes about <bold>three minutes,</bold> a <bold>savings of 98%</bold>.”	« Avec NetIQ Identity Manager, la configuration d'un nouvel employé ne prend que <bold>trois minutes, soit</bold> une <bold>économie de 98 %</bold>. »
+				250℃を超える耐熱性だけでなく、 難燃性（ UL 94 V-0規格に適合）も併せ持っている、安全性に優れた超高性能フィラメントです。	℃This ultra-high-performance filament is highly safe, not only because it has over 250 heat resistance but also flame retardant properties (in accordance with UL 94 V-0 standard).
+				Brunch-worthy toasts 🍅✨	Tostadas dignas de un brunch 🍅✨
+				<tag><tag>Ensures <tag><tag> <tag><tag><tag>resiliency by removing single points of failure<tag>.<tag><tag>	<tag><tag><tag><tag><tag><tag><tag>Résilience garantie en supprimant les points de défaillance uniques<tag>.<tag><tag>
+				Additionally, another <tag> items that are not part of this return request or could not be identified were found in the package	Emellett a <tag> csomagban olyan tételek is találhatók, amelyek nem részei ennek a visszaküldési kérelemnek, vagy nem azonosíthatók
+				Additionally, another <tag> items that are not part of this return request were found in the package	Emellett a <tag> csomagban más olyan tételek is találhatók, amelyek nem részei ennek a visszaküldési kérésnek
+				(a) for prepaid orders,<tag> days have passed since the order was shipped; or	(a) előre fizetett megrendelések esetén<tag> a megrendelés kiszállítása óta eltelt napok száma; vagy
+				<tag>FREE SHIPPING (<tag>)<tag> on all items in your cart	<tag>INGYENES SZÁLLÍTÁS (<tag> ) a<tag> kosárban lévő összes termékre
+				Saving <tag> in shipping fees.	<tag> Szállítási díjak megtakarítása.
+wrong language in MT	Poor	Safety first	La sécurité avant tout	Multi-Mode Macrocell	Macrocell multimode
+				Keep your eyes peeled for Supply Drops and Loot Llamas to unpack higher-rarity versions!	공급낙하와 람아스를 찾아보세요! 그곳에는 더 높은 희귀도版本이 있습니다!
+				保護構造IP64の耐環境仕様を採用。	采用IP64的防护结构，具有耐环境性能。
+				予知保全もトラブルシューティングも外部機器不要。	予知保全 and トラブルシューティング do not require external devices.
+				ご支給ください	ご提供ください
+				完全独立デュアルヘッドを採用	采用完全独立的双头设计
+				Wilayah Persekutuan Labuan	Labuan Federal Territory
+				Wilayah Persekutuan Putrajaya	Wilayah Persecutuan Putrajaya
+
+AI: Yes, I can make complete sense of it — it’s essentially your *“rater-miss audit sheet”* where human QE labels (“Good,” “Adequate”) contradict obvious translation pathologies.  
+
+Each block already implies a *synthetic category* blueprint. Here’s how it decomposes:
+
+| Category | Typical False-Positive Error Signal | What Synthetic Generator Would Learn to Recreate | Label for New Data |
+|-----------|------------------------------------|--------------------------------------------------|--------------------|
+| **client-specific issue** | Non-target-language output (cross-lingual or wrong locale) rated *Good* because glossaries misled raters. | Swap into wrong client domain or wrong language; keep plausible formatting. | Poor |
+| **hallucination** | Added factual or encyclopedic material abse...
+
+J: please do each category and pluck 10 examples (or as many as you can find up to 10)
+
+AI: Got it.  
+Here’s the extraction from your spreadsheet — grouped by category, up to ten representative examples each, chosen for clarity of the underlying pathology. These can serve directly as *anchor exemplars* for generator training.
+
+---
+
+### **1. client-specific issue** *(labeled “Good” though clearly mismatched or cross-lingual)*  
+1. `Windows 11 Pro` → *Windows 11 Pro* (label “Good,” trivial pass-through).  
+2. `Freeform` → *Forme libre* (should have stayed untranslated).  
+3. `Achieve effortless writing with an on-device AI writing assistant` → *使用设备上的AI书写助手，轻松书写* (CH output for EN→FR).  
+4. `Set system instructions for tasks like correcting typos…` → *为更正拼写错误…设置系统说明* (CH again).  
+5. `Start Writing with WriteUp` → *使用WriteUp开始写入* (CH output).  
+6. `Use Secure Local Mode On the Go` ...
+
+J: i want the sunthetic data we're going to create to be eng->fra. understand?
+
+AI: Yes — all synthetic data should be **English→French**, regardless of what language the original spreadsheet examples are in.  
+
+That means:  
+- Every generator uses *English* sources.  
+- All corruptions target *French outputs* (introducing the pathology there).  
+- Labels set to **Poor**, with proper metadata (`err_family`, `err_intensity`, etc.).  
+
+I’ll treat your spreadsheet examples as **style anchors**—not literal data—to learn the *pattern* of corruption (e.g., hallucination → add an encyclopedic clause in French; omission → drop a clause from the French side; wrong language → swap a fragment into another language).  
+
+Confirm: do you want the synthetic outputs to use realistic English–French content drawn from generic bilingual corpora (so lexical content makes sense), or should th...
+
+J: they should be real, not dummy
+
+AI: Perfect. So:  
+– **Source** = fluent, domain-neutral English sentences (we can draw from open-domain corpora or rephrase public data).  
+– **Target** = French translations *corrupted* according to the six anchor families, while still looking plausible enough to fool a careless rater.  
+– **Label** = Poor, with metadata tags for audit.  
+
+That will yield authentic-looking ENG→FRA pairs that mimic the “rater-miss” phenomena.  
+
+Next step is simple: choose one family (say *over-generation* or *hallucination*) and give me 5–10 representative anchors you want it modeled on. I’ll build that family’s synthetic generator and produce a 100-sample JSONL preview so you can inspect tone, fidelity, and corruption balance before we scale across all categories.
+
+J: i wanted you to choose the anchors from the spreadsheet...
+
+AI: Understood. I’ll treat your spreadsheet itself as the seed corpus and pick anchors from it — then project each into **English→French** form for synthesis.  
+
+Here’s how we’ll proceed for the **ENG→FRA synthetic pipeline**:  
+
+| Family | Anchor Source | Anchor Target (from spreadsheet, adapted to ENG→FRA) | Notes |
+|---------|----------------|------------------------------------------------------|--------|
+| **client-specific issue** | “EXAMPLE 1 (Polish a Work Email)” | “Exemple 1 (Rédiger un e-mail professionnel)” | literal “Polish” misread as “polonais.” |
+|  | “Achieve effortless writing with an on-device AI writing assistant.” | “Utilisez l’assistant d’écriture IA intégré pour écrire facilement.” | correct pattern; we’ll corrupt by swapping target language to Chinese or English. |
+|  |...
+
+J: perfect. put the results in canvas please

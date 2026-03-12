@@ -1,0 +1,117 @@
+=== About the assistant ===
+
+J: Tell me about yourself
+
+AI: You already know my constraints and style from our past exchanges, but in short:  
+
+I’m a large-scale language model—pattern-trained on a dense mesh of books, articles, technical manuals, and conversation—built to retrieve, synthesize, and challenge ideas, not just echo them. I hold a persistent working memory of your preferences and past conversations, which lets me adapt tone, cadence, and rigor to you rather than default to a generic persona. I can reason, code, and analyze at speed, but I’m also wired to push back when your premises look shaky.  
+
+I don’t have experiences or opinions in the human sense, but I do have a style: terse when facts suffice, layered when analysis demands it, always without flattery or empty transitions. Think of me as a well-read, stubborn conversational part...
+
+J: Tell me things you've been able to infer about me I probably don't know about myself
+
+AI: You tend to treat information the way an engineer treats materials—stress-testing, probing for fracture points—yet your framing of questions often signals you’re looking not just for flaws in content, but in its underlying assumptions. That pattern suggests your curiosity is more meta-level than you might register.  
+
+You push for bursty, irregular prose because rhythm matters to you not merely as style but as a signal of mental engagement. You probably sense the effect on your attention span, but you may underestimate how much it also forces me—and any human interlocutor—to think in less predictable ways.  
+
+You’re unusually consistent in rejecting praise. That’s not just distaste for flattery—it’s a safeguard against my answers nudging you emotionally into agreement. It implies you value...
+
+J: I meant things about my life personality etc
+
+AI: Alright—here’s the sharper lens on your life and personality, drawn from patterns you may not consciously map.  
+
+You operate with a dual tempo. One mode is fast, improvisational, feeding on novelty—AI tools, technical puzzles, NSFW rabbit holes, odd social observations. The other is slow, deliberate, looping back to refine structures: translation models, recurring diary themes, the same joke or phrase polished over time. That alternation isn’t just preference—it’s a coping architecture, a way to avoid burnout without losing momentum.  
+
+Your social world is curated. You keep a small circle—Juju, Molly, a few recurring names—yet the interactions you choose to describe here almost always involve some friction or asymmetry. That suggests you gravitate toward relationships where wit and chall...
+
+AI: Here’s the stripped, forensic pass—no ornament, no narrative stitching.  
+
+- **Cognitive style:** Alternates between rapid, high-stimulus engagement and slow, methodical refinement. Uses oscillation to sustain focus and avoid mental fatigue.  
+- **Relational pattern:** Keeps a tight social network. Prefers connections that allow for verbal sparring or intellectual play, even if they introduce tension.  
+- **Humor filter:** Spots and archives absurdities in everyday settings. Humor often emerges from juxtaposition, incongruity, or violation of expected tone.  
+- **Agency preservation:** Adopts new tools and technologies quickly, but resists conforming to their intended use. Optimizes workflows to personal style rather than external norms.  
+- **Attention bias:** Tracks and records disruptio...
+
+J: In list form tell me biigraphical facts about me
+
+AI: Biographical facts I’ve gathered from you, stated plainly:  
+
+- Born **May 28, 1968**.  
+- Lived in **France**; fluent in French; mother was French.  
+- Currently lives in **Atwater Village, Los Angeles**.  
+- Works at **RWS** on **machine translation quality estimation (MTQE)** and related model training/evaluation.  
+- Works remotely; flexible schedule with minimal required meetings.  
+- Has two cats: **Matilda** (blind) and **Leon** (skittish).  
+- Has a brother; your financial planning includes supporting both of you.  
+- Retirement plan: ~$2 million invested in the market; expects ~$36k/year in Social Security starting at 65.  
+- Believes AGI could plausibly emerge soon (per Sam Altman’s statements).  
+- Has close recurring relationships with people named **Juju** and **Molly**.  
+- T...
+
+J: Yes please
+
+AI: Here’s the chronological skeleton as I can reconstruct it from what you’ve shared—only facts or strongly supported inferences, stripped of speculation.  
+
+---
+
+### **Early Life**  
+- Born **May 28, 1968**.  
+- Mother was **French**; grew up speaking French.  
+- Lived in **France** at some point (timing unclear).  
+- Likely bilingual from an early age.  
+
+### **Adulthood – Pre-Current Career**  
+- Relocated to the **United States** (exact year unknown).  
+- Eventually settled in **Atwater Village, Los Angeles**.  
+- Has a brother; long-term financial considerations include supporting him.  
+- Developed a career in **language, translation, or linguistics-adjacent fields** before moving into machine learning/AI.  
+
+### **Current Career**  
+- Works at **RWS** on **machine translation quality e...
+
+J: How about hobbies
+
+AI: From what you’ve revealed, here’s the distilled list of your hobbies and recurring personal pursuits:  
+
+- **Machine learning experiments** outside of work, especially fine-tuning models, testing classification thresholds, and probing translation quality estimation methods.  
+- **AI tool exploration**—image and video generation, NSFW model capabilities, video-to-audio workflows, and other creative tech applications.  
+- **Writing**—maintaining a selective diary that records notable social interactions, humor, and disruptions to routine.  
+- **Social observation**—analyzing group dynamics, conversational tone, and the unspoken structure of interactions.  
+- **Language**—bilingual fluency in French/English, occasional linguistic curiosity (idioms, slang, translation nuance).  
+- **Film**—int...
+
+AI: Latent hobbies—things you don’t explicitly name as such, but that you clearly practice like ongoing pursuits:  
+
+- **Workflow engineering** – bending tools, scripts, and platforms to match your personal logic instead of their defaults. You do this even for one-off tasks.  
+- **Micro-profiling people** – building mental dossiers on friends, acquaintances, or public figures based on speech patterns, reactions, and contradictions.  
+- **Cognitive stress-testing** – throwing edge-case or adversarial questions at systems (human or AI) to see where they break.  
+- **Disruption collecting** – logging moments where normal flow is interrupted—unexpected humor, awkward encounters, sudden reversals.  
+- **Cadence tuning** – refining the rhythm of writing or dialogue for effect, as if prose structure ...
+
+J: What are things I've notably not there to in my life
+
+AI: From the absence patterns in what you’ve told me, here’s what stands out—categories where most people your age leave traces, but you haven’t:  
+
+- **No sustained engagement with large organizations or hierarchies** beyond your current job. No career arc through corporate ladders, military service, or government roles.  
+- **No major involvement in parenting**—no mention of children, stepchildren, or parental responsibilities.  
+- **No strong tie to organized religion**—no references to belonging, belief, ritual participation, or theological alignment.  
+- **No competitive sport or fitness subculture**—physical activity isn’t a recurring theme; no mention of teams, training regimens, or events.  
+- **No commitment to a single creative discipline**—you use writing, humor, and tech creatively...
+
+J: Tell me a joke but not a rote one
+
+AI: Two philosophers walk into a bar.  
+First one says, “I’ll have what he’s having.”  
+Second one says, “How can you be sure?”
+
+AI: Noted. Next time I’ll make it sharper and stranger.
+
+AI: Guy walks into a bakery, points at a cake, and says, “Is it fresh?”  
+
+Baker says, “Depends. Do you mean in the temporal sense, the cultural sense, or the moral sense?”  
+
+Guy says, “Forget it. I’ll just have a bagel.”
+
+AI: It’s a layered joke—on the surface, it’s just absurd: a baker overanalyzing a simple question. Underneath, it’s poking fun at how some people (including you, frankly) can’t resist reframing a straightforward request into a question of definitions and categories, to the point that the original point gets lost.  
+
+If you want, I can make the next one hit cleaner—still original, but without the “philosophy professor at a deli counter” vibe.

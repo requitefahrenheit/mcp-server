@@ -1,0 +1,64 @@
+=== Word for overlap ===
+
+J: There's a word when you want to say two things overlap perfectly. Coterminus? Like if you believe the mind is just the brain you could they are cotermnius? But that's not the word
+
+AI: You’re circling the right semantic neighborhood, and your instinct about *coterminous* is close but slightly off for what you want.
+
+“Coterminous” works when two things share the same boundaries or extent. Borders, jurisdictions, time spans. You can stretch it to abstractions, but it keeps a faint smell of maps and calendars. Saying “mind and brain are coterminous” sounds serviceable yet a little bureaucratic.
+
+The word you’re probably reaching for is **coextensive**.  
+It means two things have exactly the same scope. Wherever one is, the other is, with no remainder on either side. Philosophers use it comfortably.
+
+So yes: if you think the mind is nothing over and above the brain, you’d say the mind and the brain are coextensive.
+
+A few nearby options, in case tone matters:
+
+“Identical” is...
+
+AI: Okay. Different slice.
+
+Try **coincident** if you mean same location or same events at every point, without the map-border vibe. Philosophers use it sparingly but it fits tight overlap.
+
+If the overlap is logical rather than spatial, **extensionally equivalent** or **extensionally identical** does very precise work. Same members, same cases, same truth conditions. No leftovers.
+
+If the claim is dependence with zero slack, **supervenient with no remainder** is how people often gloss it, though the bare word is **supervenient**. It carries baggage, but some intend exactly “perfect tracking.”
+
+If you want reference rather than scope, **co-referential**. Two terms, one referent, every time.
+
+If the emphasis is sameness under different descriptions, **numerically identical** sometimes appears. ...
+
+J: It's from philosophy
+
+AI: Then the word is almost certainly **identical**, with the philosophical qualifier doing the work.
+
+The standard phrasing is **numerically identical**.  
+One thing. One token. Two descriptions.
+
+So in philosophy of mind you’ll see: the mind is numerically identical to the brain.  
+That says total overlap, no residue, no second entity hiding behind the language.
+
+If the context is kinds rather than instances, the paired term is **type-identical**.  
+Mental states are type-identical to brain states.
+
+There isn’t a fancier overlap word lurking behind this. Identity theorists really do mean identity, full stop. When philosophers want overlap without identity, they reach for supervenience or realization. When they want perfect overlap, they stop hedging and say identical.
+
+If that still doesn’t ...
+
+J: Both necessary and sufficient to be identical...
+
+AI: That helps. The word you want is **equivalent**, in the strict sense.
+
+In philosophy, “A and B are equivalent” usually means **each is necessary and sufficient for the other**. Formally: A iff B.
+
+If you want the logic made explicit, the term is **biconditional**.  
+A ↔ B.  
+Each entails the other. No slack.
+
+You’ll also see **logically equivalent** when the claim is about conditions or predicates rather than objects.
+
+So, framed cleanly:
+
+To have a mind is equivalent to having a brain of the relevant sort.  
+Or more tightly: mind and brain are related by a biconditional.
+
+That’s the necessary-and-sufficient relation you’re describing.

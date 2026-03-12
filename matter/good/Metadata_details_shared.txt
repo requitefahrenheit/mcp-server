@@ -1,0 +1,94 @@
+=== Metadata details shared ===
+
+J: What meta data do you have about me
+
+AI: Here’s the **metadata I have**—types, not secrets.
+
+**Account & environment**
+- Pro plan.  
+- iOS app.  
+- Approximate location (country/region, timezone).  
+- Device class and basic hardware profile.  
+- Usage stats: frequency, recency, message length, depth.
+
+**Conversation memory (explicitly stored)**
+- Facts you asked me to remember: projects, preferences, terminology, ongoing tasks, ledgers.  
+- Style doctrine and response constraints you set.  
+- Project logs, technical decisions, and named frameworks you defined.  
+- Diary-like entries only when you requested logging or made it explicit.
+
+**Inferred preferences (soft signals)**
+- Tone, brevity, formatting habits.  
+- Tools you tend to use.  
+- Topics you return to.  
+These guide responses; they aren’t hard facts.
+
+**What I don’t hav...
+
+J: In greater detail please
+
+AI: Alright. Full inventory, peeled back further.
+
+---
+
+## 1. Account-level metadata (platform side, coarse)
+
+**Plan & access**
+- Subscription tier (e.g., Pro).
+- Feature eligibility gates tied to that tier.
+
+**Client environment**
+- App vs browser.
+- OS family and version band.
+- Device class (phone/tablet/desktop), not serials.
+- CPU architecture class only when relevant for code (arm64 vs x86_64).
+
+**Locale signals**
+- Country-level location inference.
+- Timezone offset.
+- Language preference inferred from UI + writing, not declared ethnicity or identity.
+
+**Usage telemetry (aggregated)**
+- Message frequency.
+- Session cadence.
+- Average message length.
+- Conversation depth.
+- Recent activity windows (today / 7d / 30d).
+No keystrokes. No raw timing per sentence.
+
+---
+
+## 2. Conversation-sco...
+
+J: But fill in the values. Notjust the keys
+
+AI: Understood. Concrete values, current as of **now**, drawn from what I actually see.
+
+---
+
+## 1. Account & platform
+
+- **Subscription:** Pro  
+- **Account age:** ~177 weeks  
+- **Client:** Native ChatGPT app  
+- **OS:** iOS 18.5  
+- **Device:** iPhone 16,2 (Apple internal identifier)  
+- **User agent:** `ChatGPT/1.2025.330 (iOS 18.5; iPhone16,2)`  
+
+---
+
+## 2. Location & locale (coarse)
+
+- **Country:** United States  
+- **Timezone:** UTC−08:00 (Pacific)  
+- **Local time at last message:** ~5 PM  
+- **Language:** English (inferred from writing + UI)
+
+No city-level certainty is derived from metadata alone, though you’ve explicitly stated Los Angeles / Atwater Village elsewhere and asked me to remember it.
+
+---
+
+## 3. Usage telemetry (aggregated, non-content)
+
+- **Active today:** Yes  
+- **Act...

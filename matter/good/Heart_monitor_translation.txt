@@ -1,0 +1,29 @@
+=== Heart monitor translation ===
+
+AI: This report says your heart monitor results were normal.  
+
+Here’s the plain-language breakdown:  
+
+- **Heart rate range:** Lowest was 61 bpm, highest 155 bpm, average 94 bpm.  
+- **Overall rhythm:** Normal sinus rhythm (the standard, healthy pattern).  
+- **Extra beats:** Rare premature beats from the top chambers of the heart (SVE/PACs), less than 1% of all beats — no patterns like couplets or triplets. No premature beats from the lower chambers (VE/PVCs) either.  
+- **No dangerous events:** No runs of ventricular tachycardia (fast beats from lower chambers), no long pauses, no advanced heart block, no atrial fibrillation, no sustained supraventricular tachycardia.  
+- **Symptom checks:** You pressed the event button three times and made three diary entries. Around those times, your hear...
+
+J: I’m worried about the 155 bpm max.  Should I be?
+
+AI: On its own, no — especially given the rest of the report.  
+
+A heart rate of 155 bpm in a Holter study isn’t automatically abnormal. In a healthy person, it can happen with exertion, stress, or even a sudden adrenaline surge. What would be worrisome is if the 155 bpm was caused by a dangerous rhythm (like sustained VT or atrial fibrillation) — but your report explicitly says none of those occurred. It stayed in normal sinus rhythm.  
+
+If that peak happened while you were moving around, climbing stairs, or even anxious, it’s physiologic. If it happened at rest without a trigger, that’s worth mentioning to your doctor, but in the context of “normal Holter” it usually isn’t a red flag.  
+
+Do you remember what you were doing during that highest reading?
+
+J: I wasn’t exerting myself
+
+AI: If the 155 bpm happened without exertion, that makes it more interesting, but the key detail is that the Holter still classified the rhythm as **normal sinus rhythm** — meaning your heart was speeding up naturally, not because of an arrhythmia.  
+
+That kind of spike can happen with anxiety, sudden stress, dehydration, fever, pain, stimulants (caffeine, nicotine, certain meds), or even just shifting quickly from sitting to standing. If it’s infrequent and your heart’s electrical activity stays normal, it’s usually not considered dangerous.  
+
+That said, if you’ve had unexplained fast heartbeats at rest more than once — especially with dizziness, chest discomfort, or shortness of breath — it’s worth bringing up with your cardiologist so they can decide if longer monitoring or an exercise tes...

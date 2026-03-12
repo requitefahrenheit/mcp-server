@@ -1,0 +1,109 @@
+=== Card update checklist ===
+
+J: My cc had to be changed
+What are the likely things I need to update with my new number
+
+AI: I’ll give you the real list—the stuff people actually forget and then get burned by a silent auto-charge weeks later.
+
+**1. Recurring subscriptions**  
+Streaming (Netflix, Max, Hulu, Criterion).  
+Apple ID / App Store / iCloud.  
+Amazon Prime.  
+YouTube Premium.  
+NYT / WaPo / Substack.  
+Spotify / Audible.  
+Any Patreon-style platform.
+
+**2. Core services that silently rebill**  
+AT&T wireless.  
+Cloud storage (Dropbox, Google One).  
+1Password or other security tools.  
+VPNs.  
+Domains + hosting (Namecheap, Squarespace, Cloudflare).  
+Zoom or other meeting platforms.
+
+**3. Apps that hide recurring charges inside Apple/Google billing**  
+Check **Settings → Apple ID → Subscriptions**.  
+This catches half the forgotten orders.
+
+**4. Retailers that store the old card**  
+Amazon (both the wal...
+
+J: Add gas dwp spectrum and att
+
+AI: Here’s the tightened list with your adds folded in cleanly. No padding.
+
+**Critical autopays**  
+• AT&T (already locked down, still update the card)  
+• Spectrum  
+• DWP  
+• Gas company  
+• Car insurance  
+• Health insurance
+
+**Streaming + digital**  
+• Netflix  
+• Hulu  
+• Max  
+• Amazon Prime  
+• YouTube Premium  
+• Apple ID / iCloud  
+• Spotify / Audible  
+• NYT / WaPo / Substack
+
+**Commerce / delivery**  
+• Amazon (wallet + individual subscriptions)  
+• Instacart  
+• Uber / Lyft  
+• DoorDash / Postmates / Grubhub
+
+**Financial / payments**  
+• PayPal  
+• Venmo  
+• Any apps doing annual renewals (Adobe, VPNs, 1Password, etc.)
+
+**Utilities / infrastructure**  
+• FastTrak / tolls  
+• Any domain registrar or hosting
+
+If you want, I’ll collapse this into a one-pass checklist you can tick off...
+
+J: And aaa inaurance
+
+AI: Here’s the list with **AAA insurance** integrated and ordered for quick updating:
+
+**Essential billers**  
+• AT&T  
+• Spectrum  
+• DWP  
+• Gas company  
+• AAA Insurance  
+• Health insurance  
+• Car insurance (if separate from AAA)  
+
+**Streaming + digital**  
+• Netflix  
+• Hulu  
+• Max  
+• Amazon Prime  
+• YouTube Premium  
+• Apple ID / iCloud  
+• Spotify / Audible  
+• NYT / WaPo / Substack  
+
+**Commerce / delivery**  
+• Amazon (wallet + each subscription order)  
+• Instacart  
+• Uber / Lyft  
+• DoorDash / Postmates / Grubhub  
+
+**Financial / payments**  
+• PayPal  
+• Venmo  
+• Any annual renewals hiding in the background (Adobe, VPNs, 1Password, password managers, cloud tools)  
+
+**Infrastructure / misc**  
+• FastTrak / tolls  
+• Domain registrar / hosting  
+
+If you want this boiled down ...

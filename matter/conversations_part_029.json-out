@@ -1,0 +1,22 @@
+Loading matter/conversations_part_029.json...
+Found 25 conversations
+Flattening into single document...
+Traceback (most recent call last):
+  File "/.auto/home7a/jfischer/claude/mcp-server/./ingest.py", line 329, in <module>
+    main()
+  File "/.auto/home7a/jfischer/claude/mcp-server/./ingest.py", line 225, in main
+    all_messages = extract_all_messages(conversations)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/.auto/home7a/jfischer/claude/mcp-server/./ingest.py", line 80, in extract_all_messages
+    messages = flatten_messages(convo.get("mapping", {}))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/.auto/home7a/jfischer/claude/mcp-server/./ingest.py", line 71, in flatten_messages
+    walk(root)
+  File "/.auto/home7a/jfischer/claude/mcp-server/./ingest.py", line 68, in walk
+    walk(child_id)
+  File "/.auto/home7a/jfischer/claude/mcp-server/./ingest.py", line 68, in walk
+    walk(child_id)
+  File "/.auto/home7a/jfischer/claude/mcp-server/./ingest.py", line 68, in walk
+    walk(child_id)
+  [Previous line repeated 993 more times]
+RecursionError: maximum recursion depth exceeded

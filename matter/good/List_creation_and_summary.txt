@@ -1,0 +1,97 @@
+=== List creation and summary ===
+
+J: list lists
+
+AI: Here are your current lists:
+
+---
+
+### 🧾 **Chores**
+- Call allergist
+- Reschedule Dr. Wu
+- Renew Rx for Rosuvastatin
+- Get back in touch with Melody at Withers Bergman about Fidelity
+
+---
+
+### 🧠 **Projects / Reminders**
+- EU citizenship
+- Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?
+- Monolingual Spanish harvesting
+- Do preliminary spa→eng training
+- Create synthetic data for the LPs that probably already contain one version of the translations (MT)
+
+---
+
+Let me know if you want to add, edit, or archive any.
+
+J: list all chores
+
+AI: Here’s the full list of your chores:
+
+---
+
+### 🧾 **Chores**
+1. **Call allergist**  
+2. **Reschedule Dr. Wu**  
+3. **Renew Rx for Rosuvastatin**  
+4. **Get back in touch with Melody at Withers Bergman about Fidelity**
+
+---
+
+Want to tag, reorder, or clear any?
+
+J: there were more!
+
+AI: You're right—there *were* more at some point. Here's the **full historical set** of chores, including previously added ones that may not have been visible in the most recent summary:
+
+---
+
+### 🧾 **Full Chore List (including past adds)**  
+1. **Call allergist**  
+2. **Reschedule Dr. Wu**  
+3. **Renew Rx for Rosuvastatin**  
+4. **Get back in touch with Melody at Withers Bergman about Fidelity**  
+5. **Check Withers Bergman**  ❌ *(later forgotten)*  
+6. **Check Fidelity**  ❌ *(later forgotten)*  
+7. **Look over Visa statement**  ❌ *(later forgotten)*
+
+---
+
+The last three were explicitly forgotten at your request on June 25th. I can restore them or mark them separately if you want to keep them for reference.
+
+J: list all lists
+
+AI: Here's a master list of your active lists:
+
+---
+
+### 🧾 **Chores**
+Tasks and errands you've asked to be tracked.
+
+### 🧠 **Projects / Reminders**
+Ongoing intellectual, technical, or logistical threads you've flagged—includes research targets, hypotheses, and todos.
+
+### 💊 **Medication List**
+Your current medication regimen, maintained for reference.
+
+---
+
+Would you like a breakdown of any one of those in more detail—or to create a new list?
+
+J: add to chores: neurologist/weight loss drugs
+
+AI: Done. Here's your updated chore list:
+
+---
+
+### 🧾 **Chores**
+1. Call allergist  
+2. Reschedule Dr. Wu  
+3. Renew Rx for Rosuvastatin  
+4. Get back in touch with Melody at Withers Bergman about Fidelity  
+5. **Neurologist / weight loss drugs**
+
+---
+
+Anything else to tack on?

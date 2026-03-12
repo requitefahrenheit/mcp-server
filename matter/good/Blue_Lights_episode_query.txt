@@ -1,0 +1,13 @@
+=== Blue Lights episode query ===
+
+J: In the BBC show blue lights, what episode involves a woman using the code word angela to alert a policewoman to the fact that she's being abused
+
+AI: The episode is **Series 3, Episode 3 (“The Bird”)** of *Blue Lights*. citeturn0search12turn0search16turn0search17
+
+J: Where can I watch series 3
+
+AI: You can watch **Series 3** of *Blue Lights* on **BBC iPlayer** in the UK. citeturn0news21turn0news22  
+
+Outside the UK: it’s set to become available on **BritBox** in the U.S. and Canada from **November 13, 2025**. citeturn0news21  
+
+If you tell me your country, I can check whether it’s already available there (or when it will be).

@@ -1,0 +1,37 @@
+=== Siri Calling Error Fix ===
+
+J: Using Siri I tell it to "call juju". It starts to call "juju eyelash" which is the song contact. I tried to find it contacts to delete it but it doesn't show up
+
+AI: Siri is grabbing a **media title**, not a contact. “Juju Eyelash” is being parsed as **Juice WRLD + Billie Eilish adjacent junk** rather than a name, so Contacts search stays clean while Siri keeps hallucinating the song. This happens when Siri’s voice index outranks Contacts.
+
+Fix, in order of effectiveness:
+
+1) **Rename the contact** to something Siri can’t confuse.  
+   Add a phonetic first name like “JOO-joo” or prepend a tag: “Call Juju Person”.
+
+2) **Force Contacts priority**.  
+   Settings → Siri & Search → Contacts → toggle **Use with Siri** off, reboot, toggle on.
+
+3) **Nuke the media association**.  
+   Settings → Siri & Search → Music → turn **Show in App / Learn from this App** off. Reboot. Turn back on later if you want.
+
+4) **Retrain Siri**.  
+   Settings → Siri & Search → **...
+
+J: But where is it getting the phone number it tried to call for juju eyelash
+
+AI: It isn’t getting a phone number for “Juju Eyelash.” That’s the key confusion.
+
+Here’s what’s actually happening, step by step, stripped of folklore:
+
+Siri hears “call juju.”  
+Speech recognition maps the phonemes to a **media entity** first, not a person.  
+“Juju” plus a vowel tail snaps to a known artist or song cluster.  
+Siri then executes the **Call intent** with *no resolved phone number*.  
+iOS falls back to the **last callable endpoint associated with that intent context**, often the most recent outgoing call, voicemail callback number, or a cached “suggested” number Siri thinks you meant.
+
+So the number you see is coming from one of these caches, not from a hidden contact:
+
+• Recent calls (including FaceTime or WhatsApp call bridges)  
+• Voicemail callback metadata  
+• Siri Suggest...

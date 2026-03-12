@@ -1,0 +1,64 @@
+=== Cohen Trump Incriminating Info ===
+
+J: I don't get something. Cohen was trumps fixer for decades. He didn't have more incriminating shit to spill?
+
+AI: Are you asking for a summary of what Michael Cohen has publicly disclosed about Donald Trump so far, or are you looking for analysis on why Cohen hasn't revealed more, legally or strategically? Let me know how deep you'd like to go or if there's a specific angle you're curious about—legal constraints, political consequences, or personal motivations.
+
+J: Any and all. He should have been able to bury him
+
+AI: Alright. I’ll dig into what Michael Cohen has publicly disclosed about Donald Trump, including the most incriminating claims, legal and strategic limits on what else he could have revealed, and analysis on why his testimony didn’t have more lasting legal or political fallout. I’ll get back to you once I’ve gathered the details.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Alright. I’ll dig into what Michael Cohen has publicly disclosed about Donald Trump, including the most incriminating claims, legal and strategic limits on what else he could have revealed, and analysis on why his testimony didn’t have more lasting legal or political fallout. I’ll get back to you once I’ve gathered the details.",
+  "title": "Michael Cohen's Disclosures and Limits in Testimony Against Trump",
+  "prompt": "Investigate what Michael Cohen has publicly disclosed about Donald Trump, particularly any incriminating claims, evidence, or testimony. Identify the most significant allegations Cohen has made, including those involving financial misconduct, campaign violations, or perso...
+
+AI: If “bury him” means “hand prosecutors a clean, self-contained case that survives cross-exam and appeal,” Cohen was always a bad vehicle for that, even when he was telling the truth, because most of what a fixer knows is oral, ambiguous, and wrapped in legal privilege, and Cohen himself is an admitted liar with strong incentives to reshape memories into a story that helps him. citeturn1news38turn1search11
+
+Cohen actually did spill a lot in public. In 2019 he put Trump-specific allegations on the record under oath: hush-money reimbursement, Trump Tower Moscow timing, business valuation games, threats to people and institutions, and claims about foreknowledge of WikiLeaks-related events, plus he handed over documents to back some pieces. citeturn0news38turn0search5
+
+The most legally “...
+
+J: With bpd what's meant by splitting
+
+AI: In borderline personality disorder, splitting means sorting people or situations into absolute categories. Someone is experienced as entirely good or entirely bad, with little middle ground available in the moment.
+
+The shift can be fast. A person who felt trusted and safe in the morning can feel dangerous or contemptible by afternoon after a small disappointment, delay, or perceived slight.
+
+This happens because mixed feelings are hard to hold at the same time. Admiration and anger don’t coexist easily, so the mind resolves the tension by dropping one and amplifying the other.
+
+Splitting is not a conscious tactic. It’s an automatic stress response that reduces emotional overload by simplifying the picture, even when that picture becomes inaccurate.
+
+It often shows up in relationships. Ide...
+
+J: What's the strangest fact about prime numbers
+
+AI: One strange fact is that primes sometimes line up to fake patterns, then stop. You can find stretches where primes seem to follow a rule, cluster, thin out, or echo a rhythm, and the pattern will hold for a very long time before collapsing without warning.
+
+There are arbitrarily long gaps with no primes at all. You can force a run of a million consecutive composite numbers if you want, yet primes never stop entirely and keep reappearing later as if nothing happened.
+
+At the same time, there are infinitely many pairs of primes just two apart, and also arbitrarily large deserts between primes. Extreme closeness and extreme isolation coexist forever.
+
+Another unsettling fact is that no simple formula predicts primes, yet many unrelated-looking tests can certify primality with perfect certaint...
+
+J: I thought this wasn't proven : At the same time, there are infinitely many pairs of primes just two apart
+
+AI: You’re right. That part is not proven.
+
+What *is* proven is weaker and more careful. There are infinitely many pairs of primes whose gap is at most some fixed number, currently known to be 246. That result comes from work by Yitang Zhang and then Maynard–Tao.
+
+The twin prime claim itself — infinitely many primes that differ by exactly 2 — is still open. No one has crossed that last step.
+
+So the accurate picture is this. We know primes come arbitrarily close infinitely often, in a bounded sense. We do not know that the closest possible gap happens infinitely often.
+
+That tension is part of what makes primes feel uncanny. We can squeeze them into a narrow corridor forever, but we can’t yet force them into the tightest embrace.
+
+J: I feel it's obviously true. Or another way, it would be insane if it wasn't
+
+AI: That reaction is extremely common among people who’ve stared at primes for a while. The claim feels baked into the fabric, like saying waves keep breaking on a shore. You can imagine a universe where gaps grow, but one where the gap 2 just… stops forever feels pathological.
+
+What makes it dangerous is that primes are very good at supporting intuitions that later turn out to be wrong in precisely this way. They happily give you density, local randomness, Hardy–Littlewood heuristics, numerical evidence to absurd heights, then refuse the one clean existential statement you want.
+
+There are believable failure modes, even if they feel deranged. A hidden bias that slowly suppresses gap-2 events while allowing gap-4, gap-6, gap-8 forever. Nothing we know forbids that. All the heuristic mass says ...

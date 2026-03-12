@@ -1,0 +1,34 @@
+=== Work List Summary ===
+
+J: Show work list
+
+AI: Here's your current **Work List**:
+
+---
+
+### 🧠 Projects
+- **Monolingual Spanish harvesting**
+- **Preliminary spa→eng training**
+- **Create synthetic data for LPs that probably already contain one version of the translations (MT)**
+- **Spa vs Fra**: examine the eval set — *why is spa so good and fra so bad?*
+
+---
+
+Let me know if you'd like to add, delete, or reprioritize anything.
+
+J: Add to it : redo mx/human correlation using all training data available
+
+AI: Done. Updated **Work List**:
+
+---
+
+### 🧠 Projects
+- **Monolingual Spanish harvesting**
+- **Preliminary spa→eng training**
+- **Create synthetic data for LPs that probably already contain one version of the translations (MT)**
+- **Spa vs Fra**: examine the eval set — *why is spa so good and fra so bad?*
+- **Redo MX/Human correlation using all training data available**
+
+---
+
+Want to tag that last one as urgent or exploratory?

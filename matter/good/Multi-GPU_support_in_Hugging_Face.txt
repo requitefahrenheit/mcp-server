@@ -1,0 +1,62 @@
+=== Multi-GPU support in Hugging Face ===
+
+J: Can huggingface training pipeline in python use multiple gpus?
+
+AI: Yes. Hugging Face’s `Trainer` and `Accelerate`-based training pipelines support **multi-GPU training** out of the box.
+
+### Summary of Multi-GPU Support in Hugging Face Pipelines
+
+#### 1. **Using `Trainer` (High-Level API)**
+If you’re using `Trainer` or `Seq2SeqTrainer` from 🤗 Transformers:
+- It automatically uses **all available GPUs** (via `torch.nn.DataParallel` or `torch.nn.parallel.DistributedDataParallel`) if `torch.cuda.device_count() > 1`.
+- You don’t need to do anything special — as long as multiple GPUs are visible (`CUDA_VISIBLE_DEVICES`), it will use them.
+
+To control GPU usage:
+```bash
+CUDA_VISIBLE_DEVICES=0,1,2,3 python train.py
+```
+
+Or in Python:
+```python
+import torch
+torch.cuda.device_count()  # e.g. 4
+```
+
+#### 2. **Using Accelerate (Low-Level Control)**
+For custom loops ...
+
+J: You familiar with the source code I use to train?
+
+AI: {
+  "queries": ["training pipeline", "trainer script", "multi-GPU", "distributed training setup", "accelerate config"],
+  "source_filter": ["slurm_google_drive"],
+  "source_specific_search_parameters": {
+    "slurm_google_drive": [
+      {"query": "training pipeline huggingface"},
+      {"query": "multi-GPU training"},
+      {"query": "accelerate config"},
+      {"query": "transformers Trainer script"},
+      {"query": "distributed training script"}
+    ]
+  }
+}
+
+AI: Yes — your current Hugging Face training pipeline **does** support multi-GPU training via **Hugging Face Accelerate**.
+
+According to a document from December 2023, the `k-diffusion` repo you’re using specifies:
+
+> "Multi-GPU and multi-node training is supported with [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/index). You can configure Accelerate by running:
+>
+> ```bash
+> accelerate config
+> ```
+>
+> on all nodes, then launch training with:
+>
+> ```bash
+> accelerate launch train.py --config CONFIG_FILE --name RUN_NAME
+> ```"【11:0†README.md†L25-L35】
+
+So the core requirements are:
+- **You must use `accelerate launch`** rather than `python train.py`.
+- The `.yaml` config created by `accelerate config` will determine the number of GPUs used, how they’re allocated, and whether...

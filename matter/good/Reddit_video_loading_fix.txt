@@ -1,0 +1,228 @@
+=== Reddit video loading fix ===
+
+J: The reddit app sucks when I try to play video. Or just loads forever
+
+AI: Here’s what’s actually broken—and how to fix it:
+
+---
+
+### 🛠 Common Causes & Fixes
+
+#### 1. **Cache Gets Corrupted**
+- Clearing the app cache frequently fixes loading issues—even on Android and iOS citeturn0search2turn0search3.
+- On Android: go to Settings → Apps → Reddit → Clear Cache.
+- On iOS: Offload the app via Settings → General → iPhone Storage → Reddit → Offload App.
+
+#### 2. **App Bugs & Versions**
+- Official Reddit devs noted a fix in version **2025.11**, rolling out this week, but users report it’s still glitchy citeturn0search6.
+- Always update the app. If you’re on 2025.11 and videos still freeze, force‐close and reinstall it.
+
+#### 3. **Autoplay Overload**
+- Turning off autoplay stops the app from trying to stream multiple videos at once.
+- Many users report disabling ...
+
+J: How long has the birth rate been dropping
+
+AI: U.S. birth rates have been on the decline for nearly two decades. Here's the timeline:
+
+---
+
+### 📉 How Long the Birth Rate Has Been Dropping
+
+- The **fertility rate** in the U.S. peaked around **2007** at about **2.12 children per woman**, then began an irreversible drop citeturn0search23turn0search5.
+- The **general birth rate**—births per 1,000 women aged 15‑44—started steadily declining during the **2007–2009 Great Recession** and **never recovered**, despite economic improvements citeturn0search5turn0search24.
+- As of **2023**, the total fertility rate was hovering around **1.6 children per woman**, well below the **2.1 replacement rate**, marking a continuous downward trajectory since 2007 citeturn0news9turn0search2turn0search24.
+
+---
+
+### 🗓 Summary
+
+- **Since ~2007**: Fe...
+
+J: What about world wide
+
+AI: Global birthrates have been dropping steadily since the mid‑20th century — and the trend shows no sign of reversing.
+
+---
+
+### 🌍 **Global Fertility Decline: Timeline**
+
+- **1950s–1960s**: Around 5 births per woman worldwide.  
+- **1965–2021**: Fell from ~5 to ~2.3 births per woman citeturn0search0turn0search10.  
+- **1980s–2000s**: Continued decline—3.7 (1980) → 2.8 (2000) → 2.3 (2021) citeturn0search3turn0search6.  
+- **2015–2020**: Accelerated drop: 0.17 decline in TFR, compared to 0.07 previously citeturn0search3.  
+- **2023**: TFR hovered at ~2.3 children per woman citeturn0search6turn0search1turn0search35.
+
+---
+
+### 📉 **Global Births Per 1,000 People (Crude Birth Rate)**
+
+- 1950s: ~37 births/1,000  
+- 1965–1970: ~34→31  
+- 2000–2005: ~21 → currently ~17 births/1,000 (2...
+
+J: I'm trying to find techniques methodologies  and ideally prompts people have used to effectively use LLM's to do novel msthemsticalky research. Both in the literature and elsewhere
+
+AI: Here’s a concise yet sharp breakdown of methods, frameworks, and real prompts people use to push LLMs into genuine, novel mathematical research territory—both in papers and in community hacks:
+
+---
+
+## 1. **Chain-of-Thought (CoT) & Zero-Shot CoT**
+- CoT prompts the model to **“show its work,”** stepping through logic before concluding—boosting complex problem-solving dramatically citeturn0search14turn0search12.
+- Zero-shot variant uses minimal prompt:  
+  ```
+  Q: [your problem]
+  A: Let’s think step by step.
+  ```
+  Proven effective without hand-crafted examples citeturn0search26turn0search14.
+
+---
+
+## 2. **Program-Aided Approaches (PAL / PoT / MathPrompter)**
+- **PAL (Program-Aided Language models):** LLM writes code (e.g., Python), then external interpreter executes it—dramatic ...
+
+J: Can you look up the paper that introduced the aks primality test and extract just the proof parts
+
+AI: Here are the **core proof sections** extracted from the original AKS paper ("PRIMES is in P" by Agrawal, Kayal & Saxena, _Annals of Mathematics_, 2004) that establish the **correctness** of the algorithm. I've focused exclusively on proof logic, definitions, lemmas, and the theorem—everything except introduction, complexity discussion, and implementation.
+
+---
+
+### 🔹 Lemma 2.1: Polynomial Fermat Generalization  
+> **Lemma**: Let _a_ be coprime with _n ≥ 2_. Then _n_ is prime **iff**  
+> \[
+> (X + a)^n \equiv X^n + a \pmod n
+> \]  
+> **Proof sketch**:  
+> - If _n_ is prime, for each coefficient \(\binom{n}{i}\), we have \(\binom{n}{i} ≡ 0\pmod n\), so the polynomials match.  
+> - If _n_ is composite, choose a prime divisor _q_ of _n_; the coefficient at \(X^q\) in \((X + a)^n - (X^n + a)\) ...
+
+J: Do the same for ecpp
+
+AI: Here are the **core proof components** of the **Elliptic Curve Primality Proving (ECPP)** method—centered on the fundamental theorems that guarantee correctness. I’ve extracted only the mathematical content: definitions, lemmas, main theorems, and their proofs, excluding background, algorithmic descriptions, heuristics, and complexity analysis.
+
+---
+
+## 🔹 Definition: Strongly Nonzero Point  
+A projective point \(P=(P_x:P_y:P_z)\) on an elliptic curve \(E/\mathbb{Q}\) is **strongly nonzero mod N** if \(\gcd(P_z, N)=1\). This ensures \(P\) reduces to a valid point in \(E(\mathbb{F}_p)\) for every prime \(p\mid N\). citeturn0search1turn0search4  
+
+---
+
+## 🔹 Main Theorem (Goldwasser–Kilian Criterion)  
+
+**Theorem:**  
+Let \(E/\mathbb{Q}\) be an elliptic curve with discriminant \(\Delta(E)\...
+
+J: What other iff deterministic primality tests exist
+
+AI: Here’s a hard-nosed summary of **deterministic** (“if and only if”) primality tests: they conclusively certify primes without randomness or unproven hypotheses.
+
+---
+
+## 🔎 Deterministic Primality Tests
+
+### 1. **Trial Division**  
+The simplest: check divisibility by all primes ≤ √n. Slow, but absolute correctness.
+
+### 2. **Lucas–Lehmer Test**  
+Exact for **Mersenne numbers** (n = 2^p − 1). Based on the sequence  
+s₀ = 4, sᵢ = sᵢ₋₁² − 2,  
+and n is prime ⇔ s_{p−2} ≡ 0 mod n citeturn0search23.
+
+### 3. **Lucas–Lehmer–Riesel (LLR)**  
+Extends Lucas–Lehmer to numbers of form n = h·2ᵏ − 1, with deterministic group-order approach citeturn0search22.
+
+### 4. **Pépin’s Test**  
+Deterministic for **Fermat numbers** Fₙ = 2^{2ⁿ} + 1:  
+Fₙ is prime ⇔ 3^{(Fₙ−1)/2} ≡ −1 mod Fₙ. Listed in test categ...
+
+J: Again with 6
+
+AI: Here’s a no-nonsense inventory of fully deterministic (“if and only if”) primality tests, focused on their status, scope, and certainty:
+
+---
+
+## 🛠 Deterministic Tests
+
+### 1. **Trial Division**
+Checks divisibility by all primes up to √n. Always correct, utterly impractical above small sizes.
+
+---
+
+### 2. **Special-Form Deterministic Tests**
+
+- **Lucas–Lehmer**: Explicit for Mersenne numbers (n = 2ᵖ – 1).  
+- **Pépin’s**: For Fermat numbers (n = 2^(2ᶰ) + 1). Both are proven “prime iff” within their special domain citeturn0search23turn0search21.
+
+---
+
+### 3. **Pocklington’s Theorem**
+Uses partial factorization of n–1 (or related constructs) to build a definitive proof of primality citeturn0search21.
+
+---
+
+### 4. **APR / APR-CL (Adleman–Pomerance–Rumely, improved by Cohen–Lenstra)**
+G...
+
+J: Isolate just the proof for apl
+
+AI: Here’s a distilled version of the **core correctness proof** behind the **APR–CL** (Adleman–Pomerance–Rumely, enhanced by Cohen–Lenstra) deterministic primality test. This focuses solely on the mathematical rationale—no algorithmic exposition or historical context.
+
+---
+
+## 🔹 1. Based on Gauss & Jacobi Sums
+
+APR generalizes Fermat's little theorem into **cyclotomic fields** via **Gauss sums**. For a Dirichlet character \(\chi\) modulo \(q\), define:
+\[
+\tau(\chi) = \sum_{m=1}^{q-1} \chi(m)\,\zeta_q^m,
+\]
+with \(\zeta_q\) a primitive \(q\)-th root of unity citeturn1search6turn1search2.  
+Key property: these sums obey higher reciprocity laws extended to integers via modular arithmetic.
+
+---
+
+## 🔹 2. “If and Only If” Polynomial Condition
+
+APR–CL proves an identity in \((\mathbb{Z}/n\mathb...
+
+AI: I wasn’t able to find a single publicly available source containing the *complete, formal proof* of APR–CL in one place. The Gillespie of the proof is scattered across:
+
+- The original 1983 paper by Adleman, Pomerance & Rumely, which uses cyclotomic fields and Gauss sums, but relies heavily on intricate reciprocity laws.  
+- The 1984 refinement by Cohen & Lenstra, which simplifies the approach using **Jacobi sums**, removing some heavy reciprocity machinery citeturn0search4turn0search0turn0search10.
+
+However, here’s a well-condensed progression of the key proof elements:
+
+---
+
+## 1. **Set the Stage in Cyclotomic Fields**  
+You embed the integer \(n\) into \((\mathbb{Z}/n\mathbb{Z})[\zeta_q]\), where \(\zeta_q\) is a primitive \(q\)-th root of unity. For specially chosen \(q\), propert...
+
+J: Look up 3) and summarize
+
+AI: Here’s a polished summary of **Cyclotomy Primality Proving (CPP)**, based on Preda Mihăilescu’s 2007 survey, which consolidates decades of work stemming from APR/CL:
+
+---
+
+## 🌐 **Cyclotomy Primality Proving (CPP)**
+
+### 1. **Origins & Evolution**  
+- The method dates back to APR’s 1980 algorithm, which harnessed **Gauss sums** in cyclotomic fields to test for primality.  
+- Cohen and Lenstra refined this in 1984, replacing Gauss sums with **Jacobi sums**, simplifying implementation and theory citeturn0search0turn0search1.
+
+---
+
+### 2. **Core Mechanism**  
+1. **Extend modulo \(n\)** into a cyclotomic field of prime order \(q\), attaching a primitive root \(\zeta_q\).  
+2. Construct and compute **Jacobi sums**, specific combinations of Dirichlet characters and \(\zeta_q\), within \((\mat...
+
+J: Have any of the inventors of these 3 general purpose iff detemunstic tests written about what insight or eureka moment led to their discoveries
+
+AI: I couldn’t locate any interviews, memoirs, or reflections where Agrawal, Kayal, Saxena (AKS), or Adleman, Pomerance, Rumely, Cohen, Lenstra (APR/APR‑CL/CPP) describe “aha!” moments or personal insights that led to their discoveries. Their published works are highly technical and direct; they dive into the mathematics without recounting the creative journey behind them citeturn0search4turn0search1turn0search22turn0search0.
+
+---
+
+### 🔍 Why No “Eureka” Chronicles
+
+1. **AKS (2002)** – The paper *PRIMES is in P* is structured as a mathematical argument, without personal narrative. Post-publication interviews focus on the implications and complexity, not on inspiration citeturn0search4turn0search0.
+2. **APR (1983) / APR‑CL (1984)** – Adleman, Pomerance, Rumely, Cohen, Lenstra published...
+
+J: Looking over the 3 proofs, what commonalities do they share

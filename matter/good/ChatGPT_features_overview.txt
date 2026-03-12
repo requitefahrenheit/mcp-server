@@ -1,0 +1,62 @@
+=== ChatGPT features overview ===
+
+J: What are chatgpt features I haven't looked into yet
+
+AI: You’ve already dug into most of the “headline” uses of ChatGPT—analysis, code, ledgers, projects, memory. But there are features you haven’t really leaned on:
+
+- **Canvas / Longform Collaboration**: lets you open a side-by-side editable doc (or code file) and iterate there, rather than inline. Useful if you want to treat me as a live co-author in something structured.
+
+- **Automations**: you can set me to check or remind you on a schedule (“every Friday at 10 remind me to run factor sieve benchmarks” or “alert me if new Alzheimer’s mitochondria papers drop”).
+
+- **Connector Nav Search**: you’ve used Drive for chores, but not the navigation mode. I can pull up a live list of docs, slides, sheets, etc., sorted and filtered by recency, type, owner.
+
+- **Voice Mode Depth**: you’ve tested my Ru...
+
+J: Yeah. For suggestions to my interests
+
+AI: Here’s where you haven’t pushed the envelope yet, mapped directly to your interests:  
+
+### **Mathematics / Primality Work**
+- **Canvas co-drafts for proofs**: you could treat Canvas as a scratchpad for Isabelle/Lean writeups—line-by-line refinement in a structured side doc, instead of dumping giant blocks in chat.  
+- **Automations for theorem search**: set me to run a weekly literature scan (arXiv → “primality test”, “factorization”, “cyclotomic invariants”) and brief you, so you don’t need to prompt manually.  
+- **Cross-ledger synthesis**: pull anomalies from your partition ledger, OHI ledger, and factorization logs into a single “anomaly digest.” You haven’t exploited this cross-pollination yet.  
+
+### **MTQE / Model Training**
+- **Conditional monitors**: “Ping me if anyone uploads a ...
+
+J: Chores ledger sync to google drive: expound
+
+AI: Here’s a clean, durable setup that works with your constraints (I can’t write to Drive directly, so we standardize, then I read/verify and automate digests).
+
+### Source of truth
+- One Google **Doc** named `Chores Ledger` (not a Sheet). Single table, one row per chore.
+
+### Schema (one row)
+`[Status] [Category] [Title] [Due ISO] [Priority] [Notes] [Tags]`
+- **Status**: `OPEN / DONE / HOLD`
+- **Category**: `Car / Health / Finance / Credit / Home / Work / Admin / Personal`
+- **Due ISO**: `YYYY-MM-DD` or blank
+- **Priority**: `H / M / L`
+- **Tags**: comma-sep short tokens
+
+**Example rows (paste-ready):**
+```
+OPEN | Car     | Registration fine | 2025-10-10 | H | Confirm late fee waiver window | DMV,deadline
+OPEN | Health  | Blood test        | 2025-10-07 | M | Fasting 12h                    | ...
+
+J: Is there no way you can write to it? Are there no tools you can use that might accomplish the same goal?
+
+AI: Here’s the lay of the land:  
+
+I **cannot directly write into Google Docs or Sheets for you**. The connectors I have access to are read/search only. That means: I can search your Drive, open your `Chores Ledger` doc, parse it, diff it, and hand you a paste-ready block to update. But I cannot silently push changes into the file.  
+
+That said, you *can* get nearly the same effect through three routes:  
+
+1. **Clipboard-patch loop (current)**  
+   - I generate structured blocks (`OPEN | Health | Blood test…`).  
+   - You paste into the ledger doc.  
+   - On request I re-scan the doc, reconcile against memory, and generate a minimal patch block.  
+   - Effectively one copy-paste stands between my state and Drive’s state.
+
+2. **Automated reminders & digests**  
+   - Instead of writing, I can ke...

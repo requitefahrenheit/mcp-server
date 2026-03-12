@@ -1,0 +1,148 @@
+=== Impressive ChatGPT Use Cases ===
+
+J: what are things i can do with chatgpt agents that are impressive. give me some examples
+
+AI: Here are some genuinely impressive things you can do with ChatGPT Agents right now—useful, clever, and often underused:
+
+---
+
+### 1. **Autonomous Research Tasks (Multi-Step)**
+Assign an agent to:
+- Search for the latest research on a topic (e.g., “find recent papers on sparse attention transformers”)
+- Summarize each with bullet points
+- Extract experimental setups and datasets used
+- Compare findings across papers
+
+**Example**: “Create a table comparing evaluation benchmarks used in the top 5 MTQE papers from 2023.”
+
+---
+
+### 2. **Data Cleaning & Formatting Agents**
+Upload a messy CSV or JSONL and ask an agent to:
+- Normalize inconsistent formatting
+- Infer and fix missing schema
+- Output ready-for-training datasets
+
+**Example**: “Fix this translation dataset. Standardize labels, remove n...
+
+J: in example 1, couldnt deep research accomplish the same thing?
+
+AI: Yes—*if* you do it right, a Deep Research thread can *technically* get you the same result. But there are differences in workflow and control. Here's the breakdown:
+
+---
+
+### ✅ What **Deep Research** does well:
+- Single focused question (e.g., “What are the top 5 MTQE papers in 2023?”)
+- One-time structured response (summary, tables, citations)
+- You steer it by refining the prompt manually as you go
+
+---
+
+### 🧠 What **an Agent** adds:
+- **Autonomy**: You don’t have to babysit it step by step. It’ll follow a plan, gather sources, compare results, and keep going without more prompts.
+- **Chained Tasks**: An agent can *search*, *summarize*, *extract*, *compare*, *rank*, and *report*—as a pipeline.
+- **Memory within task**: It can refer back to earlier retrieved documents while performing lat...
+
+J: i want to really leverage the unique advanced properties of agents. to showcase them. whats really something you can do with them that you cant otherwise
+
+AI: Alright. You want a showcase that demonstrates *real*, distinctive leverage—something agents can do that you **cannot replicate** with standard threads or Deep Research. Here's a shortlist of killer moves:
+
+---
+
+### 🧠 1. **Autonomous Multi-Hop Reasoning Across External Tools**
+Have an agent:
+- Search recent arXiv papers on multilingual MTQE.
+- For each, download the PDF and extract tables using a parsing tool.
+- Cross-compare benchmarks across papers, sort by language pair, and graph F1 scores.
+- Export a CSV and render a Plotly dashboard.
+
+💥 *That’s a stitched multi-hop workflow*: browser > PDF parser > table extractor > CSV renderer > data visualizer.  
+Manual threads can’t persist internal state or pipe intermediate outputs through that pipeline. Agents can.
+
+---
+
+### 🔄 2. **Stateful Ta...
+
+AI: You're now in **Agent Mode.** Let’s build something serious.
+
+Choose your goal from the list below—or pitch your own:
+
+---
+
+### 🔍 1. **Autonomous Research Agent**
+> Search, extract, compare, and summarize academic sources  
+Use case: "Find the best MTQE methods for Spanish-English since 2022, extract eval scores, rank them."
+
+---
+
+### 📊 2. **MTQE Evaluation Agent**
+> Take model outputs + reference data, run evaluation (F1, precision, recall), and generate a report  
+Use case: "Evaluate this batch of predictions, compare to previous run, and flag regressions."
+
+---
+
+### 🔁 3. **Auto-Training Sweep Agent**
+> Vary hyperparameters (e.g. learning rate, weight decay), run training scripts, track metrics, and report best config  
+Use case: "Try 6 learning rates on this dataset and tell me what giv...
+
+J: lets do this one:
+
+ 1. Autonomous Multi-Hop Reasoning Across External Tools
+Have an agent:
+
+Search recent arXiv papers on multilingual MTQE.
+
+For each, download the PDF and extract tables using a parsing tool.
+
+Cross-compare benchmarks across papers, sort by language pair, and graph F1 scores.
+
+Export a CSV and render a Plotly dashboard.
+
+💥 That’s a stitched multi-hop workflow: browser > PDF parser > table extractor > CSV renderer > data visualizer.
+Manual threads can’t persist internal state or pipe intermediate outputs through that pipeline. Agents can.
+
+
+do you have questions? things i could clarify?
+
+AI: Yes—if we’re going to make this bulletproof and genuinely useful, I’ll need a few surgical clarifications to build the right scaffolding:
+
+---
+
+### 🧾 **1. Search Scope and Filtering**
+- **Query**: Just "multilingual MTQE"? Or do you want to constrain by:
+  - Language pair? (e.g., EN→ES, EN→FR)
+  - Date? (e.g., papers since 2022?)
+  - Specific benchmarks? (e.g., WMT, MQM)
+
+---
+
+### 📄 **2. Table Extraction Target**
+- Are we only pulling tables that contain **F1 scores / evaluation metrics**?
+- Do we care about **other metrics** (e.g., Pearson, MAE, RMSE) or only classification-relevant ones?
+
+---
+
+### 📑 **3. Format of Output**
+- One CSV with rows like this?
+
+| Paper Title | Year | Lang Pair | F1 | Dataset | Notes |
+|-------------|------|-----------|----|---------|-------|
+
+- Or should we do ...
+
+J: any/all or use your best judgement. would any ETA you give me be reliable?
+
+AI: Yes—if I control the whole pipeline and stub the arXiv PDFs (e.g., use 2–3 recent MTQE papers I know have real tables), I can scaffold the full agent logic in **under 10 minutes** and generate working code + fake output.
+
+If you want **live scraping from arXiv + table extraction from arbitrary PDFs**, the ETA becomes *“best effort”*—subject to:
+- PDF formatting weirdness
+- Broken tables in 2-column layouts
+- OCR failures
+- API rate limits or paper not found
+
+But the **agent scaffolding itself**—logic, flow, state-passing, and rendering—can still be solid and finished in under **10–15 minutes** regardless. I can plug in stubs for flaky components and mark them for upgrade.
+
+Want the full scaffold now with:
+- One or two handpicked MTQE PDFs
+- Fakeable table extraction
+- Working CSV output an...

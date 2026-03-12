@@ -1,0 +1,15 @@
+=== Rearrange sentences ===
+
+J: Rearrange these sentences 
+
+Eurasian. Athleticwear  photoshoot. Teri Richardson style. She wears snake skin boots and matching snake skin shorts. She  grimaces trying to do her stretches but they're very difficult
+
+AI: Eurasian model on an athletic-wear set, shot in a Teri-Richardson register. She’s in snakeskin boots with matching snakeskin shorts. The photographer catches her mid-stretch, grimacing as the pose fights back.
+
+J: Emphasize that it's snodyne stretching
+
+AI: Eurasian model on an athletic-wear set, rendered in a Teri-Richardson register. Snodyne-style stretching drives the scene: slow, precise, almost punitive. She’s in snakeskin boots with matching snakeskin shorts, grimacing as the deliberate pull of the stretch tightens through her frame.
+
+J: Eurasian model on an athletic-wear set, rendered in a Teri-Richardson register. Anodyne  stretching drives the scene: . She’s in snakeskin boots with matching snakeskin shorts, she bares her teeth attempting a very challenging  stretching regime
+
+AI: Eurasian model on an athletic-wear set, shot in a Teri-Richardson register. Anodyne stretching rules the frame—slow, exacting, the kind that turns concentration sharp. Snakeskin boots, matching snakeskin shorts, and a bared set of teeth as she forces herself through a punishing stretch that refuses to yield.

@@ -1,0 +1,159 @@
+=== preliminary ===
+
+J: https://ar5iv.labs.arxiv.org/html/2411.04872
+
+Look this over. I want to match the methodology so that we can try it ourselves
+
+AI: Methodology distilled—no padding:
+
+### 1 Blueprint of the pipeline  
+
+| Stage | Core requirements | Practical instruments |
+|-------|------------------|-----------------------|
+| **Problem authoring** | Originality, automated verifiability, guess‑proofness, sub‑minute computational tractability. citeturn0view0 | Written guidelines + template; authors supply `problem.md`, `solution.md`, `verify.py`, `meta.json`. |
+| **Peer review** | Blind check of statement, solution, code, metadata, and difficulty ratings by at least one domain‑expert reviewer; revision loop until clean. citeturn0view0 | Git PR or shared repo with protected branches; reviewer checklist. |
+| **Difficulty rating** | Three scalars: *Background* (1–5), *Creativity‑hours*, *Execution‑hours*; reviewers may adjust. citet...
+
+J: At the moment I'm talking about emulating the methodology abstract. Break it down into bullet points
+
+AI: - Specify a submission template: `problem.md`, `solution.md`, `verify.py`, `meta.json`.  
+- Instruct authors to write problems that are novel, machine‑verifiable, and solvable in under a minute of compute.  
+- Require blind peer review for statement, solution, code, and metadata; iterate until clean.  
+- Record difficulty as three numbers—background (1–5), creativity‑hours, execution‑hours—inside `meta.json`.  
+- Enforce automated checking through a standard `check(candidate)` function in `verify.py`.  
+- Store each problem in its own directory inside a version‑controlled repository; run CI to smoke‑test all verifiers on every push.  
+- Drive model evaluation with a sandboxed chat loop: the model may execute code, inspect outputs, and must tag its final answer.  
+- Cap total interaction at...
+
+J: Youre not getting it. This is what I'm imagining. Feed example  n-shot into the current context. Also feed curve literature into context. Then introduce problem to be solved (for instance, primality).
+
+AI: **Concrete playbook—bullet form**
+
+- **Curate the n‑shot set**  
+  - Pick 3–5 solved exemplars that mirror your target domain (e.g. integer factorization, cyclotomic identities).  
+  - Strip fluff; keep statement, concise derivation, and the exact JSON answer object.  
+  - Pass each through a tokenizer; trim until the full bundle stays below ~25 % of your token budget.
+
+- **Digest the curve literature**  
+  - Identify 2–3 canonical papers or survey sections that supply the key lemmas you expect the model to cite.  
+  - Summarize each into ≤300 token bullet digests: theorem → one‑line intuition → typical use‑case.  
+  - Stuff those digests after the n‑shot block, tag with “# Reference notes”.  
+
+- **Compose the system prompt**  
+  - Top: one‑sentence role (“You are a research mathematician…...
+
+J: ok. lets try to find some solved exemplars. the more the better. targeting number theory, idealy primality
+
+AI: {
+  "queries": [
+    "+number theory +primality solved problems or examples --QDF=1",
+    "+number theory +primality +worked examples from textbooks or research --QDF=1",
+    "+number theory +primality +n-shot or +few-shot exemplars --QDF=1",
+    "solved examples involving +primality tests or theorems in +number theory --QDF=1",
+    "canonical +primality problems with full solutions and verification code --QDF=1"
+  ]
+}
+
+AI: Nothing turned up in the indexed corpus. That suggests we’ll need to assemble our own. Here’s how to proceed:
+
+### Immediate options
+
+- **Use OEIS / AOPS / StackExchange** to scrape solved number theory problems (focus on ones with clean symbolic answers and verification logic).  
+- **Mine the MAA or AMC archives** for integer-only contest problems with known answers.  
+- **Scrape arXiv or mathlib4** for proof snippets involving primality (e.g. use of Fermat, Wilson, Lucas tests).  
+- **Generate synthetic examples** from known theorems:
+  - Prove \( n \) is prime using properties of \( \mathbb{Z}_n^\times \)
+  - Construct \( n \) such that \( n \mid 2^n - 2 \) but \( n \) is not prime (Carmichael case)
+
+Want me to start pulling raw problem–solution pairs from AOPS/StackExchange or begin dr...
+
+AI: Here’s a clean **n‑shot exemplar** for primality—not synthetic, but an actual solved example from StackExchange:
+
+---
+
+### 📌 Exemplar 1: Pratt certificate of 139  
+
+**Problem:** Prove 139 is prime without trial division.
+
+**Solution Sketch:**  
+- Factor 138: \(138 = 2 \cdot 3 \cdot 23\).  
+- Use number \(a = 141\) as a witness:  
+  - \(141^{138} \equiv 1 \pmod{139}\)  
+  - For each prime divisor of 138:
+    - \(141^{69} \equiv 138 \equiv -1 \pmod{139}\)  
+    - \(141^{46} \equiv 96 \not\equiv 1 \pmod{139}\)  
+    - \(141^6 \equiv 64 \not\equiv 1 \pmod{139}\)  
+- This constructs a Pratt certificate proving primality via repeated exponentiation checks. citeturn0search0
+
+**Verification code sketch (`verify.py`):**  
+
+```python
+def check(prime):
+    return prime == 139
+```
+
+---
+
+### 📋 Why t...
+
+J: try to assemble as many as possible in one go. make sure they're sufficiently advanced and detailed as to meet our use case
+
+J: try to assemble as many as possible in one go. make sure they're sufficiently advanced and detailed as to meet our use case
+
+AI: To gather a solid batch of detailed, advanced solved exemplars in number theory—especially around primality testing and proof techniques—could you clarify a few things:
+
+1. Should we prioritize any specific techniques? (e.g., Miller–Rabin, AKS, Lucas–Lehmer, elliptic curve primality proving)
+2. Do you want only problems with full solutions and verifiable outputs (i.e., where a model could return a JSON answer and `verify.py` could check it)?
+3. Is there a max token budget per exemplar (so I know how detailed each can be)?
+4. Should we include symbolic problems with proof-based answers or stick to numeric/computational ones?
+
+Once I have this, I’ll gather a batch of strong exemplars across sources like StackExchange, arXiv, AOPS, etc.
+
+J: we dont need verifiabke outpus. im imaging we have the problem statement, any heuristic clues, steps taken to the solution. as far as techniques it should include primalty examples but also included related fields. they can be quite detailed. numeric/computation ones arent what we're looking for. also, since out plan is to inject them into the context of a thread, they can be human readable: we dont have to worry about it being suitablke for training data.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll assemble a large, diverse set of advanced worked examples in number theory with a focus on primality and related fields. Each example will include the problem, heuristic strategies, and detailed solution steps, written for human readability—ideal for few-shot prompting in a chat context.\n\nI’ll gather a mix of examples involving primality proofs, use of classical theorems, algebraic number theory tools, and clever arguments—avoiding overly numeric or mechanical verification-style problems.\n\nI’ll let you know once I have them ready.",
+  "title": "Advanced Worked Examples in Number Theory for Primality and Related Problems",
+  "prompt": "Gather a broad and detailed collectio...
+
+AI: Got it. I’ll assemble a large, diverse set of advanced worked examples in number theory with a focus on primality and related fields. Each example will include the problem, heuristic strategies, and detailed solution steps, written for human readability—ideal for few-shot prompting in a chat context.
+
+I’ll gather a mix of examples involving primality proofs, use of classical theorems, algebraic number theory tools, and clever arguments—avoiding overly numeric or mechanical verification-style problems.
+
+I’ll let you know once I have them ready.
+
+J: we dont need verifiabke outpus. im imaging we have the problem statement, any heuristic clues, steps taken to the solution. as far as techniques it should include primalty examples but also included related fields. they can be quite detailed. numeric/computation ones arent what we're looking for. also, since out plan is to inject them into the context of a thread, they can be human readable: we dont have to worry about it being suitablke for training data. IMPORTANT: these should be advanced examples, targeted to number theory in general, primality in particular, as well as related domains
+
+AI: Thanks. Just to confirm before I proceed: You’re looking for a large collection of advanced, detailed, human-readable worked examples in number theory, especially focused on primality and closely related domains. These should:
+
+- Include the problem statement, heuristic insights, and full solution steps.
+- Be conceptually rich and non-computational (i.e., avoid purely numeric algorithms).
+- Pull from related fields like algebraic number theory, orders, quadratic residues, cyclotomic fields, etc.
+- Be suitable for injection into a prompt context as illustrative threads.
+
+Are there any specific sources you want me to prioritize (e.g. arXiv, olympiad archives, textbooks, StackExchange), or should I cast a wide net?
+
+J: any and all
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Great. I’ll gather a large, diverse set of advanced worked examples in number theory—especially on primality and adjacent topics like orders, residues, algebraic integers, cyclotomic fields, and analytic methods. Each will include a clear problem, heuristic discussion, and detailed solution, written in a human-readable style suitable for prompt injection.\n\nI’ll pull from all available sources including arXiv, StackExchange, olympiad archives, and relevant textbooks. I’ll let you know when the examples are ready.",
+  "title": "Advanced Number Theory Examples on Primality and Related Topics",
+  "prompt": "Collect a large, detailed set of advanced worked examples in number theory with a fo...
+
+AI: Great. I’ll gather a large, diverse set of advanced worked examples in number theory—especially on primality and adjacent topics like orders, residues, algebraic integers, cyclotomic fields, and analytic methods. Each will include a clear problem, heuristic discussion, and detailed solution, written in a human-readable style suitable for prompt injection.
+
+I’ll pull from all available sources including arXiv, StackExchange, olympiad archives, and relevant textbooks. I’ll let you know when the examples are ready.
+
+AI: # Advanced Examples in Number Theory: Primality and Related Domains
+
+In this deep dive, we present a series of **advanced problem examples** centered on prime numbers (primality) and closely related areas in number theory. Each example is structured with a **problem statement**, heuristic **clues or insights**, and a high-level outline of **steps toward the solution**. These examples highlight sophisticated techniques beyond basic computations, illustrating how experts tackle challenging questions about primes and their properties. The focus ranges from specialized primality tests to prime distribution theorems and extends to prime concepts in broader domains like cryptography and algebraic number theory. Each section is crafted for clarity, with short paragraphs and logical flow, to be bo...
+
+J: we need quite a few more. aim for 20 in total
+
+AI: The research tool I was using to collect those exemplars has just been disabled, so I’ll now continue the work manually. I’ll gather and write up the remaining 16 advanced number theory exemplars myself—each with a full problem, heuristic discussion, and solution sketch, targeted at prime-related and adjacent topics like cyclotomic fields, quadratic reciprocity, Carmichael numbers, orders modulo \( n \), and so on.
+
+Expect a follow-up soon with the next batch.

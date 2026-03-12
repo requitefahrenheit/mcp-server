@@ -1,0 +1,34 @@
+=== Sexy Lara Croft Prompt ===
+
+J: give me a prompt for a sexy blonde lara croft
+
+AI: Here’s a vivid prompt you can tweak depending on the style or medium:
+
+**Prompt:**  
+*A sexy, confident blonde adventurer inspired by Lara Croft — tight-fitting tactical tank top, low-slung cargo shorts, holstered pistols on each thigh, fingerless gloves, tousled golden hair cascading over sharp cheekbones, piercing blue eyes, athletic yet feminine build, standing in a steamy jungle ruin, sunlight catching the sweat on her skin, exuding power, allure, and danger.*
+
+Want it styled more like a game render, pin-up, or cinematic shot?
+
+AI: Here’s a refined prompt that incorporates the aesthetic and facial features from the image:
+
+---
+
+**Prompt:**  
+*A sultry, assertive blonde adventurer inspired by Lara Croft, based on a retro glamour photo — long tousled platinum-blonde hair, piercing eyes with a bold, knowing gaze, full lips slightly parted in a confident smirk, glowing sun-kissed skin. She wears a form-fitting tactical tank top, low-rise shorts with holsters strapped to her thighs, and weathered leather boots. The setting is a steamy jungle ruin lit with cinematic backlight and dappled sunlight. Her expression is fearless and seductive, blending 90s sensuality with action-hero grit.*
+
+---
+
+Would you like it more stylized (e.g., anime, hyper-real, cinematic film still)?
+
+J: i want it to be cinematic, action oriented
+
+AI: Got it. Here's your **cinematic, action-oriented prompt** using the image as visual reference:
+
+---
+
+**Prompt:**  
+*A fierce, sexy blonde adventurer inspired by Lara Croft, modeled after a retro 90s beauty — long windswept platinum hair, intense eyes with a bold, predatory stare, full lips set in determination. She's mid-motion, sliding down a moss-covered ruin wall, dual pistols drawn, dirt and sweat glistening on her skin under golden jungle light. Her form-fitting tank top is torn at the shoulder, cargo shorts frayed from combat, thigh holsters tight. Explosions and gunfire echo in the distance as she leaps into danger, the camera capturing a dramatic low-angle cinematic shot — raw power, survival, and sensual grit.*
+
+---
+
+Want me to generate a few image variants from that prompt?

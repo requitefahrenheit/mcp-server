@@ -1,0 +1,27 @@
+=== UFO drone NJ incidents ===
+
+J: What the hell hapoened with the ufo/drone shit in and around NJ from the beginning of y ear? Theories? Facts?
+
+AI: Could you clarify a few details to help narrow this down?
+
+1. Are you referring to specific incidents in New Jersey in 2024 or 2025?
+2. Do you recall the month or location (city, county, etc.) where these events occurred?
+3. Are you looking for confirmed reports from authorities, citizen eyewitness accounts, or online theories and speculation?
+
+Once I have a bit more detail, I can dig in thoroughly.
+
+J: It was huge news. It dominated. Reports of drones and/or ufos. Faa dod everybody was talking about it. Around the end of 2024 and beginning of 2025. Then it disappeared from the news
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll dig into the widespread reports of UFO or drone sightings in and around New Jersey from late 2024 into early 2025—what was reported, how the FAA and media responded, what theories circulated, and why the coverage abruptly stopped. I’ll get back to you with a clear breakdown.",
+  "title": "UFO and Drone Sightings in New Jersey Late 2024–Early 2025",
+  "prompt": "Investigate the major reports of UFO and/or drone activity in and around New Jersey during the period from late 2024 to early 2025. Focus on:\n\n- Specific incidents that received widespread news coverage\n- Official statements from the FAA, local law enforcement, or military\n- Eyewitness accounts or civilian footage\...
+
+AI: Got it. I’ll dig into the widespread reports of UFO or drone sightings in and around New Jersey from late 2024 into early 2025—what was reported, how the FAA and media responded, what theories circulated, and why the coverage abruptly stopped. I’ll get back to you with a clear breakdown.
+
+AI: # Reports of Mystery Drones Over New Jersey (Late 2024 – Early 2025)
+
+## Introduction: A Modern UFO Scare in the Garden State  
+In late 2024, New Jersey found itself at the epicenter of a bizarre aerial mystery. Night after night, residents reported **unidentified drones** or **“UFOs”** buzzing the skies – bright lights hovering over suburbs, critical infrastructure, even military sites【3†L238-L246】【15†L208-L216】. What began as a local curiosity quickly ballooned into a frenzy, with **national news coverage** and wild speculation. Officials launched investigations as anxious citizens watched strange flying objects—some reportedly *“as large as SUVs”*—dart overhead【3†L257-L264】【15†L219-L227】. The episode evoked comparisons to past panics like the 1938 “War of the Worlds” broadcast that also...

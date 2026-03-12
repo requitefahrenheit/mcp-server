@@ -1,0 +1,59 @@
+=== Mike Johnson oath delay ===
+
+J: How long can Mike Johnson  refuse to swear in grijalva?
+
+AI: There’s no fixed legal limit. The U.S. Constitution and House rules require new members to take the oath before exercising full powers, but they do not prescribe a deadline for a Speaker to administer that oath.  
+
+In practice, delay hinges on political and procedural constraints (e.g. whether the House is in session, whether the paperwork is in order). citeturn0search4turn0news12turn0news14  
+
+If you want, I can dig up past precedents (how long previous delays lasted) to give you a comparative benchmark.
+
+J: It's illegal right?
+
+AI: No—there’s no statute that explicitly says the Speaker **must** swear in a member by a fixed deadline. But the delay raises serious constitutional and procedural problems, and there’s precedent that Congress can’t arbitrarily block seating.
+
+Here’s the legal landscape:
+
+- Article I, Section 5 gives each House the authority to judge the “elections, returns, and qualifications” of its members.  
+- In **Powell v. McCormack (1969)**, the Supreme Court held that if a person is duly elected and meets the constitutional requirements, the House may not refuse to seat them for additional reasons (beyond the Constitution’s listed qualifications). citeturn0search33turn0search23  
+- House Procedures (e.g. *House Practice: A Guide*) say: until a Member-elect takes the oath, they don’t enjoy full ri...
+
+J: Has this ever happebed before? He's illegal disenfranchising the people of her district
+
+AI: Yes — there is precedent.  
+
+The most famous example is **Adam Clayton Powell, Jr.** The House refused to seat him in the 90th Congress (1967-1969) while it conducted an internal investigation. citeturn0search0 Ultimately, the Supreme Court ruled in *Powell v. McCormack* (1969) that, if someone is duly elected and meets the constitutional qualifications, the House cannot refuse to seat them. citeturn0search14turn0search7turn0search12  
+
+So yes — what’s happening with Grijalva echoes troubled history. But *Powell* establishes the legal boundary: the House (or Speaker) cannot exclude a duly elected member simply for political reasons.
+
+J: Tell me more about that earlier occasion
+
+AI: Here’s what happened in the **Powell** case — it’s the closest precedent to what you’re describing.
+
+---
+
+### Background: Who Powell was & charges
+
+- Adam Clayton Powell Jr. was a long-serving Representative from Harlem. citeturn0search8turn0search1turn0search13  
+- In the mid-1960s, allegations mounted: misuse of Congressional funds, misreporting of expenditures, absenteeism, etc. citeturn0search8turn0search13turn0search1turn0search0turn0search12turn0search15  
+- When the 90th Congress convened in January 1967, the House moved to not seat him immediately and to investigate. citeturn0search1turn0search11turn0search12turn0search15
+
+---
+
+### The House’s exclusion
+
+- The House formed a special committee to investigate the charges against Powell. citeturn0search1turn0sear...
+
+J: In powell what was the ulterior motive to not wanting to seat him
+
+AI: They masked it as ethics, but it was political containment. Powell was a flamboyant, powerful Black congressman who chaired the Education and Labor Committee and antagonized both segregationists and party leadership. He used his position to push through Great Society legislation—minimum wage hikes, civil rights enforcement, school aid—and infuriated conservatives and Southern Democrats alike.  
+
+By 1966, he was under fire for alleged corruption—padding his payroll with family, misusing travel funds—but those charges were not unique in Congress. What set him apart was his open defiance of white Southern leadership and his refusal to apologize. The ethics inquiry became a pretext to sideline him and break his influence.  
+
+In short: the “financial impropriety” charges gave cover for what was...
+
+J: Was the charge merritless?
+
+AI: Not entirely, but grossly exaggerated. Powell did misuse public funds in minor ways—keeping his wife on the payroll while she lived elsewhere, using committee travel budgets for personal trips, paying fines late—but these were small potatoes compared to the systemic graft tolerated in Congress at the time.  
+
+The ethics investigation found irregularities, not felonies. Yet the House treated them as grounds for exclusion rather than censure or repayment, which was unprecedented. When the Supreme Court reviewed the case, it implicitly recognized the selective outrage: if ethics violations were truly the issue, due process and internal discipline sufficed. The exclusion was punitive politics wearing a moral mask.

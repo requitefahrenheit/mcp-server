@@ -1,0 +1,63 @@
+=== Ray-Ban Meta Glasses Overview ===
+
+J: These new ray ban meta glasses, hunger me the skinny
+
+AI: iturn0image9turn0image6turn0image5turn0image7
+
+Here’s the skinny on the new Ray‑Ban Meta smart glasses:
+
+**Tech highlights**  
+- Powered by a Snapdragon AR1 Gen1 chip, they feature a single 12 MP ultra‑wide camera capturing 1080p@60fps with livestreaming to Instagram/Facebook citeturn0search14turn0image4.  
+- Audio upgraded: open‑ear speakers with deeper bass and up to 50 % louder output; five‑mic array for improved calls and voice pickup citeturn0search8turn0image6.  
+- 32 GB storage (8× the prior version), robust touch controls, and a better battery housed in a redesigned, lighter frame citeturn0search2turn0search12.
+
+**Meta AI capabilities**  
+Trigger the assistant by saying “Hey Meta, look…” to perform real‑time object recognition, scene description, live translation,...
+
+J: Oh it doesnt display anything? It's output is purely audio?
+
+AI: Yes—current Ray-Ban Meta glasses don’t have any visual display. They’re audio-only wearables with a built-in camera. You trigger Meta AI by voice, and any responses are spoken through the open-ear speakers or viewed in your phone app. They don’t show information in your field of vision. citeturn0search8turn0news18
+
+Future models are expected to feature a small heads-up display (HUD) built into one lens. Reports suggest Meta could debut this later in 2025, possibly under the codename “Hypernova.” But that's a separate, higher‑end line—not the current Ray‑Ban Meta glasses. citeturn0search2turn0search4turn0news21turn0search6
+
+**In summary:**
+- **Current version**: no visual display—purely audio + camera.
+- **Next-gen models**: rumored to include a mini HUD, priced over $1,000.
+
+So i...
+
+J: Any stories of people using them in interesting ways or hacking them?
+
+AI: Here are real-world stories and hacks involving Ray‑Ban Meta glasses:
+
+---
+
+### 🎥 Privacy-bending demo: dossier generation  
+Harvard students rigged the glasses with PimEyes via Instagram Live streaming to identify strangers' names, jobs, even addresses in real time. The glasses only captured video—the facial recognition ran on a laptop watching the stream citeturn0search0turn0news21turn0search28.  
+
+---
+
+### 🔧 Bluetooth and app hacking  
+A Reddit user broke into the Meta View Android app, decompiled it and found that all media is compressed and pushed through Bluetooth; Meta AI lives mostly server-side. They’re working on possibly routing alternatives through a "Man-in-the-middle" strategy, but Meta View is mandatory citeturn0search4turn0search5.
+
+---
+
+### ⏱️ Longer recording on ...
+
+J: What do people don't like about them
+
+AI: Here’s what users and reviewers commonly dislike about the Ray-Ban Meta smart glasses:
+
+---
+
+### 🔋 **Battery Life**  
+- Tops out around **3–4 hours** with moderate use, drops to **under 2 hours** during continuous recording or livestreaming.  
+- Charging case only gives **~2.5 full recharges**, and the glasses charge slowly.  
+> “You can’t make it through a whole day without babysitting the battery.” —[Tom’s Guide](https://www.tomsguide.com/computing/smart-glasses/ray-ban-meta-smart-glasses-just-got-a-huge-price-cut-save-20-percent-ahead-of-fathers-day?utm_source=chatgpt.com)
+
+---
+
+### 🎧 **Audio Quality and Volume**  
+- Open-ear speakers leak sound—others nearby can hear your assistant responses or calls.  
+- Struggles in loud environments; no ANC (active noise cancellation).  
+> “Fine in ...

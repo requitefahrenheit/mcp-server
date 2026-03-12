@@ -1,0 +1,29 @@
+=== Flip Image on iPhone ===
+
+J: On my iPhone can I easily flip a output across the vertical axis
+
+AI: Yes, you can flip an image across the **vertical axis (mirror horizontally)** on your iPhone, but how depends on the app you're using:
+
+### 🔧 Built-in Method (Photos app)
+You **can’t flip** directly in the default **Photos app** — it only allows **rotation and crop**, not mirror-flipping.
+
+### ✅ Fastest Free Option: **Shortcuts app**
+Use Apple’s built-in **Shortcuts** app:
+
+1. Open **Shortcuts**.
+2. Tap **+**, then **Add Action**.
+3. Search for **"
+
+J: On my iPhone can I easily flip a photo  across the vertical axis
+
+AI: Yes — on your iPhone, you can flip a photo across the **vertical axis (mirror horizontally)** using the built-in **Photos** app:
+
+### How to Flip a Photo Horizontally:
+1. Open the **Photos** app.
+2. Tap the photo you want to flip.
+3. Tap **Edit** (top right).
+4. Tap the **Crop/Rotate** icon (the square with arrows).
+5. Tap the **flip** icon (a triangle with arrows pointing left and right — it's in the top-left or top-right corner depending on iOS version).
+6. Tap **Done**.
+
+That flips the image left-to-right, i.e. across the vertical axis. Let me know if you're using a third-party app instead.

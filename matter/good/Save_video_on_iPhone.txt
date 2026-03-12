@@ -1,0 +1,89 @@
+=== Save video on iPhone ===
+
+AI: You don’t need anything fancy here. On iPhone, if a video is already playing in your Photos app, Files, or Safari, you can save it like this:
+
+1. **If it’s in Safari or another app** → Tap and hold on the video until a menu pops up, then choose **“Save Video”**. It will drop into your Photos app automatically.  
+2. **If it’s in Messages, Mail, or another chat app** → Tap and hold the video bubble → pick **“Save”** or **“Save Video”**. Again, it goes straight to Photos.  
+3. **If it’s in Files app** → Use the **Share button** (square with an arrow up) → choose **“Save Video”** or **“Save to Photos.”**
+
+Then just open your Photos app and it should be there under *Recents*.  
+
+Do you know which app this video is currently playing in? That decides whether you long-press or hit the share button...
+
+J: Long tap does nothing
+
+AI: That usually means it isn’t being served as a “video file” directly, but as a stream inside the app’s own player. iOS blocks the long-press save in those cases. Two workarounds:
+
+1. **Use the Share Sheet**: Tap the **square with the arrow pointing up** (it should be in the corner of the video player, or if you tap once on the screen it may appear). Look for **Save Video** or **Save to Files** in that menu.  
+
+2. **Screen Recording**: Swipe down from the top-right of your iPhone → tap the **recording circle** (add it in Control Center settings if you don’t see it). Let the video play once, then stop the recording. It’ll save into Photos, and you can trim the clip.  
+
+Do you want me to walk you through the screen-recording method step by step?
+
+J: That's not a good fix
+
+AI: Right — screen recording is a blunt instrument. If a long-press does nothing, it usually means the app’s player is wrapping the video rather than exposing the file. The only reliable way to truly “save” it is to grab the underlying file instead of the playback wrapper.  
+
+Two angles:  
+
+- **Check for a download option inside the app** — sometimes hidden in a menu (three dots, a downward arrow, or the Share icon). If you can get it into *Files* or *Photos* once, you’re done.  
+- **If it’s a web stream** — you can copy the page URL, open it in Safari, and then use a file-downloader shortcut (there are free Shortcuts workflows like *Download Video* that parse the page and save the actual file into Photos).  
+
+Which app are you watching it in right now — Safari, Files, or something else? That ...
+
+J: I'm on  my phone
+
+AI: Got it — you’re on your iPhone, in an app, video paused. The key detail is *which* app:  
+
+- **Safari** → Long-press often fails. Copy the page URL → open the Share button → run a Shortcut like *Download Video*. That will extract and save it into Photos.  
+- **Files app** → Tap the Share button (square with arrow). Choose **Save Video** or **Save to Photos**.  
+- **Messages/WhatsApp/etc.** → Tap the video once to expand, then use the Share button → **Save**.  
+
+If none of those menus show a “Save Video,” it means the app is blocking export. Then your only way is via a Shortcut downloader or a Mac/PC connection.  
+
+Do you see a **Share** (arrow-out-of-a-square) icon on the screen where your screenshot is from?
+
+AI: Okay, that explains it — Chrome on iOS doesn’t let you long-press and save videos like Safari does. You’ve got three real options:
+
+1. **Open the same link in Safari**: Copy the URL from Chrome → paste into Safari → long-press the video → *Save Video*. Safari will drop it straight into Photos.  
+2. **Use a Shortcut downloader**: Apple’s Shortcuts app has workflows (like “Download Video”) that parse the page and save the file to Photos. You just share the page from Chrome into that Shortcut.  
+3. **Use Files as an intermediate**: In Chrome, tap the Share button → choose *Save to Files*. From Files you can open and then share/save into Photos.  
+
+Do you want me to give you a ready-made Shortcut that does the “Download Video” trick, so you can just share from Chrome into it?
+
+J: What time based take are you running for me currently
+
+AI: Right now I’m not running any scheduled or time-based tasks for you. Everything’s been manual in this thread.  
+
+If you want, I can set up automations like reminders, daily digests, or recurring searches — but nothing’s ticking in the background at the moment. Do you want me to list the standing automations you’ve had me create before, or just confirm it’s currently empty?
+
+J: I mean system wise. Daily reports  etc
+
+AI: System-wise: I don’t have any daily reports or scheduled automations running for you right now. The only way I do that is if you’ve explicitly asked me to set up a recurring task (like “give me a daily digest” or “send me the latest on X every morning”).  
+
+Want me to pull up a full list of your active automations so you can see exactly what’s scheduled?
+
+AI: Active automations: none.  
+No daily reports, no recurring searches, no reminders ticking.  
+
+If you want them back, tell me: topic, cadence, and time (e.g., “AI/markets, daily, 8:30am”).
+
+AI: I see what you mean. That email isn’t a “daily digest” I’ve scheduled for you — it’s a **task update notification**. When you create or modify a task (like the one about optimizing `regression.py`), the system will email you status updates by default.  
+
+If you don’t want those:  
+- Open the email → click **settings [mandrillapp.com]** → disable or unsubscribe from task emails.  
+- Or I can stop creating tasks that trigger email notifications, and keep everything in-chat instead.  
+
+Do you want me to keep using tasks for you at all, or would you rather I avoid them so you don’t get these messages?
+
+J: Just cancel that one
+
+AI: Understood—kill that task.
+
+I can’t cancel it directly without the task’s internal ID. Fastest fix on your phone:
+
+1) Open that email → tap **“View message [chatgpt.com]”**.  
+2) On the task page: tap **⋯** → **Delete task** (or **Disable notifications**).  
+3) If you only want the emails gone: tap the **settings [mandrillapp.com]** link at the bottom of the email → turn off task emails.
+
+If you prefer, I’ll stop creating any tasks going forward so nothing like this fires again.

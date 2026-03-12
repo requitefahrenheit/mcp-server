@@ -1,0 +1,79 @@
+=== Character consistency methods ===
+
+J: The basic methodology for creating long llm generated videos is too fake the last frame of the prior one and use it as the first frame of the subsequent one 
+
+But for charcter consistency this demands that the chatter be in that frame, and completely visible 
+
+Even if we take care of that, the charger can drift over several iterations
+
+AI: Character drift is inevitable if you treat each segment as a fresh generation task. The frame-to-frame stitching hack slows the decay but doesn’t anchor the model to a stable identity. If you want real consistency across dozens or hundreds of clips, you need a separate mechanism that the video model can’t “forget.” Three levers matter.
+
+**1. A canonical identity embedding.**  
+A reference portrait set—10–20 stills of the character in neutral poses, lighting, angles. These become the *identity anchors*. Every segment prompt requests the model to *match the reference identity* and includes one or two stills. This forces the generative network to regress toward a stable face each time, overriding drift.
+
+**2. A structural constraint on every prompt.**  
+Each clip prompt forces:  
+• same face ...
+
+J: But what  do people do professionally
+
+AI: Studios that generate longform synthetic characters don’t rely on the “last-frame → first-frame” trick at all. That’s a hobbyist hack. The professional workflows are very different and much more controlled.
+
+Here’s the actual playbook:
+
+**1. Identity-locked models (the real secret).**  
+They train a *custom identity model*—often a LoRA or DreamBooth-style fine-tune, sometimes multiple tiers of them.  
+This gives them a **stable latent identity**, so every sequence is conditioned on the same learned face.  
+Nothing drifts because the generator isn’t “guessing” her—it’s retrieving her.
+
+**2. Stable asset pipeline.**  
+They maintain a *library* of:  
+• character head models  
+• body meshes  
+• clothing rigs  
+• lighting templates  
+These act like fixed production assets. The LLM/video model i...
+
+J: For me timing with grok video what can I do
+
+AI: With **Grok Video**, you don’t get the pro-level levers (custom identity embeddings, latent locks, rigged assets). You only get prompts, seed control, and whatever consistency Grok’s internal architecture tolerates. So you need a survival toolkit built around what *is* available.
+
+Here’s the minimal, practical pipeline that actually works with Grok right now:
+
+---
+
+### **1. Fix the seed. Every time.**
+If Grok exposes a seed parameter, lock it.  
+If it doesn’t, **prepend a stable “identity packet”** to every prompt:
+
+```
+Use the same woman as in the reference frame. Same face shape, cheekbones, jawline, nose, eyes, mouth, hair length and color, same build and proportions.
+```
+
+This acts as an implicit seed anchor. Grok pulls toward whatever it generated last time.
+
+---
+
+### **2. Pull a “che...
+
+AI: Here’s the **tight Grok-Video template** people actually use when they care about identity stability. Short, blunt, repetitive—the model responds to that.
+
+Use this block *at the start of every prompt*, unchanged:
+
+---
+
+### **GROK VIDEO – IDENTITY-LOCK HEADER**
+
+**Identity:**  
+```
+Use the exact same woman as before. Same face geometry: high zygomatic flare, same cheekbones, same jawline contour, same chin point, same narrow nose bridge, same eye spacing and almond tilt, same lips, same hair length and color. Identity absolutely fixed.
+```
+
+**Outfit:**  
+```
+Exact same outfit as previous clip: [insert your fixed outfit description here]. No changes.
+```
+
+**Continuity:**  
+```
+Begin from the final frame of the previous video. Match the same lighting, same camera distance, same pose orientat...

@@ -1,0 +1,60 @@
+=== Agent Mode Overview ===
+
+J: What can I do in agent mode here in the app on my phone
+
+AI: Agent Mode (also known as *ChatGPT Agent*) in the ChatGPT mobile app transforms the experience from a conversation to orchestrating real-world actions on your behalf. Here's how it works and what you can do with it:
+
+---
+
+### 🚀 What it does
+- **Takes action, not just talk**: Agent Mode uses a virtual browser, terminal, file editor, and app connectors to perform tasks you assign—from booking, research, spreadsheets, to slides—on its own citeturn0news14turn0search1.
+- **Handles multi‑step workflows**: It switches tools as needed—uses a visual browser to click links, runs code in a terminal, researches with citations, edits spreadsheets/slides—all in one flow citeturn0search1turn0search8.
+- **Interacts with your apps**: You can plug in Gmail, Google Drive, GitHub, and more. It’ll ask ...
+
+J: I know that if you show up at the airport at the lady minute you can a flight cheap if it's leaving soon. From lax what's the cheapest ticket to Europe
+
+AI: Travel sites treat “walk‑up” fares like airlines treat legroom; they don’t give them away. In fact, Skyscanner notes that there’s no simple way to know the cost of a last‑minute flight because the price depends on the destination, airline and flight length【589794196655596†L170-L176】; they recommend setting price alerts and being flexible rather than showing up at the gate and hoping for a deal【589794196655596†L180-L185】. It’s a bit like expecting the last slice of pizza to be half‑price—airlines know last‑minute travellers have few alternatives, so fares usually go up rather than down.
+
+Recent aggregator data (updated July 17 2025) give an idea of current pricing.  Cheapflights reported that the lowest one‑way fare from Los Angeles to Europe found in the last 72 hours was around **US$159**...
+
+J: A while ago your flight works be subsidized if you were willing to take a package with you from some one reputable
+
+AI: Yes, that existed—it’s called **“freight forwarding”** or more casually, **“courier flights.”** The idea was: you, as a passenger, use your baggage allowance to transport items on behalf of a shipping company or trusted third party. In return, they’d subsidize or even fully cover your airfare.
+
+This was especially common with:
+- **Excess baggage brokers** working with document and small package delivery (e.g., *Airmule*, *BuddyExpress*, *Grabr*, *Jettly*, *PiggyBee*).
+- **International courier services** during customs-heavy shipments, where *having a person accompany the cargo* helped expedite processing.
+
+### Status now (2025):
+- **Mostly dead.** Airlines tightened security post-9/11, and governments added liability layers. Today, these services are rare or heavily restricted.
+- **Airmul...
+
+J: Try to find any other trick or approach for a cheap ticket
+
+AI: Could you clarify a few things to help me find the most effective cheap flight strategies for you?
+
+1. Are you only interested in international flights (e.g., to Europe), or also domestic?
+2. Is this for a last-minute departure (e.g., today/tomorrow), or are you open to flexible dates in the next few weeks/months?
+3. Are you flying one-way or round-trip?
+4. Are you willing to use nearby airports (e.g., Burbank, Ontario, San Diego), or strictly LAX?
+5. Are you open to multi-leg routes or long layovers if it saves money?
+
+Let me know and I’ll dig up every effective, current trick out there.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll dig into every viable strategy for getting cheap airline tickets right now—whether it’s last-minute, flexible-date, one-way, round-trip, or unconventional hacks—and I’ll prioritize the ones that still work in 2025.\n\nI’ll let you know as soon as I’ve got a full list of tactics ready.",
+  "title": "Current Strategies for Finding Cheap Airline Tickets",
+  "prompt": "Find all currently viable strategies for getting cheap airline tickets in 2025. Include methods that work for last-minute tickets, flexible date ranges, one-way or round-trip, international and domestic routes. Include any legal and unconventional approaches that can lead to significantly lower fares, including sta...
+
+AI: Got it. I’ll dig into every viable strategy for getting cheap airline tickets right now—whether it’s last-minute, flexible-date, one-way, round-trip, or unconventional hacks—and I’ll prioritize the ones that still work in 2025.
+
+I’ll let you know as soon as I’ve got a full list of tactics ready.
+
+AI: # Strategies for Scoring Cheap Airline Tickets in 2025
+
+Airfares may be higher than in years past【9†L51-L59】, but savvy travelers can still find bargain flights by using a combination of conventional tactics and unconventional hacks. Below is a comprehensive guide, organized by strategy, on how to land cheap airline tickets in 2025. Each strategy is labeled with its current status (operational, risky, or niche) and potential savings, with examples to illustrate effectiveness.
+
+## Book at Optimal Times (Advance Purchase Timing)  
+One proven way to save money is **booking flights within the optimal advance window**. For domestic U.S. trips, prices tend to bottom out about **1–3 months before departure**, and booking in that window can save up to *25%* compared to last-minute fares【1†L71-L79】...

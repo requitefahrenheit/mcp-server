@@ -1,0 +1,106 @@
+=== Room cleanup services ===
+
+AI: What you’re looking at falls into the category of **extreme clutter/hoarding cleanup**, not just regular maid service. The right services are usually marketed as:  
+
+- **Hoarding Cleanup Services** – specialized companies that deal with situations like this. They handle sorting, hauling, and deep cleaning, and often have staff trained to approach it without judgment. Search terms: *“hoarding cleanup Los Angeles”* (or wherever you’re located).  
+- **Junk Removal + Biohazard Cleaning** – companies like **1-800-GOT-JUNK**, **Junk King**, or **ServPro** will do heavy hauling. If there’s food waste or sanitation hazards, look for “biohazard cleaning” or “trauma cleanup” companies (they overlap with hoarding services).  
+- **Local County or City Services** – some municipalities have referral pro...
+
+J: Can you vet hoarding cleanup.com
+
+AI: Here’s what I dug up on **HoardingCleanup.com**, plus red flags and vetting suggestions. Use this as a tool, not a judgment.
+
+  
+---
+
+## What the site claims
+
+- HoardingCleanup.com presents itself as a **national directory** of hoarding cleanup companies, therapists, counselors, and support resources. citeturn0search1turn0search8  
+- It is tied to **Steri-Clean Inc.** and **Hoarders.com**. citeturn0search2turn0search8turn0search1  
+- The site says its founder, Cory Chalmers, has extensive experience in hoarding remediation and was involved with the TV show *Hoarders*. citeturn0search8  
+- The contact page lists a toll-free number (800-462-7337) and states the site helps you “locate a hoarding cleanup company across the U.S.” citeturn0search2  
+
+---
+
+## What’s unclear or conc...
+
+AI: Here’s what I found. Nothing definitive, but plenty of red flags and cautionary signals. Use them to demand proof if you go this route.
+
+---
+
+## What turned up / supporting evidence
+
+**Positive indicators**
+
+- The site displays multiple glowing testimonials claiming they referred “a wonderful cleaning company” that was “non-judgmental” and “professional.” citeturn0search2  
+- There is a message board and support/chat infrastructure on hoardingcleanup.com, which suggests they’re more than just a billboard—though message boards are easy to host. citeturn0search4turn0search10  
+- Steri-Clean (a known cleanup/cleanup-service company) appears as a service provider in the network. In particular, **Steri-Clean North LA** lists itself under “hoarding cleanup” via a service area page. cite...
+
+J: Well what about going straight to real los angeles services that handle this? Jnudibg food waste
+
+AI: Yes — there *are* real, local L.A. services equipped to do hoarding / biohazard / junk + food waste cleanup. Here are options + tips to choose wisely.
+
+  
+---
+
+## Local services in Los Angeles
+
+Here are some that currently list hoarding / biohazard capabilities in L.A. (or SoCal)  
+
+| Name | What they offer / notes | Contact / region |
+|---|---|---|
+| **Clutter & Hoarding Pros** | Specialize in “hoarding clean-up projects of any size … safe, clean environment free from biohazards” | (310) 597-6642, Los Angeles area citeturn0search2 |
+| **Bio Hazard Plus** | 24/7 biohazard & hoarder cleanup including waste, decomposition, etc. | (213) 995-5039, L.A. area citeturn0search5 |
+| **PuroClean (L.A.–Long Beach-Anaheim)** | Offers hoarding cleanup + biohazard cleanup | (323) 364-8080 citetu...
+
+J: Try to find one's that work weekends that have independent reviews. 90027
+
+AI: To find weekend-available hoarding cleanup services in the 90027 area (Los Feliz), with verified independent reviews, could you please confirm the following:
+
+1. Does the cleanup involve biohazardous material (e.g., spoiled food, animal waste, bodily fluids)?
+2. Is discretion important (e.g., unmarked vans, low-profile crews)?
+3. Is there a budget range or financial limit you want me to prioritize?
+
+This will help me vet the services most effectively.
+
+J: Yes spoiled food. Discretion yes. I'm flex on budget
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll find hoarding cleanup services in the 90027 area (Los Feliz) that work weekends, have experience with biohazard materials (like spoiled food), maintain discretion, and have independently verified reviews.\n\nI’ll report back with the best-reviewed and most reliable options that match those criteria.",
+  "title": "Weekend Hoarding Cleanup Services Near 90027 with Discretion and Reviews",
+  "prompt": "Find hoarding cleanup services in the 90027 area (Los Feliz, Los Angeles) that:\n\n- Operate on weekends\n- Are experienced with biohazard removal, including spoiled food\n- Offer discreet service (unmarked vehicles or low-profile teams)\n- Have independently verified positive rev...
+
+AI: Got it. I’ll find hoarding cleanup services in the 90027 area (Los Feliz) that work weekends, have experience with biohazard materials (like spoiled food), maintain discretion, and have independently verified reviews.
+
+I’ll report back with the best-reviewed and most reliable options that match those criteria.
+
+AI: # Top Hoarding Cleanup Services in Los Feliz (90027), Los Angeles
+
+Below are 5 highly-rated hoarding cleanup services serving the 90027 (Los Feliz) area. All operate on weekends, handle biohazards (like spoiled food), use discreet/unmarked vehicles, and come recommended for their reliability, thoroughness, and responsiveness. Each listing includes services offered, verified reviews/ratings, contact details with weekend availability, and notes on discretion.
+
+## 1. Steri-Clean (Los Angeles Hoarding Cleanup Specialists)
+
+- **Services & Experience:** Steri-Clean is a long-established hoarding and biohazard cleanup specialist with **20+ years of experience** and over **15,000 homes cleaned**【22†L91-L99】. They provide comprehensive hoarding cleanup (clutter sorting, removal, *biohazard cleaning...
+
+J: How about ones that operate 24/7
+
+AI: Just to confirm, do you want me to focus only on services in the 90027 (Los Feliz) area that operate 24/7, *and* still meet your other requirements—biohazard handling, discretion, and independent reviews? Or are you open to services that cover the broader Los Angeles region if they offer 24/7 response?
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll expand the search to include any reputable 24/7 hoarding cleanup services that serve the Los Angeles area — including but not limited to 90027 — as long as they handle biohazards (like spoiled food), operate discreetly, and have independent reviews.",
+  "title": "24/7 Hoarding Cleanup Services in Los Angeles with Discretion and Reviews",
+  "prompt": "Find hoarding cleanup services operating 24/7 in the Los Angeles area, including but not limited to ZIP code 90027. The services must:\n\n- Handle hoarding situations involving biohazard materials such as spoiled food, animal waste, etc.\n- Provide discreet service (e.g., unmarked vehicles, trained compassionate crews)\n- Hav...
+
+AI: Understood. I’ll expand the search to include any reputable 24/7 hoarding cleanup services that serve the Los Angeles area — including but not limited to 90027 — as long as they handle biohazards (like spoiled food), operate discreetly, and have independent reviews.
+
+AI: # 24/7 Hoarding Cleanup Services in Los Angeles (Including 90027)
+
+Below is a list of reputable hoarding cleanup services in the Los Angeles area (including zip code **90027**). Each operates **24/7**, handles biohazard materials (spoiled food, animal waste, etc.), offers discreet service, and has strong independent reviews. For each service, key details like their offerings, contact info, round-the-clock availability, customer feedback, and discretion policies are highlighted.
+
+## Begin Again Decon
+
+- **Overview:** A local, family-operated company offering **compassionate hoarding cleanup and biohazard remediation**. They emphasize a trauma-informed approach and handle dangers like mold, **human/animal waste**, and pest infestations【4†L239-L247】. Staff are highly trained (HAZWOPER-certifi...

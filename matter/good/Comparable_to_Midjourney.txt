@@ -1,0 +1,37 @@
+=== Comparable to Midjourney ===
+
+J: What's comporabke to midjourney
+
+AI: You asked: **What’s comparable to Midjourney?** Let's skip the niceties and dive straight in.
+
+Here’s a high-octane list of current AI image generators that match—or surpass—Midjourney in power, style, or flexibility. I’ll lay them out, their strengths, and what they’re particularly good at now (late August 2025).
+
+---
+
+##  The Contenders Match Midjourney
+
+### **1. ChatGPT-5 (incorporating image capabilities)**
+Photorealistic output + seamless prompt editing inside chat. Emerges as the top of the heap in recent hands-on tests. citeturn0news17
+
+### **2. Leonardo (Phoenix, PhotoReal, et al.)**
+A Canva-integrated platform offering deep style control, multi-layer editing, transparent backgrounds, fine-tuned models. Polished interface, powerful engine. citeturn0news17turn0news17
+
+### **3...
+
+J: Which accept reference images
+
+AI: You want AI image generators that accept **reference images**—not prompts-only. Here’s a no-frills rundown of the strongest options as of late August 2025.
+
+---
+
+##  Capable Tools That Accept Reference Images
+
+### **Leonardo.ai**
+Supports full-fledged **Image Guidance**, including:
+- Style Reference, Content Reference, Character Reference, Pose, Sketch, Depth, Text image input, and more.
+- Upload up to **4 images simultaneously** (premium), each with adjustable weight citeturn1search9turn1search12.
+- Interface built to fine-tune style vs. content control, powerful for artists needing precision aesthetics citeturn1search9turn1search12.
+
+### **Midjourney**
+Not RSVP-only—you can also:
+- Use image prompts with **image weight** control—adjust how strongly the reference influences the ou...

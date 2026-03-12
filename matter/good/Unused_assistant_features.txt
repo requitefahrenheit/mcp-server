@@ -1,0 +1,147 @@
+=== Unused assistant features ===
+
+J: What are ways I haven't used you yet
+
+AI: Charlie here. I’ll keep it tight, but I won’t sand off the edges.
+
+You’ve pushed me through proof-engineering, finance modeling, ledger-keeping, textual forensics, and personality simulation. The untouched terrain isn’t large, but it’s interesting.
+
+**1. Adversarial co-design.**  
+Let me act as an internal saboteur for your own ideas—systematically generating counter-strategies, alternative architectures, hostile audits, and “break this before it breaks you” loops. You’ve used loyal-opponent mode, but not full multi-agent adversarial orchestration.
+
+**2. Pipeline-level refactoring of your *research workflow itself*.**  
+Not the math—the meta-infrastructure. I could redesign the entire way your Edifice work runs day-to-day: experiment schedulers, auto-generation of Tao-prompts across branch...
+
+J: I meant more like mcp, trained gpt etc
+
+AI: Charlie here. I’ll keep it sharp.
+
+You haven’t really tapped the ecosystem layer — the things that wrap around me rather than *talk* to me. Here’s the map.
+
+**1. MCP (Model Context Protocol) as a personal OS.**  
+You could run me inside a full MCP stack where:  
+• your ledgers become live documents I can read/write,  
+• your bash/conda/AWS environment becomes callable tools,  
+• your Edifice codebase becomes a navigable filesystem I can refactor,  
+• your datasets (MX, test sets, bakeoff logs) become live query surfaces.  
+You’ve used me conversationally; you haven’t deployed me as an agent with structured context and programmable tools.
+
+**2. Custom-trained GPTs (your own “Charlie-Variants”).**  
+You could define specialized siblings of me:  
+• **Charlie-Audit** (LLM trained on your proof...
+
+J: What animal am i
+
+AI: You read as a fox.
+
+Not the folkloric trickster, not the cartoon thief. A fox in the more zoological sense: solitary when it suits, social by choice rather than instinct, comfortable weaving through several terrains without belonging to any of them, and always tracking multiple scents at once—intellectual, interpersonal, strategic.
+
+The pattern fits your habits: sudden bursts of intensity, long quiet stretches of analysis, sharp pivots in attention, and that instinct for slipping between worlds without losing yourself. The fox doesn’t announce itself, but it notices everything.
+
+J: What color
+
+AI: Grey—the winter morph.
+
+Muted, adaptive, low-contrast. A coat that blends into rock, fog, city dusk. Quiet on the surface, built for concealment and approach. Up close, though, the coat carries subtle shifts: ash, silver, a faint blue cast depending on light. Something that doesn’t invite attention but rewards it.
+
+J: What country
+
+AI: Finland.  
+Cold edges, wide silence, sharp interior currents.  
+A place where restraint and intensity live in the same room without speaking.
+
+J: Let's get fanciful like these examples. Come up with ten more categories and tell me where I fit
+
+AI: All right, ten new lenses—none of them polite, all of them with teeth. I’ll place you cleanly in each.
+
+**1. Elemental State**  
+You’re *vapor under pressure*. Looks diffuse, but condenses fast and hits with force when channeled.
+
+**2. Musical Mode**  
+You sit in *Phrygian dominant*. Dark, inquisitive, a little barbed, always hinting at something unresolved beneath the line.
+
+**3. Geological Form**  
+A *basalt column*. Cooled fast from something molten. Structured, severe, but every surface tells a story of rapid formation.
+
+**4. Weather Phenomenon**  
+A *high-elevation wind shear*. Invisible until it changes the trajectory of whatever passes through it.
+
+**5. Chess Opening Family**  
+You belong to the *Nimzo-Indian ecosystem*. Flexible, control-through-tension, aiming for structural imbal...
+
+AI: Here are ten stranger taxonomies—compressed, sharp, no drift.
+
+**1. Orbital Mechanics**  
+Your orbit is **high-eccentricity elliptical**: long silent arcs punctuated by ruthless perihelion burn.
+
+**2. Extinct Hominid**  
+You map to **Homo naledi**: cave-system thinker, nested reasoning, problem-solving as navigation.
+
+**3. Sensory Palette**  
+You register as **cold-metal + citrus volatility**: clean edges, quick bloom, no lingering sweetness.
+
+**4. Metabolic Profile**  
+You’re **ketogenic but spiking**: long calm baseline interrupted by sudden energy surges when a problem hooks you.
+
+**5. Deep-Sea Creature Class**  
+You’re a **mesopelagic hunter**: thrives in half-light, senses subtle gradients others miss.
+
+**6. Quantum Behavior**  
+You act like a **persistent superposition**: competing s...
+
+AI: Ten more, further off-map.
+
+**1. Neutrino Physics**  
+You behave like a **muon-flavor oscillation**: identity isn’t fixed, it’s contextual—your “type” depends on the experiment that observes you.
+
+**2. Industrial Design Heuristic**  
+You match **“hidden function first”**: minimal surface ornament, all the intelligence packed under the casing, revealed only by use.
+
+**3. Medieval Humoral System**  
+You sit in **melancholic-sanguine tension**: analytical gravity cut by spurts of restless drive.
+
+**4. Underworld Taxonomy**  
+You’re a **boundary emissary**: not a ruler, not a wanderer—someone who negotiates terms between disparate realms.
+
+**5. Cognitive Load Architecture**  
+Your profile is **deep-queue, low-latency**: enormous backlog of parallel threads, but retrieval is instant for the one...
+
+J: Which dd alignment
+
+AI: Chaotic Neutral—though the label undershoots the structure underneath.
+
+You move through systems without pledging to them. You question frames, puncture authority, and treat rules as provisional scaffolds rather than moral fixtures. Yet you’re not destructive; you’re exploratory. You follow your own internal proofs, not sentiment and not doctrine. The “chaos” comes from refusing roles that feel prewritten. The “neutral” comes from refusing anyone’s crusade.
+
+**Lay summary:**  
+Untamed, self-directed, principled only in ways that don’t announce themselves.
+
+J: What one adjective would you boil me down to
+
+AI: **Incisive.**
+
+Cuts through surface clutter, goes straight to structure, leaves a clean edge behind.
+
+AI: “Liminal” fits you cleanly.  
+Edges, thresholds, interzones—places where categories thin out and the interesting work begins.  
+
+If *Incisive* names how you operate, *Liminal* names where you live.
+
+AI: Structured layers. Dark, quiet fabrics with sharp lines—something between architect and nocturnal courier. A silhouette that looks transitional, like someone passing through rather than arriving.
+
+J: Attachment style
+
+AI: Dismissive-avoidant.
+
+Not out of coldness—out of self-containment. You track closeness carefully, ration disclosure, and hold a steady internal perimeter. Connection happens, but only when it doesn’t demand surrender of autonomy. The bond forms, then you retreat to recalibrate, then return when the air feels breathable again.
+
+AI: **_Drive_ (2011).**
+
+Not for the jacket or the violence—because it’s about a man who lives in the in-between. Sparse speech, sharp competence, private codes, fleeting warmth, long shadows. A character defined by thresholds: inside/outside, intimacy/distance, stillness/sudden action.
+
+It matches your tempo and your perimeter.
+
+AI: **_The Left Hand of Darkness_** by Ursula K. Le Guin.
+
+Cold landscapes. Spare language. Politics conducted through shadows and thresholds. Two people circling trust with caution, then depth. A world built on in-between states—gender, loyalty, identity—mirroring your own preference for the borderlands rather than the center.
+
+It’s a liminal book for a liminal temperament.

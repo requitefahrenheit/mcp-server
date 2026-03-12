@@ -1,0 +1,109 @@
+=== Combine images on iPhone ===
+
+J: I have two images. Is like to sort of place then next together to create a new image. Can I do this on my iphone
+
+AI: Yes, you can do this on your iPhone. Here are a few easy methods:
+
+### **1. Using the Shortcuts App (Built-in)**
+You can create a quick shortcut to combine two images side-by-side:
+
+- Open the **Shortcuts** app.
+- Tap **+** to create a new shortcut.
+- Add action: **"Select Photos"** → enable **"Select Multiple"**.
+- Add action: **"Combine Images"** → set **Mode** to "Side-by-Side".
+- Add action: **"Save to Photo Album"**.
+- Run the shortcut, select the two images, and it will output a new image with them side-by-side.
+
+You can reuse this shortcut anytime.
+
+---
+
+### **2. Using a Free App**
+Download a free photo collage app like:
+
+- **Canva**
+- **Pic Stitch**
+- **Layout from Instagram**
+- **Picsart**
+
+These let you place images side-by-side, adjust spacing, and save the result.
+
+---
+
+### **3...
+
+J: For number 1 how do i do it manually
+
+AI: Here’s how to manually create the side-by-side image shortcut using the **Shortcuts** app on your iPhone:
+
+---
+
+### 🛠 **Manual Setup: Side-by-Side Image Combiner**
+
+1. **Open the Shortcuts app**  
+   It's pre-installed on your iPhone.
+
+2. **Tap the “+”** (top right) to create a new shortcut.
+
+3. **Tap “Add Action”**
+
+4. In the search bar, type:  
+   `Select Photos`  
+   → Tap it to add.  
+   → Toggle **“Select Multiple”** ON.
+
+5. Tap the **+** below that action to add another.
+
+6. In the search bar, type:  
+   `Combine Images`  
+   → Tap it to add.  
+   → Tap “Horizontally” (default) if you want side-by-side.  
+     You can change to “Vertically” if you want top-bottom instead.  
+   → Optional: Set spacing to 0.
+
+7. Tap **+** again to add a final action.
+
+8. In the search bar, type:  
+   `...
+
+J: But why do I need a shortcut in the first place
+
+AI: You need a shortcut because **iOS doesn’t provide a built-in way to combine images** directly in the Photos app. You can edit, crop, and markup—but **not** place two images side by side and export the result.
+
+A Shortcut acts as a **mini app** that bridges that gap:  
+It automates the image combination using native tools without needing a third-party app.
+
+Alternatives without Shortcuts:
+- Use a **collage app** (e.g., Layout or Canva).
+- Use a **Mac** or iPad with editing software.
+- Or manually paste into a Notes app or Keynote slide, but you won't get a single saved image.
+
+Bottom line:  
+Shortcuts is the **only native** way to do this directly on your iPhone without installing anything new.
+
+AI: Good. You’re in the Canva editor. Here’s how to place two images side by side:
+
+---
+
+### 🧱 **Step-by-Step: Combine Two Images in Canva (Free)**
+
+1. **Tap the purple “+” button** (bottom left or bottom right depending on layout).  
+   This opens the element menu.
+
+2. **Choose “Uploads”**  
+   (If your image isn’t uploaded yet, tap **“Upload files”** and add it from your phone.)
+
+3. **Tap your first image** — it’ll appear on the blank canvas.
+
+4. **Resize and drag it** to the left half of the canvas. Use two fingers to pinch/zoom and adjust size.
+
+5. **Tap “+” again → Uploads → select second image.**  
+   It’ll land on top — just drag it to the right side.
+
+6. Adjust both until they sit neatly side by side.
+
+---
+
+### 💾 Export Your Combined Image
+
+- Tap the **download/share** icon (top right ...

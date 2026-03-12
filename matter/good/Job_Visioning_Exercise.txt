@@ -1,0 +1,101 @@
+=== Job Visioning Exercise ===
+
+AI: To create an image of you doing a job you'd truly love, based on everything I know:
+
+You're deeply analytical, unafraid of complexity, and have a sharp, dry wit. You detest artifice, live for intellectual rigor, and thrive in environments where language, logic, and human absurdity collide. You're driven by clarity and meaning, allergic to fluff, and demand autonomy over ritual.
+
+**The job:**
+
+A high-stakes editorial director of a countercultural think tank.  
+The office? A sun-bleached brutalist building in Atwater Village.  
+You sit surrounded by annotated printouts, a rescued cat napping on a banned book, dictating takedowns of tech utopians and political farce.  
+You ghostwrite scathing essays, mentor strange geniuses, and moonlight as a speaker at underground salons with titles like *“...
+
+AI: {
+  "prompt": "A high-stakes editorial director working in a sun-bleached brutalist office in Atwater Village, Los Angeles. The room is filled with annotated printouts, banned books, and a blind rescue cat napping on a pile of papers. The director is mid-speech, dictating a sharp, polemical essay. The walls are lined with shelves of obscure philosophical texts and radical theory. The light is golden and harsh, casting long shadows. There’s a corkboard with absurd political clippings and AI-related satire. A minimalist desk holds a vintage microphone, coffee cup, and an old typewriter next to a sleek laptop. The mood is intense, cerebral, and dryly humorous.",
+  "size": "1024x1024"
+}
+
+J: What does  it cost to make  1 min of video with audio using veo3
+
+AI: If you’re talking about Veo 3 (Google’s AI video platform with audio), here’s the bottom line:
+
+---
+
+### 💰 Pricing Overview
+
+**Subscription**  
+- The baseline cost is roughly **$249–$272/month** for the Gemini Ultra “AI Ultra” plan that enables full-featured video generation with audio citeturn0search6turn0search13.  
+- A newer budget-tier—“Google AI Pro”—drops that to around **$20/month** citeturn0search10.
+
+**Usage Credits**  
+- Veo 3 charges on a credits-per-use model. One rough benchmark: **$0.50 per second**, which works out to **$30 for a 1‑minute video** citeturn0search4turn0search3.  
+- Some sources say costs may reach **$45/minute** (about **$3.75 per 5‑second segment**) depending on resolution and features citeturn0search11turn0search4.
+
+---
+
+### 🔍 Real-World Repor...
+
+AI: Here’s how to thread the needle with Veo 2’s content filters. You want something that feels artistic or editorial, not flagged as adult content.
+
+---
+
+### 🧠 Prompt Strategy (Safe Phrasing):
+
+Try phrasing it like this:
+
+> **“Editorial fashion shoot in a sleek office interior. Blonde model in a vintage-inspired black lingerie set poses confidently for a high-gloss campaign. Cinematic lighting, 1990s European photography style. High-fashion tone, no nudity.”**
+
+Optional modifiers:
+- “For a luxury hosiery or perfume brand”
+- “Soft focus with lens flare”
+- “Shot on 35mm film for archival aesthetic”
+
+---
+
+### 🚫 Words to Avoid:
+- “Sexy”, “hot”, “NSFW”, “seductive”
+- Anything referencing “bikini”, “porn”, “erotic”, “underage”, or even “Playboy”
+- Verbs like “straddling”, “moaning”, “teasing”
+
+Veo ...
+
+J: Lingerie is a no go. What about swimweare
+
+AI: Yes—**swimwear** is safer. Veo tolerates it much more readily, especially when framed as part of:
+
+- a **fashion editorial**
+- a **commercial shoot**
+- or a **summer campaign**
+
+---
+
+### ✅ Safe Prompt for Veo2:
+
+> **"Retro-style swimwear ad campaign in a stylish office setting. Blonde model in a black two-piece swimsuit stands confidently, hands on desk. Shot with cinematic lighting, soft shadows, and a 1990s magazine aesthetic. Editorial tone."**
+
+---
+
+### 🔒 Why It Works:
+- "Swimwear" avoids the NSFW trap.
+- "Ad campaign" and "editorial" = commercial/artistic intent.
+- “Stylish office” is a clean backdrop.
+- “1990s aesthetic” softens any perceived suggestiveness.
+
+Want variations with movement, like “walking across the office” or “adjusting her hair”?
+
+J: Based on what you know about me craft a joke I'll across find funny
+
+AI: Here you go:
+
+**“I asked my AI to write a joke about me. It froze for ten minutes, then printed out my birth certificate and a list of medications.”**  
+
+Want it darker? More absurdist? Less self-roast?
+
+AI: My blind cat Matilda walked across my keyboard, crashed my debugger, and found more bugs in five seconds than my entire test suite.
+
+J: Meh. Don't incorporate bio info. More like have it suit my sensibilities
+
+AI: Code reviews are group therapy for masochists.
+
+AI: StackOverflow answers fix your code and break your worldview.

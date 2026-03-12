@@ -1,0 +1,69 @@
+=== JQ conversion example ===
+
+J: give me the jq to turn this into that:
+{"src_lang":"zh","tgt_lang":"en","src_seg":"互联网医疗或迎投资风口","tgt_seg":"Internet medical care may be on the verge of an investment boom.","model_name":"MT2","domain":"generic","annotator_meta":null,"likert_score":5.0,"label":"Good"}
+{"src_lang":"zh","tgt_lang":"en","src_seg":"这会加剧他们的结构性失衡吗？","tgt_seg":"Will this exacerbate their structural imbalances?","model_name":null,"domain":"generic","annotator_meta":null,"likert_score":4.5,"label":"Good"}
+{"src_lang":"zh","tgt_lang":"en","src_seg":"在信中，Gucci要求Forever 21停止销售某些指定的服装，特别是具有蓝-红-蓝条纹或绿-红-绿颜色条纹款式的服装。","tgt_seg":"In the letter, Gucci asked Forever 21 to stop selling certain specified clothing, especially those with blue-red-blue stripes or green-red-green stripes.","model_name":null,"domain":"generic","annotator_meta":null,"likert_score":5.0,"label":"Good"}
+{"src_lang":"zh","tgt_lang":"en","src_seg":"“DIY的冬天到来了吗？","tgt_seg":"\"Is the DIY winter coming?\"","model_name":"Generic_MT","domain":"generic","annotator_meta":null,"likert_score":5.0,"label":"Good"}
+
+one rec per line, "source" filled in from src_seg and "hpothesis" filled in from tgt_seg
+
+J: give me the jq to turn this into that:
+{"src_lang":"zh","tgt_lang":"en","src_seg":"互联网医疗或迎投资风口","tgt_seg":"Internet medical care may be on the verge of an investment boom.","model_name":"MT2","domain":"generic","annotator_meta":null,"likert_score":5.0,"label":"Good"}
+{"src_lang":"zh","tgt_lang":"en","src_seg":"这会加剧他们的结构性失衡吗？","tgt_seg":"Will this exacerbate their structural imbalances?","model_name":null,"domain":"generic","annotator_meta":null,"likert_score":4.5,"label":"Good"}
+{"src_lang":"zh","tgt_lang":"en","src_seg":"在信中，Gucci要求Forever 21停止销售某些指定的服装，特别是具有蓝-红-蓝条纹或绿-红-绿颜色条纹款式的服装。","tgt_seg":"In the letter, Gucci asked Forever 21 to stop selling certain specified clothing, especially those with blue-red-blue stripes or green-red-green stripes.","model_name":null,"domain":"generic","annotator_meta":null,"likert_score":5.0,"label":"Good"}
+{"src_lang":"zh","tgt_lang":"en","src_seg":"“DIY的冬天到来了吗？","tgt_seg":"\"Is the DIY winter coming?\"","model_name":"Generic_MT","domain":"generic","annotator_meta":null,"likert_score":5.0,"label":"Good"}
+
+one rec per line, "source" filled in from src_seg and "hpothesis" filled in from tgt_seg
+
+AI: Here’s the `jq` command to convert your input JSON lines so that each object is transformed into a new object with just `source` and `hypothesis` fields, extracted from `src_seg` and `tgt_seg` respectively:
+
+```bash
+jq '{source: .src_seg, hypothesis: .tgt_seg}' input.json
+```
+
+If you’re piping from a stream or `cat`, do:
+
+```bash
+cat input.json | jq '{source: .src_seg, hypothesis: .tgt_seg}'
+```
+
+This will emit one transformed record per line, like:
+
+```json
+{"source":"互联网医疗或迎投资风口","hypothesis":"Internet medical care may be on the verge of an investment boom."}
+{"source":"这会加剧他们的结构性失衡吗？","hypothesis":"Will this exacerbate their structural imbalances?"}
+{"source":"在信中，Gucci要求Forever 21停止销售某些指定的服装，特别是具有蓝-红-蓝条纹或绿-红-绿颜色条纹款式的服装。","hypothesis":"In the letter, Gucci asked Forever 21 to stop selli...
+
+J: its not one rec per line:
+{
+  "source": "It has the powers to scrutinise both emerging policy areas and emerging areas of risk to LAA delivery.",
+  "hypothesis": "وهي تتمتع بصلاحيات التدقيق في كل من مجالات السياسات الناشئة والمجالات الناشئة التي تنطوي على مخاطر على تنفيذ LAA."
+}
+{
+  "source": "Paved walkways make the area accessible to persons with disabilities.",
+  "hypothesis": "يُمكن للشخص ذي الإعاقة الوصول إلى المنطقة عبر مسارات المشي المُحكمة."
+}
+{
+  "source": "Chapters pull apart contractual language and terms of art, re
+
+AI: To ensure **one JSON record per line**, as you requested, you need `jq -c`, which emits compact JSON (i.e., single-line) output for each object.
+
+Here’s the corrected command:
+
+```bash
+jq -c '{source: .src_seg, hypothesis: .tgt_seg}' input.json
+```
+
+Or with a pipe:
+
+```bash
+cat input.json | jq -c '{source: .src_seg, hypothesis: .tgt_seg}'
+```
+
+This produces:
+
+```
+{"source":"互联网医疗或迎投资风口","hypothesis":"Internet medical care may be on the verge of an investment boom."}
+{"source":"这会加剧他们的结构性失衡吗？","hypothesis":"Will this exacerbate their structural imbalances?"}
+{"source":"在信中，Gucci要求Forever 21停止销售某些指定的服装，特别是具有蓝-红-蓝条纹或绿-红-绿颜色条纹款式的服装。","hypothesis":"In the letter, Gucci asked Forever 21 to stop selling certain specified clothing, especially those with blue-red-blue stripes or green-red-green str...

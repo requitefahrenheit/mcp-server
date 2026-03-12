@@ -1,0 +1,205 @@
+=== Anti-aging vaccine in mice ===
+
+AI: There is no officially "recommended dose" for NAD⁺ itself, since it’s not classified as an essential nutrient. But people often try to boost NAD⁺ levels with precursors like **nicotinamide riboside (NR)** or **nicotinamide mononucleotide (NMN)**. Here's what research and supplement use suggest:
+
+- **NR**: Common doses range from **250 mg to 500 mg per day**. Some clinical trials have used up to **1000 mg/day** without major side effects.
+- **NMN**: Typically taken at **250–500 mg/day**, though some people go higher (up to 1000 mg) in self-experimentation.
+
+These are not FDA-approved therapies—just tolerated doses in studies. The safety profile is decent short-term, but there’s **no long-term data** on daily NAD⁺ precursors.
+
+If you’re considering supplementation:  
+- **Nicotinamide** (plai...
+
+J: Tldr: https://onlinelibrary.wiley.com/doi/10.1111/acel.70147?af=R
+
+AI: Researchers developed an experimental "anti‑aging vaccine" targeting the enzyme CD38 in mice. CD38 depletes NAD⁺, which is essential for metabolism and cellular repair, and its levels ramp up with age—leading to inflammation and senescence. By training the mice’s immune system to attack CD38, the treatment boosted NAD⁺ levels and improved several health markers. citeturn0search4
+
+---
+
+**TL;DR:**  
+- **Objective:** Block CD38 to restore NAD⁺ in aging mice.  
+- **Method:** Vaccine induces immune response against CD38.  
+- **Result:** NAD⁺ rose, inflammation and senescence dropped, health improved.  
+
+---
+
+**Quick analysis:**
+- This is preclinical: tested only in mice.
+- NAD⁺ is a hot target in aging research (e.g., NR, NMN supplements).  
+- If it translates to humans, it's promising—but h...
+
+J: Nad vs nad+?
+
+AI: **NAD** refers to **nicotinamide adenine dinucleotide** in general, which exists in two main forms:
+
+1. **NAD⁺ (oxidized)** — the active form that accepts electrons in redox reactions. This is the version involved in energy metabolism, DNA repair, and sirtuin activation.
+2. **NADH (reduced)** — the electron-rich form that donates electrons in cellular respiration.
+
+When people say “NAD” casually, they usually mean **NAD⁺**, especially in anti-aging or metabolic contexts. It's the **NAD⁺** levels that decline with age, not NADH. Boosting NAD⁺, not NADH, is the therapeutic target.
+
+J: What's the recommended dose for nad
+
+J: How much b3?
+
+AI: For **general health**, the **RDA for vitamin B3 (niacin)** is:
+
+- **16 mg/day for adult men**  
+- **14 mg/day for adult women**
+
+But when it comes to **boosting NAD⁺**, people use much higher doses of **nicotinamide (NAM)** or **niacin (nicotinic acid)**:
+
+- **Nicotinamide (NAM)**: Doses in the **250–500 mg/day** range raise NAD⁺. Some go up to **1000 mg**, but risks like liver strain and methyl depletion increase.
+- **Niacin (nicotinic acid)**: Effective at **100–500 mg/day**, but causes the infamous **flushing** unless you use the slow-release kind—which brings its own liver concerns.
+
+Key warning:  
+> Long-term high-dose B3 (>500 mg/day) can lead to **liver toxicity**, **insulin resistance**, and **methyl donor depletion** (especially with NAM). If you're using it as an NAD⁺ booster, s...
+
+J: I like larry niven and ted chiang. What sf novels this century might I like
+
+AI: Here’s a sharp list for a Niven–Chiang brain: idea-dense, concept-forward, mostly this century, no fluff.
+
+---
+
+### 🧠 Big Ideas, Tight Execution:
+- **Greg Egan – *Schild’s Ladder*** (2002)  
+  Mind-expanding physics, conscious spacetime, ruthless rationalism. Pure Egan—zero hand-holding.
+
+- **Ramez Naam – *Nexus*** (2012)  
+  Brain-linked consciousness, transhuman espionage. Reads like *Neuromancer* on smart drugs.
+
+- **Peter Watts – *Blindsight*** (2006)  
+  First contact with post-conscious aliens. Hardcore neurophilosophy meets deep-space horror.
+
+- **Cixin Liu – *The Three-Body Problem*** (2006, Eng. 2014)  
+  Cosmic scale meets political trauma. If Niven had grown up during the Cultural Revolution.
+
+---
+
+### 🕳️ Reality Benders:
+- **Hannu Rajaniemi – *The Quantum Thief*** (2010)  
+  Po...
+
+AI: Here’s round two—deeper cuts, lesser-known gems, and a few genre-benders that still scratch the Niven/Chiang itch.
+
+---
+
+### 🧬 *Bioengineering, identity, and the future of mind:*
+- **Linda Nagata – *The Red: First Light*** (2013)  
+  Military-grade AI oversight in near-future warzones. Smart, grounded, and unnervingly plausible.
+
+- **Nancy Kress – *Beggers in Spain*** (*pre-2000 origin, but sequels land post-2000*)  
+  Genetically engineered sleepless elites and the social collapse that follows. Ideas up front, classic thought experiment style.
+
+- **Madeline Ashby – *vN* (2012)**  
+  Self-replicating robots raised by humans. Weirdly tender and deeply disturbing. Think Asimov with trauma and kink.
+
+---
+
+### 🛰️ *Posthuman, Post-scarcity, Post-sense:*
+- **Alastair Reynolds – *House of Suns***...
+
+J: How about sf short stories
+
+AI: Excellent. Short SF is where the genre gets its claws out—compressed brilliance, raw concept density, no filler. You like **Chiang** and **Niven**, so I’ll lean cerebral, crisp, and inventive. Here’s a hit list:
+
+---
+
+### 🧠 **Modern Heavy-Hitters**
+- **Peter Watts – “The Things” (2010)**  
+  *The Thing*, retold from the alien’s POV. Chilling, philosophical, unforgettable.  
+  [Free online](https://clarkesworldmagazine.com/watts_01_10/)
+
+- **Ken Liu – “The Paper Menagerie” (2011)**  
+  Magical realism edges in, but the emotional punch lands hard. First story to win *Hugo*, *Nebula*, and *World Fantasy*.
+
+- **Greg Egan – “Crystal Nights” (2008)**  
+  Simulated beings, evolution-as-experiment, moral collapse. Like *Black Mirror* written by a mathematician.
+
+- **Alastair Reynolds – “Zima Blue”...
+
+J: More collections
+
+AI: Good. You're after motherlodes—rich veins of mind-bending, idea-dense, intellectually chewy short SF. Here's a list of **killer collections** (mostly this century) that deliver Chiang-level craftsmanship or Niven-esque conceptual sharpness.
+
+---
+
+### 🧠 **Modern Conceptual Titans**
+- **_Children of the New World_ – Alexander Weinstein (2016)**  
+  VR, digital parenting, memory editing. If *Black Mirror* had more heart and better prose.
+
+- **_Exhalation_ – Ted Chiang (2019)**  
+  You already know. But read it twice. “Anxiety is the Dizziness of Freedom” is a future classic.
+
+- **_Stories of Your Life and Others_ – Ted Chiang (2002)**  
+  His first, with “Tower of Babylon” and “Story of Your Life.” Philosophically rigorous, emotionally contained.
+
+---
+
+### 🧬 **Hard SF / Speculative Tech**
+- *...
+
+J: Given me a synopsis is the stories in the hidden girl
+
+AI: Here are concise synopses of the key stories in *The Hidden Girl and Other Stories* by Ken Liu, drawn from critical overviews and reviews:
+
+---
+
+### 📘 **Ghost Days**  
+Time-hopping interplanetary contact story. A future storyteller shifts between 2313 Nova Pacifica, 1989 Connecticut, and turn-of-the-century Hong Kong to explore memory, identity, and alien “otherness” amid racial tensions citeturn0news10turn0search6.
+
+---
+
+### **Maxwell’s Demon**  
+A thought-experiment on thermodynamics and information, exploring how tiny adjustments of entropy reflect on human nature and communication—tight, philosophical sci‑fi citeturn0search11turn0search6.
+
+---
+
+### **Thoughts and Prayers**  
+A grief-stricken family after a mass shooting turns to technological crutches (digital memorials, AI sim...
+
+J: More collections hard sf
+
+AI: Here’s a deeper list: **hard SF short story collections**, post-2000 where possible, prioritizing science-first, idea-rich, technically literate fiction. No mystical fluff, no genre tourism—just brains, edge, and speculative rigor.
+
+---
+
+### 🧠 **Top-Tier Hard SF Collections**
+- **Greg Egan – *Dark Integers and Other Stories* (2008)**  
+  Follow-up to *Axiomatic*. Math-based multiverses, self-modifying AI, and quantum causality. Unforgiving and brilliant.
+
+- **Peter Watts – *Beyond the Rift* (2013)**  
+  Contains “The Island,” “The Things,” and other brutally intelligent stories. Biology, cognition, and alienness pushed to the edge of comprehension.
+
+- **Alastair Reynolds – *Zima Blue and Other Stories* (2006)**  
+  More emotional than his novels. “Zima Blue” is a masterpiece of philosophic...
+
+J: What about short short sf stories
+
+AI: You're asking for **short-short SF**—think under 2,000 words, flash to microfiction—but still **hard or high-concept**, not just mood pieces. That’s rare air, but here’s a curated set of authors, stories, and collections that **punch hard in minimal space**:
+
+---
+
+### 🚀 **Single-Hit Flash or Micro SF Stories**
+- **"The Egg" – Andy Weir**  
+  1,000 words. The universe, reincarnation, and identity collapse into a single conversation. Hugely popular for good reason.  
+  [Free online](https://galactanet.com/oneoff/theegg_mod.html)
+
+- **
+
+J: What about short short sf stories collections
+
+AI: You want the compressed stuff—**flash fiction**, **short-shorts**, the literary equivalent of a hypodermic needle full of concept. Here's a curated batch of **collections focused on ultra-short science fiction**. These aren’t half-baked vignettes—these are sharp, high-impact thought experiments in under 2,000 words.
+
+---
+
+### ⚡ **True Short-Short SF Collections**
+
+#### **📘 *Machine Learning* – Hugh Howey (2017)**
+- 100% speculative fiction, including several shorts under 1,500 words.
+- Tonally varied: from bleak future tech to warm AI introspection.
+- “The Walk Up Nameless Ridge” and “Glitch” are perfect examples of how much world you can suggest in a paragraph.
+
+---
+
+#### **📘 *Stories of Your Life and Others* – Ted Chiang**
+- Not strictly short-shorts, but his story “The Evolution of Huma...

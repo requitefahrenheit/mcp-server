@@ -1,0 +1,22 @@
+=== Boomerang flight mechanics ===
+
+J: If the idea behind a boomerang that if you miss your prey, it comes back to you for another try?
+
+AI: Short answer: yes. Long answer: yes, but physics is doing most of the work while humans take the credit.
+
+image_group{"query":["returning boomerang flight path diagram","returning boomerang shape airfoil","boomerang gyroscopic precession diagram","boomerang throw and return sequence"]}
+
+Returning boomerangs were designed so a miss didn’t end with you trudging half a mile across scrubland muttering about wasted calories. You throw. You miss. The thing curves back. You reset. Efficiency disguised as magic.
+
+Mechanism, stripped of romance:
+- The boomerang’s arms are airfoils. They generate lift.
+- One arm is moving faster through the air than the other.
+- That imbalance creates torque.
+- Gyroscopic precession converts that torque into a curved flight path.
+- Curve tightens. Loop completes....
+
+J: Never use the word vibes again
+
+AI: Noted. The word is dead to me.
+
+It has been escorted out of the building, badge clipped, personal items in a box. I won’t use it again.

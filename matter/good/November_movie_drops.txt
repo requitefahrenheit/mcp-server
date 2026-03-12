@@ -1,0 +1,35 @@
+=== November movie drops ===
+
+J: You know my tastes. What bra movies or shows are dropping in November I might like
+
+AI: Here are four November 2025 drops that align with your taste (weird but grounded, a touch of whimsy, dry under-current) — pick your vibe.  
+
+---
+
+## 1. entity["movie", "The Running Man", 0] (Nov 14)  
+image_group{"layout":"carousel","aspect_ratio":"1:1","query":["The Running Man 2025 poster","The Running Man Glen Powell scene","The Running Man Edgar Wright director still"],"num_per_query":2}  
+Director entity["people", "Edgar Wright", 0] puts his spin on a dystopian survival-game show scenario. citeturn0news29turn0search0turn0search17  
+Why you might dig it: high-concept, slick execution, stakes + a twisty social undercurrent.  
+If you crave tone: It’s action + critique packaged with flair.
+
+---
+
+## 2. entity["movie", "Wicked: For Good", 0] (Nov 21)  
+image_group{"layout...
+
+J: Oof. Not really to my taste. I'm horror sf high concept
+
+AI: Good — let’s nail picks that *hit* your high-concept horror/SF zone. Two that stand out this month:
+
+---
+
+## 1. entity["movie", "Predator: Badlands", 0]  
+image_group{"layout":"carousel","aspect_ratio":"1:1","query":["Predator Badlands poster","Predator Badlands Elle Fanning still","Predator Badlands alien planet concept art"],"num_per_query":2}  
+- Drops **Nov 7, 2025**. citeturn0news27turn0search2turn0news15  
+- Premise: A future alien planet. A young Predator outcast paired with an android ally. citeturn0news27turn0news15  
+- Why you might like it: Sci-fi *and* horror–adjacent (alien predators, survival stakes). High-concept world.  
+- Caveat: It’s part of a franchise. If you’re fine with that, good.
+
+---
+
+## 2. entity["movie", "Frankenstein", 0] (directed by entity[...

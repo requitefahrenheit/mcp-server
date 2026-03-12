@@ -1,0 +1,70 @@
+=== AI image generators comparison ===
+
+J: Are there ai image generators that accept multiple image references
+
+AI: Some current AI generators let you guide outputs with **multiple image references**, though support varies in type and capacity.
+
+---
+
+## ✅ Generators that support multiple image inputs
+
+### **Getimg.ai Image Generator**
+Allows up to **three image references** simultaneously, mixing categories like content, style, and pose (e.g. one image for character, another for style, and another via ControlNet). That's 120 possible combos citeturn0search0turn0search7.  
+
+### **Fooocus (RunDiffusion)**
+Supports **up to 4 reference images** with weight controls via advanced settings in Automatic1111 environment citeturn0search1.
+
+### **PicLumen and similar**
+Offer reference types such as character, content, and style. These can often be combined in workflows, though documentation may not specify ...
+
+J: Like midjourney does is what I mean
+
+AI: Yes—**Midjourney v5 and later** accepts **multiple image references** in a single prompt. You simply paste image URLs at the beginning of the prompt, and it blends their visual features during generation. Here’s how it works:
+
+---
+
+### 🧩 How to use multiple image prompts in Midjourney
+
+1. **Upload each reference image** to Discord.
+2. **Copy each image’s URL** (right-click → “Copy image link”).
+3. **Paste the URLs** directly into your prompt, like so:
+
+```
+https://img1...jpg https://img2...png a young woman in the forest, cinematic lighting --v 5.2
+```
+
+Midjourney blends the *composition*, *style*, *subject matter*, and *color palette* of all images with your text description.
+
+---
+
+### 🔧 Tips and Mechanics
+
+- **Order matters**: The first image tends to dominate composition; later ones may...
+
+J: Which are sites
+
+AI: Here are the main **AI image generation sites** that support **multiple image references**, including Midjourney and its competitors:
+
+---
+
+## 🖼️ Major AI Generators Supporting Multi-Image Prompts
+
+### 1. [**Midjourney**](https://www.midjourney.com/)
+- **Access**: Discord-based
+- **Multi-image support**: ✅ Paste up to 5 image URLs directly
+- **Control level**: Low to moderate
+- **Pricing**: Starts at $10/month
+- **Notes**: No GUI slider weighting; blending is implicit
+
+---
+
+### 2. [**Getimg.ai**](https://getimg.ai/)
+- **Access**: Web-based
+- **Multi-image support**: ✅ Up to 3 images (content, style, pose)
+- **Control level**: High (image type categories + ControlNet)
+- **Pricing**: Free tier + paid plans
+- **Notes**: One of the most intuitive for multi-ref guided generation
+
+---
+
+### 3. [*...

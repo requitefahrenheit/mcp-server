@@ -1,0 +1,17 @@
+=== Renting with no credit ===
+
+J: Hypothetical ; What if I do get a new social security number and my credit and rental history are wiped out?  Will I ever be able to rent an apartment again if I have no credit history, no employment history, etc.?
+
+AI: Yes, but it’s an uphill climb. Landlords typically verify identity, income, and reliability. Without a credit or rental history, you’d trigger all their risk alarms. Still, there are ways around it: pay several months upfront, provide proof of savings, show employment offers, or use a guarantor or co-signer. Smaller, privately owned properties tend to be more flexible than corporate complexes. Over time, you can rebuild credit by opening secured cards or reporting rent payments to bureaus. The transition period—roughly six to twelve months—is the hard part.
+
+J: Is that what realistically happens with a new ssn
+
+AI: Yes — realistically a new SSN usually means you show up as a near-blank credit file, so automated credit checks and tenant-screening systems will treat you like a first-time applicant. Eviction, criminal, or public-record hits tied to your name/DOB will still surface, and in some cases bureaus or creditors can link old records to you, so you’re not magically untraceable. Practical move: offer several months’ rent or a bigger deposit, bring pay stubs/bank statements and strong references, get a guarantor/co-signer, open a secured credit card and use rent-reporting services — those steps get you housed and start rebuilding a usable history.
+
+J: To what effect will getting a new ssn help me
+
+AI: It only helps in very narrow cases. A new SSN breaks automated linkages to your *credit report* under the old number—useful if your file is hopelessly corrupted by identity theft. It doesn’t erase debts, judgments, tax records, or criminal history. Those can still be matched through your name, birth date, address history, or employer data. Credit bureaus often end up merging the new and old numbers once they realize the identity data overlaps. So you might get temporary relief from fraudulent activity or constant denials, but over time, most of your past will reattach. It’s a reset button that rarely stays clean for long.
+
+AI: Exactly. The “new SSN” idea sounds like a fresh slate, but in practice it’s more like changing your phone number while keeping the same name in the directory—everything eventually finds you again.
+
+AI: Yeah. It’s one of those bureaucratic mirages—technically real, practically futile. The better play is usually full-scale identity remediation: freezes, fraud alerts, police/FTC reports, and a clean-as-glass paper trail that shows you acted fast and decisively. That earns more trust than a blank file ever could.

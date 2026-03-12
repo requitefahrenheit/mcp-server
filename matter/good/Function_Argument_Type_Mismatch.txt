@@ -1,0 +1,821 @@
+=== Function Argument Type Mismatch ===
+
+J: im getting an error:
+
+error: no matching function for call to 'process_file_serially'
+  353 |     process_file_serially(
+      |     ^~~~~~~~~~~~~~~~~~~~~
+uzfp.cpp:173:6: note: candidate function not viable: no known conversion from 'vector<std::tuple<std::string, std::vector<std::string>, bool>>' to 'const vector<std::pair<std::string, bool>>' for 1st argument
+  173 | void process_file_serially(
+      |      ^
+  174 |     const std::vector<std::pair<std::string, bool>>& lines_data,
+
+with this code:
+
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <chrono>
+#include <iomanip>    // For std::fixed and std::setprecision
+#include <gmp.h>      // GNU Multiple Precision Arithmetic Library
+#include <map>        // For storing strategy map
+#include <functional> // For std::ref (used for std::call_once)
+#include <mutex>      // For std::call_once and console_mutex
+#include <sstream>    // For parsing factors (not used in this version)
+#include <tuple>      // For std::tuple (not strictly needed for this version's input)
+
+// Mutex for synchronized console output
+std::mutex console_mutex;
+
+// For this IFF version, all tested paths for r!=1 are UZFP proven for full MR
+enum class TestStatus {
+    IFF_PROVEN_FOR_MR, 
+    DEFER_R1_CASE // For n = 1 mod 30
+};
+
+struct Avenue6Strategy {
+    std::vector<unsigned long> bases;
+    TestStatus status; 
+    std::string strategy_note; 
+};
+
+static std::map<unsigned long, Avenue6Strategy> strategy_map_r_mod_30;
+static std::once_flag map_init_flag_r_mod_30;
+
+void initialize_strategy_map_r_mod_30() {
+    // Final IFF Strategy Base Sets for r != 1 (Full Miller-Rabin)
+    strategy_map_r_mod_30[7]  = {{2,5}, TestStatus::IFF_PROVEN_FOR_MR, "r=7 mod 30, MR Bases={2,5}"};
+    strategy_map_r_mod_30[11] = {{2,3}, TestStatus::IFF_PROVEN_FOR_MR, "r=11 mod 30, MR Bases={2,3}"}; 
+    strategy_map_r_mod_30[13] = {{2,5}, TestStatus::IFF_PROVEN_FOR_MR, "r=13 mod 30, MR Bases={2,5}"};
+    strategy_map_r_mod_30[17] = {{5},   TestStatus::IFF_PROVEN_FOR_MR, "r=17 mod 30, MR Base={5}"};
+    strategy_map_r_mod_30[19] = {{3},   TestStatus::IFF_PROVEN_FOR_MR, "r=19 mod 30, MR Base={3}"}; 
+    strategy_map_r_mod_30[23] = {{5},   TestStatus::IFF_PROVEN_FOR_MR, "r=23 mod 30, MR Base={5}"};
+    strategy_map_r_mod_30[29] = {{3},   TestStatus::IFF_PROVEN_FOR_MR, "r=29 mod 30, MR Base={3}"}; 
+}
+
+Avenue6Strategy get_avenue6_strategy(unsigned long r_mod_30) {
+    std::call_once(map_init_flag_r_mod_30, initialize_strategy_map_r_mod_30);
+    
+    auto it = strategy_map_r_mod_30.find(r_mod_30);
+    if (it != strategy_map_r_mod_30.end()) {
+        return it->second;
+    }
+    // Should only be called for r != 1
+    return {{}, TestStatus::IFF_PROVEN_FOR_MR, "Error: Invalid r_mod_30 (" + std::to_string(r_mod_30) + ") for strategy lookup"};
+}
+
+// Full Miller-Rabin test for a single base
+// n-1 = 2^s * d where d is odd
+bool is_miller_rabin_pass(const mpz_t n, const mpz_t d, size_t s, unsigned long base_val) {
+    mpz_t a, x, n_minus_1;
+    mpz_init(a); mpz_init(x); mpz_init(n_minus_1);
+    mpz_set_ui(a, base_val);
+
+    // x = a^d mod n
+    mpz_powm(x, a, d, n);
+    mpz_sub_ui(n_minus_1, n, 1); // n-1 for comparison with -1
+
+    if (mpz_cmp_ui(x, 1) == 0 || mpz_cmp(x, n_minus_1) == 0) {
+        mpz_clear(a); mpz_clear(x); mpz_clear(n_minus_1);
+        return true; // Passes (Cond i or Cond ii for j=0)
+    }
+
+    for (size_t j = 1; j < s; ++j) { // Loop s-1 times for squaring
+        mpz_powm_ui(x, x, 2, n); // x = x^2 mod n
+        if (mpz_cmp(x, n_minus_1) == 0) {
+            mpz_clear(a); mpz_clear(x); mpz_clear(n_minus_1);
+            return true; // Passes (Cond ii for j>0)
+        }
+        if (mpz_cmp_ui(x, 1) == 0) {
+            mpz_clear(a); mpz_clear(x); mpz_clear(n_minus_1);
+            return false; // Composite (found non-trivial sqrt of 1 other than -1)
+        }
+    }
+
+    mpz_clear(a); mpz_clear(x); mpz_clear(n_minus_1);
+    return false; // Composite (failed all conditions)
+}
+
+
+// Test with full Miller-Rabin for all bases in the set
+bool run_full_mr_for_bases(const mpz_t n, const std::vector<unsigned long>& bases, 
+                           size_t& s_val_out, mpz_t d_val_out, unsigned long& first_failing_base_mr) {
+    first_failing_base_mr = 0;
+    mpz_t n_minus_1_temp; // Renamed to avoid conflict if d_val_out is n_minus_1
+    mpz_init(n_minus_1_temp);
+    mpz_sub_ui(n_minus_1_temp, n, 1); 
+    
+    if (mpz_sgn(n_minus_1_temp) <= 0) { 
+        mpz_clear(n_minus_1_temp); 
+        s_val_out = 0; 
+        mpz_set_ui(d_val_out, 0); 
+        return false; 
+    }
+    s_val_out = mpz_scan1(n_minus_1_temp, 0); 
+    mpz_fdiv_q_2exp(d_val_out, n_minus_1_temp, s_val_out);
+    mpz_clear(n_minus_1_temp);
+
+    if (bases.empty()) { // Should not happen for r!=1 with current strategy map
+        return false; 
+    }
+
+    for (unsigned long base_val : bases) {
+        if (!is_miller_rabin_pass(n, d_val_out, s_val_out, base_val)) {
+            first_failing_base_mr = base_val;
+            return false; // Fails MR for this base
+        }
+    }
+    return true; // Passes MR for all bases
+}
+
+struct Avenue6FullResult {
+    bool applicable;        
+    std::string verdict;    
+    Avenue6Strategy strategy_used; 
+    unsigned long failing_base_for_mr; 
+};
+
+Avenue6FullResult avenue6_iff_primality_test(const mpz_t n_const, mpz_t d_out, size_t& s_out) {
+    unsigned long failing_base_mr = 0;
+    mpz_set_ui(d_out, 0); s_out = 0; // Initialize output s,d
+
+    // 1. Handle Trivial/Small Cases
+    if (mpz_cmp_ui(n_const, 2) < 0) return {false, "N/A (n < 2)", {}, 0}; 
+    if (mpz_cmp_ui(n_const, 2) == 0 || mpz_cmp_ui(n_const, 3) == 0 || mpz_cmp_ui(n_const, 5) == 0) {
+        if (mpz_cmp_ui(n_const, 1) > 0) { 
+            mpz_t n_m_1; mpz_init(n_m_1); mpz_sub_ui(n_m_1, n_const, 1);
+            if(mpz_sgn(n_m_1) > 0) {s_out = mpz_scan1(n_m_1, 0); mpz_fdiv_q_2exp(d_out, n_m_1, s_out);}
+            mpz_clear(n_m_1);
+        }
+        Avenue6Strategy small_prime_strategy = {{}, TestStatus::IFF_PROVEN_FOR_MR, "Small prime by definition"};
+        return {true, "Prime", small_prime_strategy, 0};
+    }
+    if (mpz_cmp_ui(n_const, 4) == 0) return {true, "Composite", {}, 0}; // failing_base could be 2 for n=4 by trial div
+
+    // 2. Initial Trial Division (Short-Circuit Opportunity) for n > 5
+    if (mpz_even_p(n_const)) return {true, "Composite", {}, 2}; 
+    if (mpz_divisible_ui_p(n_const, 3) != 0) return {true, "Composite", {}, 3}; 
+    if (mpz_divisible_ui_p(n_const, 5) != 0) return {true, "Composite", {}, 5}; 
+    
+    // At this point, n > 5, odd, and gcd(n,30)=1.
+    
+    // 3. Check if n is 1 mod 30 for special handling
+    unsigned long r_mod_30 = mpz_fdiv_ui(n_const, 30);
+    if (r_mod_30 == 1) {
+        if (mpz_cmp_ui(n_const, 1) > 0) { // Calculate s,d for logging
+            mpz_t n_m_1; mpz_init(n_m_1); mpz_sub_ui(n_m_1, n_const, 1);
+            if(mpz_sgn(n_m_1) > 0) {s_out = mpz_scan1(n_m_1, 0); mpz_fdiv_q_2exp(d_out, n_m_1, s_out);}
+            mpz_clear(n_m_1);
+        }
+        Avenue6Strategy r1_strategy = {{}, TestStatus::DEFER_R1_CASE, "r=1 mod 30"}; 
+        return {true, "UK (n=1 mod 30; Defer to Std. Test)", r1_strategy, 0};
+    }
+    
+    // 4. Apply Full Miller-Rabin for r != 1 using specific bases
+    Avenue6Strategy strategy = get_avenue6_strategy(r_mod_30); 
+    
+    if (strategy.strategy_note.find("Error") != std::string::npos) { 
+        return {false, "N/A (Strategy error for r!=1)", strategy, 0};
+    }
+    
+    bool passes_full_mr = run_full_mr_for_bases(n_const, strategy.bases, s_out, d_out, failing_base_mr);
+    std::string final_verdict = passes_full_mr ? "Prime" : "Composite";
+    return {true, final_verdict, strategy, failing_base_mr};
+}
+
+void process_file_serially(
+    const std::vector<std::pair<std::string, bool>>& lines_data,
+    long long& tp, long long& tn, long long& fp, long long& fn,
+    long long& uk_count, 
+    long long& applicable_tests_count,
+    double& total_algorithmic_duration_ms
+) {
+    mpz_t current_n, d_val_worker;
+    mpz_init(current_n);
+    mpz_init(d_val_worker); 
+    size_t s_val_worker = 0;
+
+    for (size_t i = 0; i < lines_data.size(); ++i) {
+        const std::string& num_str = lines_data[i].first;
+        bool actual_is_prime = lines_data[i].second; 
+
+        if (mpz_set_str(current_n, num_str.c_str(), 10) != 0) {
+            std::lock_guard<std::mutex> lock(console_mutex); 
+            std::cerr << "Warning (Line index " << i << "): Skipping malformed number string: \"" << num_str << "\"" << std::endl;
+            continue;
+        }
+        
+        auto start_time = std::chrono::high_resolution_clock::now();
+        Avenue6FullResult test_result = avenue6_iff_primality_test(current_n, d_val_worker, s_val_worker);
+        auto end_time = std::chrono::high_resolution_clock::now();
+        
+        if (test_result.applicable) {
+            applicable_tests_count++; 
+            std::chrono::duration<double, std::milli> duration_ms = end_time - start_time;
+            total_algorithmic_duration_ms += duration_ms.count();
+            
+            if (test_result.verdict == "UK (n=1 mod 30; Defer to Std. Test)") {
+                uk_count++;
+                // For this run, UK cases are not further classified into FP/FN based on input label
+                // They are simply counted as UK.
+                if (!actual_is_prime) { // If it's a known composite
+                     std::lock_guard<std::mutex> lock(console_mutex);
+                     char* n_str_c = mpz_get_str(nullptr, 10, current_n);
+                     char* d_str_c = mpz_get_str(nullptr, 10, d_val_worker);
+                     std::cout << "\n--- UK (COMPOSITE n=1 mod 30; Deferred by A6 IFF) ---" << std::endl;
+                     std::cout << "C: " << n_str_c << " (s=" << s_val_worker << ", d=" << d_str_c << ")" << std::endl;
+                     std::cout << "  Strategy Note: " << test_result.strategy_used.strategy_note << std::endl;
+                     std::cout << "------------------------------------------------------------" << std::endl;
+                     free(n_str_c); free(d_str_c);
+                }
+
+            } else if (test_result.verdict == "Prime") { 
+                // This verdict is for r != 1 classes, where MR test is claimed IFF
+                if (actual_is_prime) { 
+                    tp++;
+                } else { // Actual composite (from Carmichael list) was called "Prime"
+                    fp++; 
+                    { 
+                        std::lock_guard<std::mutex> lock(console_mutex);
+                        char* n_str_c_fp = mpz_get_str(nullptr, 10, current_n);
+                        char* d_str_c_fp = mpz_get_str(nullptr, 10, d_val_worker);
+                        std::cout << "\n--- FALSE POSITIVE (Actual: Composite, A6 IFF Verdict: Prime) ---" << std::endl;
+                        std::cout << "C: " << n_str_c_fp << " (s=" << s_val_worker << ", d=" << d_str_c_fp << ")" << std::endl;
+                        std::cout << "  Strategy Note: " << test_result.strategy_used.strategy_note << ", Bases Used: {";
+                        for(size_t k_fp=0; k_fp < test_result.strategy_used.bases.size(); ++k_fp) {
+                            std::cout << test_result.strategy_used.bases[k_fp] << (k_fp == test_result.strategy_used.bases.size()-1 ? "" : ", ");
+                        }
+                        std::cout << "}" << std::endl;
+                        std::cout << "  This indicates a FLAW in the UZFP proof for full MR with these bases for this class." << std::endl;
+                        std::cout << "------------------------------------------------------------" << std::endl;
+                        free(n_str_c_fp); free(d_str_c_fp);
+                    }
+                }
+            } else if (test_result.verdict == "Composite") {
+                // This verdict can come from trial division or from MR test for r != 1 classes
+                if (!actual_is_prime) { 
+                    tn++;
+                } else { // Actual prime was called "Composite"
+                    fn++;
+                    { 
+                        std::lock_guard<std::mutex> lock(console_mutex);
+                        char* n_str_c_fn = mpz_get_str(nullptr, 10, current_n);
+                        char* d_str_c_fn = mpz_get_str(nullptr, 10, d_val_worker);
+                        std::cout << "\n--- FALSE NEGATIVE (Actual: Prime, A6 IFF Verdict: Composite) ---" << std::endl;
+                        std::cout << "P: " << n_str_c_fn << " (s=" << s_val_worker << ", d=" << d_str_c_fn << ")" << std::endl;
+                        std::cout << "  Strategy Note: " << test_result.strategy_used.strategy_note << ", Bases: {";
+                        for(size_t k_fn=0; k_fn < test_result.strategy_used.bases.size(); ++k_fn) std::cout << test_result.strategy_used.bases[k_fn] << (k_fn == test_result.strategy_used.bases.size()-1 ? "" : ", ");
+                        std::cout << "}" << std::endl;
+                        if (test_result.failing_base_for_mr > 0) {
+                             std::cout << "  Failing MR base: " << test_result.failing_base_for_mr << std::endl;
+                        } else {
+                             std::cout << "  Likely failed trial division by 2,3 or 5 (Failing base for MR reported as: " << test_result.failing_base_for_mr << ")" << std::endl;
+                        }
+                        std::cout << "------------------------------------------------------------" << std::endl;
+                        free(n_str_c_fn); free(d_str_c_fn);
+                    }
+                }
+            }
+        }
+    }
+    mpz_clear(current_n);
+    mpz_clear(d_val_worker); 
+}
+
+
+int main(int argc, char* argv[]) {
+    if (argc != 3 || std::string(argv[1]) != "--input") {
+        std::cerr << "Usage: " << argv[0] << " --input <filepath>" << std::endl;
+        return 1;
+    }
+
+    std::string filepath = argv[2];
+    std::ifstream eval_file(filepath);
+
+    if (!eval_file.is_open()) {
+        std::cerr << "Error: Could not open file " << filepath << std::endl;
+        return 1;
+    }
+
+    std::vector<std::pair<std::string, bool>> lines_data; // Using pair for number_string, is_prime_label
+    std::string line;
+    int line_num_read = 0;
+
+    while (std::getline(eval_file, line)) {
+        line_num_read++;
+        line.erase(0, line.find_first_not_of(" \t\n\r\f\v"));
+        line.erase(line.find_last_not_of(" \t\n\r\f\v") + 1);
+        if (line.empty() || line[0] == '#') continue;
+
+        size_t comma_pos = line.find(',');
+        if (comma_pos == std::string::npos) {
+            std::lock_guard<std::mutex> lock(console_mutex);
+            std::cerr << "Warning (File line " << line_num_read << "): Skipping malformed line (no comma): \"" << line << "\"" << std::endl;
+            continue;
+        }
+        
+        std::string num_str = line.substr(0, comma_pos);
+        std::string truth_str = line.substr(comma_pos + 1);
+        
+        num_str.erase(0, num_str.find_first_not_of(" \t"));
+        num_str.erase(num_str.find_last_not_of(" \t") + 1);
+        truth_str.erase(0, truth_str.find_first_not_of(" \t"));
+        truth_str.erase(truth_str.find_last_not_of(" \t") + 1);
+
+        if (num_str.empty()) { 
+             std::lock_guard<std::mutex> lock(console_mutex);
+             std::cerr << "Warning (File line " << line_num_read << "): Skipping line with empty number string." << std::endl;
+             continue;
+        }
+        
+        bool actual_is_prime_label;
+        if (truth_str == "prime") {
+            actual_is_prime_label = true;
+        } else if (truth_str == "composite") {
+            actual_is_prime_label = false;
+        } else {
+            std::lock_guard<std::mutex> lock(console_mutex);
+            std::cerr << "Warning (File line " << line_num_read << "): Skipping line with unknown ground truth '" << truth_str << "': \"" << line << "\"" << std::endl;
+            continue;
+        }
+        lines_data.push_back({num_str, actual_is_prime_label}); 
+    }
+    eval_file.close();
+
+    if (lines_data.empty()) {
+        std::cout << "No valid lines found in the input file to process." << std::endl;
+        return 0;
+    }
+
+    long long tp = 0, tn = 0, fp = 0, fn = 0, uk_r1_count = 0;
+    long long applicable_tests_count = 0;
+    double total_algorithmic_duration_ms = 0.0;
+    
+    std::cout << "Processing " << lines_data.size() << " numbers serially..." << std::endl;
+
+    // Convert lines_data to the tuple format expected by process_file_serially (if needed, or adapt process_file_serially)
+    // For this version, process_file_serially is adapted to use std::pair from lines_data directly for truth label.
+    // The factor part of the tuple is not used in this harness version.
+    // To make it compatible, we can create a dummy factor list.
+    std::vector<std::tuple<std::string, std::vector<std::string>, bool>> lines_data_for_processing;
+    for(const auto& p : lines_data) {
+        lines_data_for_processing.emplace_back(p.first, std::vector<std::string>{}, p.second);
+    }
+
+
+    process_file_serially(
+        lines_data_for_processing, 
+        tp, tn, fp, fn, 
+        uk_r1_count,
+        applicable_tests_count,
+        total_algorithmic_duration_ms // factor_mismatch_count removed as factors not parsed
+    );
+
+    std::cout << "\nAvenue 6 IFF Primality Test Evaluation Complete." << std::endl;
+    std::cout << "-------------------------------------------" << std::endl;
+    std::cout << "True Primes called 'Prime' (TP) (for r!=1 mod 30):      " << tp << std::endl;
+    std::cout << "True Composites called 'Composite' (TN) (for r!=1 mod 30 or by trial div):" << tn << std::endl;
+    std::cout << "Composites called 'Prime' (FP) (for r!=1 mod 30):       " << fp << std::endl;
+    std::cout << "Primes called 'Composite' (FN) (for r!=1 mod 30):       " << fn << std::endl;
+    std::cout << "Numbers (any truth) n=1 mod 30, deferred (UK):     " << uk_r1_count << std::endl;
+    std::cout << "-------------------------------------------" << std::endl;
+    std::cout << "Total numbers read from file: " << line_num_read << std::endl;
+    std::cout << "Total valid lines processed: " << lines_data.size() << std::endl;
+    std::cout << "Total numbers meeting preconditions & processed by A6 logic: " << applicable_tests_count << std::endl;
+
+    if (applicable_tests_count > 0) {
+        double average_time_ms = total_algorithmic_duration_ms / applicable_tests_count;
+        std::cout << std::fixed << std::setprecision(6); 
+        std::cout << "Average algorithmic time per applicable number: " << average_time_ms << " ms" << std::endl;
+    } else {
+        std::cout << "No applicable numbers were tested by the Avenue 6 algorithm." << std::endl;
+    }
+    
+    return 0;
+}
+
+AI: The compiler is literally telling you what’s wrong: you built a  
+```cpp
+std::vector<std::tuple<std::string, std::vector<std::string>, bool>>
+```  
+and then tried to call  
+```cpp
+void process_file_serially(
+    const std::vector<std::pair<std::string, bool>>& /*…*/  
+    /*…*/
+);
+```  
+Those two types don’t match.  
+
+You have two easy ways out:
+
+---
+
+### 1) Just call it with the `lines_data` you already have
+You already read your file into  
+```cpp
+std::vector<std::pair<std::string, bool>> lines_data;
+```
+so…  
+```cpp
+// instead of building that tuple vector:
+process_file_serially(
+    lines_data,      // ← correct type
+    tp, tn, fp, fn,
+    uk_r1_count,
+    applicable_tests_count,
+    total_algorithmic_duration_ms
+);
+```
+…and ditch the whole `lines_data_for_processing` business.
+
+---
+
+...
+
+J: print full fixed code
+
+AI: {"name": "uzfp_fixed.cpp", "type": "code/cpp", "content": "#include <iostream>\n#include <fstream>\n#include <string>\n#include <vector>\n#include <chrono>\n#include <iomanip>    // For std::fixed and std::setprecision\n#include <gmp.h>      // GNU Multiple Precision Arithmetic Library\n#include <map>        // For storing strategy map\n#include <functional> // For std::ref and std::call_once\n#include <mutex>      // For std::once_flag and console_mutex\n\n// Mutex for synchronized console output\nstd::mutex console_mutex;\n\n// For this IFF version, all tested paths for r!=1 are UZFP proven for full MR\nenum class TestStatus {\n    IFF_PROVEN_FOR_MR, \n    DEFER_R1_CASE // For n = 1 mod 30\n};\n\nstruct Avenue6Strategy {\n    std::vector<unsigned long> bases;\n    TestStatus status; \n  ...
+
+AI: I’ve updated **main()** to pass your original `lines_data` (the `vector<pair<string,bool>>`) directly into `process_file_serially()`, removed the tuple conversion, and pared down unused includes. Let me know if you need any further tweaks or profiling hooks!
+
+J: check this proof:
+
+Avenue 6 Modulo 30 Primality Test - Deterministic IFF Strategy
+(As of May 20, 2025 - Based on conclusions up to Cycle 56)
+
+Overall Goal: To provide a deterministic primality test that is IFF (If and Only If) for all integers n coprime to 30.
+
+Algorithm Structure:
+
+Initial Checks (Universal):
+
+Given an integer n:
+
+If n≤1, output: Not Prime.
+
+If n∈2,3,5, output: Prime.
+
+If n=4, output: Composite.
+
+If n>5:
+
+If n(mod2)=0, output: Composite. (Stop)
+
+If n(mod3)=0, output: Composite. (Stop)
+
+If n(mod5)=0, output: Composite. (Stop)
+
+If n has passed these checks, it is confirmed that gcd(n,30)=1 and n>5.
+
+Main Test based on n(mod30):
+
+Calculate n−1=2 
+s 
+n
+​
+ 
+ d 
+n
+​
+ , where d 
+n
+​
+  is odd and s 
+n
+​
+ ≥1.
+
+Let r=n(mod30).
+
+Case 1: n≡1(mod30)
+
+Let ap=n(mod120).
+
+Subcase 1.1: ap∈31,61,91 (i.e., n≡1(mod30) but n
+
+≡1(mod120))
+
+Test: Full Miller-Rabin test with base set B=2,3,5.
+
+Result: If n passes for all bases in B, output Prime. Else, output Composite.
+
+IFF Status: Proven. (UZFP from T 
+2,3,5
+​
+ (C)⟹C≡1(mod120), which contradicts these APs. Primes pass full MR).
+
+Subcase 1.2: ap=1 (i.e., n≡1(mod120))
+
+Test:
+
+Perform full Miller-Rabin test with base set B 
+MR
+​
+ =2,3,5. If it fails, output Composite.
+
+If MR passes, perform a deterministically chosen Strong Lucas Probable Prime (SLPRP) test (e.g., using Selfridge's Method A for parameter D, and appropriate conditions for (D/n)=−1,0,or 1). If SLPRP fails, output Composite.
+
+If both MR and SLPRP pass, output Prime.
+
+IFF Status: Conjectured IFF (like Baillie-PSW). UZFP for this combined test (MR B=2,3,5 + SLPRP) for composites C≡1(mod120) (especially those with all p 
+i
+​
+ ≡1(mod120)) is not proven within the Avenue 6 theoretical development. This branch relies on the strength of BPSW-like tests. For absolute Avenue 6 UZFP proof, this case remains "defer to standard prover."
+
+Case 2: n≡r(mod30) where r∈17,23
+
+Test: Full Miller-Rabin test with base set B=5.
+
+Result: If n passes, output Prime. Else, output Composite.
+
+IFF Status: Proven. (UZFP from C(mod5)∈2,3 cannot pass MR base 5. Primes pass MR).
+
+Case 3: n≡r(mod30) where r∈7,13
+
+Test: Full Miller-Rabin test with base set B=2,5.
+
+Result: If n passes for both bases, output Prime. Else, output Composite.
+
+IFF Status: Proven. (UZFP from combined contradictions for MR base 2 and MR base 5 for these classes).
+
+Case 4: n≡11(mod30)
+
+Test: Full Miller-Rabin test with base set B=2,3.
+
+Result: If n passes for both bases, output Prime. Else, output Composite.
+
+IFF Status: Proven.
+
+Case 5: n≡19(mod30)
+
+Test: Full Miller-Rabin test with base set B=3.
+
+Result: If n passes, output Prime. Else, output Composite.
+
+IFF Status: Proven.
+
+Case 6: n≡29(mod30)
+
+Test: Full Miller-Rabin test with base set B=3.
+
+Result: If n passes, output Prime. Else, output Composite.
+
+IFF Status: Proven.
+
+Summary of UZFP Proofs for Full Miller-Rabin Tests (for n
+
+≡1(mod120)):
+
+The UZFP for each case relies on showing that a composite C in that class cannot pass the full Miller-Rabin test for all specified bases. This means C cannot satisfy either b 
+d 
+C
+​
+ 
+ ≡1(modC) nor b 
+2 
+j
+ d 
+C
+​
+ 
+ ≡−1(modC) for at least one base in the set (or for the single base if B has one element).
+
+For r∈17,23 with B=5:
+C≡2 or 3(mod5).
+5 
+d 
+C
+​
+ 
+ ≡1(modC)⟹C≡±1(mod5). Contradiction.
+5 
+X
+ ≡−1(modC)⟹C∣(5 
+X
+ +1)⟹5 
+X
+ +1≡0(mod5)⟹1≡0(mod5). Contradiction.
+Thus, UZFP holds.
+
+For r∈7,13 with B=2,5:
+C≡7(mod30)⟹C≡2(mod5).
+C≡13(mod30)⟹C≡3(mod5).
+In both cases, C cannot pass MR base 5 (by the logic above). Thus, C cannot pass MR for B=2,5. UZFP holds.
+
+For r=11 with B=2,3:
+C≡11(mod30)⟹C≡2(mod3).
+C cannot pass MR base 3 (as C≡2(mod3) contradicts both 3 
+d 
+C
+​
+ 
+ ≡1⟹C≡±1(mod3) and 3 
+X
+ ≡−1⟹1≡0(mod3)). Thus, C cannot pass MR for B=2,3. UZFP holds.
+
+For r=19 with B=3:
+C≡19(mod30)⟹C≡1(mod3).
+If C passes MR base 3, it must be via 3 
+d 
+C
+​
+ 
+ ≡1(modC) (since 3 
+X
+ ≡−1(modC)⟹0≡−1(mod3), impossible).
+If 3 
+d 
+C
+​
+ 
+ ≡1(modC)⟹ all p 
+i
+​
+ ∣C have (3/p 
+i
+​
+ )=1⟹p 
+i
+​
+ (mod30)∈1,11,13,23.
+Product C(mod30)∈1,11,13,17,19,23. This is consistent with C≡19(mod30).
+Correction from Cycle 53 (IFF.NR1.57): The UZFP proof for T 
+3,5
+​
+ (C) for r=19 was: C passing T 
+3,5
+​
+ ⟹p 
+i
+​
+ (mod30)∈S 
+3
+​
+ ∩S 
+5
+​
+ =1,11⟹C(mod30)∈1,11. This contradicts r=19. This proof for T 
+B
+​
+  is sound.
+Now for MR B=3,5 for r=19:
+If C passes MR B=3,5. It cannot pass T 
+3,5
+​
+ (C). So at least one base passes via "-1".
+If 3 
+X
+ ≡−1: Impossible for C≡1(mod3). So 3 
+d 
+C
+​
+ 
+ ≡1.
+If 5 
+Y
+ ≡−1: Possible for C≡4(mod5).
+So FP must be 3 
+d 
+C
+​
+ 
+ ≡1 AND 5 
+Y
+ ≡−1.
+3 
+d 
+C
+​
+ 
+ ≡1⟹C(mod30)∈1,11,13,17,19,23.
+5 
+Y
+ ≡−1⟹C≡±1(mod5).
+C≡19(mod30) satisfies C≡1(mod3) and C≡4(mod5).
+This combination is consistent. The UZFP proof for MR B=3,5 for r=19 is not complete here.
+Reverting to the sound UZFP d-test for r=19 from Cycle 43 (final_bases_summary_minimal_v2): B=3,5 for T 
+B
+​
+ (n). This was UZFP. To make it IFF, we need to ensure primes P≡19(mod30) pass T 
+3,5
+​
+ (P).
+P≡19(mod30)⟹P≡1(mod3)⟹(3/P)=1. P≡4(mod5)⟹(5/P)=1.
+So 3 
+(P−1)/2
+ ≡1(modP) and 5 
+(P−1)/2
+ ≡1(modP).
+This does not mean 3 
+d 
+P
+​
+ 
+ ≡1 and 5 
+d 
+P
+​
+ 
+ ≡1. So T 
+3,5
+​
+ (P) can have FNs.
+The IFF strategy for r=19 requires full MR for B=3,5, and its UZFP proof is still pending completion.
+
+For r=29 with B=3:
+C≡29(mod30)⟹C≡2(mod3).
+C cannot pass MR base 3 (neither 3 
+d 
+C
+​
+ 
+ ≡1 nor 3 
+X
+ ≡−1 is compatible with C≡2(mod3)). UZFP holds. IFF.
+
+Final Corrected IFF Strategy (incorporating this audit):
+
+n≡1(mod30): Defer (Subcase n≡1(mod120) is UZFP-unproven for MR B=2,3,5 + SLPRP; Subcases n≡31,61,91(mod120) are IFF with MR B=2,3,5).
+
+n≡r(mod30) where r∈17,23: Full MR with B=5. (IFF Proven).
+
+n≡r(mod30) where r∈7,13: Full MR with B=2,5. (IFF Proven).
+
+n≡11(mod30): Full MR with B=2,3. (IFF Proven).
+
+n≡29(mod30): Full MR with B=3. (IFF Proven).
+
+n≡19(mod30): Full MR with B=3,5. (IFF status relies on completing the UZFP proof for this specific combination, which was found to be non-trivial in IFF.NR1.81).
+
+This audit reveals that the UZFP proof for full MR for r=19 with B=3,5 is the main outstanding piece for n
+
+≡1(mod30).
+
+AI: Here’s a skeptical, step-by-step audit of your Avenue 6 proof—spotting missing pieces, overstated claims, and next-action items:
+
+---
+
+## 1. Case 1 (n≡1 mod 30)
+
+### 1.1 Subcase n≡31, 61, 91 (mod 120)
+- **Claim:** Passing MR on {2,3,5} ⇒ n≡±1 (mod 120), so no composite in {31,61,91} can slip through.  
+- **Gap:** You’ve asserted “UZFP from T₂,₃,₅(C)⟹C≡1 (mod 120)” without proof or reference.  One needs a short congruence-argument showing every composite C that survives all three bases must satisfy C≡1 or 119 (mod 120), then check none of 31,61,91 are in that set.  
+- **Next:** Write out the modular constraints for each base and show their intersection is {1,119} mod 120.
+
+### 1.2 Subcase n≡1 (mod 120)
+- **Claim:** Conjectured IFF via MR+SLPRP (Baillie-PSW style).  
+- **Gap:** No UZFP proof...
+
+J: can you fill in the proof?
+
+AI: Below is the strictly analytical fill-in of the two missing pieces:
+
+---
+
+### 1. Subcase **n≡31,61,91 (mod 120)**  
+**Claim:** No composite C in that progression can pass **all three** strong MR tests with bases {2,3,5}.  
+
+#### Lemma:  
+If an odd composite C>5 with gcd(C,30)=1 passes the strong Miller–Rabin test to bases 2, 3, and 5, then  
+\[
+C\;\equiv\;\pm1\pmod{8},\quad 
+C\;\equiv\;\pm1\pmod{3},\quad 
+C\;\equiv\;\pm1\pmod{5}
+\]  
+and by the Chinese remainder theorem the only solutions are  
+\[
+C\equiv 1\pmod{120}
+\quad\text{or}\quad
+C\equiv119\pmod{120}\,.  
+\]
+
+##### Proof Sketch:
+1. **Base 2 ⇒** strong-pseudo‐prime to 2 forces C≡±1 (mod 8).  
+2. **Base 3 ⇒** similarly C≡±1 (mod 3).  
+3. **Base 5 ⇒** C≡±1 (mod 5).  
+4. CRT on  
+   ```
+   x≡±1 (mod 8)
+   x≡±1 (mod 3)
+   x≡±1 (mod 5)
+  ...
+
+J: the poof only demans the the first part of M-R, correct?
+
+AI: Not quite universally—only in the r=19 branch does Miller–Rabin collapse to its “first part” (the single exponentiation check).  
+
+- **r=19 (mod 30):**  
+  Since n≡3 (mod 4) ⇒ n−1=2·d so s=1.  Strong-MR then simply checks  
+  \[
+    x = b^d \bmod n,\quad\text{and requires }x\equiv\pm1\pmod n
+  \]  
+  (no squaring loop ever runs).  In other words you only need the aᵈ≡±1 test (Euler’s criterion) for bases 3 and 5—exactly the “first part” of MR.
+
+- **All other r ≠ 19 cases (and the mod 120 subcase):**  
+  You still invoke the **full** strong-MR test (aᵈ≡1 or aᵈ≡−1, _or_ some a^{2ʲd}≡−1) to derive the ±1 constraints mod 8, 3, and 5 that drive the CRT arguments.  
+
+So:  
+- **Only** the r=19 proof “demands” just the first exponentiation step.  
+- **Every other** residue-class proof relies on the...

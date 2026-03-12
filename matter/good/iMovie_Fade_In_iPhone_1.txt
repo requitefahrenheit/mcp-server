@@ -1,0 +1,32 @@
+=== iMovie Fade In iPhone ===
+
+J: In iPhone can you do fade in iMovie
+
+AI: Yes.
+
+Open your project in iMovie on the iPhone.  
+Tap the clip you want to affect so it gets a yellow outline.
+
+To fade in from black, tap the clip settings icon and turn on Fade.  
+You’ll see small fade handles appear at the start and end of the clip. Drag the left handle right to control how long the fade-in lasts.
+
+For audio fade-in, tap the clip again, choose Audio, then Fade.  
+Drag the left audio fade handle to set the ramp.
+
+Titles and photos have their own fade behavior.  
+For photos, use the Ken Burns controls or trim the clip length to soften the entrance.
+
+J: I meant cross fade from one clip to another
+
+AI: Yes. iMovie on iPhone does crossfades automatically.
+
+Put two clips next to each other on the timeline.  
+Tap the small icon that appears between them. It looks like two triangles.
+
+Choose Dissolve.  
+That is the cross-fade.
+
+Tap it again to change the duration.  
+You get a few fixed options, short to long.
+
+That’s it. There’s no manual curve control on iOS iMovie.

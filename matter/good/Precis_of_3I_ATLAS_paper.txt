@@ -1,0 +1,32 @@
+=== Precis of 3I/ATLAS paper ===
+
+J: Precis https://arxiv.org/pdf/2507.12213
+
+AI: Here’s a precis of the arXiv preprint **“Is the Interstellar Object 3I/ATLAS Alien Technology?”** by Hibberd, Crowl, and Loeb:
+
+---
+
+### Thesis
+
+The paper explores—without endorsing—a **testable hypothesis**: that the interstellar object **3I/ATLAS** may be an artificial probe or spacecraft, potentially even hostile. The authors frame the analysis as a pedagogical thought experiment, but they outline a set of statistically improbable and potentially strategic features in the object’s trajectory and characteristics.
+
+---
+
+### Key Arguments and Anomalies
+
+- **Orbital Plane Alignment**: 3I/ATLAS’s orbit lies nearly in the ecliptic (i ≈ 175° retrograde), making access to inner planets trivial for a controlled vehicle, yet difficult for interception by Earth-launched missions. This low tilt wou...
+
+J: What's the g force they believe is Anomalous. How strong
+
+AI: The anomalous non-gravitational acceleration proposed for 3I/ATLAS is:
+
+**\( a \approx 5.85 \times 10^{-5} \text{ au/day}^2 \)**  
+This is equivalent to:
+
+**\( a \approx 1.17 \, \text{mm/s}^2 \)**  
+or  
+**\( a \approx 1.19 \times 10^{-4} \, g \)**
+
+So, it's about **0.00012 times Earth's gravity**. In human terms: imperceptible. But for a large, low-mass structure like a solar sail, it’s enough to significantly alter course over time. The authors note this is well within the realm of feasible solar sail performance, citing an areal density of **<7.8 g/m²**, which matches human-engineered materials.
+
+It’s not a strong acceleration. What’s anomalous is the **lack of observed outgassing**—no cometary activity—despite this measurable deviation from a purely gravitational path.

@@ -1,0 +1,42 @@
+=== Alzheimer's treatment in mice ===
+
+J: Precis https://www.telegraph.co.uk/news/2025/10/07/alzheimers-reversed-in-mice-under-breakthrough-treatment/
+
+AI: Here’s a precis of what I found (with caveats).  
+
+---
+
+**Key claims of the article / associated reporting:**
+
+- A new experimental treatment reversed Alzheimer’s-like pathology in mice. citeturn0search0turn0search2  
+- The method uses specially engineered nanoparticles (“supramolecular drugs”) that repair the blood–brain barrier (BBB). citeturn0news10turn0search2  
+- After administration, within one hour there was a **50–60 % drop** in amyloid-β concentrations in the brain of treated mice. citeturn0news10turn0search2  
+- Over subsequent months, treated mice showed cognitive improvement; in one case, a mouse “recovered fully” relative to age‐matched healthy controls. citeturn0news10turn0search2  
+- The authors suggest the mechanism is a cascade: repairing vascular/BBB damag...
+
+J: Yes. And precis that
+
+AI: Here’s a precis of the **original scientific publication** underlying the news (Nature article “Rapid amyloid-β clearance and cognitive recovery through polymersome modulation of blood–brain barrier trafficking”) citeturn1search0
+
+---
+
+**Goal / Rationale**  
+- The blood–brain barrier (BBB) is more than a passive barrier; dysfunction in its transport machinery, especially of the receptor LRP1 (low-density lipoprotein receptor-related protein 1), contributes to Alzheimer’s pathology by impairing clearance of amyloid-β (Aβ). citeturn1search0turn1search2  
+- Instead of delivering a drug payload, the researchers designed **supramolecular nanomedicines (polymersomes)** that modulate receptor trafficking to restore effective Aβ clearance. citeturn1search0turn1search2  
+
+---
+
+**Methods ...
+
+J: Yes precis that
+
+AI: Here’s a more critical précis / closer look at the paper’s claims, methods, and potential weaknesses.
+
+---
+
+## Critical précis
+
+**Premise and novelty**  
+- The authors focus on LRP1 (a receptor on brain endothelial cells) and its intracellular trafficking routes: some routes favor **transcytosis** (moving cargo across the cell) and others favor **lysosomal degradation** of LRP1. citeturn0search0  
+- Their idea: design a **multivalent nanocarrier** (a polymersome) decorated with angiopep-2 peptides to bind LRP1 with “mid-avidity,” biasing the receptor toward the beneficial transcytosis route rather than degradation. citeturn0search0turn0search1turn0search9  
+- That modulation restores amyloid-β (Aβ) efflux from brain to blood, reducing brain Aβ load and improving cognition in AD mod...

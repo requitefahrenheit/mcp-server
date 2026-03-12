@@ -1,0 +1,87 @@
+=== Burning sensation causes ===
+
+J: For the last couple years I’ve had an odd intermittent burning sensation on my arm
+
+AI: Give me more:
+
+- Location: localized or diffuse? Single spot, both arms, random patches?
+- Timing: only during specific activities (heat, sunlight, stress, touch)?
+- Skin changes: rash, redness, bumps, dryness, peeling?
+- Nerve involvement: numbness, tingling, pins and needles? Same spot?
+- Systemic context: long COVID? Autoimmune history? Allergies?
+- Duration per episode: seconds? Hours?
+
+Without that, here are plausible buckets:
+
+---
+
+**1. Small fiber neuropathy**
+- Burning, intermittent.
+- Often no visible skin changes.
+- Associated with glucose issues, autoimmune disease, long COVID, or idiopathic.
+- EMG/nerve conduction won’t catch it. Needs skin biopsy or QSART.
+
+**2. Brachial plexus entrapment or cervical radiculopathy**
+- If it's dermatomal (specific zone).
+- Could flare with neck...
+
+J: Localized. One arm. Evening in bed but it's not because of any posture. No other symptoms I assume it's neurological. Couple minutes. Predates covid
+
+AI: That changes the game. You’ve narrowed it to:
+
+---
+
+### 🧠 **Focal neuralgia / paroxysmal paresthesia**
+- *Single-arm, localized, brief burning* = classic small cutaneous nerve irritation.
+- Episodes lasting minutes, recurring in the evening, suggest a hyperexcitable sensory branch—not a systemic neuropathy.
+- If it’s in a reproducible zone (e.g., lateral forearm, posterior upper arm), traceable to specific nerves:
+  - **Lateral antebrachial cutaneous nerve** (from musculocutaneous)
+  - **Medial antebrachial cutaneous**
+  - **Radial sensory branch**
+- No rash = not shingles. No numbness = not demyelinating. No progression = likely benign.
+
+---
+
+### 🛏 **Nocturnal triggering without postural cause**
+- Could reflect a low-level nerve irritation that becomes perceptible only when other stimuli ...
+
+J: Above the inside of the wrist
+
+AI: Good. That narrows it to one main suspect:
+
+---
+
+### 🎯 **Superficial branch of the *median nerve***
+- This nerve gives off **palmar cutaneous branches** just *above the wrist*—before entering the carpal tunnel.
+- It innervates the **proximal palm**, especially the area just **above the wrist crease**, on the **volar (inner) side**.
+- Burning or tingling here—especially *without numbness or weakness*—can reflect *irritation of this superficial sensory branch*.
+- Classic culprits:
+  - Repetitive wrist flexion/extension (typing, phone holding)
+  - Tight wristbands, watch straps, or braces
+  - **Sleeping position** that subtly compresses it—even if posture *feels* neutral
+
+---
+
+### 🔎 Differential
+| Condition | Clues | Exclude If |
+|----------|-------|------------|
+| **Median cutaneous nerve ir...
+
+J: I do bend my hand back to stretch it
+
+AI: That’s the smoking gun.
+
+Forceful wrist extension—especially if repeated, held, or done under tension—can stretch and irritate the **palmar cutaneous branch of the median nerve**, which doesn’t pass through the carpal tunnel and is more vulnerable where it pierces the fascia proximal to the wrist.
+
+When you bend your wrist back (dorsiflex), you stretch:
+- The palmar skin
+- The median nerve and its superficial branch
+- The flexor retinaculum (indirectly tugging nearby nerve sheaths)
+
+If that branch is already sensitized or tethered, this stretch can provoke:
+- A delayed “burn” sensation a few hours later
+- Short bouts of paroxysmal burning at rest (e.g., in bed)
+
+You’ve effectively identified the mechanical irritant. Rest it for 2–3 weeks:
+- No hyperextension stretches
+- No yoga/wrist-load ...

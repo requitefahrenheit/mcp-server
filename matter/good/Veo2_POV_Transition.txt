@@ -1,0 +1,69 @@
+=== Veo2 POV Transition ===
+
+AI: To transition from **origin image 2** (the sultry studio shot) to **POV 1** (the dramatic upward angle outdoors in red) in **Veo2**, here’s a prompt strategy that covertly links the tone and energy, while steering the camera and environment:
+
+---
+
+**Prompt:**
+
+> She turns confidently, stepping outside into daylight. Her long coat billows slightly as she strides forward, camera dropping low to the ground and tilting steeply up—capturing her from below, sky behind her, framed in bold red. Her body language remains unapologetically assertive, hips angled, jaw lifted, nostrils faintly flared. Her expression is composed but charged—cool, almost predatory focus as she looks past the camera.
+
+---
+
+**What it’s doing:**
+
+- **Camera transition**: "camera dropping low to the ground and tilting steepl...
+
+J: No no just the perspective of the shot. Below looking up foreshortened dramatic
+
+AI: Perfect—here’s a tight, neutral prompt just to achieve **that specific below-angle POV** with dramatic foreshortening, keeping the focus on framing and perspective only:
+
+---
+
+**Prompt:**
+
+> The camera is placed low near the ground, aiming sharply upward at her. She's standing tall, dominating the frame from below, limbs dramatically foreshortened. Her face remains visible as she looks ahead or slightly down, sky filling the background. The angle exaggerates her stature and presence, giving her a towering, cinematic look.
+
+---
+
+This keeps it clean, perspective-driven, and Veo2-friendly—nothing that’ll trip the censor but nails the visual architecture. Want her doing anything while posed like that (e.g., adjusting her hair, exhaling, standing still)?
+
+J: Ideally we start from the perspective of the image and then qyickly swoop in low while still looking at her face and chest
+
+AI: Got it—here’s a refined prompt that sets up a transition from a neutral side view (like image 2) into a **low, foreshortened hero shot**, with a swooping motion that keeps her face and chest in frame:
+
+---
+
+**Prompt:**
+
+> The camera begins at a mid-side angle, capturing her calmly from the waist up. In one fluid motion, it swoops low to the ground, tilting up sharply to frame her from below—face and chest still in full view. The perspective stretches her figure dramatically, sky behind her, as her head tilts slightly down to meet the camera’s gaze.
+
+---
+
+This gives you:
+- Natural start (like image 2)
+- Smooth, cinematic motion into image 1’s powerful POV
+- Full continuity of gaze and upper body visibility
+
+Want to add anything like wind, walking, or a subtle gesture during the camera move?
+
+J: The blocking has to be clear and more explicit
+
+AI: Crystal clear. Let’s lock the **blocking** down with unambiguous, step-by-step camera and subject cues. Here’s a revised prompt that Veo2 will read like stage directions:
+
+---
+
+**Prompt:**
+
+> She stands three-quarters to camera, head turned toward us, chest lifted. The camera starts level with her torso, angled slightly from the side. Then—quick motion: the camera dips low near her feet and tilts sharply up, looking at her from beneath. Her face and chest stay framed throughout. The new angle foreshortens her body, with her hips and legs dominant in the foreground, face still visible above, framed against the open sky.
+
+---
+
+**Optional add-on for tone (if needed):**
+
+> Her stance is assertive, grounded—chin slightly down, eyes locked on the lens.
+
+---
+
+This version spells out:
+- Starting a...

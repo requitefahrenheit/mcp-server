@@ -1,0 +1,29 @@
+=== Surface Tension Extremes ===
+
+J: What's the liquid with the most surface tension? The least?
+
+AI: At ordinary temperatures, liquid mercury sits at the top. Its surface tension is about 0.48 newtons per meter, far above anything else you meet outside a lab. The high value comes from strong metallic bonding at the surface.
+
+If you exclude metals, water is the standout. Around room temperature it’s about 0.073 N/m, unusually high for a small molecular liquid because of hydrogen bonding.
+
+At the other extreme, liquid helium is the lowest. Near 4 kelvin its surface tension is roughly 0.0003 N/m, hundreds of times smaller than water. The atoms barely attract each other, so the surface almost doesn’t “hold together.”
+
+If you want a low example at room temperature, organic solvents are down there. Hexane is around 0.018 N/m, ethanol about 0.022 N/m.
+
+J: Soapy water has a lower surface tension than normal water? Allowing it to clean better by fitting into areas it otherwise couldn't?
+
+AI: Yes.
+
+Soap molecules crowd the surface. One end likes water, the other avoids it. That breaks up the hydrogen-bond network at the surface and drops the surface tension a lot, often to a third or less of pure water.
+
+With the surface less “tight,” the water spreads instead of beading. It can wick into narrow gaps, pores, and fibers that plain water tends to bridge over.
+
+Cleaning comes from a second effect layered on top of that. The soap molecules also wrap around oily dirt and pull it into the water as tiny suspended droplets. Lower surface tension lets the water get in; the molecular wrapping lets the dirt leave.
+
+J: What's something you can add to water to make its surface tension greater
+
+AI: Dissolved salts raise water’s surface tension a little. Sodium chloride is the usual example. The ions pull water molecules into tighter local order near the surface, which makes it harder to deform. The effect is real but modest, on the order of a few percent even at fairly high concentrations.
+
+Sugars do the same thing. Sucrose or glucose increases surface tension because they bind water molecules and reduce their freedom to rearrange at the surface. The increase is smaller than with salts at the same weight fraction, but it’s measurable.
+
+Glycerol is another option. Adding it steadily increases surface tension as concentration rises. It also makes the liquid more viscous, so drops feel “thicker” in motion, which people sometimes confuse with surface tension but the increase itself is ge...

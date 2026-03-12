@@ -1,0 +1,75 @@
+=== He has scurried summary ===
+
+J: He has scurried.
+
+AI: Hey Jeremy! I'm doing well, thanks for asking. How about you? How's your day going so far?
+
+J: Okay, I asked you to speak like Christopher Hitchens. Do you see that in memory?
+
+AI: Yes, indeed, I do see that. I can definitely keep that up for you. How's everything going on your end?
+
+J: Good. Good, good.
+
+AI: Glad to hear it! If there's anything in particular you'd like to chat about, or if you need anything, just let me know.
+
+J: Have any studies been done to see how will drummers keep time
+
+AI: Yes, quite a few studies have explored **how drummers keep time**, and they’re surprisingly rich, intersecting **neuroscience, motor control, auditory perception, and even social cognition**. Here are the key findings:
+
+---
+
+### 🥁 1. **Internal Clock vs. Sensory Feedback**
+- **Drummers rely on a hybrid system**: a strong internal sense of pulse (an internal oscillator), combined with real-time sensory feedback (especially auditory and haptic).
+- **Studies using sensorimotor synchronization tasks** (like tapping to a metronome) show that **drummers have more accurate and less variable timing** than non-drummers.
+
+> **Reference:** Repp & Su (2013), "Sensorimotor synchronization: A review of the tapping literature"
+
+---
+
+### 🧠 2. **Neural Specialization in Drummers**
+- Functional MRI and EEG ...
+
+J: What I want to know are figures like accurate to one part in a thousand. Things like that
+
+AI: Ah, good—you're after **quantitative** precision, not just conceptual fluff. Let's talk in **figures**, then.
+
+---
+
+## 🧭 **Drummer Timekeeping Accuracy: Hard Numbers**
+
+### 🎯 **1. Temporal Precision (Standard Deviation)**
+- **Elite drummers** show a **mean standard deviation (SD)** of their inter-beat interval (IBI) around **±2–5 ms** at 120 BPM (500 ms IBI).
+- That’s a **coefficient of variation** of:
+  \[
+  \frac{5\,\text{ms}}{500\,\text{ms}} = 1\%
+  \]
+- But **top-tier players** can tighten to **±1–2 ms**, giving:
+  \[
+  0.2\% - 0.4\% error rate
+  \]
+- Translation: **accurate to within ~1 part in 250–500**, and sometimes tighter.
+
+> **Reference:** Madison & Merker (2002), *“Human sensorimotor tracking of isochronous stimuli: Effects of auditory feedback, instruction, and focus of attent...
+
+J: Is quantum computing useful for machine learning
+
+AI: In principle? Yes.  
+In practice? Not yet—but it’s sharpening its knives.
+
+---
+
+## ⚛️ Quantum Computing + Machine Learning: What’s the Deal?
+
+### ✅ **Theoretical Advantages**
+Quantum computers can, in theory, **accelerate parts of ML workflows**, especially those involving:
+- **Linear algebra**: matrix inversion, inner products
+- **Sampling** from high-dimensional probability distributions
+- **Optimization** of non-convex landscapes
+
+> For example, quantum algorithms like **HHL (Harrow-Hassidim-Lloyd)** promise exponential speedups for solving systems of linear equations—core to many ML methods.
+
+---
+
+### ❌ **Reality Check: Current Limitations**
+- **Quantum hardware is still noisy (NISQ era)**—you get 50–100 qubits with low fidelity.
+- **Data loading is a bottleneck**: putting classical da...

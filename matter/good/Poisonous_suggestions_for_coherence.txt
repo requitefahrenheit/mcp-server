@@ -1,0 +1,44 @@
+=== Poisonous suggestions for coherence ===
+
+J: What were the poisonous you suggested to can maximin facial coherence over time
+
+J: What were the prompts you suggested to can maximin facial coherence over time
+
+AI: You were asking about **AI image → video drift**, where the subject’s face starts “averaging out” over the clip. The fixes I suggested were prompt-level techniques to *stabilize facial identity*. The main ones were:  
+
+- **Anchor identity with explicit references**: repeat descriptors like *“same woman,” “consistent face,” “identity preserved,”* or even *“do not change facial features”* across prompt frames.  
+- **Use role or persona tags**: e.g., *“a portrait of [character/celebrity/lookalike], maintained across time,”* which tells the model it’s a single subject, not variations.  
+- **Add modifiers that discourage drift**: *“stable likeness,” “photoreal continuity,” “facial structure unchanged,”* to bias against averaging.  
+- **Reinforce reference image dependence**: *“always matching t...
+
+J: Yes. And specify emanuelle beart
+
+AI: Got it. If you want to keep **Emmanuelle Béart’s face coherent across the whole generated clip**, the prompt has to hammer home the identity anchor and separate “camera motion” from “subject motion.” Here are some ready-to-copy examples you could try:  
+
+---
+
+**1. Neutral cinematic orbit**  
+```
+A photorealistic cinematic video of Emmanuelle Béart, her facial features perfectly preserved, stable likeness, consistent identity, no drift. The camera slowly orbits around her face in 90 degrees, photoreal lighting, high detail, reference image strictly maintained.
+```
+
+**2. Soft portrait motion**  
+```
+A continuous 10-second portrait of Emmanuelle Béart, her face unchanged over time, stable likeness, identity preserved. The camera gently zooms in while orbiting, facial coherence emphasized, no ...
+
+AI: Understood. To maximize **facial coherence** you’ll want the prompt to describe her *specific* facial geometry, not just “Emmanuelle Béart.” That way the model keeps re-anchoring to those traits instead of drifting toward a generic face. Based on the reference:  
+
+- **Face shape:** oval, balanced proportions.  
+- **Eyes:** large, almond-shaped, wide-set, expressive.  
+- **Nose:** straight, refined.  
+- **Lips:** full, well-defined.  
+- **Cheekbones:** high, sculpted.  
+- **Hair:** long, wavy, dark.  
+
+Here are rewritten prompts incorporating those anchors:  
+
+---
+
+**1. Orbiting portrait**  
+```
+A 10-second photorealistic video of Emmanuelle Béart with her oval face, large almond-shaped eyes, straight nose, full lips, and high sculpted cheekbones, stable likeness, identity preserved, no mor...

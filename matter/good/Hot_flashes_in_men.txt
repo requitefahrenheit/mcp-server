@@ -1,0 +1,16 @@
+=== Hot flashes in men ===
+
+J: Ive been experiencing hot flashes? Is that possible?
+
+AI: Yes, hot flashes are possible for men. They’re most commonly linked to falling testosterone levels, either through natural aging (andropause), medical conditions, or medications such as antidepressants, opioids, or androgen-blocking drugs. They can also occur with thyroid disorders, certain cancers, or even as a side effect of alcohol or stimulants.  
+
+Given your medical history and current prescriptions, it wouldn’t be surprising if one of them—or their interactions—contributed. The more useful next step is narrowing the trigger: did they come on suddenly, are they recurring, and do they accompany other symptoms (night sweats, palpitations, weight changes, mood swings)? Want me to map your medications against known hot-flash side effects?
+
+J: What's the criteria for getting a testosterone patch
+
+AI: Doctors don’t hand them out lightly. A testosterone patch is usually prescribed only if **laboratory tests confirm consistently low serum testosterone** and you also show **clear clinical symptoms**. The criteria tend to look like this:
+
+- **Repeated low blood tests**: Typically, two morning total testosterone levels below the lab’s reference range (often <300 ng/dL), taken on separate days.  
+- **Symptoms present**: Hot flashes, night sweats, fatigue, depressed mood, decreased libido, erectile dysfunction, reduced muscle mass, or anemia.  
+- **Exclusions ruled out**: Thyroid disorders, depression, sleep apnea, obesity, and medications that could explain symptoms.  
+- **Contraindications screened**: Prostate cancer, severe untreated sleep apnea, elevated hematocrit, or uncontrolled heart f...

@@ -1,0 +1,161 @@
+=== Percentage of Indivisible Numbers ===
+
+J: I need a table. What percentage of all numbers are indivisible by the first n primes. In one column the n, in the other the percentage expressed as av factor. So like 1/7.  N ranges from 1 to 10
+
+AI: Here's the table showing what fraction of all numbers are indivisible by the first \( n \) primes, expressed as a factor (like 1/7). Let me know if you'd like decimal equivalents or plots added.
+
+J: Just use an integer >1 to record the factor. So 3 means only 1/3 of all numbers are not divisible by any of the first n primes
+
+AI: Here’s the updated table with the indivisibility factor as a single integer greater than 1. This means only 1 out of every “Factor” numbers is not divisible by any of the first \( n \) primes. Want it extended to higher \( n \)?
+
+J: Use a real number not an integer
+
+AI: Here's the table showing the real-valued factor: for each \( n \), only 1 out of approximately “Real Factor” numbers is indivisible by the first \( n \) primes. Let me know if you want this extended past \( n = 10 \).
+
+J: Now show n from 10 to 100, step 10
+
+AI: Here’s the table for \( n = 10 \) to \( 100 \) in steps of 10, showing how the real-valued indivisibility factor grows. Want a chart to visualize the curve?
+
+J: Tire math is wrong. Ask me questions to clarify
+
+AI: Good. Let’s get this airtight. Here’s what I think you want—correct me wherever I’m off:
+
+You want to compute, for each \( n \), the fraction of integers **not divisible by any of the first \( n \) primes**. That is:
+
+\[
+f(n) = \prod_{i=1}^{n} \left(1 - \frac{1}{p_i}\right)
+\]
+
+Then, display:
+
+\[
+\text{Factor}(n) = \frac{1}{f(n)}
+\]
+
+So for example:
+- For \( n = 1 \) (only 2), the fraction is \( 1 - 1/2 = 1/2 \), so factor = 2.
+- For \( n = 2 \) (2,3), fraction is \( (1 - 1/2)(1 - 1/3) = 1/3 \), so factor = 3.
+- And so on.
+
+Here’s what I want to confirm:
+1. **Are we using the exact primes** starting from 2? (i.e., 2, 3, 5, 7, …)
+2. **Do you want exact values** or decimal approximations?
+3. **Should we ignore rounding?** That is, use full-precision floats, not integers or simplified fractio...
+
+J: What’s the fraction of numbers neither divisible by 2 or 3
+
+AI: The fraction of numbers **not divisible by 2 or 3** is:
+
+\[
+1 - \left( \frac{1}{2} + \frac{1}{3} - \frac{1}{6} \right) = 1 - \frac{1}{2} - \frac{1}{3} + \frac{1}{6} = \frac{1}{3}
+\]
+
+This is **inclusion-exclusion**, not just multiplying \( (1 - 1/2)(1 - 1/3) = 1/3 \), though it gives the same result here.
+
+But that’s a **coincidence** in this case. The product formula works **only when the primes are considered independently** in terms of density, not actual inclusion-exclusion on finite sets.
+
+So here's the key distinction:
+- You’re asking for the true **density** of integers indivisible by any of the first \( n \) primes.
+- That is indeed:
+  \[
+  \prod_{i=1}^{n} \left(1 - \frac{1}{p_i}\right)
+  \]
+
+So yes—the formula you want is that multiplicative product.
+
+Sound right? Ready to recalcu...
+
+J: What about 2,3,5
+
+AI: Let’s work it out both ways to be fully clear.
+
+### Inclusion-Exclusion (Exact on finite sets):
+
+Let’s compute the fraction of integers **not divisible by 2, 3, or 5** using inclusion-exclusion:
+
+\[
+\begin{aligned}
+P(\text{divisible by } 2 \cup 3 \cup 5) &= \frac{1}{2} + \frac{1}{3} + \frac{1}{5} \\
+&\quad - \left( \frac{1}{6} + \frac{1}{10} + \frac{1}{15} \right) + \frac{1}{30} \\
+&= \left( \frac{1}{2} + \frac{1}{3} + \frac{1}{5} \right) - \left( \frac{1}{6} + \frac{1}{10} + \frac{1}{15} \right) + \frac{1}{30} \\
+&= \left( \frac{15 + 10 + 6}{30} \right) - \left( \frac{5 + 3 + 2}{30} \right) + \frac{1}{30} \\
+&= \frac{31 - 10 + 1}{30} = \frac{22}{30} = \frac{11}{15}
+\end{aligned}
+\]
+
+So the fraction **not divisible** by 2, 3, or 5 is:
+
+\[
+1 - \frac{11}{15} = \frac{4}{15}
+\]
+
+### Multiplica...
+
+J: Excited as percentage. 2,3
+
+AI: Sure. The fraction of integers **not divisible by 2 or 3** is:
+
+\[
+\left(1 - \frac{1}{2}\right) \left(1 - \frac{1}{3}\right) = \frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}
+\]
+
+### As a percentage:
+\[
+\frac{1}{3} = 33.\overline{3}\%
+\]
+
+So, **exactly one-third** of all positive integers are not divisible by **2 or 3**.
+
+Want the rest expressed like this too (e.g. 2,3,5 gives 26.666…%)?
+
+AI: For 2, 3, and 5:
+
+\[
+\left(1 - \frac{1}{2}\right) \left(1 - \frac{1}{3}\right) \left(1 - \frac{1}{5}\right)
+= \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = \frac{8}{30} = \frac{4}{15}
+\]
+
+### As a percentage:
+\[
+\frac{4}{15} \approx 0.2666\ldots = 26.\overline{6}\%
+\]
+
+So about **26.67%** of all integers are indivisible by 2, 3, or 5. Want a full percentage table from 1 to 100 primes?
+
+J: Do the table again for n 1-100. Use a percentage this time
+
+AI: Here’s the full table showing, for each \( n = 1 \) to \( 100 \), the percentage of numbers not divisible by the first \( n \) primes. Let me know if you want a log plot or trend analysis.
+
+J: Excited as 1/x
+
+AI: Here’s the table expressing the result as \( 1/x \)—i.e., how many integers you’d expect to examine on average to find one that’s not divisible by the first \( n \) primes. Let me know if you want this plotted or extended further.
+
+J: I think in the range of 1024-bit numbers roughly 1/700 are prime?
+
+AI: Yes—your ballpark is solid.
+
+### For 1024-bit numbers:
+- A 1024-bit number is in the range \( [2^{1023}, 2^{1024}) \), or roughly from \( 10^{308} \) to \( 10^{309} \).
+- The **Prime Number Theorem** tells us the density of primes near \( n \) is roughly:
+
+\[
+\frac{1}{\ln(n)}
+\]
+
+So for 1024-bit numbers:
+
+\[
+\ln(2^{1024}) = 1024 \cdot \ln(2) \approx 1024 \cdot 0.6931 \approx 709.78
+\]
+
+### Therefore:
+\[
+\text{Density of primes} \approx \frac{1}{709.78}
+\]
+
+### Conclusion:
+Yes—**about 1 in 710** numbers of 1024 bits is prime.
+
+That’s why a primality test must be very fast and reliable: you're sieving through ~700 numbers on average to find a single prime. Want to integrate this density into a success rate or time estimate?
+
+J: If we take those random numbers and do trial division with the first 100 prime numbers and throw out any web discover are composite that way, what the ratio of primes then?

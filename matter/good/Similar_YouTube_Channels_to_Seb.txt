@@ -1,0 +1,129 @@
+=== Similar YouTube Channels to Seb ===
+
+J: Sebastian lague has a wonderful channel on YouTube. Can you find  any similar ones as good?
+
+AI: iturn1image0turn1image1turn1image2turn1image3
+
+Here are some YouTube channels that hit the same sweet spot as Sebastian Lague—deep technical dives, procedural magic, and compelling storytelling:
+
+---
+
+### 🎮 *Martin Donald*  
+- A technical artist who explores procedural content—fractals, WFC, meshes, UVs—delivered in clean, focused demos.  
+- Reddit fans note he "talk[s] about a challenging topic… shows some code but not overwhelming… good metaphor to explain what's going on" citeturn0search0.  
+Ideal if you dig Seb’s Coding Adventure vibe.
+
+---
+
+### 📚 *3Blue1Brown*  
+- Math visualizations that dig into calculus, linear algebra, neural networks, and even ray tracing—all with clear visuals and intuitive explanations citeturn0search10turn1search21.  
+- Not game dev per se, but it...
+
+J: How about similar and as good as nusan_fx
+
+AI: Here are several YouTube channels that match **nusan_fx** in depth, polish, and VFX sophistication:
+
+---
+
+### 🎥 **Corridor Crew** (by Corridor Digital)
+Top-tier VFX breakdowns and analysis from an award-winning studio. Their “VFX Artists React” series dives deep into real-world visual effects in major movies and high-end shorts citeturn0search20.  
+videoCorridor Crew: VFX Artists React to Bad & Great CGI (example)turn0search20
+
+---
+
+### ⚙️ **Video Copilot**
+Run by Andrew Kramer, this channel delivers crisp, professional After Effects tutorials. Known for plugin-driven effects (Saber, Optical Flares), their content is practical and polished citeturn0search8.
+
+---
+
+### 🌟 **Fame Focus**
+Dedicated to Hollywood-grade VFX breakdowns. They dissect the magic behind blockbuster visual eff...
+
+J: I was hoping for ray  matching like nusan_fx
+
+AI: iturn0image1turn0image3turn0image4turn0image9
+
+You're after channels that go as deep as **nusan_fx**, with that razor-sharp focus on realistic ray-matching and shading. Here are the top picks:
+
+---
+
+### 🎥 **Ray Tracing Revolution**
+- Entire channel dedicated to real-time ray tracing.
+- Frequent breakdowns and comparison demos showing subtle differences between ray tracing, path tracing, and hybrids.  
+citeturn0search5
+
+---
+
+### 🎬 **The Cherno** – *Ray Tracing Series*
+- Covers everything from the rendering pipeline to lighting, shading, and materials in a highly clear, code-heavy format.
+- Consistent depth and practical walkthroughs of modern GPU ray-tracing techniques.  
+citeturn0search6turn0search8
+
+---
+
+### 🧮 **Computerphile** – *How Ray Tracing Works*
+- Academic-level clari...
+
+J: I was hoping for ray  marching like nusan_fx
+
+AI: iturn0image0turn0image3turn0image4turn0image5
+
+You’re after Sebastian Lague‑level ray marching content. These channels hit that sweet spot—deep, clear, code‑centric, visually stunning:
+
+---
+
+## 🎯 Top Ray Marching Channels
+
+### **Inigo Quilez (The Art of Code)**
+Legendary creator behind Shadertoy and the core ray marching methodology. His video *Ray Marching for Dummies* is a go‑to foundational tutorial. videoRay Marching for Dummies! - YouTubeturn0search1  
+His explanations are methodical, clear, and rooted in math and signed distance fields. This is the gold standard.
+
+---
+
+### **Coding Adventure – Sebastian Lague**
+Yes—it’s Seb again, but this time with a full focus on ray marching via compute shaders. Highly polished, code‑rich, and visually compelling. Great follow‑up to his ...
+
+J: Oh I meant youtube channels devoted to raymarching content like nusan_fx
+
+AI: iturn0image0turn0image4turn0image8turn0image10
+
+Here are YouTube channels dedicated to ray marching—matching *nusan_fx* in focus, depth, and visual polish:
+
+---
+
+## 🎨 **Inigo Quilez / The Art of Code**
+- Legendary figure behind Shadertoy.  
+- Videos like **"Ray Marching for Dummies!"** break down core principles, SDFs, and lighting with clarity and rigor citeturn0search3.  
+- Strong emphasis on visual intuition and math.
+
+---
+
+## 🧠 **Coding Adventure**
+- Sebastian Lague’s ray marching tutorials, especially in compute shaders, deliver clean, educational content with high aesthetic value citeturn0search1.  
+- Same narrative-driven yet code-focused style you appreciated.
+
+---
+
+## 🛠 **Josh (3D Worlds with Math)**
+- Ray marching applied to creative scenes—planets, volumetrics—progra...
+
+J: Nusan_fx does live demos. Anything else like that on YouTube
+
+AI: iturn0image0turn0image1turn0image2turn0image3
+
+You're looking for YouTube channels that actually **live-code** ray marching on-camera—just like nusan_fx. Here are the best matches:
+
+---
+
+### 🎥 **The Coding Train**
+Dan Shiffman's channel includes extended live streams where he builds 2D ray‑casting and ray‑marching systems in p5.js from scratch. It's unplugged, real-time logic and iterating code live in front of you. citeturn0search0turn0search12
+
+---
+
+### 🖥 **Britec09**
+You've got series like **“WebGPU Terrain Ray Marching: Step by Step”**, live-coded in ~30‑minute blocks. Not purely raymarching shaders but fully hands‑on, unfolding realtime scenes. citeturn0search6
+
+---
+
+### 🔴 **evvvvil_ (Twitch & YouTube)**
+Not strictly YouTube-only, but this creator streams live shader codi...

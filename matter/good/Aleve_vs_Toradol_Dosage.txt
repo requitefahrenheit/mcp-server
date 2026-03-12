@@ -1,0 +1,36 @@
+=== Aleve vs Toradol Dosage ===
+
+J: Compare dosage of alece and toradol
+
+AI: **Aleve (naproxen)** and **Toradol (ketorolac)** are both NSAIDs, but they differ substantially in **potency, use-case, and risk profile**.
+
+---
+
+### **1. Dosage Comparison (Adults)**
+
+| Drug       | Typical Dose | Max Daily Dose | Route            | Duration |
+|------------|--------------|----------------|------------------|----------|
+| **Aleve**  | 220 mg every 8–12 hrs | 660 mg/day (OTC) or 1,000 mg/day (Rx) | Oral             | Up to 10 days (OTC) |
+| **Toradol**| 10 mg every 4–6 hrs | 40 mg/day (oral); 120 mg/day (IV/IM) | Oral, IV, IM     | **Max 5 days total** |
+
+---
+
+### **2. Relative Potency**
+
+- **Toradol is much stronger**—roughly **30–40x more potent** than OTC naproxen milligram-for-milligram in terms of analgesic effect.
+- It's often used for **post-surgical or severe acute ...
+
+J: I had a shot of 100mg toradol which cured my trigeninal neuralgia.  If I was stranded on a desert island how much aleve could I safety  take to mimic it
+
+AI: Toradol (ketorolac) at **100 mg IM** is a **maximum-strength, hospital-grade dose**—the equivalent of trying to shut off pain with a sledgehammer. Aleve (naproxen) is more like a rubber mallet. You're not going to match it milligram-for-milligram, but you can approximate its **anti-inflammatory and analgesic effects** to some degree.
+
+---
+
+### 🔬 *Realistic Conversion Estimate*:
+
+Toradol’s **analgesic effect** at 100 mg IM is **comparable to ~60 mg of morphine** in moderate pain studies. Naproxen **can’t touch that directly**, but here's the best shot:
+
+| Drug       | Dose           | Equivalent Effect |
+|------------|----------------|-------------------|
+| **Toradol** | 100 mg IM (1x) | Very strong, fast-acting |
+| **Naproxen** | 440–660 mg (oral, 2–3 Aleve) every 8 hours | Moderate relief...

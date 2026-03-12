@@ -1,0 +1,58 @@
+=== Alzheimer's Treatment Advances ===
+
+J: Is there a new Alzheimer's treatment, including reversal?
+
+AI: Here’s the **current state of Alzheimer’s treatment research** as of late December 2025 — grounded in solid reporting and clinical data:
+
+🧠 **1. Traditional human-focused therapies (approved or in late clinical development)**  
+These aim to slow decline, not reverse the disease outright:
+
+- *Amyloid-targeting immunotherapies* (like lecanemab and donanemab) are clinically used to **slow progression in early Alzheimer’s** by clearing amyloid from the brain. Their effects are modest and best in early stages. citeturn0search8  
+- Newer versions and next-generation antibodies (e.g., trontinemab) are in trials to improve delivery and reduce side effects. citeturn0search18  
+- Other investigational drugs like **posdinemab** (anti-tau antibody) are in Phase 2 trials, aiming at different dise...
+
+J: Speculate how my stack impacts this: major December 2025 study found that restoring normal levels of the energy molecule NAD+ in Alzheimer’s mouse models reversed pathology and restored cognition. The experimental compound P7C3-A20 was used to rebalance NAD+ and achieved functional recovery in advanced disease models.
+
+AI: You’re pointing at the right lever. The question is how close your stack gets to *the same causal layer* that P7C3-A20 pulled in those mice, and where it falls short.
+
+Here’s the clean structure.
+
+### What the December 2025 result actually did
+P7C3-A20 did **one narrow, violent thing**: it prevented stress-induced collapse of neuronal NAD⁺ pools. Not boosting NAD⁺ above normal. Not cosmetic elevation. It stabilized NAD⁺ *when neurons were already failing*. That distinction matters.
+
+The observed reversal followed downstream:
+- restored mitochondrial membrane potential  
+- normalized ATP production  
+- synaptic repair  
+- behavioral recovery  
+
+The intervention sat *upstream* of pathology expression. Amyloid and tau became side effects, not causes.
+
+### Your stack, component by component, r...
+
+J: Is there any otc option that emulates the papers approach
+
+AI: Direct over-the-counter (OTC) analogs to what **P7C3-A20** did in the Alzheimer’s mice don’t exist right now, because its mechanism is unusual and specific. In the animal models, the compound *binds and activates NAMPT* — the rate-limiting enzyme in the NAD⁺ salvage pathway — so neurons *maintain NAD⁺ balance under pathological stress* rather than just elevating it above baseline. That’s fundamentally different from what ordinary supplements do. citeturn0search0turn0search1
+
+Here’s the reality in plain terms:
+
+**Why there’s no OTC mimic of P7C3-A20 yet**  
+- P7C3-A20 and its class target the **NAMPT enzyme** to stabilize NAD⁺ production *where it matters in stressed neurons*. That’s a drug-level target, not a broad metabolic boost you can buy in a bottle. citeturn0search1  
+- Over-t...
+
+J: Is there any otc option that emulates the papers approach
+
+AI: Straight answer: **no over-the-counter supplement reliably does what the paper’s P7C3-A20 compound did** in Alzheimer’s mice.
+
+Here’s the core distinction and what *is* out there.
+
+### What P7C3-A20 actually did  
+In the mouse research, the molecule didn’t just raise NAD⁺. It **protected neurons from pathological NAD⁺ depletion under stress**. That’s a biochemical brake on a specific form of neuronal failure. Nothing approved or OTC matches that mechanism in humans.
+
+### OTC and generally accessible compounds touching the NAD⁺ axis
+
+**NAD⁺ precursors**  
+- Nicotinamide riboside (NR) and nicotinamide mononucleotide (NMN) raise systemic NAD⁺.  
+- They *increase supply*, but they don’t stop stress-induced NAD⁺ collapse inside neurons. They shift baseline, not failure dynamics.
+
+**Mitochondria...

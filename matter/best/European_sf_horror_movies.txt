@@ -1,0 +1,88 @@
+=== European sf horror movies ===
+
+J: Find the well reviewed European sf and horror movies of the last decade
+
+AI: Could you clarify what you mean by 'well reviewed'? Are you looking for films that were critically acclaimed, highly rated by audiences, won awards, or a mix of these? Also, would you like the list to include only feature-length films, or should shorts and streaming series be considered as well?
+
+J: A mix. Full length. Movies not series
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll compile a list of critically acclaimed and audience-praised European science fiction and horror feature films released in the last decade. I’ll consider awards, critic reviews, and user ratings. I’ll get back to you with the results.",
+  "title": "Well Reviewed European Sci-Fi and Horror Films (2015–2025)",
+  "prompt": "Create a list of European science fiction and horror feature films released between 2015 and 2025 that received strong reviews. Include films that were praised by critics, received high audience ratings, or won/received nominations for major awards. Do not include short films or television series—only full-length theatrical or streaming films. Highlight a ...
+
+AI: Understood. I’ll compile a list of critically acclaimed and audience-praised European science fiction and horror feature films released in the last decade. I’ll consider awards, critic reviews, and user ratings. I’ll get back to you with the results.
+
+AI: # European Science Fiction and Horror Films (2015–2025)
+
+Below is a curated list of notable European science fiction and horror feature films released between 2015 and 2025. Each entry includes a brief synopsis, the director, country of origin, year of release, and highlights of its critical reception or awards. Mainstream hits and independent gems are both represented. 
+
+## Ex Machina (2015) – United Kingdom  
+A young programmer is invited by his reclusive CEO to administer a Turing test on **Ava**, an advanced humanoid A.I. The week-long experiment in the isolated high-tech estate spirals into a tense psychological battle between man and machine. *Ex Machina* earned widespread acclaim for its intelligent script and sleek visuals, combining thought-provoking ideas with thriller elements. ...
+
+J: Search again. Limit to last 5 years but list 20 of them
+
+AI: Here are **20 well-reviewed European science fiction and horror feature films released from mid‑2020 through mid‑2025**, spanning both critical acclaim and audience appreciation. All are theatrical or streaming films—not shorts or series.
+
+---
+
+## 1. *Possessor* (2020 – UK co‑production)  
+A high‑concept psychological body‑horror about an assassin who inhabits others’ bodies to carry out murders. Praised for originality, direction, and Andrea Riseborough’s performance. Won Sitges Best Feature, Grand Prize at Gérardmer, plus multiple festival accolades. Rotten Tomatoes ~ 80% citeturn0search23.
+
+## 2. *Crimes of the Future* (2022 – UK/France/Greece)  
+David Cronenberg returns with a dystopian art‑performance film exploring surgically modified humans. Made Cannes competition, held ~80% on ...
+
+J: Tell me more about 9,11,17,18
+
+J: Tell me more about 9,11,17,18
+
+AI: Here’s deeper insight into films **9 (Strange Darling)**, **11 (Masking Threshold)**, **17 (Masking Threshold again)** and **18 (Solvent)** from the list. They’re all European-associated indie horror entries made in the last five years.
+
+---
+
+## **Strange Darling (2023)** — UK/US indie serial‑killer thriller  
+Non‑linear narrative in six chapters. A woman (“the Lady”) meets a potential killer (“the Demon”) in a motel encounter that spirals into dangerous roleplay and a tense cat‑and‑mouse chase. Directed by JT Mollner.  
+Critics describe it as stylish and cerebral, invoking early Coen and Lynch, with “intricate chaptered structure” and striking reds/yellows in the cinematography — shot by Giovanni Ribisi. Willa Fitzgerald gives a standout performance as The Lady, matched by Kyle Gallner’s ...
+
+AI: Here’s more detailed information on entries #9, #11, #17, and #18—the European horror films you asked about.  
+
+---
+
+## 9. **Strange Darling** (2024, UK/Euro co‑prod.)  
+**Director:** JT Mollner  
+**Genre:** Psychological thriller / serial-killer horror  
+**Critical reception:** ~95–96% on Rotten Tomatoes; strong festival buzz  
+- Non-linear narrative across six chapters, subverting typical gender/victim tropes.  
+- Willa Fitzgerald (“The Lady”) delivers a chilling performance, revealed as the actual killer, while Kyle Gallner plays “The Demon” – a cop who misleads audience expectations citeturn0news43turn0search0turn0search32turn0search47.  
+- Critics describe the tone as a blend of Coen-like precision and Lynchian surrealism, tightly framed and audaciously structured citeturn0new...
+
+J: Tell me more and 4 and 5
+
+AI: Here are detailed profiles for entries #4 (*Razzennest*) and #5 (*Tropic*):
+
+---
+
+## **4. Razzennest** (2022 – Austria)  
+**Director/Writer:** Johannes Grenzfurthner  
+**Country:** Austria  
+**Genre:** Supernatural / Satirical Art‑Horror  
+
+**Overview:**  
+*Razzennest* unfolds as a recording session for an “audio commentary” track: a filmmaker, his crew, and a critic listen to an avant-garde documentary on the Thirty Years’ War. As they reel over their own commentary, crew members begin to suffer mysterious possession by spirits of history. The visuals—largely ambient or abstract—play second fiddle to the audio narrative, creating horror through suggestion and auditory engagement citeturn0search18turn0search12turn0search16turn0search6.
+
+**Reception & Themes:**  
+- Holds a **93% appro...
+
+J: Find 20 more please
+
+AI: Here are **20 more European science fiction / horror feature films** released between 2020 and mid‑2025. All are critically well‑received or recognized at notable festivals—no series, no shorts.  
+
+---
+
+## ✅ The List
+
+1. **Meander** (2020 – France) – Trapped in a shifting labyrinth-like tunnel, a woman fights for survival in this Cube‑style sci‑fi horror. Stripped-down atmosphere and sound design make the terror visceral. Rotten Tomatoes ~ 86 % citeturn0search26  
+2. **Sputnik** (2020 – Russia) – A Soviet cosmonaut returns with a parasitic alien inside. Gory, claustrophobic, and surprisingly thoughtful. Rotten Tomatoes ~ 88 %, Saturn nomination as Best International Film citeturn0search25  
+3. **Sea Fever** (2020 – Ireland/UK/Belgium/Sweden) – A parasite infects a trawler crew, playi...

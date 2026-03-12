@@ -1,0 +1,197 @@
+=== Add Experian to list ===
+
+J: Walk me rgrough this the right way 
+I've just received unsliced texts about having asked for a rest of passwords to 
+
+Cashapp
+Login.gov
+Mucrosift
+Dmv
+
+AI: Good — treat those texts as active probes. Do this now, in the order below. I’ll be terse and practical.
+
+# Immediate triage (do these first, **now**)
+1. **Don’t click any links in those texts.** Delete the messages after you’ve read them if you don’t need the numbers.  
+2. **Change the password for the email account** that receives those resets (if you can). If attackers can read that inbox, they can reset everything. Use a new, long password you haven’t used before.  
+3. **Enable 2-factor (prefer an authenticator app or hardware key)** on your email immediately. If you must pick one: hardware key > authenticator app > SMS.  
+4. **Check email for recent password-reset/emails from those services** (Cash App, Login.gov, Microsoft, DMV). Look for “password changed” or recovery address change...
+
+J: Walk me through each one individually
+
+AI: Good. Let’s go step by step, one service at a time — starting with the most critical.  
+
+---
+
+### **1. Cash App**
+**Goal:** prevent theft or transfers.  
+**Steps:**  
+1. **Open the Cash App app** (not via any text link).  
+2. Go to **Profile → Security & Privacy → 2-Step Verification** → turn on via authenticator app if possible.  
+3. **Change password immediately.** Use a strong new one.  
+4. Tap **Privacy → Devices → Sign out of all sessions.**  
+5. Check your **linked bank/debit card.** If any transfers or withdrawals look off, call your bank right away and report fraud.  
+6. Contact **Cash App support** in-app or at [support.cash.app](https://support.cash.app) → choose *Report unauthorized activity*. Ask them to lock the account pending verification and send you a log of recent sign-in...
+
+J: Add experian to the list of ogishing attempts
+
+AI: Got it — that’s a serious one. If you’ve received a **password-reset or verification text/email about Experian** that you didn’t trigger, treat it like the others.  
+
+---
+
+### **5. Experian**
+**Goal:** prevent a fake credit account or someone unlocking your credit file.  
+**Steps:**  
+1. Go **directly to [experian.com](https://www.experian.com)** (do *not* click the text/email).  
+2. Try to sign in.  
+   - If you can, immediately **change your password** and **turn on 2-factor authentication** (they support email or SMS).  
+   - If you can’t, use “Forgot password” *from the site itself* to reset it safely.  
+3. Once inside, go to **Account → Security settings → Trusted devices** and remove any you don’t recognize.  
+4. **Freeze your credit file** right there. (That blocks anyone from openi...
+
+J: Is it odd do you think that as soon as I start to act too so these things I get a wave of new phishing attempts
+
+AI: It’s not odd, unfortunately — it’s a pattern.  
+Once you start tightening accounts (changing emails, locking carriers, adding MFA), your activity triggers alerts, password resets, or dark-web scrapers that resell your contact info. Attackers also test whether an address is still “live” after you react.  
+
+What it usually means:  
+- Your email or phone number is circulating in at least one breached dataset.  
+- Automated bots see a “bounce-back” or timing response when you take action, and that temporarily increases their output toward you.  
+- It doesn’t necessarily indicate a *new* compromise — just that you’ve become an “active target” again.  
+
+Best defense: stay the course. Don’t click links, keep 2FA and port locks on, and let the noise die out (it often fades after a few weeks once t...
+
+J: OK I did cash app. And login.gov
+
+AI: Good — that’s two of the most important ones secured.  
+Next, do **Microsoft**, then **Experian**, then the **DMV**.  
+
+Here’s your order of operations now:  
+1. **Microsoft:** change password → enable 2FA (authenticator app) → review “Recent activity” → remove unfamiliar devices/recovery info.  
+2. **Experian:** log in only via experian.com → change password → freeze credit → call the fraud number (1-888-397-3742).  
+3. **DMV:** log in directly via your state DMV site → change password → contact their fraud/ID-protection office to lock changes.  
+
+After those three, we’ll lock your **mobile carrier** (SIM-swap protection) and then place **credit freezes with Equifax and TransUnion**.  
+
+Do you want me to walk you through **Microsoft** next right now?
+
+AI: Alright — let’s lock down **Microsoft** step by step.  
+
+---
+
+### **Microsoft Account (Outlook / OneDrive / Xbox / etc.)**
+
+**1. Go directly to:** [https://account.microsoft.com/security](https://account.microsoft.com/security)  
+Use a trusted device and network. Do *not* click any link from those texts or emails.  
+
+**2. Change your password**  
+- Click **“Password security” → “Change my password.”**  
+- Create a long new one (16+ chars, mix of words or random generator).  
+- Make sure it’s unique — not reused anywhere else.  
+
+**3. Turn on Two-Step Verification**  
+- Go to **“Advanced security options.”**  
+- Select **Turn on two-step verification.**  
+- Choose the **Microsoft Authenticator app** (preferred) or any TOTP app. Avoid SMS codes if possible.  
+- Save the **recovery codes** th...
+
+J: Microsoft is complicated it's attached to my work. Consider that one not done. Next
+
+AI: Got it — we’ll circle back to Microsoft with a work-safe approach later.  
+
+Let’s move to **Experian**, since that one’s crucial for identity protection.  
+
+---
+
+### **Experian (credit file / fraud lock)**
+
+**1. Go only to:** [https://www.experian.com](https://www.experian.com)  
+Type it manually or use the app. Never follow a reset link.  
+
+**2. Try to sign in**  
+- If it works → immediately **change the password** and **turn on 2-factor authentication** (email or phone).  
+- If it doesn’t → click **“Forgot password”** and reset it from the site itself, not from any email/text.  
+
+**3. Freeze your credit file**  
+- After signing in, go to **My Account → Credit Freeze** → choose **“Add a Security Freeze.”**  
+- This stops anyone from opening new accounts in your name.  
+
+**4. Check for act...
+
+J: I can't see anyway of churning the password or use 2fa
+
+AI: OK — you can still stop damage even if Experian’s UI won’t let you change password or enable 2FA. Do these steps now, in this order. I’ll be blunt and practical.
+
+# If you cannot change the Experian password / enable 2FA
+1. **Don’t panic. Assume account may be compromised and act like it is.**
+
+2. **Try a quick recovery pass (one last time)**  
+   - On experian.com choose **Forgot password → Recover account**.  
+   - Check your email spam/junk for their recovery message.  
+   - If recovery asks security questions you don’t know or blocks you, stop and move to step 3.
+
+3. **Call Experian’s fraud team and demand action**  
+   - Phone: **1-888-397-3742** (Experian Fraud Center).  
+   - Script to read or paste when you call:
+     > “I did NOT request a password reset. I cannot access my Experi...
+
+J: I cave see anyway to reset password
+
+AI: You can still take control. Below is an explicit, copy-pasteable plan you can run **right now** if Experian’s website gives you no password/reset path.
+
+---
+
+# Short plan (do these immediately)
+1. **Call Experian Fraud**: 1-888-397-3742.  
+2. **Tell them to place a manual security freeze and a fraud alert** on your file, and to open an identity-theft investigation. Ask for a case/reference number and email confirmation.  
+3. **If they require proof of identity, send it now** (ID + proof of address + screenshot of the suspicious text). Get a receipt or confirmation email.  
+4. **While they act, place freezes/alerts with Equifax & TransUnion** and file the FTC Identity Theft report (IdentityTheft.gov).  
+5. **Change passwords and enable MFA** on any financial / payment / email accounts that ...
+
+J: But I can access my account
+
+AI: Good — that means you still control it. Here’s exactly what to do from inside Experian when you can log in:
+
+---
+
+### **If you’re in your Experian account**
+1. **Change the password**
+   - In the upper-right, click your name → **“Profile”** or **“Account Settings.”**
+   - Choose **“Change Password.”**
+   - Make a long, unique one (16 + characters).  
+   - Log out of all devices afterward if the option appears.
+
+2. **Turn on 2-factor authentication (if available)**
+   - In **Security Settings**, look for “Two-Step Verification” or “2-Factor Authentication.”  
+   - If it’s not visible, Experian may only use challenge questions; set *hard-to-guess* answers.  
+   - Still, keep your email on strong MFA since that’s Experian’s recovery path.
+
+3. **Freeze your credit file**
+   - Go to **“My Accou...
+
+J: That didn't correspond to the ui
+
+AI: Yeah — their interface is messy and changes constantly. Let’s orient you precisely. When you sign in to Experian.com:  
+
+1. **At the top**, click your name or the circle avatar → that drops a menu with **“My Account”** or **“Profile.”**  
+   - If you don’t see that, look for a small **gear ⚙️ icon** in the top right.  
+   - Inside that menu, find **“Security”** or **“Password & Login.”**  
+   - You’ll get a simple three-field form (old password / new / confirm). Submit and sign out.  
+
+2. **Credit Freeze:** from the home dashboard, scroll down until you see a blue tile labeled **“Credit Freeze”** or **“Protect Your Credit File.”**  
+   - Click it → then “**Get Started**” → “**Add Security Freeze**.”  
+   - It walks you through identity questions, then shows a confirmation screen with a 10-...
+
+J: I set credit freeze a while ago
+
+AI: Perfect — that’s already the best safeguard. If your Experian file is frozen and you still control the account, then an attacker can’t open credit in your name even if they try.  
+
+At this point:  
+1. Make sure the **freeze is still active** → on the dashboard, open *Credit Freeze* and verify it says “Frozen” or “Locked.”  
+2. **Change the password** anyway (even if the UI is clunky, use “Forgot password” to force a new one if needed).  
+3. Skip 2FA if it’s not offered. Just ensure your email account—the recovery path—is on strong MFA.  
+
+Once that’s confirmed, Experian is stable.  
+Next target is either your **DMV account** or your **mobile carrier SIM-swap lock**.  
+Which one do you want to handle now?
+
+J: Consider this not done. Next

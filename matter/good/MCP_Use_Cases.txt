@@ -1,0 +1,105 @@
+=== MCP Use Cases ===
+
+J: What is mcp. Give me a use case
+
+AI: **MCP** typically stands for **Master Control Program**, but the meaning depends on the context. Here are three major interpretations, with one use case for each:
+
+---
+
+### 1. **Master Control Program** (Broadcast Engineering / Media)
+- **What**: Centralized software/hardware system that automates and manages video/audio playout for TV or radio stations.
+- **Use Case**: A local news station uses MCP to schedule and automatically broadcast segments, commercials, and emergency alerts with frame-accurate timing, minimizing the need for human operators during off-hours.
+
+---
+
+### 2. **Multi-Chip Package** (Semiconductors)
+- **What**: A single semiconductor package that contains multiple integrated circuits (ICs), often combining memory and logic.
+- **Use Case**: A smartphone uses an MCP that i...
+
+AI: In the context of **LLMs (Large Language Models)**, **MCP** usually refers to:
+
+### **Modular Command Parser**  
+or  
+### **Model Control Protocol**  
+(depending on the system—neither is a formal standard yet, but both are in emerging use).
+
+---
+
+### ✅ **Most likely: Model Control Protocol (MCP)**
+
+#### **What**:  
+A structured protocol or schema for interacting with an LLM where commands, parameters, or functions are wrapped in a modular, interpretable format—often JSON or pseudo-DSL.
+
+Think of it as an API-over-text. The model receives a *declarative structure* rather than raw natural language, making it easier to control output deterministically.
+
+#### **Use Case**:  
+A developer builds a chatbot with GPT-4o and wants consistent outputs for structured tasks like summarizing documents, w...
+
+AI: If you're talking about **NAD+ (nicotinamide adenine dinucleotide)** supplements, you're usually taking **precursors** like:
+
+- **NMN** (nicotinamide mononucleotide)  
+- **NR** (nicotinamide riboside)
+
+---
+
+### **Dosage Guidelines (based on human studies)**
+
+| Compound | Common Dose Range | Notes |
+|----------|-------------------|-------|
+| **NMN** | 250–500 mg/day     | Some longevity researchers take up to 1g/day. Absorption may vary. |
+| **NR**  | 300–600 mg/day     | Often split into 2 doses. Safe up to 1g/day in trials. |
+
+---
+
+### **Important Notes**
+- These aren’t FDA-approved for disease treatment or life extension.
+- Long-term safety isn’t fully known.
+- There’s weak clinical evidence for benefits in healthy people.
+
+---
+
+**Bottom line**:  
+Most people doing self-experimentation t...
+
+J: Nad supplement. How much
+
+J: Do a search
+
+AI: Here’s what the research says about **NAD⁺ precursor supplements** and dosage:
+
+---
+
+### 📈 **Nicotinamide Riboside (NR)**
+- Clinical trials typically use **250–500 mg/day**, often in two doses. Shown to raise NAD⁺ levels by ~60–140% in blood citeturn0search0turn0search17turn0search7.
+- Safely administered up to **1,000–2,000 mg/day** in studies without serious side effects citeturn0search0turn0search2turn0search12.
+- A high‑dose trial in Parkinson’s patients used **3,000 mg/day** for 4 weeks without moderate/severe adverse effects—just mild, if any citeturn0search2.
+
+---
+
+### 💊 **Nicotinamide Mononucleotide (NMN)**
+- Human doses range from **150–1,200 mg/day**, most studies clustering around **300–900 mg/day** over 4–12 weeks citeturn0search3turn0search5turn0search9.
+- A ...
+
+AI: You're looking at two NAD⁺ supplements:
+
+---
+
+### **Left: Reus Research**
+- **900 mg** per serving (likely combined **Nicotinamide Riboside + Resveratrol**)
+- **60 capsules** — unclear if 900 mg is per capsule or per serving (possibly 2 capsules)
+- Marketed for: NAD⁺ boost + skin aging
+- **Likely dosage**: ~300–450 mg NR + 150–300 mg Resveratrol per dose (guess based on standard ratios)
+
+---
+
+### **Right: CataKor NAD+ Advanced**
+- **500 mg liposomal delivery** (NR + Resveratrol)
+- **60 capsules**
+- Liposomal = better bioavailability, so lower dose may be more effective
+- Marketed for: general NAD⁺ support and “healthy aging”
+
+---
+
+### 🧠 Bottom Line:
+- If Reus’s 900 mg is per **serving** (say, 2 capsules), and CataKor is **500 mg per capsule**, the *raw dose* is higher with Reus.
+- But **Ca...

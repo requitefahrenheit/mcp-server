@@ -1,0 +1,36 @@
+=== C++ Binary Decompilation Basics ===
+
+J: Can a compiled c++ binary be decompiled
+
+AI: Yes, a compiled C++ binary **can** be decompiled — but with **major caveats**:
+
+### What you *can* get:
+- **Assembly code**: Always possible with tools like `objdump`, `Ghidra`, `IDA Pro`, or `Radare2`. This is the raw machine code translated to human-readable instructions.
+- **Pseudo-C code**: Tools like **Ghidra** or **Hex-Rays Decompiler (for IDA Pro)** can produce high-level pseudocode approximations of the original C/C++.
+- **Function names**: If the binary wasn’t stripped, you might see symbols, function names, and debugging info.
+- **Control flow and structure**: You can often reconstruct loops, branches, and function call graphs.
+
+### What you *cannot* get:
+- **Original variable names, comments, or formatting**: Those are lost during compilation.
+- **Template logic and macro defini...
+
+J: Is there any way to make it undecompilable
+
+AI: Short answer: **No — but you can make it a colossal pain in the ass.**
+
+You can’t make a C++ binary *truly* undecompilable, because **machine code has to be understandable by the CPU**, and anything the CPU can understand, a reverse engineer eventually can too. But you *can* make it look like a Rube Goldberg machine in assembly form.
+
+### Here's how to make it **brutally hard** to decompile:
+
+#### 1. **Strip symbols**
+   - `strip your_binary`
+   - Removes function/variable names and debug info. First line of defense.
+
+#### 2. **Use obfuscation**
+   - Tools like **LLVM Obfuscator (Obfuscator-LLVM)**:
+     - Control flow flattening
+     - Instruction substitution
+     - Bogus code injection
+   - Result: code becomes spaghetti even at the decompiler level.
+
+#### 3. **Pack or encrypt the binar...

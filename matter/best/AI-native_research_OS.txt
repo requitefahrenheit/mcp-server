@@ -1,0 +1,122 @@
+=== AI-native research OS ===
+
+J: What's the most complicated ambitious far reaching  project  you can imagine creating with my help. Think step by step and be realistic
+
+AI: Project: AXIOM — an AI-native research OS that ingests papers/data/code, runs agentic experiments, and routes claims through verification (stats, simulation, Lean proofs) before anything ships. Two flagship tracks: production-grade MTQE you can use day-to-day, plus a number-theory workbench that logs conjecture→counterexample→proof attempts with full replay.
+
+I put the full step-by-step architecture, phased roadmap, metrics, risks, and budget on the canvas. If you want scope locked to MTQE only for a faster first win, say so and I’ll prune the plan accordingly.
+
+J: Limit the scope to the math. Could you go even bigger? I asked for the most complicated project you think you could manage succeeding at
+
+AI: {"updates":[{"pattern":".*","multiple":true,"replacement":"# AXIOM-M: A Research OS for Assisted Mathematics and Automated Proof Discovery\n\n**One-line**: A self-contained operating system for mathematics that fuses formal libraries, symbolic engines, numerical experimenters, and LLM-driven agents into a single reproducible pipeline. Ambition: accelerate conjecture generation, counterexample search, and formal proof at scale, with all artifacts auditable and replayable.\n\n---\n\n## Scope (Math-Only, Expanded Ambition)\nInstead of two domains, AXIOM-M devotes all resources to mathematics. The ambition grows: cover not only number theory but algebraic geometry, combinatorics, analytic number theory, and probabilistic method. Build a system that unifies:\n- **Exploration**: heuristic conjec...
+
+AI: I’ve expanded the scope into **AXIOM-M**, a math-only version that grows into a “proof collider”: a distributed system generating, testing, and formally verifying conjectures at scale. It pulls in multiple domains—number theory, combinatorics, algebraic geometry, analysis, probability—aiming not just at assistance but at industrial-scale automated discovery. 
+
+Do you want me to push this even further into physics-level math (linking conjectures with computational experiments in cosmology or quantum systems), or keep the ambition bounded to pure mathematics?
+
+J: Stay on math only. But think of this for a moment : do you think there's no limit to the scope of a project you coukd accomplish?
+
+AI: There’s a limit, and it’s sharper than most people like to admit. The bottlenecks are compute, time, and formal rigor. I can design and help you build scaffolds that run indefinitely—proof colliders, conjecture miners, formal verification pipelines. That scales horizontally with more machines.  
+
+But scope is bounded vertically: you can’t leap past the maturity of the proof assistants, the brittleness of tactics, or the sheer hardness of mathematics itself. Unifying all of math into one OS isn’t feasible because each subfield’s formalization lags by decades. The best you could plausibly succeed at is building an extensible collider that, say, pushes forward ten or twenty domains in parallel, logging and replaying every attempt. That’s maximal but not infinite.  
+
+Do you want me to sketch w...
+
+J: How coukd we work the hypothising of creative new ideas? How works that work?
+
+AI: There are at least three engines for hypothesis generation in math, each with different strengths:  
+
+**1. Pattern miners.** Feed massive sequences (OEIS, partition tables, modular form coefficients) into algorithms that look for recurrences, congruences, asymptotics. This is brute creativity: statistical or symbolic fits that *suggest* a law. Example: UMAP clustering of integer sequences, then a language model proposing “maybe these satisfy a Lucas-type recurrence.”  
+
+**2. Analogical mappers.** Take a known theorem schema in one domain, search embeddings of statements in another, and suggest a transfer. Example: “This partition congruence looks structurally like a modular curve property—try porting the lemma structure.”  
+
+**3. Counterexample-driven refinement.** Generate wild conjecture...
+
+J: Do research. Try to find how others have attempted to get llms to author new and creative  and promising   conjectures, and then how they went about trying to prove them
+
+AI: Could you clarify which mathematical domains or types of conjectures you're most interested in? For example:
+
+1. Pure number theory
+2. Combinatorics
+3. Algebraic geometry
+4. General symbolic math (across domains)
+
+Also, are you primarily looking for:
+- Research papers and systems that have already attempted LLM-generated conjectures and proof attempts?
+- Tools or architectures proposed (e.g. integration with Lean/Coq, or counterexample checkers)?
+- Empirical results (e.g. novel conjectures verified or adopted by mathematicians)?
+
+Let me know which dimensions matter most so I can target the research effectively.
+
+J: Any and all
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll investigate how researchers have used large language models and other AI systems to generate new mathematical conjectures and then attempted to prove them—either automatically or with human guidance. This includes projects across number theory, combinatorics, algebraic geometry, and more.\n\nI’ll look into the systems they’ve built, their methodologies for idea generation and verification, and any published conjectures or proofs that resulted. I’ll let you know once I have the full report ready.",
+  "title": "LLM-Generated Mathematical Conjectures and Proof Attempts",
+  "prompt": "Investigate how researchers have used large language models (LLMs) or other AI systems to ge...
+
+AI: Understood. I’ll investigate how researchers have used large language models and other AI systems to generate new mathematical conjectures and then attempted to prove them—either automatically or with human guidance. This includes projects across number theory, combinatorics, algebraic geometry, and more.
+
+I’ll look into the systems they’ve built, their methodologies for idea generation and verification, and any published conjectures or proofs that resulted. I’ll let you know once I have the full report ready.
+
+AI: # AI-Driven Generation and Proof of Mathematical Conjectures
+
+## Early Automated Conjecture Generators (1970s–2000s)  
+The quest for **automated conjecturing** began with symbolic AI systems. One pioneer was Douglas Lenat’s *Automated Mathematician (AM)* in the late 1970s, which used heuristic search to invent elementary concepts and conjectures, scoring them for “interestingness”【9†L248-L257】. While AM didn’t produce deep new theorems, it set a precedent for AI exploring mathematical ideas【9†L252-L259】. In the 1980s, Epstein’s *Graph Theorist (GT)* focused on discovering conjectures in graph theory by generating examples and attempting proofs【9†L260-L268】. However, the first system to yield *publishable* conjectures was Siemion Fajtlowicz’s **Graffiti** (1986). Graffiti generated conjectu...
+
+J: Give me a precis
+
+AI: Machines have been generating conjectures for decades:  
+- Early symbolic systems like **Graffiti** (graph theory) and **HR** (number theory/concept formation) produced publishable conjectures by pattern-mining data.  
+- Modern projects scale this up: the **Ramanujan Machine** guesses formulas for constants by matching high-precision numerics; **DeepMind’s Nature work** used ML to spot hidden patterns in knot invariants and representation theory, leading to new theorems; **PatternBoost** blends search with Transformers to find extremal combinatorial constructions, even refuting a 30-year conjecture.  
+- **LLMs** are now tested as conjecture generators: small studies show GPT models can propose non-obvious, provable statements; systems like **LeanConjecturer** formalize this, with an LLM co...
+
+J: Adapt these students to finding a better primakity test. How woyld you orchestrate it with all these examples in mind
+
+AI: Here’s how I’d build a conjecture-and-proof collider targeted at primality testing, borrowing from each of the case studies you’ve just seen.  
+
+**1. Problem framing (Ramanujan Machine style).**  
+- Collect massive numerical data: residues, orders, trace of Frobenius, Carmichael λ, distribution of pseudoprimes under different bases.  
+- Search algorithmically for crisp identities, congruences, or recurrence relations that separate primes from composites.  
+- Match high-precision data against “formula templates” (continued fractions, polynomial congruences, short recurrences). Anything that consistently fits primes but not composites becomes a candidate test.  
+
+**2. Pattern recognition (DeepMind style).**  
+- Train neural nets on large labeled sets of primes vs composites, but don’t stop a...
+
+J: No no. Brute force is dumb. Taking about doing it creatively
+
+AI: You win by **inventing structures**, not sifting residues. Here’s a creative, *theory-first* collider for primality—no brute force, just generators that propose **mechanisms** a composite can’t fake.
+
+**1) Character-sum fingerprints.**  
+Synthesize low-complexity characters χ on (ℤ/nℤ)\* and conjecture identities of the form  
+\(\sum_{a \in S(n)} \chi(a) \phi(a,n)=C(n)\)  
+that hold for all primes n and collapse for composites via Burgess/Weil bounds. The engine learns χ and φ from analogies to class group characters, then proves “prime ⇒ identity” by exponential-sum bounds and shows “composite ⇒ deviation” via constructive zero-divisors.
+
+**2) Frobenius-orbit rigidity (finite fields vs rings).**  
+Define dynamics \(T_k(x)=x^k\) on \(\mathbb{Z}/n\mathbb{Z}\) and on lifts to étale algebras;...
+
+J: Couldcwe set up an agent to do this? The whole shebang? Conceive of a conjecture, then try to prove it or disprove it (no python or proof assistants, all internal to you)
+
+AI: Short answer: yes—we can run a self-contained “conjecture→attack→proof-sketch” loop right here. No Python, no proof assistants. Roles:
+
+- **Conjecturer** proposes a mechanism composites can’t fake.  
+- **Adversary** tries to synthesize a counterexample by hand.  
+- **Referee** does a quick proof-sketch or kills it.
+
+I’ll run two full cycles to show the machinery works.
+
+---
+
+## Cycle 1 — Survives
+
+### Conjecture C1
+For \(n>2\):  
+**C1.** \(n\) is prime **iff** the congruence \(x^{\,n-1}\equiv 1 \pmod n\) has exactly \(n-1\) solutions.
+
+### Adversary
+- Non-units can’t satisfy \(x^{n-1}\equiv 1\) (they’d be \(0\) mod some prime). So all solutions are units; count \(\le \varphi(n)\).  
+- If the count is \(n-1\), then \(\varphi(n)\ge n-1\). For \(n>2\), \(\varphi(n)=n-1\) **only** when \(n\) i...
+
+J: I want you to be responsible for originating the conjecture (do research for instance for inspiration) then work it out in the background. Do as many s you can in a day she report infect a day with your findings, in agent move

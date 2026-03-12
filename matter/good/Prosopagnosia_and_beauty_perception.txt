@@ -1,0 +1,12 @@
+=== Prosopagnosia and beauty perception ===
+
+J: Do people with prosapagnosia but care about ugly abs beauty
+
+AI: Yes.  
+Prosopagnosia is a perceptual deficit in recognizing individual faces, not a general blindness to visual aesthetics. Most people with it still perceive and evaluate beauty, ugliness, symmetry, and style—they just can’t reliably link a face to a specific person. Physical attractiveness still registers; the problem is memory-binding and recognition, not the underlying aesthetic perception.
+
+J: Give some modern art museums in la
+
+AI: Here’s a focused lineup of modern and contemporary art museums across Los Angeles—different architectures, missions, experiences. No praise, just precision:
+
+businesses_map{"name":"The Broad","location":"Los Angeles, CA, United States","description":"Contemporary art museum downtown with free admission and rotating exhibitions (e.g. Warhol, Basquiat).","cite":"turn0search2"}{"name":"Museum of Contemporary Art (MOCA)","location":"Los Angeles, CA, United States","description":"Artist-founded museum dedicated to post-1940 contemporary art.","cite":"turn0news21"}{"name":"Los Angeles County Museum of Art (LACMA)","location":"Los Angeles, CA, United States","description":"Largest art museum on the West Coast, with modern and contemporary art galleries; undergoing a major new building opening...

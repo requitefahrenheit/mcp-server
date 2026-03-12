@@ -1,0 +1,49 @@
+=== prompt ===
+
+J: I want to prompt an llm to do novel mathematical  research. Specifically in the area of primality  testing. I want it to find a new method akin to AKS and miller-rubin etc. I want it to be practical and fast. I've had a lot of troubke before getting this to work. Interview me a qurstuon at a time about it
+
+AI: Which LLMs and prompt structures have you already tried for primality-test research, and where did those attempts break down?
+
+J: Open ai o4. What happens is I tell it code several avebues of research at once that seem promising, to proceed down each one a step at a time, and to frost back it's progress. It claims to be making progress, but ultimately there's a flaw. I've tried telling it to check each step as it goes but again there anyways seems to be a flaw. I've tried having it read up to date resources on the web as well
+
+AI: Which verification routines do you impose at each step of its research process?
+
+J: I say "find the flaw" or "rigorously check the logic of every step "
+
+AI: What proof format do you expect from the LLM: formal proof‐assistant scripts (Coq/Isabelle) or detailed human‐readable proofs with explicit lemmas and inference steps?
+
+J: Human readable for now. In practice once it claims it's found a solution, I ask it to code and then I test it. Either it fails to live up to its promise if it's cheating by using a default primakity test
+
+AI: What criteria will you use to confirm that the model’s algorithm is genuinely novel rather than a variant of existing primality tests?
+
+J: I check firstly if it agrees with the ground truth on certain examples. Then I check notorousky difficult ones like carmichael numbers. Then I check the time comolexity
+
+AI: Specify the input‐size target and your performance threshold. What maximum bit-length must it handle, on what hardware, and within what time per test for you to call it “practical”?
+
+J: Ideally up to 1024-bit. I'd like it to run better than the SOTA which for deterministic iff tests is (log n)^4
+
+AI: What absolute runtime do you consider acceptable for a 1024-bit primality test on your Apple M3 MacBook Air (8-core)? For example, under 1 s, 100 ms, or some other bound? Will you accept a multithreaded implementation, and in which language (C++ with GMP, Python, etc.)?
+
+J: They'd not crucial so long as the time complexity is good enough
+
+AI: Specify whether the test must be unconditionally proven for all integers, or if you’ll accept methods that rely on unproven assumptions such as the Generalised Riemann Hypothesis.
+
+AI: Understood. The test must be unconditionally correct for all inputs. Next: may the algorithm use randomness with a provable, bounded error rate (e.g. Monte Carlo or Las Vegas), or must it run deterministically and always return the correct result?
+
+J: Deterninistic
+
+AI: What response structure will you require when it proposes a new test? For example, a clear theorem statement, a human-readable proof, pseudocode for the algorithm, and a complexity analysis.
+
+J: Any and all
+
+AI: Which mathematical domains should the model explore first when hunting for a new deterministic primality test—cyclotomic and formal-group methods like AKS, elliptic-curve or isogeny techniques, spectral or trace-based approaches, combinatorial group invariants, p-adic analyses, or something else?
+
+J: Well it shoykd be free to search the web for up to date research. That will inform its choices
+
+AI: Which online repositories and publication venues should it consult (for example arXiv, MathSciNet, major conference proceedings, GitHub), and what criteria should it use to assess the relevance and reliability of any web-sourced research?
+
+J: Any it can find
+
+AI: How many candidate approaches should it explore in parallel, and what clear criteria will you use to abandon an unpromising line of inquiry?
+
+J: Let's say 5. It's not clear

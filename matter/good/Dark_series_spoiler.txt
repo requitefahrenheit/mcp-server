@@ -1,0 +1,44 @@
+=== Dark series spoiler ===
+
+J: Spoil the German series dark for me
+
+AI: entity["tv_show","Dark","german netflix series"] ends with the reveal that almost everything you see takes place in two artificial realities created by a failed experiment in a third, original world.
+
+In the origin world, a clockmaker named H.G. Tannhaus tries to bring back his dead son, daughter-in-law, and granddaughter after a car crash. His machine misfires. It splits reality into two mirrored worlds and traps them in a self-sustaining time knot.
+
+Those two worlds are the ones you spend three seasons in. Jonas exists in one. Martha exists in the other. Their lives, families, and tragedies are locked into causal loops where the future causes the past and vice versa. Every attempt to fix things just reinforces the loop.
+
+Jonas grows up to become Adam. He believes the only escape is to...
+
+J: What are the dates we visit
+
+AI: entity["tv_show","Dark","german netflix series"] moves across a fixed set of calendar years. Here are the ones you actually visit, grouped by era.
+
+1888.  
+This is where Jonas, Magnus, Franziska, and Bartosz get stranded. It’s the origin of Sic Mundus as a cult-like project. Tannhaus is younger here. The long game starts.
+
+1921.  
+Sic Mundus headquarters exists in full form. Adam operates from here. Noah is a priest. The chair experiments happen around this period.
+
+1953.  
+Postwar Winden. Young Claudia meets Helge. The nuclear plant groundwork is laid. Bodies appear, starting the town’s quiet rot.
+
+1954.  
+A brief continuation of 1953. Consequences land. Relationships lock in.
+
+1986.  
+The central hinge year. The nuclear incident occurs. Mikkel disappears. Time travel becomes structura...
+
+J: What gauged in the 2052 world. What do we know about it
+
+AI: entity["tv_show","Dark","german netflix series"]
+
+2052 is the long shadow of the 2020 apocalypse. Winden is physically wrecked. The power plant is a sealed ruin. Radiation pockets remain. Most people are dead or gone.
+
+Society collapses into small, harsh groups. Elisabeth Doppler leads the dominant faction. She enforces silence and ritual. Time travel knowledge becomes religion. The God Particle is treated as sacred and dangerous.
+
+Technology is scavenged and unreliable. Weapons are crude. Food is scarce. Childhood barely exists. Trust is thin.
+
+Jonas arrives here after being thrown forward. This is where he learns the future is real and fixed. The despair here pushes him toward becoming Adam later.
+
+Time travel still functions, but only through the stabilized God Particle in the power ...

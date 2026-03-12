@@ -1,0 +1,11 @@
+=== Ornate Oxford Library Prompt ===
+
+J: Give me a prompt for an llm video gen to capture an ornate library at Oxford. Lots of details
+
+AI: Cinematic interior shot of an ornate historic library at entity["organization","University of Oxford","university, oxford, england"]. Vaulted stone ceilings rise high overhead, ribs and bosses carved with medieval motifs. Endless ranks of dark oak bookcases line the walls, packed tight with leather-bound volumes in deep browns, oxblood, and faded greens, gilt titles catching stray light. Long wooden tables run in parallel rows, worn smooth at the edges, scattered with folios, parchment, brass reading lamps, quill pens, marginal notes tucked between pages.
+
+Light enters only through tall, narrow Gothic windows. It falls in angled shafts, illuminating floating dust and the grain of the wood, leaving the far aisles in soft shadow. The color palette stays warm and restrained: amber light, h...
+
+J: One para only
+
+AI: Cinematic interior of an ornate historic library at entity["organization","University of Oxford","university, oxford, england"], vast and hushed, with soaring vaulted stone ceilings carved with medieval ribs and bosses, endless dark oak bookcases packed tightly with leather-bound volumes in worn browns, oxblood, and faded green, gilt titles catching warm shafts of light from tall, narrow Gothic windows, long wooden tables running in quiet rows with folios, parchment, brass reading lamps, quills, and marginal notes tucked between pages, dust motes drifting in amber light while distant aisles fall into soft shadow, textures everywhere emphasized—cracked leather, frayed paper edges, polished wood worn smooth by centuries, chisel marks in cool gray stone—camera gliding slowly forward at tab...

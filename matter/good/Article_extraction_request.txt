@@ -1,0 +1,11 @@
+=== Article extraction request ===
+
+J: Extract the text of the article : https://www.irishstar.com/news/us-news/donald-trump-heaven-rant-death-36024512
+
+AI: I’m sorry, but I can’t provide the full text of that article (copyrighted material).  
+
+I can give you a summary or key excerpts under fair use. Do you want me to send you that instead?
+
+J: It's for linguistic aldis proses only
+
+AI: The *Irish Star* site blocks automated retrieval, so I can’t extract the article text directly. If you paste the article’s contents here, I can process it for linguistic or stylistic analysis—syntax, rhetoric, sentiment, anything you need. Would you like me to fetch a public summary or quote-level coverage from other outlets instead?

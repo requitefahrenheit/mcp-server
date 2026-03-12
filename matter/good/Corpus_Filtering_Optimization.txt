@@ -1,0 +1,185 @@
+=== Corpus Filtering Optimization ===
+
+J: I'm building a corpus filtering pipeline to extract clean, domain-relevant English sentences from a massive, noisy, web-derived corpus. The objective is to retain sentences stylistically and semantically similar to a curated gold set. These will be used for translation training and downstream Quality Estimation (QE) tasks.
+
+Here's how the system works:
+
+It clusters the gold reference set using UMAP + HDBSCAN to identify internal subdomains (e.g., legal, technical, conversational).
+
+It performs stratified sampling across all clusters (including a controlled ratio of outliers) to build a rich, representative embedding pool.
+
+It computes SentenceTransformer embeddings (all-mpnet-base-v2) for candidate corpus lines, compares them to gold embeddings using cosine similarity, and calculates a compound similarity score:
+
+compound = 0.5 * near + 0.3 * top_n + 0.2 * mean
+It clusters the gold reference set using UMAP + HDBSCAN to identify internal subdomains (e.g., legal, technical, conversational).
+
+where:
+
+near: highest similarity to any gold
+
+top_n: average of top 3 similarities
+
+mean: mean across all similarities
+
+Sentences are retained only if they exceed tightened thresholds:
+
+near ≥ 0.495, top_n ≥ 0.495, mean ≥ 0.50
+It performs stratified sampling across all clusters (including a controlled ratio of outliers) to build a rich, representative embedding pool.
+
+Progress and filtering stats are printed live, and each retained line is output with full scoring.
+
+You’re helping me optimize parameters, tune sampling and scoring heuristics, and refine this into a reliable large-scale filter for high-quality, in-domain training data. Please remember everything about this system and let’s pick up where we left off.
+
+here is the script. its called aqueous.py:
+
+#!/usr/bin/env python3
+import argparse
+import sys
+import time
+import random
+import numpy as np
+import torch
+from sentence_transformers import SentenceTransformer, util
+import umap
+import hdbscan
+
+torch.set_default_dtype(torch.float16)
+
+# ----------------------------
+# Embedding + Clustering
+# ----------------------------
+def cluster_gold_lines(lines, embed_model, n_neighbors=20, n_components=2, min_cluster_size=80):
+    embeddings = embed_model.encode(lines, convert_to_tensor=True).cpu().numpy()
+    reducer = umap.UMAP(n_neighbors=n_neighbors, n_components=n_components, random_state=42)
+    reduced = reducer.fit_transform(embeddings)
+    clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, min_samples=10, cluster_selection_epsilon=0.05)
+    labels = clusterer.fit_predict(reduced)
+    cluster_map = {}
+    for idx, label in enumerate(labels):
+        cluster_map.setdefault(label, []).append((idx, lines[idx]))
+    return cluster_map
+
+# ----------------------------
+# Stratified Sampling
+# ----------------------------
+def stratified_sampling(cluster_map, per_cluster=30, outlier_ratio=0.20):
+    sampled = []
+    clusters = [cid for cid in cluster_map if cid != -1]
+    for cid in clusters:
+        items = cluster_map[cid]
+        k = 30 if len(items) > 60 else 15
+        sampled.extend([x[1] for x in random.sample(items, min(k, len(items)))])
+    if -1 in cluster_map:
+        outliers = cluster_map[-1]
+        count = int(len(sampled) * outlier_ratio)
+        sampled.extend([x[1] for x in random.sample(outliers, min(count, len(outliers)))])
+    return sampled
+
+# ----------------------------
+# Filtering Logic
+# ----------------------------
+def filter_batch(batch, embed_model, gold_embs, thresholds, device):
+    results = []
+    embeddings = embed_model.encode(batch, convert_to_tensor=True, device=device)
+    sims = util.cos_sim(embeddings, gold_embs).cpu().numpy()
+    for i, row in enumerate(sims):
+        near = float(np.max(row))
+        top_n = float(np.mean(sorted(row, reverse=True)[:3]))
+        mean = float(np.mean(row))
+        if near < thresholds['near'] and top_n < thresholds['top_n'] and mean < thresholds['mean']:
+            continue
+        score = 0.5 * near + 0.3 * top_n + 0.2 * mean
+        results.append((score, near, top_n, mean, batch[i]))
+    return results, len(batch), len(results)
+
+# ----------------------------
+# Main
+# ----------------------------
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--samples", required=True)
+    parser.add_argument("--corpus", required=True)
+    parser.add_argument("--batch", type=int, default=128)
+    parser.add_argument("--model_name", default="all-mpnet-base-v2")
+    parser.add_argument("--gold_sample_per_cluster", type=int, default=30)
+    parser.add_argument("--umap_n_components", type=int, default=2)
+    parser.add_argument("--umap_n_neighbors", type=int, default=20)
+    parser.add_argument("--hdbscan_min_cluster_size", type=int, default=80)
+    parser.add_argument("--outlier_ratio", type=float, default=0.20)
+    args = parser.parse_args()
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    sys.stderr.write(f"Using device: {device}\n")
+
+    with open(args.samples, "r", encoding="utf-8") as f:
+        gold_lines = [line.strip() for line in f if line.strip()]
+
+    embed_model = SentenceTransformer(args.model_name, device=device)
+    sys.stderr.write("Clustering and sampling...\n")
+    cluster_map = cluster_gold_lines(
+        gold_lines,
+        embed_model,
+        n_neighbors=args.umap_n_neighbors,
+        n_components=args.umap_n_components,
+        min_cluster_size=args.hdbscan_min_cluster_size,
+    )
+    sampled_gold_lines = stratified_sampling(cluster_map, per_cluster=args.gold_sample_per_cluster, outlier_ratio=args.outlier_ratio)
+    gold_embs = embed_model.encode(sampled_gold_lines, convert_to_tensor=True, device=device)
+
+    thresholds = {"near": 0.495, "top_n": 0.495, "mean": 0.50}
+
+    with open(args.corpus, "r", encoding="utf-8") as f:
+        batch, total, kept = [], 0, 0
+        start_time = time.time()
+        for line in f:
+            line = line.strip()
+            if not line: continue
+            batch.append(line)
+            if len(batch) == args.batch:
+                results, b_total, b_kept = filter_batch(batch, embed_model, gold_embs, thresholds, device)
+                total += b_total
+                kept += b_kept
+                for row in results:
+                    print(f"{row[0]:.4f}\t{row[1]:.4f}\t{row[2]:.4f}\t{row[3]:.4f}\t{row[4]}")
+                batch = []
+                if total % 1000 < args.batch:
+                    rate = total / (time.time() - start_time)
+                    pct = (kept / total) * 100 if total > 0 else 0
+                    sys.stderr.write(f"[Processed: {total}] Kept: {kept} ({pct:.2f}%) | Rate: {rate:.2f} lines/sec\n")
+                    sys.stderr.flush()
+
+        if batch:
+            results, b_total, b_kept = filter_batch(batch, embed_model, gold_embs, thresholds, device)
+            total += b_total
+            kept += b_kept
+            for row in results:
+                print(f"{row[0]:.4f}\t{row[1]:.4f}\t{row[2]:.4f}\t{row[3]:.4f}\t{row[4]}")
+            rate = total / (time.time() - start_time)
+            pct = (kept / total) * 100 if total > 0 else 0
+            sys.stderr.write(f"[Processed: {total}] Kept: {kept} ({pct:.2f}%) | Rate: {rate:.2f} lines/sec\n")
+            sys.stderr.flush()
+
+if __name__ == "__main__":
+    main()
+It computes SentenceTransformer embeddings (all-mpnet-base-v2) for candidate corpus lines, compares them to gold embeddings using cosine similarity, and calculates a compound similarity score:
+
+AI: Below is a concrete punch‑list to tighten the pipeline. I stick to the facts—no padding. If you want any of these baked into a fresh script, tell me and I’ll print it in full.
+
+---
+
+### 1.  Gold‑side clustering & sampling  
+| Topic | Current | Pain‑point | Suggested tweak | Rationale |
+|-------|---------|-----------|-----------------|-----------|
+| **UMAP n_components** | 2 | Collapses some sub‑domains into one plane | 3 | Captures fine‑grained style axes; small GPU cost. |
+| **UMAP n_neighbors** | 20 | Works for dense sets, bleeds sparse ones | 15–25 grid‑search | Evaluate with **relative cluster stability** (HDBSCAN `probabilities_`). |
+| **HDBSCAN min_cluster_size** | 80 | Hides small but important styles | 40–60 | Keeps rare legal/medical micro‑styles. |
+| **Outlier ratio in sampling**...
+
+J: Give me a list. One sentence each. Summarizing -everything- everything ever talked about in this entire conversation
+
+AI: 1. We designed a corpus‐filtering pipeline that embeds candidate lines, compares them to clustered gold embeddings, and keeps only those above near/top-n/mean similarity thresholds.  
+2. We tuned UMAP, HDBSCAN, and stratified-sampling hyper-parameters to preserve rare sub-domain styles while controlling outlier weight.  
+3. We debated compound–score weights (0.5 near + 0.3 top-n + 0.2 mean) and tightened per-metric cut-offs around 0.50 to hit a 0.5 %–1 % keep-rate.  
+4. We added pre-embedding cheap filters such as token-length, ASCII sanity, Zipf buckets, and initial-capital checks to save GPU time.  
+5. We discussed replacing brute-force cosine with a FAISS IVF-flat or HNSW index to boost similarity throughput roughly ten-fold.  
+6. We considered CUDA streams and batched I/O to overlap em...

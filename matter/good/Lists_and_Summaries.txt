@@ -1,0 +1,68 @@
+=== Lists and Summaries ===
+
+J: list my lisys
+
+AI: Here are your current lists:
+
+---
+
+**🧾 Chores**  
+1. Call allergist  
+2. Reschedule Dr. Wu  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Renew license  
+5. Renew registration  
+6. Schedule blood test  
+7. French citizenship  
+8. New contact lenses  
+
+---
+
+**🧠 Work Projects**  
+1. Monolingual Spanish harvesting  
+2. Do preliminary spa→eng training  
+3. Create synthetic data for the LPs that probably already contain one version of the translations (MT)  
+4. Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?  
+
+---
+
+**💊 Medications**  
+- Presugrel  
+- Rosuvastatin  
+- Valsartan  
+- Paxil  
+- Lamictal  
+- Montelukast  
+- Trelegy  
+- Melatonin  
+- Albuterol (as needed)  
+- Longevity supplement  
+- Cognitive supplement  
+
+---
+
+Let me know if you want...
+
+J: add to chores: renew Rx for Rovastatin
+
+AI: Done. Here's your updated **chores** list:
+
+1. Call allergist  
+2. Reschedule Dr. Wu  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Renew license  
+5. Renew registration  
+6. Schedule blood test  
+7. French citizenship  
+8. New contact lenses  
+9. Renew Rx for Rosuvastatin
+
+J: when i start a new chatgpt project and i incude docs, what effect does that have?
+
+AI: When you start a new ChatGPT project and include docs (like PDFs, Google Docs, or text files), you're essentially giving me reference material to work with. The effects are:
+
+1. **Context Injection**: I read those docs and load relevant sections into context for the current session. This informs my answers and lets me pull exact phrasing, ideas, or data from the documents.
+
+2. **Searchable Knowledge**: I can search across those documents intelligently—so if you ask a follow-up question, I can dig back into the files to find specifics, even if the files are long or complex.
+
+3. **Session Scope Only**: Unless you ask me to remember something explicitly, those documents only affect that particular thread. Once the project ends or the chat resets, that reference material vanishes unless re-upl...

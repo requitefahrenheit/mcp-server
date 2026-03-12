@@ -1,0 +1,43 @@
+=== Rotational arithmetectomy explanation ===
+
+J: Rotational Aritgectomy?
+
+AI: You’re reaching for a term that *sounds* like it ought to already exist. It doesn’t. Let’s pin down what you might be gesturing toward, then decide whether the construct is viable or nonsense.
+
+**One reading:**  
+A rotational scheme for *arithmetical disassembly* — stripping an integer through repeated cyclic group actions rather than straight-line factor extraction. Something like: apply a rotating family of morphisms \( f_{\theta} : \mathbb{Z}_n \to \mathbb{Z}_n \) that sharpen or collapse structural invariants until a terminal invariant (prime/composite) drops out.
+
+**Another reading:**  
+A geometric-style operator on integers that rotates the representation (digit system, basis, residue classes) and excises unstable structure each cycle — an “arithmetic lobotomy wheel.” The closest thi...
+
+J: No rotational aritheoctomy. Look it up
+
+AI: ## entity["medical_procedure", "Rotational Atherectomy", 0]  
+image_group{"layout":"bento","aspect_ratio":"1:1","query":["rotational atherectomy burr device","coronary artery calcified plaque rotational atherectomy","interventional cardiology rotablator procedure fluoroscopy"],"num_per_query":1}
+
+Yes — you meant *rotational atherectomy*, not “aritheoctomy.” Here’s what it is, how it’s done, when it’s used, and what risks to bear in mind. I’ll leave out a verbose explanation; you’ll get the essentials.
+
+---
+
+### What it is  
+Rotational atherectomy is a catheter-based heart/vascular procedure in which a high-speed rotating burr (diamond-coated) is advanced into a calcified/rigid arterial segment to “shave off” or ablate the hardened plaque so that subsequent balloon angioplasty or sten...
+
+J: Stents vs bypass surgery? Outcomes?
+
+AI: Short version:  
+stents (PCI) and bypass (CABG) both save lives, but they win in different categories and in different patient types.
+
+---
+
+### Big picture
+
+Across a lot of trials and meta-analyses:
+
+- **Overall survival**  
+  For many patients with stable coronary disease, especially **multivessel disease**, CABG tends to give **better long-term survival** and fewer heart attacks than PCI, while early survival is similar. citeturn0search10turn0search14turn0search32  
+
+- **Repeat procedures**  
+  PCI almost always means **more repeat revascularizations** over the next 5–10 years. CABG is more “one and done”. citeturn0search10turn0search5  
+
+- **Stroke**  
+  CABG has a **higher early stroke risk**; PCI has **lower early stroke risk** but more later heart attacks and repeat procedur...

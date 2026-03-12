@@ -1,0 +1,70 @@
+=== Sync video with YouTube ===
+
+J: I've got a video saved on my film with no sound. If like to play it at the same time I play a youtube video of a song. I'm on  iphone
+
+AI: There’s no native way on iPhone to *perfectly sync* a silent video with a YouTube audio track, but you can approximate it:
+
+### Option 1: Manual Sync
+1. **Open your Photos app** → play your silent video but *pause* it at 0:00.
+2. **Open Safari or YouTube app** → find the song.
+3. Start playing the song.
+4. Quickly switch back to Photos and hit play on the video.
+
+It’ll desync over time but works short-term.
+
+### Option 2: Third-Party App
+Use **CapCut** (free, no watermark):
+1. Import your silent video.
+2. Tap **Audio** → **Extract sound from video** → paste in the YouTube video URL.
+   - Or download the song separately and add it manually.
+3. Export the final video with sound.
+
+Let me know if you want to download the YouTube audio directly onto your phone — I can walk you through that too.
+
+J: I dint need to sync anything. Just play them both
+
+AI: Got it. If all you want is to **play your silent video and a YouTube song at the same time**, no editing, just parallel playback — here’s how to do it on iPhone:
+
+---
+
+### ✅ Easiest Method (Split App View via Safari + Photos)
+1. **Open YouTube in Safari** (not the YouTube app).
+2. Start playing the song.
+3. Minimize Safari into **Picture-in-Picture (PiP)** mode:
+   - Tap the **PiP icon** or swipe up to go home.
+4. While the PiP YouTube audio keeps playing, **open your Photos app**.
+5. Play your silent video.
+
+You’ll now see:
+- Video in Photos.
+- YouTube audio floating in PiP.
+
+---
+
+### Alternate if Safari Doesn't Let You Do PiP
+- Use **YouTube Premium** → background play works directly.
+- Or use **third-party apps** like *Vinegar* or *YouTube PiP* browser extensions to force PiP mode from ...
+
+J: Playing a saved video on my iPhone can I effect the playback speed
+
+AI: Not directly in the Photos app. It plays videos at normal speed only.
+
+### Here are your options:
+
+#### **1. Use iMovie (free, built-in)**
+- Open **iMovie**, create a new project, import your video.
+- Tap the video in the timeline → tap the **speed icon (speedometer)**.
+- Adjust playback speed (slower or faster).
+- You can then export the adjusted video or just play it within iMovie.
+
+#### **2. Use VLC for iOS**
+- Download **VLC** from the App Store.
+- Import your video via Files or Photos.
+- While playing, tap the **clock icon** to adjust speed (supports 0.25x to 4x).
+
+#### **3. Use Shortcuts (hacky)**
+- Create a shortcut to **encode a video at a different speed**, but this requires re-saving it.
+
+---
+
+Fastest method: **iMovie if you want a clean Apple-native experience**, **VLC** if you ...

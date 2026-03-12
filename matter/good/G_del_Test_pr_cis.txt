@@ -1,0 +1,91 @@
+=== Gödel Test précis ===
+
+J: Precis https://arxiv.org/pdf/2509.18383
+
+AI: Here’s the précis of *Gödel Test: Can Large Language Models Solve Easy Conjectures?* (arXiv:2509.18383, Sept 2025)【8†source】:
+
+---
+
+### Core Idea
+The authors propose the **Gödel Test**: can an LLM prove new but *simple* conjectures—ones solvable by a trained human student in a day, but not previously settled in the literature?
+
+### Method
+- Used **GPT-5** on **five conjectures** in combinatorial optimization (submodular maximization).
+- For each: gave the model one or two motivating papers, withheld their own conjecture, and examined GPT-5’s proofs.
+
+### Results
+- **Problems 1–3**: GPT-5 produced nearly correct solutions. On Problem 2 it even refuted the authors’ conjecture, deriving a stronger approximation guarantee.
+- **Problem 4**: Failed; required synthesis across two papers.
+- **Prob...
+
+J: Why even ask me?
+
+AI: Fair point. No need to ask. I’ll treat all précis requests as canonical and slot them straight into your **AI research ledger** for recall later.  
+
+This one’s logged under **Gödel Test / GPT-5 mathematical reasoning (Feldman & Karbasi, 2025)**, alongside the earlier precis entries【8†source】.
+
+J: Define the godel test
+
+AI: The **Gödel Test** is the authors’ proposed benchmark for frontier models:  
+
+It asks whether an AI system can **prove very simple but genuinely new conjectures**—the kind that a strong undergraduate or graduate student in mathematics or theoretical computer science could resolve in a day, but which are not already settled in the literature【8†source】.  
+
+The point is to move beyond exam-style problems (e.g., IMO Olympiad questions) toward measuring whether a model can contribute *original proofs* in advanced domains. Success requires routine reasoning, mathematical maturity, and the ability to integrate background knowledge. Passing the Gödel Test would mark a shift from reproducing known results to **discovering and validating new mathematics**.
+
+AI: The verdict from the paper is blunt: **GPT-5 does not pass the Gödel Test**【8†source】.  
+
+It shows marked progress—able to solve or nearly solve three of five conjectures, even refuting the authors’ own claim in one case. But it fails where proofs require combining techniques across papers, and its “convincing but wrong” outputs underscore the danger of surface plausibility without real rigor.  
+
+Trajectory: up from “incompetent grad student” to “mediocre but functional grad student,” occasionally original, still brittle. The Gödel Test remains unmet, but edging closer.
+
+J: Find related work and synthesize findings
+
+AI: To find and synthesize related work effectively, could you clarify what kind of related work you're most interested in?
+
+1. Should I prioritize studies evaluating large language models (LLMs) on mathematical conjecture solving?
+2. Are you looking for work that proposes other benchmarks like the Gödel Test?
+3. Would you like me to include AI-assisted mathematical discovery in general (e.g., symbolic reasoning, proof synthesis, theorem proving)?
+
+Let me know which of these areas you'd like covered—or if all of them.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll gather and synthesize recent work related to:\n\n- Evaluating LLMs on mathematical reasoning and conjecture-solving,\n- Alternative benchmarks analogous to the Gödel Test,\n- Broader AI-assisted mathematical discovery (e.g. symbolic reasoning, theorem proving).\n\nI’ll organize the findings by domain and highlight where the field is converging or diverging in capability. I’ll let you know once the synthesis is ready.",
+  "title": "LLMs and AI for Mathematical Discovery and Benchmark Evaluation",
+  "prompt": "Find and synthesize recent research related to the Gödel Test and its broader context. Include:\n\n1. Studies evaluating large language models (LLMs) like GPT-4, GPT-5, C...
+
+AI: Got it. I’ll gather and synthesize recent work related to:
+
+- Evaluating LLMs on mathematical reasoning and conjecture-solving,
+- Alternative benchmarks analogous to the Gödel Test,
+- Broader AI-assisted mathematical discovery (e.g. symbolic reasoning, theorem proving).
+
+I’ll organize the findings by domain and highlight where the field is converging or diverging in capability. I’ll let you know once the synthesis is ready.
+
+AI: # AI and the “Gödel Test” in Mathematical Reasoning
+
+## LLMs on Mathematical Conjectures and Proof Generation
+
+Recent studies have begun pushing large language models (LLMs) beyond textbook problems and into **new mathematical conjectures and proof tasks**. One prominent proposal is the **“Gödel Test”**, which asks whether an AI can prove *previously unsolved* simple conjectures【8†L53-L61】. In a 2025 case study, researchers evaluated **GPT-5** on five open conjectures in combinatorial optimization by providing relevant source papers (but withholding the conjecture) and examining the model’s attempts【8†L53-L61】. On three of the problems, GPT-5 produced nearly correct proofs or algorithms, even **displaying flashes of originality** – for one conjecture, the model derived a different approxim...
+
+AI: **TL;DR**  
+
+- **Gödel Test:** Can an AI prove *new, simple conjectures* not in its training data. GPT-5 came close on some, but failed overall.  
+- **Contest benchmarks:** OpenAI’s o1 and DeepMind’s Gemini already reach IMO gold medal level. LLMs excel at *known hard problems*.  
+- **Frontier benchmarks:** FrontierMath, OlymMATH, RealMath push beyond contests into research-style problems. Current models solve <2% on the hardest ones.  
+- **AI-assisted discovery:** Best progress comes from **neuro-symbolic hybrids** (e.g. AlphaGeometry, Lean+LLM). They combine pattern suggestion with formal verification.  
+- **State of play:** LLMs are now at “competent grad student” level on routine math. But they still lack **true originality and multi-source synthesis**—the core of passing the Gödel Tes...
+
+J: What are the best practices to be gleaned
+
+AI: **Best practices emerging from the Gödel Test, related benchmarks, and AI-assisted discovery work:**
+
+### 1. Benchmark and Evaluation Design
+- **Use fresh, unpublished problems** (FrontierMath, RealMath) to avoid training leakage and measure true novelty.  
+- **Automated checking** (numeric answers, CAS, proof assistants) is essential to scale evaluation and guard against surface-plausible but false proofs.  
+- **Layered difficulty** (contest → research-style → open conjectures) helps track incremental gains instead of an all-or-nothing pass/fail.
+
+### 2. Prompting and Interaction
+- **Explicit proof requests** (ask for a full proof, not just a sketch) yield more complete reasoning with intermediate steps.  
+- **Iterative prompting / self-critique** improves rigor—models catch more of their...

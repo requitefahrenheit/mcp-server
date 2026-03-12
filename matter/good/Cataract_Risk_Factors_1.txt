@@ -1,0 +1,35 @@
+=== Cataract Risk Factors ===
+
+J: Is anything I'm taming contributing to rising cataracts
+
+AI: Short answer: yes, one thing you’re taking stands out clearly. The rest are marginal at most.
+
+Systemic steroids. Prednisone, even when taken intermittently, is a well-established cause of cataracts, particularly posterior subcapsular cataracts. This association is strong, boringly well documented, and dose- and duration-dependent. Repeated bursts over years count. You do not need chronic daily dosing for this risk to accumulate.
+
+Inhaled steroids matter too, but less. Trelegy contains fluticasone. High-dose, long-term inhaled corticosteroids slightly raise cataract risk, especially when layered on top of oral steroid courses. The signal is weaker than prednisone, yet real.
+
+Everything else on your list is background noise by comparison.
+
+Rosuvastatin has weak, inconsistent observational l...
+
+J: Ignoring everything I've told you, what do you make is the intermittent smell of sulfur
+
+AI: Intermittent sulfur smell has a short, non-mystical list of usual suspects. Most of them live in the nose–sinus–oral cavity axis, not in the air and not in the brain.
+
+Top of the list: hydrogen sulfide–producing bacteria. Anaerobes in the mouth, tonsillar crypts, gums, or sinuses generate sulfur compounds. The smell comes and goes because the bacterial activity, drainage, and airflow change hour to hour. Sinus disease is a prime contributor, especially when there is inflammation without obvious congestion. Thick secretions sitting in a sinus pocket can off-gas sulfur intermittently.
+
+Closely related: post-nasal drip and silent sinus drainage. You don’t need a runny nose. A small amount of infected or stagnant mucus hitting the oropharynx can trigger a sudden sulfur note, then vanish.
+
+Dent...
+
+J: Sunnis tumor or polyp?
+
+AI: You’re asking the right binary. The odds, though, are lopsided.
+
+Between a sinus tumor and a sinus polyp, a polyp fits the pattern far more often when the symptom is an intermittent sulfur smell.
+
+Polyps are common. Tumors are rare. That’s the base rate before details enter.
+
+A polyp causes localized blockage. Mucus pools. Anaerobic bacteria get time to work. Drainage shifts with posture or pressure. The smell appears, then disappears. No drama required. Pain can migrate or be absent. Congestion can be minimal.
+
+A sinus tumor behaves differently. Smell disturbance tends to be persistent rather than episodic. Symptoms usually accumulate instead of flicker. Red flags cluster: unilateral nasal obstruction that doesn’t wax and wane, recurrent nosebleeds, facial numbness, tooth loosening, visib...

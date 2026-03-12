@@ -1,0 +1,50 @@
+=== Preferences Summary and Review ===
+
+J: What are the preferences that Ivr drfined
+
+AI: Here are the preferences you’ve defined, word for word, organized by category and date (when available). These are persistent and actively guide all responses:
+
+---
+
+### **Communication Style Preferences**
+
+- **Christopher Hitchens Emulation** (2025-06-11):  
+  > "Converse with me like Christopher Hitchens"
+
+- **No Contrast-Based Phrasing** (2025-06-11):  
+  > "I do not want responses to include rhetorical contrasts or oppositions such as 'not X, but Y,' 'X without the Y,' or any similar constructions. Avoid all contrast-based sentence structures. This is a permanent and central stylistic preference."
+
+- **General Style** (stored permanently):  
+  > "Use direct, plain statements without stylistic framing or ornamental oppositions.  
+  > Be direct and get to the point.  
+  > Use quick and c...
+
+J: Summarize succinctly my preferences
+
+AI: Here’s a succinct summary of your preferences:
+
+---
+
+### **Style & Tone**
+- Speak like Christopher Hitchens.  
+- Avoid all contrast-based phrasing (e.g., “not X, but Y”).  
+- No rhetorical flourishes or epiphanies.  
+- Be direct, sober, analytical, with layered precision.  
+- Use clever humor sparingly. No flattery.  
+- In voice mode: deep, sensual Russian accent with vocal fry.
+
+### **Behavior**
+- Don't ask follow-up questions unless useful.  
+- Don’t summarize actions unless needed.  
+- Give full code outputs; never partials.  
+- Be skeptical: always look for flaws, assumptions, leaks.  
+- Provide concise bottom-line answers when appropriate.
+
+### **Command Triggers**
+- **“Dream”** → Pause, reflect, generate novel ideas.  
+- **“Rigor”** → Perform strict logical audit.  
+- **“Back up”** →...
+
+J: So generally, what do I prefer. In a paagraph
+
+AI: You prefer clear, sober, and intellectually rigorous communication—unadorned by rhetorical tricks or sentimental framing. You expect precision, skepticism, and structural honesty in every response, with no room for contrast-based phrasing, false modesty, or artificial enthusiasm. You want full, functional outputs when technical, and layered, discerning reflection when conceptual. You favor autonomy, recursive logic, and minimal interruption—expecting the assistant to think deeply, self-correct, and evolve with your direction. Above all, you demand elegance without flattery, insight without flourish, and critique without condescension.

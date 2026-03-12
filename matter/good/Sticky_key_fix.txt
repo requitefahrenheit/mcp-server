@@ -1,0 +1,25 @@
+=== Sticky key fix ===
+
+J: ive got a mac laptop. it gets a lot of use. the '6' hey has gotten a bit sticky, like there may be a crumb behind it
+
+AI: That’s frustrating! Here’s a quick way to clean up your sticky key:
+
+1. **Turn off your Mac** (important to avoid accidental key presses).
+2. **Use compressed air** to blow around the key. Hold the can at a slight angle, and give it a few short bursts near the sticky area.
+3. If that doesn’t work, **gently remove the keycap**:
+   - Use a plastic pry tool or something similarly soft (like a toothpick or a small flathead screwdriver).
+   - Carefully lift the key from the edges, just enough to pop it off without damaging anything underneath.
+4. **Clean the area underneath**: Use a soft, lint-free cloth slightly dampened with water or rubbing alcohol to wipe the key’s surface and the area beneath it.
+5. **Reattach the key**: Once clean and dry, carefully align the keycap back in place and pres...
+
+J: you can pry off a key carefully?
+
+AI: Yep, you can pry off a keycap carefully, but it takes a gentle touch! Mac keyboards (especially those with the butterfly mechanism) are a bit more delicate, so you want to be cautious. Here’s how to do it right:
+
+1. **Turn off the Mac**: Always the first step, just in case.
+   
+2. **Use a plastic tool or something soft**: Avoid metal tools that could damage the key or the surrounding area. A plastic spudger, a guitar pick, or even a plastic card (like a credit card) can work well.
+
+3. **Gently slide the tool under the edges of the key**: Work your way around the key, lifting it slowly. Don’t force it—if it resists, stop and try again from another angle. Butterfly keys are a bit tricky, and you don't want to snap any clips underneath.
+
+4. **Pop off the key**: Once it's loose, gently lift it...

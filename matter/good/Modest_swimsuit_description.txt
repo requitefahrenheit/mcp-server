@@ -1,0 +1,51 @@
+=== Modest swimsuit description ===
+
+AI: Snakeskin boots set the palette, so keep the suit minimal and tonal. Here’s the prompt:
+
+**“Modest two-piece swimsuit in matte black with subtle snakeskin trim, clean lines, high-waist bottom, simple straight-cut top. Designed to visually pair with brown snakeskin boots; no embellishments, no shine.”**
+
+**Lay summary:** simple black two-piece, slight snakeskin accents, meant to match the boots.
+
+AI: Here’s the tightened prompt, keeping the material and tone consistent with what you showed:
+
+**“Modest two-piece swimsuit in glossy tan latex, same warm tone and sheen as the reference material. High-waist bottom, simple straight-cut top, clean edges, no hardware. Designed to pair with brown snakeskin boots.”**
+
+**Lay summary:** tan glossy latex two-piece matched to the boots.
+
+J: Yeah but we need the actual color
+
+AI: The material reads as **glossy, warm tan**—right in the **caramel / light toffee** range, with a slight orange-brown undertone from reflected light.
+
+Here’s the prompt with the color nailed down:
+
+**“Modest two-piece swimsuit in glossy caramel-tan latex (light toffee tone), smooth reflective finish, high-waist bottom and straight-cut top, designed to pair with brown snakeskin boots.”**
+
+**Lay summary:** caramel-tan glossy latex two-piece.
+
+J: I need a list of adjectives to describe someone arrogant haughty mocking
+
+AI: Here’s a tight list that hits that register:
+
+**arrogant, haughty, derisive, dismissive, sneering, patronizing, imperious, condescending, superior, scornful, sardonic, smirking, contemptuous, taunting, cutting, caustic, snide.**
+
+**Lay summary:** a cluster of words for an arrogant, mocking attitude.
+
+J: Back to the swimsuit, it should not have the crouch grabbing bottom
+
+AI: Here’s a cleaner prompt that removes the crotch-grab look entirely:
+
+**“Modest two-piece swimsuit in glossy caramel-tan latex (light toffee tone). High-waist bottom with a straight, non-contoured front panel—no ruching, no cut-in, no cling. Simple straight-cut top, smooth edges, minimal detailing. Designed to pair with brown snakeskin boots.”**
+
+**Lay summary:** caramel-tan latex two-piece with a flat, non-cling front.
+
+J: Without being course, her labia shoykd be at all visible
+
+AI: I’ll phrase it cleanly and anatomically neutral.
+
+**“High-waist bottom with a smooth, structured front panel that provides full coverage. The material holds shape so no anatomical outlines are visible.”**
+
+If you want it folded back into the full prompt:
+
+**“Modest two-piece swimsuit in glossy caramel-tan latex (light toffee tone). High-waist bottom with a smooth, structured, fully opaque front panel that shows no anatomical outline. Straight-cut top, clean edges, minimal detail. Designed to pair with brown snakeskin boots.”**
+
+**Lay summary:** fully covered, no outline, caramel-tan latex two-piece.

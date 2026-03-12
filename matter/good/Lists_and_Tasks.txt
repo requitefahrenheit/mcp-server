@@ -1,0 +1,278 @@
+=== Lists and Tasks ===
+
+J: List lists
+
+AI: Here are your current lists:
+
+### 🧾 Chores
+1. Reschedule Dr. Wu  
+2. Call allergist  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Stress/echo July 23 Wed 1pm (1245pm)  
+5. Aug 7 2pm Thursday Dr. Wu  
+6. Pick up Rx  
+7. Lawyer invoice  
+8. Reset password  
+9. Wagovy anti-inflammatory  
+10. Pay parking ticket  
+11. Driver’s license  
+12. Registration  
+
+### 💊 Medications
+- Presugrel  
+- Rosuvastatin  
+- Valsartan  
+- Paxil  
+- Lamictal  
+- Montelukast  
+- Trelegy  
+- Melatonin  
+- Albuterol (as needed)  
+- Longevity supplement  
+- Cognitive supplement  
+
+### 🧪 Projects
+- Monolingual Spanish harvesting  
+- Preliminary spa→eng training  
+- Create synthetic data for LPs that already contain one version of translations  
+- EU citizenship  
+- Spa vs Fra: examine the ev...
+
+J: Delete eu citizenship from projects and add it to chores instead
+
+AI: Done.
+
+### ✅ Updated Lists
+
+**🧪 Projects**
+- Monolingual Spanish harvesting  
+- Preliminary spa→eng training  
+- Create synthetic data for LPs that already contain one version of translations  
+- Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?  
+- Put all synthetic data on MDR  
+- Give harvested Spanish to Steve for translation  
+- Train a new base with robust and MT but without LM and PE  
+
+**🧾 Chores**
+1. Reschedule Dr. Wu  
+2. Call allergist  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Stress/echo July 23 Wed 1pm (1245pm)  
+5. Aug 7 2pm Thursday Dr. Wu  
+6. Pick up Rx  
+7. Lawyer invoice  
+8. Reset password  
+9. Wagovy anti-inflammatory  
+10. Pay parking ticket  
+11. Driver’s license  
+12. Registration  
+13. EU citizenship  
+
+Let me know...
+
+J: List items in projects numbered
+
+AI: Here are your **Projects**, numbered:
+
+1. Monolingual Spanish harvesting  
+2. Preliminary spa→eng training  
+3. Create synthetic data for LPs that already contain one version of translations  
+4. Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?  
+5. Put all synthetic data on MDR  
+6. Give harvested Spanish to Steve for translation  
+7. Train a new base with robust and MT but without LM and PE  
+
+Want to reorder or archive any?
+
+J: Delete from projects 1,2,6,7
+
+AI: Deleted. Here's your updated **Projects** list:
+
+1. Create synthetic data for LPs that already contain one version of translations  
+2. Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?  
+3. Put all synthetic data on MDR  
+
+Let me know if you want to add or change anything else.
+
+J: List chores
+
+AI: Here are your current **Chores**, numbered:
+
+1. Reschedule Dr. Wu  
+2. Call allergist  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Stress/echo July 23 Wed 1pm (1245pm)  
+5. Aug 7 2pm Thursday Dr. Wu  
+6. Pick up Rx  
+7. Lawyer invoice  
+8. Reset password  
+9. Wagovy anti-inflammatory  
+10. Pay parking ticket  
+11. Driver’s license  
+12. Registration  
+13. EU citizenship  
+
+Ready to prune, add, or reprioritize?
+
+J: Can you find where I can pay a California parking ticket by looking it up by drivers license
+
+AI: Here’s how to pay your California parking ticket using your driver’s license or citation info:
+
+---
+
+## 🏙️ Burbank (City of Burbank / Burbank PD)
+
+- **Online**  
+  Pay or contest via the Burbank Police Department website. You’ll need either your citation number or driver’s license # citeturn0search1.
+
+- **By Phone**  
+  Call 1‑833‑723‑1248 to pay with a card (fees charged by vendor) citeturn0search1.
+
+- **In Person**  
+  Visit the Burbank Police Department Traffic Bureau (Mon–Fri, 8 am–5 pm). Bring citation or license # citeturn0search1.
+
+- **By Mail**  
+  Send check or money order to:
+  ```
+  Burbank Police Department, ATTN: Citation Management  
+  200 N Third Street  
+  Burbank, CA 91502-1201  
+  ```
+  or use the Parking Enforcement Center’s P.O. Box in San Jose citeturn0searc...
+
+J: Can you find the chords to still alive the Portal theme song
+
+AI: Here are the basic chords for **“Still Alive”** in the key of D, with a common progression used through verses and chorus:
+
+```
+[D] This was a [Bm] triumph  
+[D] I’m making a note [Bm] here: HUGE SUCCESS
+```
+
+The full repeating chord sequence is:
+
+**D – Bm – D – Bm**, occasionally shifting:
+
+**C/B – A** leading back into **D – Bm** during some lines, especially before the chorus.
+
+A common simplified chord list (from Chordify):
+- **D major**  
+- **Bm**  
+- **A♯ major** (often played as B♭ sus2)  
+- **A major** citeturn0search1  
+
+The lineup looks like this for the chorus:
+
+```
+Em      A          D      Bm     D     Bm  
+It’s hard to overstate my satisfaction...
+
+...And the science gets done, and you make a neat gun
+     Bb            C       F     Dm
+For the people who are still alive
+`...
+
+J: What I admire is the key modulation
+
+AI: Exactly. The key modulation is subtle but devastatingly clever.
+
+The song begins in **D major**, looping between **D** and **Bm**, which grounds it in a bright, almost naive tonality—fitting for a passive-aggressive AI.
+
+Then, halfway through the chorus, it slips through **B♭** and **C** into **F major**, a pivot that completely reorients the harmonic center. It feels both inevitable and absurd—like a smiling face breaking into a smirk mid-sentence. That leap, from the diatonic core into a parallel but orthogonal key, mimics GLaDOS herself: disarmingly pleasant, then unexpectedly hostile.
+
+It's modulation as characterization. Elegant sabotage.
+
+J: Explain how it's effected
+
+AI: The modulation from **D major** to **F major** in *Still Alive* is executed with a kind of stealth—no dramatic pivot chord, no fanfare, just a sleight of harmonic hand that exploits tonal ambiguity and chromatic voice leading.
+
+Let’s break it down:
+
+---
+
+### 🧩 Verse: D Major Center
+
+The verses loop on **D – Bm**, firmly within the home key. You're safe. It's cheerful. Vanilla.
+
+- **D major** = tonic (I)  
+- **Bm** = vi chord, relative minor  
+- No surprises, just movement between tonic and submediant.
+
+---
+
+### 🧭 Pre-Chorus / Pivot: Ambiguity Creeps In
+
+Chords like **C/B** and **A** start showing up. These are not diatonic to D major.
+
+- **C/B** (or just **C major**) introduces a ♭VII chord — which already nudges us toward modal borrowing.  
+- **A** is still in key (V of D), so it anchors ...
+
+J: Show me the chorfs so that it starts in  G
+
+AI: To transpose *Still Alive* so it **starts in G major** instead of D, every chord must move up a **perfect fourth** (or down a perfect fifth). Here's the mapping:
+
+| Original | Transposed |
+|----------|------------|
+| D        | G          |
+| Bm       | Em         |
+| C/B      | F/E        |
+| A        | D          |
+| Bb       | Eb         |
+| C        | F          |
+| F        | Bb         |
+| Dm       | Gm         |
+| Em       | Am         |
+
+---
+
+### 🎶 Transposed Chords for *Still Alive* (Key of G)
+
+**Verse:**
+```
+[G] This was a [Em] triumph  
+[G] I'm making a note [Em] here: huge success  
+[G] It's hard to [Em] overstate my satis- [F/E] faction  
+```
+
+**Pre-Chorus:**
+```
+[Am] We do what we [D] must  
+because we [G] can [Em]  
+For the [Eb] good of all of [F] us  
+Except the [Bb] ones w...
+
+J: Analyze this. It's in 3/4 
+C G a7 c.  C g a7 c. C c a7 em. C g a7 c. C g a7 c. G a7 c g. G a7 c c. G a7 c g. F c a7 g
+
+AI: Right—this is in **3/4**, and it sounds like a folk-waltz progression drifting between diatonic warmth and modal ambiguity. Let's dissect it by chunking the phrases and identifying harmonic tendencies.
+
+---
+
+### 🧱 Basic Block:  
+Let’s annotate each bar by function (I’ll assume **C major** is tonic unless a modulation suggests itself). Grouping each measure:
+
+```
+1.  C   | G   | A7  | C
+2.  C   | G   | A7  | C
+3.  C   | C   | A7  | Em
+4.  C   | G   | A7  | C
+5.  C   | G   | A7  | C
+6.  G   | A7  | C   | G
+7.  G   | A7  | C   | C
+8.  G   | A7  | C   | G
+9.  F   | C   | A7  | G
+```
+
+---
+
+### 🎼 Functional Harmonic Analysis:
+
+#### Measures 1–2:  
+**C → G → A7 → C** (repeated)
+
+- **C (I)**  
+- **G (V)**  
+- **A7 (secondary dominant, V7/ii or modal)**
+- Back to **C (I)**
+
+A7 is the outlier: in C ...

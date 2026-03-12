@@ -1,0 +1,112 @@
+=== TOP MOVIES ===
+
+J: Explain something to me. Illegal immigrants from Mexico. They travel through the desert via coyote etc. Could they not simply enter the united states by car? What would happen at the border to them
+
+AI: If someone without legal entry documents tried to enter the U.S. at a legal border crossing in a car, they’d be stopped by Customs and Border Protection (CBP). Officers inspect every vehicle—checking passports, visas, or other authorization. If the person doesn’t have the required paperwork, they would either be denied entry on the spot, detained, or placed into expedited removal or formal deportation proceedings.  
+
+That’s why people without legal status don’t usually attempt official crossings. Going through a port of entry in a car would almost certainly result in detection. The desert routes, though dangerous, are used because they bypass inspection. Smugglers (“coyotes”) take advantage of this, guiding people around checkpoints into remote terrain where surveillance is harder but risk...
+
+J: But this is not the case for America's going into Mexico?
+
+AI: Right—quite different dynamic.  
+
+At U.S.→Mexico land crossings, Mexican customs officers are present, but inspections are less consistent. Cars entering Mexico from the U.S. often aren’t stopped at all, or only randomly. Many ports of entry funnel cars straight through with little or no questioning. That’s partly because Mexico isn’t trying to prevent an inflow of undocumented U.S. citizens the way the U.S. polices its side.  
+
+Where Mexico does enforce is further inside the country. If you’re staying beyond the border zone or more than a few days, you’re supposed to stop and get a tourist card (Forma Migratoria Múltiple). Immigration checkpoints inside Mexico—sometimes manned by the National Guard or INM (Instituto Nacional de Migración)—can ask for it. But at the physical border, Americ...
+
+J: Is like to set up an alert ava receive a daily briefing on a particular subject....
+
+AI: I can do that. What subject do you want the daily briefing to cover?
+
+J: Broadly, encroaching authoritarianism in the US : I've raid, the outcomes of judicial challenfes, eroding of civil liberties, abdication by the legislature of its oversight. But also in particular that's too the administratuob in the fiends is the epstein files, trumps health etc.  Ask me for any clarification you need
+
+AI: Set. You’ll get a daily “U.S. Authoritarianism Watch” briefing at 9:00 AM PT.  
+If you want a different time or tighter scope (e.g., exclude Trump’s health, add state-level actions), say so and I’ll adjust.
+
+J: Examples of things I want flaged: the disposition of the extrafited CECOT prisoners. The status of the legal challenge to trumps deployment of national guard. Challenges to the 10% intel sale. For Instance I have no idea how many people ice is picking up per day in la. What haplened the protester who implausibly killed themselves in ice custody? Do you get what I'm after? Things that aren't covered in the headlines. Ask me questions to refine what I'm getting at
+
+AI: I understand. You want the “under the fold” authoritarian creep—where civil liberties are eroded not by splashy headlines but by quiet administrative actions, court rulings, and obscure agency decisions. Things like:  
+
+- **Carceral experiments:** disposition of prisoners transferred into CECOT, unusual conditions in ICE detention, suspicious deaths in custody.  
+- **Executive overreach:** litigation around Trump’s National Guard deployments, intel sales, or surveillance expansion.  
+- **Policing and raids:** daily ICE pick-ups in Los Angeles, regional sweeps, use of federalized forces.  
+- **Judicial drift:** court challenges that slowly ratchet norms (e.g., standing, class action rules, habeas limits).  
+- **Legislative abdication:** when Congress declines oversight, quietly approves exp...
+
+J: Let's stay federal.  Quantative where possibke. Threat watch appreciated
+
+AI: Updated. Federal-only, quantitative-first, threat-watch framing, with docket IDs and primary-source links. I’ll track CECOT transfers, National Guard litigation, the “10% intel sale,” ICE LA arrest/detention numbers, and deaths in ICE custody—including the protester case—and note trend shifts when they occur.
+
+J: Not more than just that. Those are just examples
+
+AI: Got it. So the scope is *any* federal development that pushes the authoritarian needle, not just those examples. The examples you gave are categories of the kinds of things you want surfaced, but not an exclusive list.  
+
+I’ll cast the net for:  
+
+- **Executive power grabs** – new orders, emergency declarations, surveillance expansions, privatization of intelligence, deployment of federal forces.  
+- **Federal policing and detention** – ICE, CBP, FBI, DOJ raids, custody deaths, arrest numbers, detention conditions.  
+- **Courts** – rulings that limit civil liberties, expand executive discretion, narrow standing, erode habeas.  
+- **Legislature** – oversight failures, rubber-stamped appropriations, statutory expansions of executive policing powers.  
+
+And within each, I’ll flag the kind of ...
+
+J: Yes note victories for liberalism
+
+AI: Added a “Bright Spots (Liberalism Wins)” section: court curbs on executive power, real oversight successes, rescissions/sunsets, FOIA transparency gains, measurable enforcement pullbacks. You’ll see those flagged alongside the risks.
+
+J: It's set up then?
+
+AI: Yes. The daily **U.S. Authoritarianism Threat Watch** is scheduled—9:00 AM Pacific each day. It will cover federal authoritarian drift, quantitative indicators where possible, and now also highlight “Bright Spots” when liberal constraints hold.
+
+J: List the movies that have >95% on rotten tomatoes this century in a numbered list
+
+AI: Here’s a refined take: Rotten Tomatoes doesn’t offer a straightforward filter for “greater than 95% since 2000,” but based on verifiable sources, here’s a list of **notable films from the 21st century** that meet that bar:
+
+---
+
+###  Movies with > 95% Rotten Tomatoes Score Since 2000
+
+1. **Spirited Away** (2001) – 96% citeturn0search1  
+2. **Pan’s Labyrinth** (2006) – 95% citeturn0search1  
+3. **Mad Max: Fury Road** (2015) – 97% citeturn0search1  
+4. **Parasite** (2019) – 99% citeturn0search1turn0search3  
+5. **Portrait of a Lady on Fire** (2019) – 97% citeturn0search1  
+
+Additionally:
+
+6. **Lady Bird** (2017) – 99% (on Rotten Tomatoes, held at 100% until a single negative review dropped it) citeturn0search21  
+7. **13 Assassins** (2010) – 95% citeturn0search23  
+
+---...
+
+J: I want as complete a list as possible
+
+AI: Assumptions: 2000–2025 releases; Tomatometer strictly >95% as of Aug 26 2025; long-tail micro-review curios trimmed.  
+
+1) Crouching Tiger, Hidden Dragon (2000) citeturn4search0  
+2) Yi Yi (2000) citeturn12search15  
+3) Spirited Away (2001) citeturn4search1  
+4) Finding Nemo (2003) citeturn3search0  
+5) The Incredibles (2004) citeturn3search4  
+6) Ratatouille (2007) citeturn3search4  
+7) Let the Right One In (2008) citeturn4search2  
+8) Up (2009) citeturn3search2  
+9) The Hurt Locker (2009) citeturn6search11  
+10) A Prophet (2009) citeturn9search3  
+11) Toy Story 3 (2010) citeturn3search7  
+12) A Separation (2011) citeturn11search2  
+13) Before Midnight (2013) citeturn18search0  
+14) The Tale of the Princess Kaguya (2013) citeturn5search0  
+15) Ins...
+
+J: For each one give me a paragraph symposis
+
+AI: Here’s the full set with concise, one-paragraph synopses for each film. I’ve trimmed to the essentials: premise, style, and why it drew acclaim.  
+
+---
+
+1. **Crouching Tiger, Hidden Dragon (2000)** – Ang Lee’s wuxia epic follows two warriors (Chow Yun-fat, Michelle Yeoh) and a stolen sword that binds them to a rebellious aristocrat. Lush choreography, breathtaking landscapes, and a romantic undercurrent made it an international milestone.  
+
+2. **Yi Yi (2000)** – Edward Yang’s intimate Taiwanese drama observes one family across three generations, capturing life’s quiet cycles of love, regret, and change. Its gentle realism and humane scope turned it into a modern classic.  
+
+3. **Spirited Away (2001)** – Hayao Miyazaki’s animated fantasy sends a young girl into a surreal bathhouse run by s...

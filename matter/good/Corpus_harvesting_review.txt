@@ -1,0 +1,204 @@
+=== Corpus harvesting review ===
+
+J: do you rmember when we worked on corpora havesting? looking at a large undifrentiated corpus of english with the aim of extract segments that were close to a partcular domain? via sentence embedings, cliustering ,etc?
+
+J: do you rmember when we worked on corpora havesting? looking at a large undifrentiated corpus of english with the aim of extract segments that were close to a partcular domain? via sentence embedings, cliustering ,etc?
+
+AI: Yes, I remember. You and I built pipelines to extract in-domain subsets from a large, undifferentiated English corpus—without labeled metadata—using:
+
+- **Sentence embeddings** (typically SBERT variants)
+- **Dimensionality reduction** (UMAP or PCA)
+- **Clustering** (often HDBSCAN or DBSCAN)
+- **Centroid analysis** (cosine similarity between cluster centers and prototypical seed segments)
+- **Fringe/core segmentation** (based on distance from cluster center or neighborhood density)
+
+You sometimes used Google Translate segments or commercial MT outputs as seed material to define the domain you wanted to target—often in “Good” quality bins. We would then identify nearest-neighbors to these via embeddings to “grow” the in-domain pool.
+
+You also played with:
+- Filtering by cosine similarity to ...
+
+J: do you remember the domain
+
+AI: Yes—your primary focus was **machine translation quality estimation** for the **generic domain**, but you were building corpora to **extract or simulate “in-domain” segments** from large, unlabeled corpora. If I recall correctly:
+
+- The **target domain** you most often sought was **"generic web text"** but filtered to resemble **what shows up in WMT test sets**, or **high-quality MT output** in the general domain.
+- You wanted to *separate true generic* from adjacent but noisy domains like:
+  - Highly technical segments (e.g. legal, medical, IT)
+  - Noisy data (e.g. scraped junk, incomplete segments)
+  - Promotional or user-generated content
+
+Some experiments may have also aimed to:
+- **Harvest “fake domain” data** to simulate unseen styles or diversify training.
+- Use **Google Translate o...
+
+J: what wrer the kinds of topivs in the domain....
+
+AI: The topics that clustered within your “generic” in-domain corpus—once filtered for high-quality, mid-register, general-purpose English—tended to include things like:
+
+### 📰 News and Current Events (but de-jargonized)
+- Summaries of events (e.g., elections, natural disasters, sports results)
+- Government or NGO announcements written for public audiences
+- Neutral-tone articles without strong editorializing
+
+### 💼 Business and Technology
+- Company product blurbs, B2B service explanations
+- Tech news (new app launches, funding rounds)
+- General descriptions of AI, blockchain, cloud services, etc.—but simplified
+
+### 💡 Educational and Instructional
+- “What is X?” explainers
+- Step-by-step how-tos (e.g., “How to reset your router”)
+- Light Wikipedia-style prose, often near the Simple English re...
+
+J: like this?
+Some of you may have seen a couple of different types of vests in the last few weeks.
+Your message has been sent to Joanne Whitlock.
+Eucalyptus oil, mixed with menthol and camphor and applied on the aching joints relieves pain and diminishes swelling.
+500 g of the same isocyanate prepolymer as was used in Example 34 were added at this reaction temperature with stirring.
+Accurate and precise locality descriptions are critical for such purposes.
+Use zip ties to secure the coax cable snugly to the dish.
+The calculation will show how much you can expect to have at retirement.
+I did not know what a Lamy fountain pen was when I first heard him mention it but soon realised that they we...
+Sieve the flour with the baking powder and stir gently into the cake mixture.
+He asked if they could not send out a postcard due to the costs and the delay in getting the Information pamphlet out.
+The focal point is on projects which work on primary or secondary metal production.
+Inverter on the left, their WMECO utility meter and on the right is their Solar kWh meter and System disconnect switch.
+This long-awaited second edition brings together an experienced international team of authors to provide the reader with an up-to-date review of the present situation, discussing all the scientific advances that have been made in this area and providing wider perspectives for this ...
+The eWallet allows for money to be sent even to people who do not have a bank account.
+Your own destiny when you travel no description available compare write a wheeled suit.
+The Disney princesses are Brianna Garcia & co. from the popular Disney fancomic When Curiosity Met Insanity and DeviantArt .
+No one in my family likes that but me, so I guess I'll just have to make it for myself and give Laurie some chicken sausages and pasta or brown rice.
+The idea of the game is to change all playing pieces on the board to your color.
+If it is not feasible to write this report in the complainant's primary language, the County Superintendent will arrange a meeting at which a community member will interpret it for the complainant.
+K9.3 The income maintenance pay exists for the retention period or the balance of the retention period.
+Concerns were raised about the ability of the home health department to provide these services with their current workload.
+The External links section is a magnet for online pharmacy spam and should be avoided if possible.
+Issues associated with adherence to treatment are especially important in considering whether and when to initiate therapy.
+Although concepts and constructs may differ because of the varying dimensions of the arguments, the sources, the formation and the functional roles of NIS framework are converging to four questions that hinge upon their respective assumptions.
+And the pragmatic leaders, even though they are partners in order to reach an understanding on the bilateral track, they need to perform and to reform and to change the situation on the ground.
+Since they have sufficient experience in adding HVAC systems, they know be familiar with equipment that 's best to use in window air conditioner home.
+This obviously is an expansion of that, as you indicated, to try to move it up speed up the visa process for the people if they feel as though information would put them in danger.
+The business community can offer many valuable resources to public safety.
+Inspect the probe cable for cracks in the insulation or other evidence of damage.
+She logged into the console on her wall to find the month's worth of psych evaluations scheduled into her workload.
+This is to make certain that all these information will not be utilized in some illegal activities like harassing and scamming.
+I'm not up on how new technology has changed things for the deaf community, but back when I was in class you had to use TTY for the phone and all.
+Click here for a complete list of events...
+The result is a report which provides one perspective on future growth and integration of
+I could use an app on my phone to integrate directly with my Outlook tasks, but for me the task of processing my inbox helps me reconnect with a task and solidify that I need to do it at some point.
+We have a news desk specifically for the purpose of getting your word out to our readers.
+You must ask prospective employees to produce one of the original documents from list 1 or two of the original documents from the combinations in list 2.
+We've created the sitemap below so that you can navigate through our site with ease.
+It is also currently being piloted by a district health board for verifying doctor identities when accessing patient records.
+If p values or statistical significance was mentioned in the RCT reports, these have been reported in the results tables.
+A conscious decision was taken, for instance, to move away from mass series production and to shift the production emphasis to one-off production involving stringent quality requirements.
+This indicates a willingness on the part of the client organization to accept help and assures the organization that management is actively concerned.
+Learn how business coaching can help your business.
+If you are looking for boutique images that are polar opposite to the commercial wooden images most large wedding photography companies produce, take a look at my slideshows and get in touch.
+and submit written information and argument for the record.
+There will be the need to understand the shape of the wire to the micrometer level and to account for effects of variation in gravity along the length of the machine.
+We will not be held responsible for packages lost or damaged in transit on their return to Opulent Opals, it is the buyer's responsibility to package and insure the return.
+Maybe it's all in my head, but I do get a better quality run when I take the amino acid pills with my carb drink, rather than the carb drink alone.
+This trade has been heavily regulated by the government, which has had as its primary objective to provide affordable food to the urban consumers.
+You are a leader with a great determination and grit.
+Traffic Server Administrator's Guide Administrator's Guide Working with Log Files Traffic Server generates log files that contain information about every request it receives and every error it detects.
+Teaching methods need to encourage students to share their own viewpoints with others, as well as recognise and accept the value of other professionals' approaches to client care.
+Functional imaging and measurement are also greatly enhanced.
+Among the potential customers drawn to that expertise, Buth says, is a major camera manufacturer interested in digital ink-jet quality photographic paper.
+Place the bowl over a saucepan of gently simmering water and stir until the mixture is melted.
+You can add chocolate sauce or any sauce to your liking, any topping to make your triple scoop of vacationing more exciting.
+They then select paragraphs at random to create a new and totally unique version submitting it to the next article directory or publisher.
+As a replacement, designers and manufacturers found out that sleek knit uppers sheep skin or sometimes complete a fantastic obsession.
+Besides the fact that clinics can easily drop you unconscious.
+Another key factor was our enthusiastic participation in overseas trade fairs such as \"drupa.\" In 1962, we became the first Japanese printing-machine manufacturer to display its products at drupa (held
+information if a preference manifest for that domain is available on your system
+away the continuing rain, or it overflowing its flood banks and
+We are considering listing with a few other sites as well, and we were hoping to have one program to handle all sites.
+When a spill occurs and you don't have specially-designed cleaner on hand, you have two other options: Kitty litter Powdered dish-washing detergent With either product, you should sprinkle the granules and let them sit for fifteen minutes or so.
+Know the characteristics of the various types of animal tissues.
+Another way to go about doing this is to buy content that has Private Label Rights.
+It provides you a large working surface and its metallic accents makes ...
+More specifically, several studies have indicated that parties involved in negotiations learn strategies and skills that they can leverage in subsequent negotiations, especially with other parties that lack similar skills.
+I took the stick and broke it in half.
+In order to fulfill this requirement, please be informed that the Board of Directors operated efficiently during the whole reporting year.
+The clear market price signal that the competitive regional market in PJM provides enables demand response and conservation to be accurately valued.
+I would like to believe that the shortcoming of our low performance in the organization has lead to the realization of this new approach.
+We continually strive to maintain the highest ethical standards and honor all of our commitments.
+Training has also been supported, and the thrusts of research and training are expected to provide a basis for the expansion of the fleet.
+It's definitely something you have to try before you'll know if you like it, so if you've never had Galliano, you may want to order a Harvey Wallbanger at a bar before buying the Galliano to make it at home.
+eement generally may be designated and maintained as either base rate loans or eurodollar rate loans.
+Pregnant women are the most common group producing false positives and the most common group tested in Africa.
+Prefrebly delivered to any port of Texas or Florida.
+If you miss a dose of AVANDARYL, take your pill as soon as you remember unless it is time to take your next dose.
+I help business owners get organised using 'cloud' technology and assist with online marketing so they can be more visible online.
+With her double anchor rollers, you can store two anchors on the bow.
+Ensuring an adequate intake of the important trace mineral chromium is also beneficial, as it helps keep your blood sugar levels stable.
+We will give a simple example of action mappings.
+CQD030 Cake Mix This new design uses a Layer Cake which is a bundle of precut 10\" squares.
+Hunter said most medicine as currently practiced has the principle of double effect implied, but rarely articulated precisely, such as in weighing the options of various cancer treatments.
+And, the company announced Tuesday that it will begin disclosing payments to physicians.
+There is no need to have technical knowledge to access this accessory.
+Teachers will use technology in their everyday teaching and will incorporate websites to enhance student learning and parent interaction with the classroom.
+If you take a message from one place and drop it in a bunch of other buckets.
+If a College representative believes that an injury or illness is of a serious nature, an ambulance will be called.
+This is the perfect way for you to monitor yourself and your baby.
+Reservations must be made a minimum of two business days prior to the needed date.
+Lightweight alloys are included for improved performance whilst retaining strength and copyright cc uk all rights reserved.
+If the net would promote growth then where is it.
+MISTAKE #3: Allowing a loan officer to put misleading or untruthful information about your income, expense or cash available for down payments on a loan application in order to get a loan
+The PC infrastructure is the best for developers, and it allows them to push the mpst out of the hardware.
+Samsung's rebate system only allowed one rebate per address and didn't have space to submit apartment numbers.
+Creativity is a measure of the firm's ability to adjust its product to host consumer needs and to find new solutions to host consumer problems and/or preferences.
+Sending: Government of Canada Invests in Competitiveness of Hog Industry
+By abstracting existing knowledge and applying our knowledge of existing production technologies, innovative approaches and synergy effects can be used across different industries.
+Economic growth, increased competition, the global skills shortage and the requirements of industries prone to peaks and valleys make flexible and outsourced staffing solutions an economic imperative for creating viable and sustainable organisations.
+Let me know at time of ordering if you would like your gift posted directly to your Mum.
+These data can only be regarded as lower limits of the total inventories.
+Serial Line IP White Papers and Webcasts from leading IT vendors.
+Mortgage business The Bank is one of the major mortgage lenders in the United Kingdom in terms of mortgage loans outstanding.
+My professional body is there to protect you and will support finding the best response to any problem you and I haven't been able to resolve between us.
+Tretton boasted that the accompanying 3D glasses would accomplish the unprecedented feat of letting two people play a game together on a shared display but each see only their setting without any \"split-screen.\"
+Although a wide variety of techniques have been developed to remove or \"purge\" tumor cells from products, most studies looking into these approaches have shown no benefit to tumor purging.
+Take a look at the calendar and looking forward to seening at the next event.
+ADVERTISEMENT Related Questions Anyone know any oral cancer statistics?
+I have read and agreed with the following terms.
+My only criticism of you're change it up every year (or few) idea is that they'd need some pretty damn good engineers to come out with a consistently excellent design each year.
+You might have already used duvets manufactured by HOMESCAPES when you last stayed in a luxury Hotel or shopped from a leading high street name.
+Since the first company was performing at 5%, that margin represents marginal cost and that is where prices will end up again.
+If you require any further information in respect of this report, other than of a general nature, please contact either the writer or the Director: Finance prior to the meeting to enable the query to be researched.
+Any additional investment by the …nancier is essentially to replicate the idea and thus enhance his bargaining power.
+Dal, To be honest, I was very hesitant to post this blog entry, due to the fact that it essentially shows people how to spam.
+15. butterfly A unique and stylish sunglasses designed to enhance fashion aspect around a face.
+Performing a combined transfer pricing and customs review for the import operations of a major trader of products subject to antidumping duties in the EU, resulting in significant duty savings;
+Pull the string and it starts quivering and moving around .....
+As a favor to the TS forum members I am willing to sell the remaining decal samples at cost.
+The euphoric effect produced in this manner, and the fact that many people perceive prescription pain killers as \"safe,\" are likely the reasons why this drug is being abused in such alarming numbers.
+Patently, winter garments for season period and season garments for summer season, if you donate against weaken then clothes out of toughen testament be of no use.
+Do you have effective project and risk management to ensure that improvements happen?
+This will allow data to be analysed in a systematic way and allow generalisations to be made about conditions which facilitate successful fisheries co-management.
+Your Bouquet of Beautiful Things: Giving the Gift of You
+Report of financial director \"Actual utilization of special-purpose funds formed from the profit, distribution of pure profit according to results of year 2008, formation and distribution of profit according to plan for year 2009\".
+With our outstanding array of senior living options and sense of community, we offer an exceptional quality of life....
+Develop a system to tell whether visitors are returning.
+At this stage the complaint should be submitted in written form for step three.
+Simply a must have for your holiday collection.
+We documented the strong recruitment of bioluminescent T cells to the injection site at 24 h, ahead of the maximal accumulation in the local inguinal lymph node.
+Global epimedium grandiflorum l buyers find suppliers here every day.
+If whistles are fitted on a vessel at a distance apart of more than 100 meters, one whistle only shall be used for giving maneuvering and warning signals.
+
+AI: Yes—this is exactly the type of material that clustered in your **generic domain core** during our earlier harvests. Here’s a breakdown of what these segments represent and why they landed in the centroid:
+
+---
+
+### ✅ **Hallmarks of the Target Domain**
+
+**1. Mid-register instructional prose**  
+Examples:
+- *“Use zip ties to secure the coax cable snugly to the dish.”*  
+- *“Sieve the flour with the baking powder and stir gently into the cake mixture.”*  
+Clear, practical, free of slang or technical depth. Almost always well-formed, often imperative or procedural.
+
+**2. Light technical or policy explanation**  
+- *“Accurate and precise locality descriptions are critical for such purposes.”*  
+- *“The calculation will show how much you can expect to have at retirement.”*  
+Topical, declarativ...

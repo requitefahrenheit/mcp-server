@@ -1,0 +1,29 @@
+=== Describe expression details ===
+
+AI: Her expression runs hot, deliberate, and keyed to performance. Eyes half-lidded, gaze thrown back over her shoulder with that heavy, smoky drag; mouth parted just enough to show intent, lips pushed into a practiced, provocative pout. It reads as exaggerated seduction—stylized, theatrical, almost painted on—every element tuned for effect rather than spontaneity.
+
+**Lay summary:** She’s giving a highly stylized, deliberately seductive look: half-closed eyes, head turned back, lips parted in a dramatic pout.
+
+J: What adjectives can I use in a prompt
+
+AI: Short list, tight focus, no fluff. Use these as mix-ins for an expression like the one in the image:
+
+smoldering  
+languid  
+predatory  
+sultry  
+half-lidded  
+provocative  
+taut-mouthed  
+parted-lips  
+fixed, backward glance  
+feral poise  
+heated  
+intent  
+slow-burn  
+
+**Summary:** A compact set of adjectives capturing that stylized seductive expression.
+
+J: Put that in csv
+
+AI: smoldering, languid, predatory, sultry, half-lidded, provocative, taut-mouthed, parted-lips, fixed-backward-glance, feral-poise, heated, intent, slow-burn

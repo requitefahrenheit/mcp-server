@@ -1,0 +1,24 @@
+=== Best NYC Pizza LA ===
+
+J: Reminds me what are the best nyc style pizza in la
+
+AI: Here’s a solid lineup of spots in **Los Angeles serving great New York–style pizza** — the kind of big, foldable slices with a thin-yet-chewy crust that make you feel like you’re grabbing lunch in midtown rather than waiting at a taqueria counter: citeturn0search0turn0search2turn0search3
+
+### 🍕 Classic NYC-Style Slice & Pie Essentials
+**Highly recommended for foldable, thin-crust slices:**
+- **entity["turn0business3","Mike's New York Pizzeria",1]** — frequently mentioned as one of the best NY slices in LA, a local favorite that hits the style notes with crispy edges and classic sauce-to-cheese balance. citeturn0search0  
+- **entity["turn0business0","Esco's New York Style Pizza",1]** — strong Yelp scores, praised for giant slices and a classic vibe that leans hard into East Co...
+
+J: What accounts for the insane perceived inflation after the pandemic
+
+AI: Short answer: several forces stacked, synchronized, and lingered.
+
+Money surged fast. Trillions in fiscal transfers plus ultra-loose monetary policy hit households and firms at once. Cash arrived before supply could respond. Prices moved first.
+
+Supply snapped. Factories paused. Ports jammed. Shipping costs spiked. Inventories ran thin. Scarcity priced itself in, then stayed.
+
+Labor re-sorted. Retirements accelerated. Immigration slowed. Job switching surged. Wages jumped in pockets that mattered for services. Those costs stick.
+
+Market power mattered. Concentrated industries raised prices beyond cost increases and discovered demand barely flinched. Margins widened. The reset held.
+
+Housing amplified everything. Rents and home prices rose late, then fed into CPI with a lag. Shelter dominat...

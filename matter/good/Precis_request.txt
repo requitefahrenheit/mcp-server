@@ -1,0 +1,56 @@
+=== Precis request ===
+
+AI: You just said “Precis a.” Did you mean you want to *precis* something — e.g., a paper, article, or document — but didn’t finish the command?  
+If so, paste or link the source you want summarized to ledger format.
+
+J: Precis https://www.nature.com/articles/s41467-025-63987-x
+
+AI: Here’s a précis of **“Bacterial RNA promotes proteostasis through inter-tissue communication in C. elegans”** (Nature Communications, 2025) citeturn0view0
+
+---
+
+### Key Points
+
+- Dietary intake of bacterial RNAs can help *C. elegans* maintain protein homeostasis (proteostasis) during aging, reducing aggregation of misfolded proteins in muscle cells. citeturn0view0  
+- This protective effect depends on:
+  1. **Low-level systemic selective autophagy**  
+  2. A functioning **RNA interference (RNAi) machinery in the germline**  
+  3. Cross-tissue communication between intestine, germline, and muscle cells citeturn0view0  
+- The authors show that in bacterial strains lacking a functional **ribonuclease 3 (rnC)**, the accumulation of bacterial double-stranded RNA is higher. Feeding *C. ...
+
+J: What foods fit the bill
+
+AI: If the mechanism in *C. elegans* generalizes (i.e. dietary bacterial RNA entering the host → stimulating proteostasis via systemic RNAi/autophagy), then the foods that “fit the bill” are those that carry live—or at least intact—bacteria (or bacterial RNA) to the gut (or possibly other tissues).  
+
+Here are candidate food types and considerations, along with caveats:
+
+---
+
+## Candidate food types
+
+1. **Fermented foods / probiotics**  
+   Foods containing live bacteria (lactic acid bacteria, Bacillus, etc.) are the most obvious source of exogenous bacterial RNA.  
+   - Yogurt, kefir, certain cheeses, kimchi, sauerkraut, kombucha, miso, natto, tempeh.  
+   - These are already known to exert various gut‐microbial and systemic effects. citeturn0search14turn0search9turn0search3  
+   - Ferme...
+
+AI: Here’s a **bacterial-RNA-rich dietary framework**—a pragmatic translation of the *C. elegans* result into a human-safe context.
+
+---
+
+### **1. Core Principle**
+Favor live, metabolically active bacteria that survive transit to the gut.  
+RNA must be intact and bacterial in origin; dead or sterilized cultures are far less likely to trigger any proteostatic signaling.
+
+---
+
+### **2. Daily Structure**
+
+**Morning**  
+- *Kefir (6–8 oz)* — among the highest viable-cell counts of any common food, often >10⁹ CFU/mL.  
+- *Miso soup (unboiled)* — add miso after heat is off to preserve microbes.  
+- *Optional*: probiotic capsule (multi-strain, Lactobacillus + Bifidobacterium).  
+
+**Midday**  
+- *Raw sauerkraut or kimchi* — a tablespoon or two; skip brands marked “pasteurized.”  
+- *Tempeh or natto* — ...

@@ -1,0 +1,67 @@
+=== Theater Movies Streaming Availability ===
+
+J: Look up which movies in the theater are available to stream
+ Now
+
+AI: Here’s what’s happening right now with movies that *are* in theaters and whether you can watch them at home already:
+
+Movies that are currently *in theaters* but **not yet streaming**  
+These are out in cinemas now and haven’t hit streaming services yet:  
+Send Help (new Sam Raimi film) — still only in theaters, no streaming right now. citeturn0news26  
+The Moment (Charli XCX movie) — just opened in theaters and not on streaming yet. citeturn0news24  
+
+Movies that *were in theaters* recently but **are already available to watch at home**  
+Zootopia 2 is out of theaters and now available to stream or buy/rent digitally. citeturn0news25  
+One Battle After Another was on HBO Max late last year. citeturn0search49  
+
+Festival films  
+Some Sundance Festival films are streaming throug...
+
+J: Let's put it this way. What new to stream on Amazon
+
+AI: Here’s a snapshot of **movies that are new or recently added to stream on Amazon Prime Video right now** (as of early February 2026):
+
+**Fresh releases people are talking about streaming**  
+*The Wrecking Crew* – action-comedy with Jason Momoa and Dave Bautista streaming exclusively on Prime Video. It dropped late January and has been advertised as one of the new action highlights. citeturn0news31turn0news32
+
+**Other recently added films you can watch now (from late January listings)**  
+According to an updated catalog of recent additions, these came onto Prime Video around January 27–31:  
+Grizzly Night  
+Pike River  
+Blue Skies on Mars  
+Trap 48  
+Peaches Goes Bananas  
+*Greenland 2: Migration*  
+*Zootopia 2*  
+*David*  
+*Untitled Home Invasion Romance*  
+*Blackout*  
+*House of Ka*  ...
+
+J: For each minute give a sentence synopsis
+
+AI: Here are **short one-sentence story descriptions** for a few *new-ish movies and films available to stream on Amazon Prime Video right now or very soon*. I’m picking titles that are *recent additions or originals you can actually watch*, not just decades-old catalog titles.
+
+The Wrecking Crew (2026): Two estranged half-brothers with very different personalities team up in Hawaii to solve the mystery of their father’s death while battling conspirators and each other. citeturn0news37
+
+Man on the Run (2025 documentary): A documentary that follows Sir Paul McCartney’s post-Beatles life and the story of Wings through archival footage and interviews. citeturn0search49
+
+Zootopia 2 (2025): In the animated sequel, the bunny officer and fox con artist must navigate a bigger mystery as they def...
+
+J: Keep listing all the ones from before
+
+AI: Here’s a **list of movies that have been added to *Amazon Prime Video* recently or are newly available to stream**, along with a **one-sentence description for each**. These come from the very latest additions around late January and early February 2026, drawn from updated streaming catalogs. citeturn0search4turn0search8
+
+The Wrecking Crew (action-comedy): estranged half-brothers reunite in Hawai’i after their father’s death and stumble into a conspiracy filled with explosions and family drama. citeturn0news25
+
+Zootopia 2 (animated adventure): bunny cop Judy Hopps and fox Nick Wilde chase a new criminal mastermind who threatens the peace in Zootopia. citeturn0search10
+
+Greenland 2: Migration (disaster thriller): a global climate catastrophe forces an uneasy alliance of survivors ...
+
+J: Tell
+Me more about blackout and blue skies on mars. Among other things their reviews
+
+AI: Here’s what I can pull together about the *two movies you asked about that are on or around Amazon Prime Video*—what they’re *about* and how *people and critics have reacted to them* so far.
+
+Blackout (2023 horror film)  
+This is a modern *werewolf movie* directed by Larry Fessenden. It’s less jump-scare horror and more character drama wrapped in horror trappings. The story follows a man who is a werewolf and knows he’s dangerous to others, so he tries to sort out his life and relationships before another transformation happens. The film leans on performance and mood rather than non-stop action. Reviews are mixed. Some critics admire its thoughtful approach and the way it plays with horror tradition, and others find the pacing slow and the tone uneven. At least one reviewer called it “appe...

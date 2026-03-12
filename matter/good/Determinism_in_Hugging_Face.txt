@@ -1,0 +1,401 @@
+=== Determinism in Hugging Face ===
+
+J: when training/tuning a model ith hugginface, is it deterministic?
+
+AI: No, training or tuning a model with Hugging Face's `transformers` + `Trainer` (or `Accelerate`, etc.) is **not deterministic by default**.
+
+### Sources of nondeterminism:
+1. **CUDA and cuDNN**: GPU ops (especially convolutions and matrix mults) can be nondeterministic unless explicitly configured otherwise.
+2. **PyTorch ops**: Some functions have nondeterministic behavior unless you force deterministic algorithms.
+3. **Random seeds**: If not manually fixed across:
+   - Python `random`
+   - NumPy
+   - PyTorch (CPU and CUDA)
+   - `datasets` shuffling
+4. **DataLoader**: Multi-threaded shuffling and loading introduces variation unless you pin the number of workers and set seeds.
+5. **Distributed training**: Slight numerical divergences from communication and floating-point order.
+
+### To force...
+
+J: is there anything here acting as a seed:
+{
+
+    "clearml_dataset_id": "1006a8db98184dbdbb3fb2f13949b24b",
+    "output_dir": 		"fr-all-both",
+    "clearml_dataset_name": 	"fr-all-both",
+    "clearml_task": 		"fr-all-both",
+
+
+    "max_input_length": null,
+
+    "clearml_output_uri": 		"s3://dev-lps/clearml",
+    "clearml_project": 			"MTQE",
+    "early_stopping_patience": 		1,
+    "eval_file": 			"dev.jsonl",
+    "train_file": 			"train.jsonl",
+    "evaluation_metrics": 		["r_squared"],
+    "evaluation_strategy": 		"epoch",
+    "freeze_base": 			false,
+    "gradient_accumulation_steps": 	4,
+    "input_template_fns": 		{"get_lang_name": "lambda lang_tag: __import__('langcodes').Language.get(lang_tag).display_name()"},
+    "input_template": 			"{{get_lang_name(src_lang)}}: {{src_seg}} </s> {{get_lang_name(tgt_lang)}}: {{tgt_seg}}",
+    "label2score": 			{"Poor": 0.0, "Adequate": 1.0, "Good": 2.0},
+    "learning_rate": 			0.5e-05,
+    "load_best_model_at_end": 		true,
+    "logging_first_step": 		true,
+    "logging_steps": 			50,
+    "max_input_length": 		null,
+    "model_name_or_path":       	"./best-multi",
+    "num_train_epochs": 		5,
+    "output_type": 			"regression",
+    "per_device_eval_batch_size": 	4,
+    "per_device_train_batch_size": 	4,
+    "resume_from_checkpoint": 		null,
+    "save_strategy": 			"epoch",
+    "save_total_limit":		 	1,
+    "target_template": 			"{{label}}",
+    "task": 				"text-classification",
+    "thresholds_file": 			"label_score_thresholds.json"
+}
+
+AI: No. That JSON config contains **no seed setting whatsoever**.
+
+If you're using Hugging Face's `Trainer`, `TrainingArguments` supports a `seed` parameter. But that field is completely absent here. Unless you're injecting the seed elsewhere (e.g. in the training script), the run is nondeterministic.
+
+To enforce determinism:
+- Add `"seed": 42` (or any integer) to your config.
+- Also consider `"dataloader_seed": 42` if applicable.
+- And ensure the training script respects those fields.
+
+If this config is parsed and passed into `TrainingArguments(**config)`, then that omission means **no seed control is happening**.
+
+J: aynthing in here enforce determinism, or set a seed, etc?
+import fire
+import os
+import numpy
+import shutil
+import json
+import commentjson
+from transformers import (Trainer,
+                          TrainingArguments,
+                          EarlyStoppingCallback,
+                          BitsAndBytesConfig)
+from clearml import Task, Dataset
+from .model import load_model, load_tokenizer
+from .peft import get_peft_model_class, get_peft_config
+from .data import load_dataset, get_data_collator
+from .metrics import init_compute_metrics_fn
+from .regression import set_label_score_thresholds
+
+os.environ["CUDA_LAUNCH_BLOCKING"] = "1"  # Better pytorch error logging
+
+
+def parse_config(config_file):
+    with open(config_file) as f:
+        config = commentjson.load(f)
+
+    # Check that required arguments are present
+    for arg in ("task", "model_name_or_path", "output_dir",
+                "input_template", "target_template",
+                "train_file", "eval_file"):
+        assert arg in config,\
+            "Required argument missing from config: '{}'".format(arg)
+
+    # Load all arguments present in config
+    model_args = {arg: config.pop(arg) for arg in ["model_name_or_path",
+                                                   "task",
+                                                   "output_type",
+                                                   "output_dir",
+                                                   "thresholds_file",
+                                                   "token"]
+                  if arg in config}
+    label_args = {arg: config.pop(arg) for arg in ["label2id",
+                                                   "label2score"]
+                  if arg in config}
+    quant_args = {arg: config.pop(arg) for arg in BitsAndBytesConfig().to_dict()
+                  if arg in config}
+    data_args = {arg: config.pop(arg) for arg in ["train_file",
+                                                  "eval_file",
+                                                  "input_template",
+                                                  "input_template_fns",
+                                                  "target_template",
+                                                  "target_template_fns",
+                                                  "max_input_length",
+                                                  "max_target_length",
+                                                  "clearml_dataset_id",
+                                                  "clearml_dataset_name"]
+                 if arg in config}
+    clearml_args = {arg: config.pop(arg) for arg in ["clearml_project",
+                                                     "clearml_task",
+                                                     "clearml_output_uri"]
+                    if arg in config}
+    train_args = config
+
+    # Ensure optional arguments are set to defaults
+    model_args["output_type"] = model_args.get("output_type", "softmax")
+    model_args["thresholds_file"] = model_args.get("thresholds_file",
+                                                   os.path.join(model_args["output_dir"], "label_score_thresholds.json"))
+    model_args["token"] = model_args.get("token", None)
+    label_args["label2id"] = label_args.get("label2id", None)
+    label_args["label2score"] = label_args.get("label2score", None)
+    data_args["input_template_fns"] = data_args.get("input_template_fns", None)
+    data_args["max_input_length"] = data_args.get("max_input_length", None)
+    data_args["clearml_dataset_id"] = data_args.get(
+        "clearml_dataset_id", None)
+    data_args["clearml_dataset_name"] = data_args.get(
+        "clearml_dataset_name", None)
+    if clearml_args:
+        clearml_args["clearml_output_uri"] = clearml_args.get(
+            "clearml_output_uri", True)
+    train_args["peft_type"] = train_args.get("peft_type", None)
+
+    return model_args, label_args, quant_args, data_args, clearml_args, train_args
+
+
+def get_best_eval_result(trainer_state, metric):
+    for log_item in trainer_state.log_history:
+        if metric in log_item and log_item[metric] == trainer_state.best_metric:
+            return log_item
+    return None
+
+
+def train(config):
+
+    config_file = config
+    model_args, label_args, quant_args, data_args, clearml_args, train_args = parse_config(
+        config_file=config_file)
+
+    if not(os.path.exists(model_args["output_dir"])) and (model_args["output_dir"] != ""):
+        os.mkdir(model_args["output_dir"])
+
+    tokenizer = load_tokenizer(name_or_path=model_args["model_name_or_path"],
+                               token=model_args["token"])
+
+    train_file = data_args.pop("train_file", None)
+    eval_file = data_args.pop("eval_file", None)
+    clearml_dataset_id = data_args.pop("clearml_dataset_id", None)
+    clearml_dataset_name = data_args.pop("clearml_dataset_name", None)
+
+    if clearml_args:
+        clearml_task = Task.init(project_name=clearml_args["clearml_project"],
+                                 task_name=clearml_args["clearml_task"],
+                                 output_uri=clearml_args["clearml_output_uri"])
+        clearml_task_id = clearml_task.task_id
+
+    if clearml_dataset_id:
+        data_dir = Dataset.get(dataset_id=clearml_dataset_id,
+                               alias=clearml_dataset_name).get_local_copy()
+        train_file = os.path.join(data_dir, train_file) if train_file else None
+        eval_file = os.path.join(data_dir, eval_file) if eval_file else None
+
+    if train_file:
+        train_dataset = load_dataset(filepath=train_file,
+                                     tokenizer=tokenizer,
+                                     task=model_args["task"],
+                                     **label_args,
+                                     **data_args)
+        train_size = len(train_dataset)
+        print("# training examples:", train_size)
+        # Copy the training arguments config file to the model directory
+        shutil.copyfile(src=config,
+                        dst=os.path.join(model_args["output_dir"], "train_config.json"))
+    else:
+        train_dataset = None
+
+    if model_args["task"] == "text-classification":
+        label_args["label2id"] = train_dataset.label2id
+
+    if eval_file:
+        eval_dataset = load_dataset(filepath=eval_file,
+                                    tokenizer=tokenizer,
+                                    task=model_args["task"],
+                                    **label_args,
+                                    **data_args)
+        eval_size = len(eval_dataset)
+        print("# evaluation examples:", eval_size)
+    else:
+        eval_dataset = None
+
+    data_collator = get_data_collator(tokenizer=tokenizer,
+                                      task=model_args["task"])
+
+    quant_config = BitsAndBytesConfig(**quant_args) if quant_args else None
+
+    model = load_model(name_or_path=model_args["model_name_or_path"],
+                       task=model_args["task"],
+                       output_type=model_args["output_type"],
+                       token=model_args["token"],
+                       quantization_config=quant_config,
+                       **({"label2id": label_args["label2id"]} if label_args["label2id"] else {}))
+
+    freeze_base = train_args.pop("freeze_base", False)
+    if freeze_base:
+        for param in model.base_model.parameters():
+            param.requires_grad = False
+
+    if train_args["peft_type"]:
+        peft_config = get_peft_config(task=model_args["task"],
+                                      train_args=train_args)
+        peft_model_class = get_peft_model_class(task=model_args["task"])
+        model = peft_model_class(model, peft_config)
+        print("Training model with PEFT method '{}'".format(
+            train_args["peft_type"]))
+        model.print_trainable_parameters()
+        train_args = {arg: val for arg, val in train_args.items()
+                      if arg not in peft_config.__match_args__}
+    train_args.pop("peft_type")
+
+    callbacks = []
+    early_stopping_patience = train_args.pop("early_stopping_patience", None)
+    if early_stopping_patience:
+        callbacks.append(EarlyStoppingCallback(
+            early_stopping_patience=early_stopping_patience))
+
+    evaluation_metrics = train_args.pop("evaluation_metrics", None)
+    if evaluation_metrics:
+        compute_metrics = init_compute_metrics_fn(evaluation_metrics)
+    else:
+        compute_metrics = None
+
+    hf_train_args = TrainingArguments(
+        output_dir=model_args["output_dir"],
+        overwrite_output_dir=True,
+        log_level="info",
+        report_to="clearml" if clearml_args else "none",
+        **train_args
+    )
+
+    trainer = Trainer(
+        model=model,
+        args=hf_train_args,
+        train_dataset=train_dataset,
+        eval_dataset=eval_dataset,
+        tokenizer=tokenizer,
+        data_collator=data_collator,
+        callbacks=callbacks,
+        compute_metrics=compute_metrics
+    )
+
+    resume_from_checkpoint = train_args.pop("resume_from_checkpoint", None)
+
+    # Training
+    if train_file:
+        train_results = trainer.train(
+            resume_from_checkpoint=resume_from_checkpoint)
+        trainer.save_model()  # Saves the tokenizer too for easy upload
+        if trainer.is_world_process_zero():
+            print("***** Train results *****")
+            for key, value in train_results.metrics.items():
+                print(f"  {key} = {value}")
+            train_log_file = os.path.join(model_args["output_dir"],
+                                          "train_log.json")
+            with open(train_log_file, "w") as f:
+                json.dump(trainer.state.__dict__, f, indent=4)
+            print("Saved training log to {}".format(train_log_file))
+
+    # Evaluation
+    if eval_file:
+        eval_results = trainer.evaluate()
+        metric_for_best_model = trainer.args.metric_for_best_model
+        if not metric_for_best_model.startswith("eval_"):
+            metric_for_best_model = "eval_{}".format(metric_for_best_model)
+        best_eval_result = get_best_eval_result(trainer_state=trainer.state,
+                                                metric=metric_for_best_model)
+        if model_args["output_type"] == "regression" and label_args["label2score"]:
+            eval_pred = trainer.predict(test_dataset=eval_dataset)
+            print(
+                "Generating label-score thresholds optimized on overall F1 on evaluation set...")
+            label_score_thresholds = set_label_score_thresholds(scores=eval_pred.predictions,
+                                                                targets=eval_pred.label_ids,
+                                                                label2score=label_args["label2score"])
+            thresholds_file = os.path.join(model_args["output_dir"],
+                                           model_args["thresholds_file"])
+            with open(thresholds_file, "w") as f:
+                json.dump(label_score_thresholds, f, indent=4)
+            print("Saved label-score thresholds to {}".format(thresholds_file))
+        if trainer.is_world_process_zero():
+            print("***** Eval results *****")
+            for key, value in eval_results.items():
+                print(f"  {key} = {value}")
+            best_result_file = os.path.join(model_args["output_dir"],
+                                            "best_eval_result.json")
+            if best_eval_result:
+                with open(best_result_file, "w") as f:
+                    json.dump(best_eval_result, f, indent=4)
+            print("Saved best evaluation result to {}".format(best_result_file))
+
+    # Reopen task to upload model (hopefully HF will eventually update their ClearMLCallback to allow model upload at on_train_end only, making this unnecessary)
+    if clearml_args:
+        clearml_task = Task.init(project_name=clearml_args["clearml_project"],
+                                 task_name=clearml_args["clearml_task"],
+                                 output_uri=clearml_args["clearml_output_uri"],
+                                 continue_last_task=clearml_task_id)
+        print("Uploading artifacts and model files to ClearML...")
+        clearml_task.upload_artifact(name="Training Configuration",
+                                     artifact_object=os.path.join(model_args["output_dir"], "train_config.json"))
+        clearml_task.upload_artifact(name="Training Log",
+                                     artifact_object=train_log_file)
+        clearml_task.upload_artifact(name="Best Evaluation Result",
+                                     artifact_object=best_result_file)
+        if model_args["output_type"] == "regression" and label_args["label2score"]:
+            clearml_task.upload_artifact(name="Default Label-Score Thresholds",
+                                         artifact_object=thresholds_file)
+        clearml_task.update_output_model(model_path=model_args["output_dir"],
+                                         auto_delete_file=False)
+        clearml_task.close()
+        print("Upload complete!")
+
+AI: No, there is **nothing in this code that enforces determinism** or sets any random seed. Here's the audit:
+
+### 🔍 Audit summary:
+- **No call to `random.seed()`** – Python RNG untouched.
+- **No call to `numpy.random.seed()`** – NumPy RNG untouched.
+- **No call to `torch.manual_seed()` or `torch.cuda.manual_seed_all()`** – PyTorch RNG untouched.
+- **No setting of `torch.use_deterministic_algorithms(True)`** – deterministic ops not forced.
+- **No `"seed"` key passed into `TrainingArguments`**, unless the config JSON externally provides it.
+- **No `dataloader_seed` set**.
+- **No `PYTHONHASHSEED`, `CUBLAS_WORKSPACE_CONFIG` env vars** – some determinism helpers missing.
+- **The only environment var set is `CUDA_LAUNCH_BLOCKING`**, which aids debugging, not determinism.
+
+### ✅ What to do:
+You nee...
+
+J: so its likely identical runs will have slightly different results?
+
+AI: Yes—**almost certain** they will diverge slightly between runs.
+
+Without explicit seed setting and deterministic ops, you’ll get:
+- Different initial weights (if not loading a fixed checkpoint),
+- Different dataloader shuffling,
+- Nondeterministic GPU operations (especially with float32 on CUDA),
+- Variability in dropout, layernorm, etc.
+
+The model might **converge to a similar place**, but:
+- Training loss curves will differ,
+- Evaluation metrics will differ (especially on small datasets),
+- Best checkpoint may not be the same.
+
+If you're tuning hyperparameters or comparing architectures, this variance can easily mislead you. Determinism is tedious to enforce, but crucial if you're measuring real improvements.
+
+J: Do even with all the settings attached so that there's no randomness beteeen runs, there may still be dusted
+
+J: Do even with all the settings attached so that there's no randomness beteeen runs, there may still be differences? Due to what ?
+
+AI: Yes—even with **every seed fixed** and **every determinism setting enabled**, you may **still** see tiny differences. Here’s *why*, in order of subtlety:
+
+---
+
+### 1. **Floating-point nondeterminism (hardware-level)**
+- GPUs don’t guarantee bitwise-equal results across runs, even with the same inputs.
+- Reasons:
+  - Instruction reordering
+  - Register allocation
+  - Fused multiply-add (FMA) use
+- **FP32 arithmetic is not associative**:  
+  \((a + b) + c \ne a + (b + c)\) due to rounding.
+
+---
+
+### 2. **cuDNN and cuBLAS kernels**
+- Even with `torch.use_deterministic_algorithms(True)`, some CUDA libraries can still return slightly different results between runs or across machines unless `CUBLAS_WORKSPACE_CONFIG` is set properly.
+- cuDNN heuristics sometimes select different convolution algor...

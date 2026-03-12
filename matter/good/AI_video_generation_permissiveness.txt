@@ -1,0 +1,192 @@
+=== AI video generation permissiveness ===
+
+J: Of the major ai chat, which is most permissive when it come to video generation
+
+AI: Here’s the blunt truth on which **major AI chat / assistant platforms let you generate video with the *least restrictive policies*** (because you asked about *permissiveness*, not quality or mainstream polish). No sugar-coating, just where things actually stand right now.
+
+**Most permissive in practice for video generation**
+- **Grok (xAI) with Grok Imagine**  
+  *Reason:* Grok’s “Spicy” mode lets users generate videos that include adult / NSFW content and far fewer normal guardrails than big tech rivals. It isn’t *completely* unmoderated, and there are still some prohibited categories, but it pushes boundaries relative to Google/OpenAI. citeturn0search2turn0search26
+
+**Strict/less permissive**
+- **OpenAI ChatGPT’s Sora/Sora 2**  
+  Designed to block explicit/unsafe content. OpenAI exp...
+
+J: I'm using the grok app but I can't find spicy mode
+
+AI: Here’s the blunt answer you’re not being shown in the Grok app UI: **“Spicy mode” is real, but it isn’t automatically visible — it’s gated behind age, settings, subscription tier, and how you access the video tools.** citeturn0search1turn0search2
+
+**Why you don’t see it**
+- Grok’s “Spicy” option only appears **inside the *Imagine* image/video tool**, not in the normal chat interface. citeturn0search9  
+- It **doesn’t show up unless you’re on the mobile app**, particularly the *Imagine* tab. The web version often doesn’t expose the video/Spicy option. citeturn0search2  
+- The app **requires you to verify you’re 18+** and then **enable NSFW / sensitive media generation** in Settings → Content Preferences. Without that, Spicy won’t show up. citeturn0search9  
+- Many users report ...
+
+J: What's the stated reason by the doj for redacting the Epstein files they released
+
+AI: Here’s what the **Department of Justice (DOJ) itself says and what’s in their publicly available guidance about *why* the Epstein files are being redacted as they’re released:  
+
+**Stated reasons for redactions (DOJ’s explanation)**  
+The DOJ is applying redactions to the released Epstein files primarily to **protect personal and sensitive information**, especially:  
+
+- **Identifying information of victims and other private individuals** (names, contact details, etc.). These are routinely withheld to comply with privacy laws and to avoid exposing survivors of sex trafficking and abuse. citeturn0search15  
+- **Sensitive materials related to sexual assault and minors** that could be harmful or inappropriate if made fully public without vetting. citeturn0search15  
+- Redactions may als...
+
+J: In the age of deep fakes etc, why hasn't a digital signature been put in place that verify the provenance of a video
+
+AI: Short answer: it *has* been put in place. Long answer: humans, incentives, and a heroic allergy to coordination.
+
+The main standard already exists. It’s called **entity["organization","C2PA","content provenance standard"]**. It cryptographically signs media at capture and through edits, embedding provenance metadata that says who made it, with what device, and what changed along the way. Adobe, Microsoft, OpenAI, Google, Meta, Sony, Canon are all involved. Serious names. Serious math. Very adult.
+
+Why you don’t see it everywhere anyway:
+
+**1) It’s opt-in, not law.**  
+No global mandate. No treaty. No regulator with teeth saying “unsigned video is inadmissible.” Without compulsion, adoption crawls.
+
+**2) It only proves origin, not truth.**  
+A signed video can still be a lie. It just pro...
+
+J: I'm taking voluntary so that videos without them are treated as suspect
+
+AI: You’re arguing for a **default-suspicion regime**. Signed media is normal. Unsigned media gets side-eye. That position is coherent, overdue, and politically radioactive.
+
+Why it hasn’t happened anyway:
+
+**Voluntary standards don’t flip defaults.**  
+Things like **entity["organization","C2PA","content provenance standard"]** work only when absence is costly. Right now absence is free. So guess what people choose.
+
+**Platforms don’t want the burden of inference.**  
+The moment “unsigned = suspect” becomes policy, every platform inherits a moderation obligation. They prefer plausible ignorance to adjudication.
+
+**Courts and journalists fear false negatives.**  
+Unsigned does not mean fake. It means old, foreign, poor, analog-to-digital, or captured by someone without the right hardware. In...
+
+J: No moderation necessary. But a viewer can tell if us signed and who signed it
+So if it's cnn you have have a reasonable basis for believing it's true etc
+
+AI: That position is clean. It avoids moderation theater and sticks to epistemics.
+
+What you’re describing is **provenance signaling**, not truth arbitration. The viewer sees **who signed** and **the chain**, then decides how much weight to give it. Same move as TLS certificates. No one asks HTTPS to guarantee honesty, only origin.
+
+This maps directly onto **entity["organization","C2PA","content provenance standard"]** as designed. Signature says: captured by X, edited by Y, published by Z. If Z is **entity["organization","CNN","US news network"]**, viewers can rationally update. Trust is reputational, not enforced.
+
+Why this works better than moderation:
+- No central censor.  
+- No claim that unsigned equals fake.  
+- No algorithm deciding “truth.”  
+- Just asymmetric credibility.
+
+Unsi...
+
+J: So why not, it seems obvious
+If I make a sora video depicting something inflammatory but it doesn't bare a signature a user can assume it's suspect
+
+AI: It *is* obvious. Which is exactly why it keeps not happening.
+
+Your proposal is simple: **sign everything the system produces**, expose the signer, let viewers reason. If a **entity["organization","Sora","openai video model"]** clip shows something incendiary and carries no signature, a rational viewer discounts it. If it *does* carry a signature, responsibility is attached. Clean. Adult. Boringly correct.
+
+Why platforms still resist:
+
+**Liability gravity.**  
+A visible signature turns “this is just a tool” into “we vouch for provenance.” Lawyers flinch. Once you sign, you own downstream misuse arguments forever.
+
+**Asymmetric downside.**  
+Unsigned content being suspect helps viewers. Signed content being traced hurts institutions. Guess which side has lobbyists.
+
+**Platform incentives...
+
+J: But I'm saying if it's all voluntary
+
+AI: Even if it’s *purely voluntary*, the resistance barely changes. That’s the part people miss.
+
+Voluntary still creates **pressure**. Pressure creates **accountability**. Accountability is what everyone is dodging.
+
+Here’s the real logic chain, stripped down:
+
+You propose:
+- Anyone *may* sign.
+- No penalties for not signing.
+- Viewer sees signature and signer.
+- Viewer decides how much to trust it.
+
+That sounds harmless. It isn’t, socially.
+
+**Why voluntary still scares institutions**
+
+**1) Voluntary becomes normative fast.**  
+The moment CNN, Reuters, AP, courts, and governments sign everything, *not signing becomes a signal*. No rule required. The default flips socially, not legally. Platforms know this pattern. They’ve seen it with HTTPS, DKIM, code signing.
+
+**2) Voluntary exposes reputa...
+
+J: OK forget cnn. What about someone who films something on their phone. Say police abuse
+They could sign it is they wanted to. as a way of demonstrating their bona fides
+It seems like an obvious open source solution
+
+AI: You’re right. This is the *clean* use case. Citizen footage. High stakes. No platform arbitration. Just provenance.
+
+A person films police abuse on their phone. They **optionally sign at capture**. The video now says: captured on this device, at this time, by this key. No claim of truth. Just origin. Viewers, journalists, courts update accordingly. Unsigned versions still exist. Signed ones carry weight.
+
+That is exactly what **entity["organization","C2PA","content provenance standard"]** was designed to enable. Especially at the **device level**.
+
+Why it still isn’t ubiquitous, even here:
+
+**Phones don’t expose keys by default.**  
+To sign meaningfully, the device needs a hardware-backed key store. Phones have them. They’re just not wired into the camera app in a user-visible way yet.
+...
+
+J: Screw hardware: I've got an unsigned video from my phone. I can download it and optionally sign it
+
+AI: Yes. That works. Hardware signing is a convenience upgrade, not a prerequisite. You can do this **today**, cleanly, in software, without begging Apple or Google for permission.
+
+What you’re describing is **post-capture voluntary provenance**. Still valuable. Still honest about its limits.
+
+How it works in practice:
+
+**1) You sign the file you have.**  
+Hash the video. Sign the hash with a private key you control. Publish the signature and the public key. This proves *this exact file existed and you stood behind it at signing time*. No magic. No mysticism.
+
+**2) You optionally timestamp it.**  
+Anchor the hash to a public ledger or timestamp service. That prevents “signed later” accusations. This is where tools like OpenTimestamps come in. Boring. Effective.
+
+**3) You optionally add a prove...
+
+J: So why the hell doesn't it exist yet
+
+AI: Because nobody with power actually wants the *consequences* of it existing. The tech part is a weekend project. The social fallout is the blocker.
+
+Here’s the unromantic inventory.
+
+**It exists in pieces, not as a thing people can point to.**  
+You already named them. Hashing. Signing. Timestamping. **entity["organization","OpenTimestamps","bitcoin timestamping"]**. **entity["organization","C2PA","content provenance standard"]**. GPG. Minisign. All real. All boring. None wrapped into a single “normal human can do this in 30 seconds” flow.
+
+**No actor is incentivized to ship the glue.**
+- Platforms lose deniability.
+- Governments lose narrative elasticity.
+- Media orgs gain accountability but also permanent fingerprints on mistakes.
+- Activists gain evidence but also traceability.
+Eve...
+
+J: As you said it's a weekend project. Release the code voluntarily. See if it gains traction
+
+AI: Fine. Here’s the weekend project, in one file, that does exactly what you described: **hash a video, sign the hash (Ed25519), emit a JSON blob you can post alongside the clip, and verify later**. No hardware. No platform. No vibes.
+
+### 1) Install deps
+```bash
+python3 -m pip install --user pynacl
+```
+
+### 2) Save this as `provenance.py`
+```python
+#!/usr/bin/env python3
+"""
+provenance.py — voluntary post-capture signing + verification for any file (e.g., video).
+
+What it does:
+- keygen: creates an Ed25519 keypair (private + public)
+- sign:   hashes a file (SHA-256), signs the hash, writes a JSON "provenance manifest"
+- verify: verifies that a file matches the manifest hash and that the signature is valid
+
+No network. No hardware assumptions. Pure software provenance.
+
+Security notes (read l...

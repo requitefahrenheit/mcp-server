@@ -1,0 +1,42 @@
+=== AI video identity drift ===
+
+J: I've noticed when making a ai video with a reference image of a gorgeous woman, over the duration of the video the woman gets more normal  looking like it's he wing towards an average. Is this a known behavior?
+
+AI: Yes, what you’re noticing is real and it comes from how most current AI video models handle reference images over time.  
+
+These systems don’t lock in the “identity” of the person frame by frame. Instead, they re-generate each frame with a balance of your reference image and the model’s learned priors. The priors are heavily trained toward “average” or “plausible” human faces. That means, unless the model is explicitly constrained to preserve identity (with strong image-to-video consistency mechanisms), drift occurs: features subtly regress toward the model’s statistical mean of a human face.  
+
+The effect is amplified across frames because small deviations compound. Beauty features—symmetry, sharper jawlines, fuller lips, clear skin—are outliers relative to the model’s baseline distributi...
+
+J: Any prompt technique maybe?
+
+AI: Prompting can help, but it won’t completely solve the regression-to-average issue since the drift is structural. Still, a few techniques can slow it down:
+
+- **Reinforce identity in every frame**: repeat descriptors like “the same woman,” “consistent appearance,” “identical features preserved,” “unchanging face,” etc. Models bias toward the latest prompt tokens.
+- **Anchor the beauty traits**: specify “symmetrical face,” “defined cheekbones,” “smooth skin,” “sharp jawline,” so the model is less likely to blur them away.
+- **Lock with context phrases**: add “photorealistic continuity,” “maintaining likeness throughout,” or “consistent with reference image.”
+- **Avoid vague style prompts**: words like “natural,” “cinematic,” or “realistic” can actually encourage the averaging process.
+
+Some ...
+
+AI: Here are some skeletons you can slot into whatever AI video system you’re using. The structure matters more than the exact wording, so think in terms of anchoring identity + beauty traits + continuity:
+
+---
+
+**Identity anchoring**
+> “A continuous video of the *same woman from the reference photo*, face and features preserved identically throughout, her likeness unchanging.”
+
+---
+
+**Trait reinforcement**
+> “She has symmetrical features, luminous skin, sharp jawline, and expressive eyes. These characteristics remain consistent in every frame.”
+
+---
+
+**Continuity locking**
+> “Maintained likeness, photorealistic continuity, no drift or change in appearance, steady and stable identity.”
+
+---
+
+**Combined example (drop-in)**
+> “A cinematic video of the same woman from the reference image, face an...

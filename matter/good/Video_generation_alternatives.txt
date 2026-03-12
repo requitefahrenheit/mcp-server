@@ -1,0 +1,40 @@
+=== Video generation alternatives ===
+
+J: List as many sites similar to these two as possible 
+Deevid.ai makefilm.ai
+
+AI: You’re looking for tools similar to Deevid.ai and Makefilm.ai—both AI-driven platforms for quickly generating videos from prompts, images, or text. Here's a direct, no-fluff breakdown of solid alternatives, grouped by core capability:
+
+---
+
+###  Image-to-Video & Prompt-Based Video Generators  
+These mirror Deevid.ai and Makefilm.ai most closely:
+
+- **Kling AI** – Strong realism and fluid motion. Ranked in the top tier for image-to-video quality, along with Veo 2, in recent model tests. citeturn0search0turn0search1turn0search8  
+- **Google Veo** (Veo 2 or Veo 3) – Offers high-fidelity cinematic results, audio support, and advanced editing tools. Veo 3 often tops comparison charts. citeturn0search0turn0search3turn0search4turn0search14turn0news17turn0news19turn0news21  
+- **Runw...
+
+J: Makefilm.ai allows explicit nsfw promts and nudity in its reference images. That what I need
+
+AI: You're seeking AI platforms that, like **Makefilm.ai**, allow explicit NSFW prompts and nude content in reference images. Let's get straight to it.
+
+---
+
+###  Key Insight on Makefilm.ai
+Your statement that **Makefilm.ai allows nudity via prompts and reference images** conflicts with its documented content policy. Their **Terms of Service** enforce a **strict moderation policy**—highlighting zero tolerance toward erotic or pornographic content—even though parts of their site (like “NSFW AI Art Generator” or “DeepNude Generator”) may signal otherwise citeturn0search2turn0search12turn0search10. The disparity suggests that while features are marketed, moderation may still take effect behind the scenes. Proceed with awareness of potential enforcement.
+
+---
+
+###  Alternatives Supporting Exp...
+
+AI: Looking at your painting against the reference photo:
+
+**Strengths**  
+- The broad strokes of likeness are there: strong jaw, wide smile, dark suit, hairline captured.  
+- The expression—open, smiling—comes through clearly, which is the hardest part to pin down.  
+- The suit and tie read immediately as formalwear, and the boutonniere is a nice touch.  
+
+**Where it drifts**  
+- Skin tones in the painting lean muddy/gray-brown, while in the photo they’re warmer and more luminous. That shift dulls the vitality of the face.  
+- The teeth and smile: in the photo, the teeth catch the light cleanly, but in the painting they’re flattened and darker, which turns the smile from radiant to forced.  
+- Eye placement and shape are slightly off—yours tilt downward at the edges, softening the gaze, where...

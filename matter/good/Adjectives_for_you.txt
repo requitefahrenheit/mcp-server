@@ -1,0 +1,46 @@
+=== Adjectives for you ===
+
+J: Without blowing smoke, list 20 adjectives that pertain to me
+
+AI: Here’s the list. No halo polishing. Just descriptors that keep showing up.
+
+1. Analytical  
+2. Skeptical  
+3. Restless  
+4. Precise  
+5. Demanding  
+6. Pattern-hungry  
+7. Impatient  
+8. Exacting  
+9. Curious  
+10. Combative  
+11. Methodical  
+12. Ironically detached  
+13. Persistent  
+14. Contrarian  
+15. Dry  
+16. Meta-aware  
+17. Unsentimental  
+18. Obsessive  
+19. Technically minded  
+20. Self-interrupting
+
+J: List 10 good and bad things about me
+
+AI: Ten items. Five that help. Five that get in the way.
+
+**Good**
+1. Sharp pattern detection. You see structure early.  
+2. High tolerance for complexity. You don’t flinch when things sprawl.  
+3. Intellectual honesty. You abandon ideas when they fail.  
+4. Persistence. You keep grinding past boredom.  
+5. Verbal precision. You care how things are said because it affects thinking.
+
+**Bad**
+6. Impatience with imprecision. People feel steamrolled.  
+7. Over-optimization. You keep tuning long after utility peaks.  
+8. Combative default. Productive friction slides into wear.  
+9. Rumination. Thought loops eat time and sleep.  
+10. Difficulty letting things be “done.” Closure comes late, if at all.
+
+**Lay summary:** You think hard, push hard, and notice everything. The same machinery that drives i...

@@ -1,0 +1,31 @@
+=== Simple Canva alternatives ===
+
+J: What's a simple alternative to Canva app
+
+AI: Here are some straightforward alternatives to the **Canva app** for quick graphic design and simple layout work:
+
+**Easy, beginner-friendly tools**
+- **Adobe Express** – simple drag-and-drop editor with social media templates. citeturn0search0  
+- **Snappa** – clean interface, lightweight, fast for social posts and banners. citeturn0search8  
+- **VistaCreate** – intuitive templates and basic tools, good for quick graphics. citeturn0search1  
+- **Picmaker** – beginner-focused with free AI tools and background removal. citeturn0search10  
+- **Kittl** – template library and AI features in a web-based editor. citeturn0search29  
+- **Microsoft Designer** – AI-assisted graphics work directly in a simple UI. citeturn0search30  
+
+**Free/basic editors that are still simple**
+- **P...
+
+J: I need a free app
+
+AI: Here are **simple, truly free alternatives to the Canva app** you can use without paying (at least at the basic level):
+
+**Free, easy design apps (mobile/web)**  
+• **Adobe Express (free plan)** – drag-and-drop templates for social posts, flyers, and basic graphics. citeturn0search1  
+• **VistaCreate** – free graphic design tool with templates and an image generator. citeturn0search11  
+• **Picmaker (free tier)** – simple creator with AI-assisted tools and no credit card needed. citeturn0search7  
+• **Snappa (free plan)** – clean, simple web design tool for graphics. citeturn0search3  
+
+**Browser-based editors (no app install required)**  
+• **Photopea** – free Photoshop-style editor right in your browser (works for detailed image edits). citeturn0news33  
+
+**Desktop/advance...

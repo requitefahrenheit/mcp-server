@@ -1,0 +1,76 @@
+=== European films 2025 ===
+
+J: What are some spectacular European movies from this year
+
+AI: Here are five standout **European releases from 2025**, each making waves at major festivals or through critical acclaim:
+
+---
+
+### 🎥 *Sirât* (Spain/France)  
+Directed by Óliver Laxe. A hypnotic desert-set drama about a father’s search for his missing daughter during a Saharan rave. Won the **Jury Prize** at the Cannes Film Festival and was called perhaps *cinema’s first rave tragedy*. citeturn0search32turn0news29turn0search2
+
+### *Sound of Falling* (Germany)  
+Mascha Schilinski’s generation-spanning drama links four women across time on a farm. Awarded **Jury Prize at Cannes**, hailed as a haunting, elegiac meditation on female trauma. citeturn0search34turn0news26turn0news27
+
+### *Sentimental Value* (Norway/France/etc.)  
+By Joachim Trier, starring Renate Reinsve and Elle Fannin...
+
+J: Try limiting to sf and horror
+
+AI: Here are the most compelling **European sci‑fi or horror films from 2025** (and late 2024 releases reaching Europe this year):
+
+---
+
+## 🔥 Horror / Sci‑Fi Horror
+
+### **_The Ugly Stepsister_** (Norway / Poland / Sweden / Denmark)  
+A brutal, satirical body‑horror retelling of Cinderella: sisters unhinged by competitive beauty. Debuted **Sundance Midnight** (Jan 2025), screened **Berlinale Panorama** (Feb) and released theatrically in Norway and US in spring. It’s darkly comedic yet grotesque and visceral citeturn0search28.
+
+### **_The Damned_** (UK / Iceland / Belgium)  
+A folk‑horror psychological thriller set amid an Icelandic winter. A young widow must choose between survival and moral compromise. Premiered **Tribeca** (June 2024), theatrical release in January 2025, earning strong re...
+
+J: Go back as far as 10 years
+
+AI: Here's a sober list of **European sci‑fi or horror films from roughly 2015 to mid‑2025**, selectively highlighting those with distinctive styles or festival prestige:
+
+---
+
+### 📽 2015 – 2017
+
+#### **_Demon_** (Poland/Israel, 2015)  
+Psychologically rich horror‑dark‑comedy rooted in dybbuk folklore. Haunted wedding, spirit possession, and deeply layered allegory. Premiered TIFF Vanguard section citeturn0search22.
+
+#### **Évolution** (France, 2015)  
+Surreal bio‑horror about boys under strange maternal experiments in a seaside town. Hypnotic visuals, environmental mutation themes, stark Lynchian tone citeturn0news20.
+
+#### **The Laplace's Demon** (Italy, 2017)  
+High‑concept sci‑fi horror exploring determinism, presented in experimental rear‑projection visuals. Praised at Fantasia Fest...
+
+J: Do deep research and try again
+
+AI: To ensure I surface the best results, could you please clarify a few points:
+
+1. Are you looking for films **produced by European countries**, or would you also consider international co-productions that include Europe?
+2. Should the list focus only on **critically acclaimed / award-winning** films, or are cult and underground favorites also of interest?
+3. Would you like only **theatrically released films**, or should streaming originals and festival-only titles be included as well?
+
+Once I have that, I’ll begin a deep dive spanning the last 10 years of European sci-fi and horror cinema.
+
+J: Limit to well reviewed
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll compile a list of critically acclaimed European sci-fi and horror films released between 2015 and 2025. I’ll focus on titles with strong reviews, festival recognition, or cultural impact across theatrical and streaming platforms.\n\nI’ll get back to you with a structured overview including countries of origin, notable accolades, and standout qualities.",
+  "title": "Best Reviewed European Sci-Fi and Horror Films (2015–2025)",
+  "prompt": "Compile a list of well-reviewed European sci-fi and horror films released between 2015 and 2025. Focus only on titles that received critical acclaim, strong reviews (from critics or major aggregators), and/or significant recognition at m...
+
+AI: Understood. I’ll compile a list of critically acclaimed European sci-fi and horror films released between 2015 and 2025. I’ll focus on titles with strong reviews, festival recognition, or cultural impact across theatrical and streaming platforms.
+
+I’ll get back to you with a structured overview including countries of origin, notable accolades, and standout qualities.
+
+AI: # 2015
+
+- **Ex Machina (2015)** – *United Kingdom/United States; Sci-Fi.* A cerebral thriller about a programmer conducting a Turing Test on an advanced humanoid AI in a remote estate. **Premise:** The film explores artificial intelligence, consciousness, and manipulation as the android Ava blurs the line between human and machine. **Reception:** *Ex Machina* received widespread critical acclaim (💯 92% on Rotten Tomatoes【39†L109-L117】) and won the Academy Award for Best Visual Effects【39†L101-L107】. Critics praised its sleek visuals, smart script, and thought-provoking themes【39†L109-L117】, cementing it as a modern sci-fi classic.
+
+- **The Lobster (2015)** – *Ireland/UK/Greece/France/Netherlands; Dystopian Black Comedy (Romance/Sci-Fi).* A darkly satirical tale set in a near-future society...

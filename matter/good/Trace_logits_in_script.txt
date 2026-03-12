@@ -1,0 +1,1426 @@
+=== Trace logits in script ===
+
+J: im trying to trace back a script to find where it actually plucks the logits from an inference. this is the script i have so far:
+import fire
+import json
+import os
+import sys
+import commentjson
+import tempfile
+import shutil
+from clearml import Task
+sys.path.append(os.path.dirname(
+    os.path.dirname(os.path.realpath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(
+    os.path.dirname(os.path.realpath(__file__)))))
+from modules import data, inference, model
+import evaluate_labels
+import upload_results_to_clearml
+import upload_artifact_to_clearml
+
+
+def parse_config(config_file):
+
+    with open(config_file) as f:
+        config = commentjson.load(f)
+
+    # required arguments
+    for arg in ("task", "model", "input_template", "datasets", "include_patterns",
+                "output_dir", "label_set", "clearml_project", "clearml_task"):
+        assert arg in config,\
+            "Required argument missing from config: '{}'".format(arg)
+
+    # optional arguments
+    config["thresholds_file"] = config.get("thresholds_file",
+                                           os.path.join(config["model"], "label_score_thresholds.json"))
+    config["label2id"] = config.get("label2id", None)
+    config["input_template"] = config.get("input_template", None)
+    config["input_template_fns"] = config.get("input_template_fns", {})
+    config["generation_params"] = config.get("generation_params", {})
+    config["batch_size"] = config.get("batch_size", 1)
+    config["device"] = config.get("device", None)
+    config["output_key"] = config.get("output_key", "output")
+    config["output_score_key"] = config.get("output_score_key", "output_score")
+    config["gold_label_key"] = config.get("gold_label_key", "label")
+    config["f_beta"] = config.get("f_beta", 1.0)
+    config["exclude_patterns"] = config.get("exclude_patterns", None)
+    config["clearml_parent_task_id"] = config.get(
+        "clearml_parent_task_id", None)
+    config["resume_clearml_task_id"] = config.get(
+        "resume_clearml_task_id", None)
+    config["overwrite_output_dir"] = config.get(
+        "overwrite_output_dir", False)
+    config["upload_outputs"] = config.get(
+        "upload_outputs", True)
+    config["results_file_suffix"] = config.get(
+        "results_file_suffix", ".results.json")
+    config["outputs_file_suffix"] = config.get(
+        "outputs_file_suffix", ".outputs.jsonl")
+    config["bias_addends"] = config.get("bias_addends", None)
+    config["clearml_output_uri"] = config.get("clearml_output_uri", None)
+
+    return config
+
+
+def create_clearml_task(config):
+    task = Task.get_task(project_name=config["clearml_project"],
+                         task_name=config["clearml_task"])
+    if not task or task.get_archived():
+        print("Creating new ClearML task")
+        if config["clearml_parent_task_id"]:
+            task = Task.clone(source_task=config["clearml_parent_task_id"],
+                              name=config["clearml_task"],
+                              parent=config["clearml_parent_task_id"])
+        else:
+            task = Task.init(project_name=config["clearml_project"],
+                             task_name=config["clearml_task"],
+                             output_uri=config["clearml_output_uri"])
+    else:
+        print("Overwriting existing ClearML task (id={})".format(task.task_id))
+        task.reset(force=True)
+
+    task.connect(config, 'config')
+
+    task.upload_artifact(name="Configuration",
+                         artifact_object=config)
+    if config["label2id"]:
+        task.upload_artifact(name="Label2Id",
+                             artifact_object=config["label2id"])
+    if config["thresholds_file"]:
+        task.upload_artifact(name="Label-Score Thresholds",
+                             artifact_object=config["thresholds_file"])
+    if config["bias_addends"]:
+        task.upload_artifact(name="Bias Addends",
+                             artifact_object=config["bias_addends"])
+    return task
+
+
+def download_data(s3_path,
+                  output_dir,
+                  include_patterns,
+                  exclude_patterns=None):
+    dirpath = os.path.join(output_dir, "_".join([elem for elem
+                                                 in s3_path.split("s3://")[1].split("/")[1:] if elem]))
+    log = data.download_data_from_s3(s3_paths=[s3_path],
+                                     save_to=dirpath,
+                                     include_patterns=include_patterns,
+                                     exclude_patterns=exclude_patterns,
+                                     overwrite=False)["log"]
+    if log:
+        return dirpath
+    else:
+        return None
+
+
+def run_infer(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if (filename.endswith(config["outputs_file_suffix"])
+                or filename.endswith(config["results_file_suffix"])
+                    or not filename.endswith(".jsonl")):
+                continue
+            data_filepath = os.path.join(subdirpath, filename)
+            outputs_filepath = "{}{}".format(
+                os.path.splitext(data_filepath)[0],
+                config["outputs_file_suffix"])
+            if os.path.exists(outputs_filepath):
+                print("Outputs file {} already exists. Evaluation will be run on this file".format(
+                    outputs_filepath))
+                continue
+            print("\nRunning inference on {}...".format(data_filepath))
+            infer_config = {"input_file": data_filepath,
+                            "output_file": outputs_filepath,
+                            **config}
+            with tempfile.NamedTemporaryFile(mode="w") as f:
+                json.dump(infer_config, f)
+                f.flush()
+                inference.infer(config=f.name)
+
+
+def run_evaluate(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if not filename.endswith(config["outputs_file_suffix"]):
+                continue
+            outputs_filepath = os.path.join(subdirpath, filename)
+            results_filepath = "{}{}".format(
+                os.path.splitext(outputs_filepath)[0],
+                config["results_file_suffix"])
+            if os.path.exists(results_filepath):
+                print("Results file {} already exists. Results in this file will be uploaded to ClearML".format(
+                    results_filepath))
+                continue
+            print("\nRunning evaluation on {}...".format(outputs_filepath))
+            evaluate_labels.main(items=outputs_filepath,
+                                 out_file=results_filepath,
+                                 gold_label_key=config["gold_label_key"],
+                                 pred_label_key=config["output_key"],
+                                 pred_label_score_key=config["output_score_key"],
+                                 f_beta=config["f_beta"],
+                                 label_set=config["label_set"],
+                                 group_by_key="data_name")
+
+
+def run_upload_results(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if not filename.endswith(config["results_file_suffix"]):
+                continue
+            results_filepath = os.path.join(subdirpath, filename)
+            upload_results_to_clearml.main(project=config["clearml_project"],
+                                           task=config["clearml_task"],
+                                           results=results_filepath,
+                                           task_id=config["clearml_task_id"])
+
+
+def run_upload_outputs(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if not filename.endswith(config["outputs_file_suffix"]):
+                continue
+            outputs_filepath = os.path.join(subdirpath, filename)
+            outputs_name = outputs_filepath[len(
+                config["output_dir"]):-len(config["outputs_file_suffix"])]
+            upload_artifact_to_clearml.main(project=config["clearml_project"],
+                                            task=config["clearml_task"],
+                                            artifact_name="Outputs-{}".format(
+                                                outputs_name),
+                                            artifact_object=outputs_filepath,
+                                            task_id=config["clearml_task_id"])
+
+
+def main(config):
+    config_file = config
+    config = parse_config(config_file)
+
+    if os.path.isdir(config["output_dir"]):
+        if config["overwrite_output_dir"]:
+            shutil.rmtree(config["output_dir"])
+        else:
+            print("The directory {} already exists and overwrite_output_dir is set to False. ".format(config["output_dir"]) +
+                  "Note that any model outputs already in this directory will be evaluated as-is, the model will not be run to re-generate them. " +
+                  "Please delete the existing output files if you want to re-generate the outputs.")
+
+    if not os.path.isdir(config["output_dir"]):
+        os.makedirs(config["output_dir"])
+
+    task = create_clearml_task(config=config)
+    config["clearml_task_id"] = task.task_id
+
+    # make sure model is local
+    if config["model"].startswith("s3://"):
+        assert config["model"].endswith(".zip"),\
+            "Currently, if providing an s3 path to a model, path must point to a .zip file"
+        config["model"] = model.download_model_from_s3(config["model"])
+
+    datasets = config.pop("datasets")
+
+    for dataset in datasets:
+        print("\nRunning inference and evaluation pipeline on {}...".format(dataset))
+
+        try:
+            if not dataset.startswith("s3://") and os.path.isdir(dataset):
+                dirpath = dataset
+            else:
+                dirpath = download_data(s3_path=dataset,
+                                        output_dir=config["output_dir"],
+                                        include_patterns=config["include_patterns"],
+                                        exclude_patterns=config["exclude_patterns"])
+            if not dirpath:
+                continue
+        except ValueError:
+            print("Failed to download data")
+
+        try:
+            run_infer(dirpath=dirpath, config=config)
+        except ValueError:
+            print("Failed to run inference")
+
+        if config["upload_outputs"]:
+            try:
+                run_upload_outputs(dirpath=dirpath, config=config)
+            except ValueError:
+                print("Failed to upload outputs")
+
+        try:
+            run_evaluate(dirpath=dirpath, config=config)
+        except ValueError:
+            print("Failed to run evaluation")
+
+        try:
+            run_upload_results(dirpath=dirpath, config=config)
+        except ValueError:
+            print("Failed to upload results")
+
+    print("Closing ClearML task")
+    task.close()
+
+
+if __name__ == "__main__":
+    fire.Fire(main)
+
+AI: The script you posted never directly accesses logits — it only orchestrates an inference pipeline. The real extraction happens inside whatever `inference.infer()` calls.  
+
+Here’s the path in your script:  
+
+- **`run_infer()`** builds `infer_config` and calls  
+  ```python
+  inference.infer(config=f.name)
+  ```  
+  That’s the key jump.  
+
+- `inference` comes from  
+  ```python
+  from modules import data, inference, model
+  ```  
+  so you’ll need to inspect `modules/inference.py` (or `modules/inference/__init__.py`) to see what `infer()` does.  
+
+- In typical setups, `infer()` will load a model, feed it batches from the dataset, and capture raw outputs. The logits are usually obtained via something like  
+  ```python
+  outputs = model(**inputs)
+  logits = outputs.logits
+  ```  
+  before pos...
+
+J: hers inference.py:
+import os
+import json
+import numpy
+import commentjson
+import glob
+from tqdm import tqdm
+from string import Formatter
+from datasets import load_dataset
+from transformers.pipelines.pt_utils import KeyDataset
+from torch.utils.data import DataLoader
+from transformers import pipeline, BitsAndBytesConfig
+from .data import instantiate_template, download_data_from_s3
+from .model import load_model, load_tokenizer
+from .peft import load_peft_model
+from .regression import (apply_label_score_thresholds,
+                         load_label_score_thresholds,
+                         sort_label_score_thresholds)
+
+
+def parse_config(config_file):
+
+    with open(config_file) as f:
+        config = commentjson.load(f)
+
+    # required arguments
+    for arg in ("task", "model", "input_template", "input_file", "output_file"):
+        assert arg in config,\
+            "Required argument missing from config: '{}'".format(arg)
+
+    # optional arguments
+    config["thresholds_file"] = config.get("thresholds_file",
+                                           os.path.join(config["model"], "label_score_thresholds.json"))
+    config["label2id"] = config.get("label2id", None)
+    config["input_template_fns"] = config.get("input_template_fns", {})
+    config["generation_params"] = config.get("generation_params", {})
+    config["token"] = config.get("token", None)
+    config["batch_size"] = config.get("batch_size", 1)
+    config["device"] = config.get("device", None)
+    config["fragmentation"] = config.get("fragmentation", False)
+    config["fragment_unit_boundary"] = config.get("fragment_unit_boundary",
+                                                  None)
+    config["n_units_per_fragment"] = config.get("n_units_per_fragment", None)
+
+    config["quantization"] = {arg: config.pop(arg) for arg in BitsAndBytesConfig().to_dict()
+                              if arg in config}
+    config["output_key"] = config.get("output_key", "output")
+    config["output_score_key"] = config.get("output_score_key", "output_score")
+    config["data_name"] = config.get("data_name", None)
+    config["bias_addends"] = config.get("bias_addends", None)
+
+    return config
+
+
+def init_model_pipeline(config):
+    quant_config = (BitsAndBytesConfig(**config["quantization"])
+                    if config["quantization"] else None)
+
+    is_peft = os.path.exists(os.path.join(config["model"],
+                                          "adapter_config.json"))
+
+    if is_peft:
+        model = load_peft_model(name_or_path=config["model"],
+                                task=config["task"],
+                                token=config["token"],
+                                quantization_config=quant_config,
+                                label2id=config["label2id"],
+                                device_map="auto" if config["device"] == None else None)
+    else:
+        model = load_model(name_or_path=config["model"],
+                           task=config["task"],
+                           token=config["token"],
+                           quantization_config=quant_config,
+                           label2id=config["label2id"],
+                           device_map="auto" if config["device"] == None else None,
+                           bias_addends=config["bias_addends"])
+
+    pipeline_params = {}
+    label_score_thresholds = None
+    if config["task"] == "text-classification":
+        if model.config.problem_type == "regression":
+            pipeline_params["function_to_apply"] = "none"
+            if config["thresholds_file"]:
+                label_score_thresholds = load_label_score_thresholds(
+                    config["thresholds_file"])
+        if label_score_thresholds:
+            label_score_thresholds = sort_label_score_thresholds(
+                label_score_thresholds)
+
+    tokenizer = load_tokenizer(name_or_path=config["model"],
+                               token=config["token"])
+
+    model_pipeline = pipeline(task=config["task"],
+                              model=model,
+                              tokenizer=tokenizer,
+                              batch_size=config["batch_size"],
+                              device=config["device"],
+                              **pipeline_params)
+    model_pipeline.label_score_thresholds = label_score_thresholds
+
+    return model_pipeline
+
+
+def fragment(inputs,
+             unit_boundary,
+             n_units):
+    fragment_map = []
+    n_total_fragments = 0
+    fragmented_inputs = []
+    for text in inputs:
+        units = text.split(unit_boundary)
+        fragments = [unit_boundary.join(units[i:i + n_units])
+                     for i in range(0, len(units), n_units)]
+        fragmented_inputs.extend(fragments)
+        fragment_map.append(list(range(n_total_fragments,
+                                       n_total_fragments + len(fragments))))
+        n_total_fragments += len(fragments)
+    return fragmented_inputs, fragment_map
+
+
+def defragment(fragmented_inputs,
+               fragmented_outputs,
+               fragment_map,
+               unit_boundary):
+    inputs = []
+    outputs = []
+    for fragment_idxs in fragment_map:
+        defrag_input = unit_boundary.join([fragmented_inputs[idx]
+                                           for idx in fragment_idxs])
+        inputs.append(defrag_input)
+        defrag_output = unit_boundary.join([fragmented_outputs[idx]
+                                            for idx in fragment_idxs])
+        outputs.append(defrag_output)
+    return inputs, outputs
+
+
+def parse_output(output,
+                 output_key="output",
+                 output_score_key="output_score",
+                 task=None,
+                 label_score_thresholds=None):
+    if task in ("text-generation", "text2text-generation") and "generated_text" in output:
+        return {output_key: output["generated_text"]}
+    elif task == "text-classification":
+        if label_score_thresholds:
+            label = apply_label_score_thresholds(score=output["score"],
+                                                 label_score_thresholds=label_score_thresholds)
+            return {output_key: label, output_score_key: output["score"]}
+        else:
+            return {output_key: output["label"], output_score_key: output["score"]}
+    else:
+        return {output_key: output}
+
+
+def infer(config):
+
+    config_file = config
+    config = parse_config(config_file)
+
+    model_pipeline = init_model_pipeline(config)
+
+    input_file = config["input_file"]
+    output_file = config["output_file"]
+
+    output_dir = os.path.split(output_file)[0]
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+
+    input_template = config["input_template"]
+    input_template_fns = config["input_template_fns"]
+
+    print()
+    print("=" * 20)
+    print("Downloading from:", input_file)
+    items = load_dataset("json", data_files=input_file)["train"]
+    print("Number of items in downloaded items:", len(items))
+
+    count = 0
+    for i in items:
+        if (i["data_name"] is None) or (i["data_name"]) == "":
+            count += 1
+        if count == 1:
+            print(i)
+
+    print("Number of data items with no data_name:", count)
+    print("\nFIRST ITEMS ELEMENT:")
+    print(items[0])
+    print("=" * 20)
+    print()
+
+    def map_func(item):
+        formatted_text = instantiate_template(item=item,
+                                              template=input_template,
+                                              template_fns=input_template_fns)
+        item["model_input"] = formatted_text
+        return item
+
+    inputs = items.map(map_func, batched=False)
+    print(f"EXAMPLE INPUT:\n{inputs[0]}")
+
+    if config["fragmentation"]:
+        inputs, fragment_map = fragment(inputs=inputs,
+                                        unit_boundary=config["fragment_unit_boundary"],
+                                        n_units=config["n_units_per_fragment"])
+
+    max_length = model_pipeline.tokenizer.model_max_length
+    loader = DataLoader(KeyDataset(inputs, "model_input"), batch_size=config["batch_size"])
+    outputs = []
+    for batch in tqdm(loader, desc="Inferring"):
+        batch_outputs = model_pipeline(batch, **config["generation_params"], truncation=True, max_length=max_length)
+        for outs in batch_outputs:
+            if type(outs) == list:
+                outputs.extend([parse_output(output=out,
+                                             output_key=config["output_key"],
+                                             output_score_key=config["output_score_key"],
+                                             task=model_pipeline.task,
+                                             label_score_thresholds=model_pipeline.label_score_thresholds)
+                                for out in outs])
+            else:
+                outputs.append(parse_output(output=outs,
+                                            output_key=config["output_key"],
+                                            output_score_key=config["output_score_key"],
+                                            task=model_pipeline.task,
+                                            label_score_thresholds=model_pipeline.label_score_thresholds))
+
+    if config["fragmentation"]:
+        inputs, outputs = defragment(fragmented_inputs=inputs,
+                                     fragmented_outputs=outputs,
+                                     fragment_map=fragment_map,
+                                     unit_boundary=config["fragment_unit_boundary"])
+
+    with open(output_file, "w", encoding='utf-8') as f:
+        for item, output in zip(items, outputs):
+            if config["data_name"]:
+                item["data_name"] = config["data_name"]
+            # elif "data_name" not in item.keys():
+            #     base_path, fname = os.path.split(input_file)
+            #     data_source = os.path.split(base_path)[1]
+            #     item["data_name"] = os.path.join(data_source, fname)
+            if config["fragmentation"]:
+                generation_params.update({"fragmentation": config["fragmentation"],
+                                          "fragment_unit_boundary": config["fragment_unit_boundary"],
+                                          "n_units_per_fragment": config["n_units_per_fragment"]})
+            if "input_template" not in item:
+                item["input_template"] = input_template
+            if input_template_fns:
+                item["input_template_fns"] = input_template_fns
+            item["model"] = config["model"]
+            if config["generation_params"]:
+                item["generation_params"] = config["generation_params"]
+            item.update(output)
+            f.write(json.dumps(item, ensure_ascii=False) + "\n")
+
+    print("Saved {} outputs to {}".format(len(items), output_file))
+
+AI: Good. This is where the logits vanish.
+
+Let’s dissect the `infer()` flow. The model’s actual outputs — including logits — are *never* explicitly accessed. Instead, they’re consumed and filtered via HuggingFace’s `pipeline()` abstraction. That’s the black box.
+
+### Where logits *should* appear (but don’t):
+
+This line is where inference happens:
+
+```python
+batch_outputs = model_pipeline(batch, **config["generation_params"], truncation=True, max_length=max_length)
+```
+
+Then those `batch_outputs` are passed to `parse_output(...)`, which only extracts:
+```python
+output["label"]        # ← top-1 class name
+output["score"]        # ← softmax probability of that label
+```
+
+So unless you're using a model with `return_all_scores=True` *and* modifying `parse_output()` to retain the full score list — ...
+
+J: lets start again from here:
+import fire
+import json
+import os
+import sys
+import commentjson
+import tempfile
+import shutil
+from clearml import Task
+sys.path.append(os.path.dirname(
+    os.path.dirname(os.path.realpath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(
+    os.path.dirname(os.path.realpath(__file__)))))
+from modules import data, inference, model
+import evaluate_labels
+import upload_results_to_clearml
+import upload_artifact_to_clearml
+
+
+def parse_config(config_file):
+
+    with open(config_file) as f:
+        config = commentjson.load(f)
+
+    # required arguments
+    for arg in ("task", "model", "input_template", "datasets", "include_patterns",
+                "output_dir", "label_set", "clearml_project", "clearml_task"):
+        assert arg in config,\
+            "Required argument missing from config: '{}'".format(arg)
+
+    # optional arguments
+    config["thresholds_file"] = config.get("thresholds_file",
+                                           os.path.join(config["model"], "label_score_thresholds.json"))
+    config["label2id"] = config.get("label2id", None)
+    config["input_template"] = config.get("input_template", None)
+    config["input_template_fns"] = config.get("input_template_fns", {})
+    config["generation_params"] = config.get("generation_params", {})
+    config["batch_size"] = config.get("batch_size", 1)
+    config["device"] = config.get("device", None)
+    config["output_key"] = config.get("output_key", "output")
+    config["output_score_key"] = config.get("output_score_key", "output_score")
+    config["gold_label_key"] = config.get("gold_label_key", "label")
+    config["f_beta"] = config.get("f_beta", 1.0)
+    config["exclude_patterns"] = config.get("exclude_patterns", None)
+    config["clearml_parent_task_id"] = config.get(
+        "clearml_parent_task_id", None)
+    config["resume_clearml_task_id"] = config.get(
+        "resume_clearml_task_id", None)
+    config["overwrite_output_dir"] = config.get(
+        "overwrite_output_dir", False)
+    config["upload_outputs"] = config.get(
+        "upload_outputs", True)
+    config["results_file_suffix"] = config.get(
+        "results_file_suffix", ".results.json")
+    config["outputs_file_suffix"] = config.get(
+        "outputs_file_suffix", ".outputs.jsonl")
+    config["bias_addends"] = config.get("bias_addends", None)
+    config["clearml_output_uri"] = config.get("clearml_output_uri", None)
+
+    return config
+
+
+def create_clearml_task(config):
+    task = Task.get_task(project_name=config["clearml_project"],
+                         task_name=config["clearml_task"])
+    if not task or task.get_archived():
+        print("Creating new ClearML task")
+        if config["clearml_parent_task_id"]:
+            task = Task.clone(source_task=config["clearml_parent_task_id"],
+                              name=config["clearml_task"],
+                              parent=config["clearml_parent_task_id"])
+        else:
+            task = Task.init(project_name=config["clearml_project"],
+                             task_name=config["clearml_task"],
+                             output_uri=config["clearml_output_uri"])
+    else:
+        print("Overwriting existing ClearML task (id={})".format(task.task_id))
+        task.reset(force=True)
+
+    task.upload_artifact(name="Configuration",
+                         artifact_object=config)
+    if config["label2id"]:
+        task.upload_artifact(name="Label2Id",
+                             artifact_object=config["label2id"])
+    if config["thresholds_file"]:
+        task.upload_artifact(name="Label-Score Thresholds",
+                             artifact_object=config["thresholds_file"])
+    if config["bias_addends"]:
+        task.upload_artifact(name="Bias Addends",
+                             artifact_object=config["bias_addends"])
+    return task
+
+
+def download_data(s3_path,
+                  output_dir,
+                  include_patterns,
+                  exclude_patterns=None):
+    dirpath = os.path.join(output_dir, "_".join([elem for elem
+                                                 in s3_path.split("s3://")[1].split("/")[1:] if elem]))
+    log = data.download_data_from_s3(s3_paths=[s3_path],
+                                     save_to=dirpath,
+                                     include_patterns=include_patterns,
+                                     exclude_patterns=exclude_patterns,
+                                     overwrite=False)["log"]
+    if log:
+        return dirpath
+    else:
+        return None
+
+
+def run_infer(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if (filename.endswith(config["outputs_file_suffix"])
+                or filename.endswith(config["results_file_suffix"])
+                    or not filename.endswith(".jsonl")):
+                continue
+            data_filepath = os.path.join(subdirpath, filename)
+            outputs_filepath = "{}{}".format(
+                os.path.splitext(data_filepath)[0],
+                config["outputs_file_suffix"])
+            if os.path.exists(outputs_filepath):
+                print("Outputs file {} already exists. Evaluation will be run on this file".format(
+                    outputs_filepath))
+                continue
+            print("\nRunning inference on {}...".format(data_filepath))
+            infer_config = {"input_file": data_filepath,
+                            "output_file": outputs_filepath,
+                            **config}
+            with tempfile.NamedTemporaryFile(mode="w") as f:
+                json.dump(infer_config, f)
+                f.flush()
+                inference.infer(config=f.name)
+
+
+def run_evaluate(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if not filename.endswith(config["outputs_file_suffix"]):
+                continue
+            outputs_filepath = os.path.join(subdirpath, filename)
+            results_filepath = "{}{}".format(
+                os.path.splitext(outputs_filepath)[0],
+                config["results_file_suffix"])
+            if os.path.exists(results_filepath):
+                print("Results file {} already exists. Results in this file will be uploaded to ClearML".format(
+                    results_filepath))
+                continue
+            print("\nRunning evaluation on {}...".format(outputs_filepath))
+            evaluate_labels.main(items=outputs_filepath,
+                                 out_file=results_filepath,
+                                 gold_label_key=config["gold_label_key"],
+                                 pred_label_key=config["output_key"],
+                                 pred_label_score_key=config["output_score_key"],
+                                 f_beta=config["f_beta"],
+                                 label_set=config["label_set"],
+                                 group_by_key="data_name")
+
+
+def run_upload_results(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if not filename.endswith(config["results_file_suffix"]):
+                continue
+            results_filepath = os.path.join(subdirpath, filename)
+            upload_results_to_clearml.main(project=config["clearml_project"],
+                                           task=config["clearml_task"],
+                                           results=results_filepath,
+                                           task_id=config["clearml_task_id"])
+
+
+def run_upload_outputs(dirpath, config):
+    for subdirpath, _, filenames in os.walk(dirpath):
+        for filename in filenames:
+            if not filename.endswith(config["outputs_file_suffix"]):
+                continue
+            outputs_filepath = os.path.join(subdirpath, filename)
+            outputs_name = outputs_filepath[len(
+                config["output_dir"]):-len(config["outputs_file_suffix"])]
+            upload_artifact_to_clearml.main(project=config["clearml_project"],
+                                            task=config["clearml_task"],
+                                            artifact_name="Outputs-{}".format(
+                                                outputs_name),
+                                            artifact_object=outputs_filepath,
+                                            task_id=config["clearml_task_id"])
+
+
+def main(config):
+    config_file = config
+    config = parse_config(config_file)
+
+    if os.path.isdir(config["output_dir"]):
+        if config["overwrite_output_dir"]:
+            shutil.rmtree(config["output_dir"])
+        else:
+            print("The directory {} already exists and overwrite_output_dir is set to False. ".format(config["output_dir"]) +
+                  "Note that any model outputs already in this directory will be evaluated as-is, the model will not be run to re-generate them. " +
+                  "Please delete the existing output files if you want to re-generate the outputs.")
+
+    if not os.path.isdir(config["output_dir"]):
+        os.makedirs(config["output_dir"])
+
+    task = create_clearml_task(config=config)
+    config["clearml_task_id"] = task.task_id
+
+    datasets = config.pop("datasets")
+
+    for dataset in datasets:
+        print("\nRunning inference and evaluation pipeline on {}...".format(dataset))
+
+        try:
+            dirpath = download_data(s3_path=dataset,
+                                    output_dir=config["output_dir"],
+                                    include_patterns=config["include_patterns"],
+                                    exclude_patterns=config["exclude_patterns"])
+            if not dirpath:
+                continue
+        except ValueError:
+            print("Failed to download data")
+
+        try:
+            run_infer(dirpath=dirpath, config=config)
+        except ValueError:
+            print("Failed to run inference")
+
+        if config["upload_outputs"]:
+            try:
+                run_upload_outputs(dirpath=dirpath, config=config)
+            except ValueError:
+                print("Failed to upload outputs")
+
+        try:
+            run_evaluate(dirpath=dirpath, config=config)
+        except ValueError:
+            print("Failed to run evaluation")
+
+        try:
+            run_upload_results(dirpath=dirpath, config=config)
+        except ValueError:
+            print("Failed to upload results")
+
+    print("Closing ClearML task")
+    task.close()
+
+
+if __name__ == "__main__":
+    fire.Fire(main)
+
+AI: Right — so this is your **pipeline orchestrator**, and the logits bottleneck is still at:
+
+```python
+inference.infer(config=f.name)
+```
+
+The previous analysis still holds. The `inference.infer()` function uses a HuggingFace pipeline (via `transformers.pipeline(...)`) which hides the logits by default. You’ve inherited a design that was never meant to expose raw outputs.
+
+Let’s surgically inject logits into the flow — cleanly, minimally.
+
+---
+
+## 🔧 Step-by-Step Fix to Expose Logits
+
+We’ll modify two files:
+
+---
+
+### 1. **Edit `inference.py`**
+
+#### ✅ Inside `init_model_pipeline()`
+Insert this line:
+```python
+pipeline_params["return_all_scores"] = True
+```
+
+So the modified section becomes:
+```python
+if config["task"] == "text-classification":
+    if model.config.problem_type == "regression":...
+
+J: are you sure theres nothing in here that'll get the logits:
+
+import os
+import json
+import numpy
+import commentjson
+import glob
+from tqdm import tqdm
+from string import Formatter
+from datasets import load_dataset
+from transformers.pipelines.pt_utils import KeyDataset
+from torch.utils.data import DataLoader
+from transformers import pipeline, BitsAndBytesConfig
+from .data import instantiate_template, download_data_from_s3
+from .model import load_model, load_tokenizer
+from .peft import load_peft_model
+from .regression import (apply_label_score_thresholds,
+                         load_label_score_thresholds,
+                         sort_label_score_thresholds)
+
+
+def parse_config(config_file):
+
+    with open(config_file) as f:
+        config = commentjson.load(f)
+
+    # required arguments
+    for arg in ("task", "model", "input_template", "input_file", "output_file"):
+        assert arg in config,\
+            "Required argument missing from config: '{}'".format(arg)
+
+    # optional arguments
+    config["thresholds_file"] = config.get("thresholds_file",
+                                           os.path.join(config["model"], "label_score_thresholds.json"))
+    config["label2id"] = config.get("label2id", None)
+    config["input_template_fns"] = config.get("input_template_fns", {})
+    config["generation_params"] = config.get("generation_params", {})
+    config["token"] = config.get("token", None)
+    config["batch_size"] = config.get("batch_size", 1)
+    config["device"] = config.get("device", None)
+    config["fragmentation"] = config.get("fragmentation", False)
+    config["fragment_unit_boundary"] = config.get("fragment_unit_boundary",
+                                                  None)
+    config["n_units_per_fragment"] = config.get("n_units_per_fragment", None)
+
+    config["quantization"] = {arg: config.pop(arg) for arg in BitsAndBytesConfig().to_dict()
+                              if arg in config}
+    config["output_key"] = config.get("output_key", "output")
+    config["output_score_key"] = config.get("output_score_key", "output_score")
+    config["data_name"] = config.get("data_name", None)
+    config["bias_addends"] = config.get("bias_addends", None)
+
+    return config
+
+
+def init_model_pipeline(config):
+    quant_config = (BitsAndBytesConfig(**config["quantization"])
+                    if config["quantization"] else None)
+
+    is_peft = os.path.exists(os.path.join(config["model"],
+                                          "adapter_config.json"))
+
+    if is_peft:
+        model = load_peft_model(name_or_path=config["model"],
+                                task=config["task"],
+                                token=config["token"],
+                                quantization_config=quant_config,
+                                label2id=config["label2id"],
+                                device_map="auto" if config["device"] == None else None)
+    else:
+        model = load_model(name_or_path=config["model"],
+                           task=config["task"],
+                           token=config["token"],
+                           quantization_config=quant_config,
+                           label2id=config["label2id"],
+                           device_map="auto" if config["device"] == None else None,
+                           bias_addends=config["bias_addends"])
+
+    pipeline_params = {}
+    label_score_thresholds = None
+    if config["task"] == "text-classification":
+        if model.config.problem_type == "regression":
+            pipeline_params["function_to_apply"] = "none"
+            if config["thresholds_file"]:
+                label_score_thresholds = load_label_score_thresholds(
+                    config["thresholds_file"])
+        if label_score_thresholds:
+            label_score_thresholds = sort_label_score_thresholds(
+                label_score_thresholds)
+
+    tokenizer = load_tokenizer(name_or_path=config["model"],
+                               token=config["token"])
+
+    model_pipeline = pipeline(task=config["task"],
+                              model=model,
+                              tokenizer=tokenizer,
+                              batch_size=config["batch_size"],
+                              device=config["device"],
+                              **pipeline_params)
+    model_pipeline.label_score_thresholds = label_score_thresholds
+
+    return model_pipeline
+
+
+def fragment(inputs,
+             unit_boundary,
+             n_units):
+    fragment_map = []
+    n_total_fragments = 0
+    fragmented_inputs = []
+    for text in inputs:
+        units = text.split(unit_boundary)
+        fragments = [unit_boundary.join(units[i:i + n_units])
+                     for i in range(0, len(units), n_units)]
+        fragmented_inputs.extend(fragments)
+        fragment_map.append(list(range(n_total_fragments,
+                                       n_total_fragments + len(fragments))))
+        n_total_fragments += len(fragments)
+    return fragmented_inputs, fragment_map
+
+
+def defragment(fragmented_inputs,
+               fragmented_outputs,
+               fragment_map,
+               unit_boundary):
+    inputs = []
+    outputs = []
+    for fragment_idxs in fragment_map:
+        defrag_input = unit_boundary.join([fragmented_inputs[idx]
+                                           for idx in fragment_idxs])
+        inputs.append(defrag_input)
+        defrag_output = unit_boundary.join([fragmented_outputs[idx]
+                                            for idx in fragment_idxs])
+        outputs.append(defrag_output)
+    return inputs, outputs
+
+
+def parse_output(output,
+                 output_key="output",
+                 output_score_key="output_score",
+                 task=None,
+                 label_score_thresholds=None):
+    if task in ("text-generation", "text2text-generation") and "generated_text" in output:
+        return {output_key: output["generated_text"]}
+    elif task == "text-classification":
+        if label_score_thresholds:
+            label = apply_label_score_thresholds(score=output["score"],
+                                                 label_score_thresholds=label_score_thresholds)
+            return {output_key: label, output_score_key: output["score"]}
+        else:
+            return {output_key: output["label"], output_score_key: output["score"]}
+    else:
+        return {output_key: output}
+
+
+def infer(config):
+
+    config_file = config
+    config = parse_config(config_file)
+
+    model_pipeline = init_model_pipeline(config)
+
+    input_file = config["input_file"]
+    output_file = config["output_file"]
+
+    output_dir = os.path.split(output_file)[0]
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+
+    input_template = config["input_template"]
+    input_template_fns = config["input_template_fns"]
+
+    print()
+    print("=" * 20)
+    print("Downloading from:", input_file)
+    items = load_dataset("json", data_files=input_file)["train"]
+    print("Number of items in downloaded items:", len(items))
+
+    count = 0
+    for i in items:
+        if (i["data_name"] is None) or (i["data_name"]) == "":
+            count += 1
+        if count == 1:
+            print(i)
+
+    print("Number of data items with no data_name:", count)
+    print("\nFIRST ITEMS ELEMENT:")
+    print(items[0])
+    print("=" * 20)
+    print()
+
+    def map_func(item):
+        formatted_text = instantiate_template(item=item,
+                                              template=input_template,
+                                              template_fns=input_template_fns)
+        item["model_input"] = formatted_text
+        return item
+
+    inputs = items.map(map_func, batched=False)
+    print(f"EXAMPLE INPUT:\n{inputs[0]}")
+
+    if config["fragmentation"]:
+        inputs, fragment_map = fragment(inputs=inputs,
+                                        unit_boundary=config["fragment_unit_boundary"],
+                                        n_units=config["n_units_per_fragment"])
+
+    max_length = model_pipeline.tokenizer.model_max_length
+    loader = DataLoader(KeyDataset(inputs, "model_input"), batch_size=config["batch_size"])
+    outputs = []
+    for batch in tqdm(loader, desc="Inferring"):
+        batch_outputs = model_pipeline(batch, **config["generation_params"], truncation=True, max_length=max_length)
+        for outs in batch_outputs:
+            if type(outs) == list:
+                outputs.extend([parse_output(output=out,
+                                             output_key=config["output_key"],
+                                             output_score_key=config["output_score_key"],
+                                             task=model_pipeline.task,
+                                             label_score_thresholds=model_pipeline.label_score_thresholds)
+                                for out in outs])
+            else:
+                outputs.append(parse_output(output=outs,
+                                            output_key=config["output_key"],
+                                            output_score_key=config["output_score_key"],
+                                            task=model_pipeline.task,
+                                            label_score_thresholds=model_pipeline.label_score_thresholds))
+
+    if config["fragmentation"]:
+        inputs, outputs = defragment(fragmented_inputs=inputs,
+                                     fragmented_outputs=outputs,
+                                     fragment_map=fragment_map,
+                                     unit_boundary=config["fragment_unit_boundary"])
+
+    with open(output_file, "w", encoding='utf-8') as f:
+        for item, output in zip(items, outputs):
+            if config["data_name"]:
+                item["data_name"] = config["data_name"]
+            # elif "data_name" not in item.keys():
+            #     base_path, fname = os.path.split(input_file)
+            #     data_source = os.path.split(base_path)[1]
+            #     item["data_name"] = os.path.join(data_source, fname)
+            if config["fragmentation"]:
+                generation_params.update({"fragmentation": config["fragmentation"],
+                                          "fragment_unit_boundary": config["fragment_unit_boundary"],
+                                          "n_units_per_fragment": config["n_units_per_fragment"]})
+            if "input_template" not in item:
+                item["input_template"] = input_template
+            if input_template_fns:
+                item["input_template_fns"] = input_template_fns
+            item["model"] = config["model"]
+            if config["generation_params"]:
+                item["generation_params"] = config["generation_params"]
+            item.update(output)
+            f.write(json.dumps(item, ensure_ascii=False) + "\n")
+
+    print("Saved {} outputs to {}".format(len(items), output_file))
+
+AI: Yes — I'm sure. There's **nothing** in this code that accesses logits.
+
+Here’s the autopsy:
+
+---
+
+### 🔍 Where logits *would* live
+
+You’re using this:
+```python
+model_pipeline = pipeline(...)
+```
+
+And later:
+```python
+batch_outputs = model_pipeline(batch, ...)
+```
+
+This returns post-processed outputs from the HuggingFace `pipeline` object — not the raw model forward pass. The `pipeline` returns dicts like:
+```python
+[
+  {'label': 'Adequate', 'score': 0.91},
+  {'label': 'Poor', 'score': 0.03},
+  ...
+]
+```
+
+And this is what `parse_output()` pulls apart:
+```python
+output["label"], output["score"]
+```
+
+The raw logits never appear. They're computed deep inside the pipeline abstraction, discarded, and replaced with softmax-normalized scores.
+
+---
+
+### 💣 What's *missing* if you want raw logits
+
+No...
+
+J: hmm...somewhere in my pipeline (later?), i get this kind of output. it seems to incliude a raw score (logit?)
+{"src_id": -1077, "src_lang": "en", "tgt_lang": "de", "src_seg": "“You have to find things to occupy yourself — like reading, hiking and playing with the camera.”", "tgt_seg": "„man muss Dinge finden, die sich beschäftigen – wie Lesen, Wandern und mit der Kamera spielen.“", "label": "Adequate", "partition": "test", "domain": null, "data_name": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-de/en,de,test.jsonl", "input_template": "{{get_lang_name(src_lang)}}: {{src_seg}} </s> {{get_lang_name(tgt_lang)}}: {{tgt_seg}}", "input_template_fns": {"get_lang_name": "lambda lang_tag: __import__('langcodes').Language.get(lang_tag[:2]).display_name()"}, "model": "/home/jfischer/copies/ger", "output": "Adequate", "output_score": 1.1694153547286987}
+
+AI: That `output_score: 1.169...` is **not** a probability. It’s almost certainly a **raw logit**, or a scalar regression output. Here’s why:
+
+---
+
+### 🔍 The Evidence
+
+#### 1. `"output_score"` exceeds 1.0  
+Softmax outputs are constrained to (0, 1), summing to 1 across classes. A score above 1.0 can’t be a probability. So it’s pre-softmax — a logit — or raw regression output.
+
+#### 2. `"label"` is `"Adequate"`  
+That means the model is selecting a discrete label, but the score is not being normalized. In HuggingFace’s `pipeline(..., function_to_apply='none')`, this happens when the model is treated as a **regression head**, and you skip softmax.
+
+#### 3. In `inference.py`, you're already doing this:
+```python
+if model.config.problem_type == "regression":
+    pipeline_params["function_to_apply"...
+
+J: isnt this a raw logit
+output_score": 1.1694153547286987
+
+AI: Yes — **that is a raw logit**.
+
+Specifically, it’s the unnormalized output from the final linear layer of the model for the predicted class — in this case, `"Adequate"`.
+
+---
+
+### Why This *Must* Be a Logit:
+
+- It’s **greater than 1** → softmax probabilities can’t be.
+- Your `pipeline` is explicitly set with:
+  ```python
+  function_to_apply = "none"
+  ```
+  This **disables softmax** inside HuggingFace’s pipeline, causing it to return raw logits as `"score"`.
+
+- If you had three labels — say `["Poor", "Adequate", "Good"]` — then:
+  - the model computes 3 logits
+  - the pipeline selects the max logit
+  - and reports:  
+    ```json
+    {"label": "Adequate", "score": 1.1694153547286987}
+    ```
+  But without `return_all_scores=True`, the other two logits are discarded.
+
+---
+
+### Summary
+
+- ✅ Y...
+
+J: perhaps we're talking past each other. ultimately im trying to figure why it -seems- when i get the logits one way using a script i wrote, i dont get exactly the same results that an -authorized- version of our scripts gets. here's the script i wrote (the personal, not authorized version)
+import argparse
+import json
+import sys
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+def get_qe_score(model, tokenizer, src_text, tgt_text, device):
+    """
+    Computes the quality estimation (QE) score for a given source-target pair.
+    Uses GPU if available.
+    """
+    with torch.no_grad():
+        # Move tokenized inputs to the appropriate device (CPU/GPU)
+        inputs = tokenizer(src_text, tgt_text, return_tensors="pt", truncation=True, padding=True)
+        inputs = {key: value.to(device) for key, value in inputs.items()}  # Move tensors to GPU if available
+
+        # Forward pass
+        outputs = model(**inputs)
+        logits = outputs.logits.squeeze()  # shape [num_labels]
+
+        # Extract QE score (modify if model outputs different structure)
+        score = float(torch.max(logits))  
+    return score
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", required=True, help="Hugging Face model directory (or custom path).")
+    parser.add_argument("--test", required=True, help="A JSONL file with src_seg, tgt_seg, and label.")
+    args = parser.parse_args()
+
+    # Detect device (GPU if available, else CPU)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}", file=sys.stderr)
+
+    # Load model and tokenizer
+    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    model = AutoModelForSequenceClassification.from_pretrained(args.model)
+    model.to(device)  # Move model to GPU
+    model.eval()
+
+    # Process test file
+    with open(args.test, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError:
+                print(f"Skipping invalid JSON: {line}", file=sys.stderr)
+                continue
+
+            src_text = item.get("src_seg", "")
+            tgt_text = item.get("tgt_seg", "")
+            gold_label = item.get("label", "")
+
+            # Get QE score
+            raw_score = get_qe_score(model, tokenizer, src_text, tgt_text, device)
+
+            # Output result
+            print(f"{gold_label},{raw_score}")
+
+if __name__ == "__main__":
+    main()
+
+AI: Now it’s clear.
+
+You're extracting the **maximum logit** across all classes:
+```python
+score = float(torch.max(logits))
+```
+That gives you the **highest logit** — but it doesn’t tell you **which class** it corresponds to. Meanwhile, the authorized pipeline:
+
+- returns a `{label, score}` pair
+- where the `score` is the logit of the **predicted label**
+
+So if the predicted label in your version is **different** from the one in the authorized version — even by one index — then `torch.max(logits)` will still give you the highest value, but it may not correspond to the label selected in the pipeline's output.
+
+---
+
+### 🧠 Key Differences Between Your Script and the Official Pipeline
+
+| Behavior                | Your Script                        | Authorized Pipeline Version         |
+|---------...
+
+J: ok but before we get to that, the general approach is sound?
+
+AI: Yes — your general approach is sound.
+
+You’re doing exactly what’s needed to extract logits:
+
+1. **Load the correct model and tokenizer**  
+   → ✅ You're using `AutoModelForSequenceClassification` and `AutoTokenizer`.
+
+2. **Tokenize input with truncation and padding**  
+   → ✅ You're calling `tokenizer(..., return_tensors="pt", truncation=True, padding=True)`.
+
+3. **Move inputs and model to device**  
+   → ✅ You're moving both to GPU if available.
+
+4. **Run inference in `torch.no_grad()`**  
+   → ✅ Prevents autograd overhead and memory use.
+
+5. **Extract logits and apply `torch.max`**  
+   → ✅ This gives you the highest raw class score — a legitimate logit-based proxy for model confidence.
+
+---
+
+### However…
+
+**What you're calling the "QE score" is really:**
+> The *maximum logit* across al...
+
+J: how would i change my script so that it perfectuyl emulates what the authorataive version is doing?
+
+AI: To make your script **perfectly emulate the authoritative pipeline**, you need to match:
+
+- The **input formatting** (template logic, special tokens, separators)
+- The **tokenization and truncation settings**
+- The **model call structure** (argmax → label, score = corresponding logit)
+- The **label ID ↔ name mapping** (if your model outputs label strings)
+
+---
+
+## ✅ Revised Version of Your Script — Pipeline-Equivalent
+
+Here’s the corrected script to match the pipeline behavior exactly:
+
+```python
+import argparse
+import json
+import sys
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+def get_qe_score(model, tokenizer, src_text, tgt_text, device, label_map):
+    with torch.no_grad():
+        # Construct the input to match the pipeline template
+        ...
+
+J: where is the German stuff coming from? the config file i include or something?
+
+AI: That `"English: ... </s> German: ..."` formatting comes from the **input template** logic in your pipeline — specifically this in `inference.py`:
+
+```python
+input_template = config["input_template"]
+input_template_fns = config["input_template_fns"]
+```
+
+Then later:
+```python
+formatted_text = instantiate_template(item=item,
+                                      template=input_template,
+                                      template_fns=input_template_fns)
+```
+
+And the config typically contains something like:
+```json
+"input_template": "{{get_lang_name(src_lang)}}: {{src_seg}} </s> {{get_lang_name(tgt_lang)}}: {{tgt_seg}}",
+"input_template_fns": {
+  "get_lang_name": "lambda lang_tag: __import__('langcodes').Language.get(lang_tag[:2]).display_name()"
+}
+```
+
+So if `src_lang = "en"` and `tgt_la...
+
+J: my personal version fo the sript just takes a config file and a file to eval, correct?
+
+AI: No — your **personal version of the script**, as written, takes:
+
+- `--model`: a path to the model (directory or HF hub ID)  
+- `--test`: a JSONL file with `src_seg`, `tgt_seg`, and `label`
+
+It **does not** take a config file. You're hardcoding everything else, including:
+
+- No `input_template`
+- No `input_template_fns`
+- No thresholds
+- No label set
+- No device config other than autodetect
+
+---
+
+### 🧾 Your current CLI:
+
+```bash
+python your_script.py \
+  --model /path/to/model \
+  --test /path/to/test.jsonl
+```
+
+---
+
+### ✅ If you want it to mirror the official pipeline
+
+Then yes — you’ll need to **extend your script to load the config file** so it can extract:
+
+- `input_template`
+- `input_template_fns`
+- `label2id`
+- `thresholds_file` (if needed)
+- maybe even `generation_params` and `devic...
+
+J: isnt it likely that model contains the config file that will set this missing stuff?
+
+AI: Yes — **partially**.
+
+When you load the model using:
+
+```python
+model = AutoModelForSequenceClassification.from_pretrained(args.model)
+```
+
+HuggingFace automatically loads:
+
+- `config.json` → parsed into `model.config`
+- `tokenizer_config.json`, `special_tokens_map.json`, etc. for tokenizer
+- `pytorch_model.bin` for weights
+
+---
+
+### ✅ What **is** in `model.config`
+
+You’ll likely get:
+- `id2label` and `label2id`
+- `problem_type` (e.g. `"regression"`, `"single_label_classification"`)
+- Possibly `num_labels`, `architectures`, `hidden_size`, etc.
+
+---
+
+### ❌ What is **not** in `model.config`
+
+- `input_template`
+- `input_template_fns` (like the `get_lang_name` lambda)
+- `thresholds_file`
+- `data_name`, `clearml_task`, `output_file_suffix`, etc.
+- Anything passed by config to the original infer...

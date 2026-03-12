@@ -1,0 +1,133 @@
+=== Find downloaded files ===
+
+AI: On iPhone, Safari saves downloaded files to the **Files app**, not Photos. By default, they go to:
+
+**Files → On My iPhone → Downloads**  
+(or sometimes **iCloud Drive → Downloads**, depending on your settings).  
+
+Here’s how you can find it:
+
+1. Open the **Files app** (blue folder icon).  
+2. Tap **Browse** at the bottom if you don’t already see folders.  
+3. Check both **On My iPhone → Downloads** and **iCloud Drive → Downloads**.  
+4. Use the search bar in Files for part of the filename (for example: *no-watermark* or *.mp4*).  
+
+If you want Safari to always save to a particular place, go to:  
+**Settings → Safari → Downloads** and set it to either “On My iPhone” or “iCloud Drive.”  
+
+Do you want me to walk you through moving those downloaded MP4s straight into your Photos app so they’r...
+
+AI: Got it — you’re in the **Files app search**, but nothing’s turning up. A couple of possibilities:  
+
+1. **Check the Downloads folder directly**  
+   - In the **Files app**, tap **Browse → On My iPhone → Downloads**.  
+   - If you don’t see it there, also check **iCloud Drive → Downloads**.  
+
+2. **Safari’s built-in download manager**  
+   - Open **Safari** again.  
+   - Tap the **down-arrow icon** (top right of the address bar).  
+   - It’ll show your recent downloads and where they were saved.  
+
+3. **Verify Safari settings**  
+   - Go to **Settings → Safari → Downloads**.  
+   - That will tell you whether Safari is set to store files in *On My iPhone* or *iCloud Drive*. That’s the folder you should look in.  
+
+Want me to walk you through moving one of these downloaded MP4s into your Phot...
+
+AI: Right — I see what’s happening. Your **Downloads folder only has PDFs**, no MP4s, which means Safari didn’t put the video there. Two likely reasons:  
+
+1. **Safari’s download location is set differently.**  
+   - Go to **Settings → Safari → Downloads**.  
+   - Check if it’s pointing to **iCloud Drive** instead of **On My iPhone**. If so, open **Files → iCloud Drive → Downloads**.  
+
+2. **The file may still be sitting in Safari’s download manager.**  
+   - Open **Safari**.  
+   - Tap the **blue down-arrow icon** (top right of the address bar).  
+   - You’ll see a list of downloaded or downloading files — tap the magnifying glass next to your MP4 and it will take you straight to the saved location.  
+
+Want me to give you a step-by-step to **move it into Photos** once you track it down, so it...
+
+AI: Perfect — so Safari is set to save downloads **On My iPhone → Downloads**. Since you checked that folder and only saw PDFs, the video either:  
+
+1. **Didn’t finish saving** (sometimes tapping *Download* starts but doesn’t complete).  
+2. **Is still in Safari’s download manager** (not yet cleared out).  
+
+Here’s how to confirm:  
+
+- Open **Safari**.  
+- Tap the **down-arrow icon** at the top right of the screen (next to the address bar).  
+- You’ll see your recent downloads. If your MP4 is there, tap the **magnifying glass** next to it — that will jump you straight to the file in **Files**.  
+
+If it’s missing from there, the download likely failed, and you’ll need to re-download.  
+
+Do you want me to also show you how to **move the MP4 into your Photos app** once you do find it, so it’ll sh...
+
+J: But I'm on my phone.
+
+AI: Yes — everything I described is on your phone. Here’s the short version, step-by-step:  
+
+1. **Stay in Safari** (on your iPhone).  
+2. Look at the very top-right of the screen: there should be a **down-arrow icon** ⬇️. Tap it.  
+3. A panel opens with your downloads. If the MP4 is listed, tap the **magnifying glass** next to it. That will open the file in the **Files app**.  
+
+From there you can long-press the video → **Share** → **Save Video**, and it’ll go straight into your Photos app.  
+
+Do you see that little down-arrow in Safari’s top bar?
+
+J: Woukd it be easier in chrome? Uktimately i do wantbit in ny photos
+
+AI: Yes — Chrome on iPhone cuts out some of the hunting. When you download in Chrome:  
+
+- It saves directly into the **Downloads section inside Chrome** (three dots menu → Downloads).  
+- From there, you can tap the MP4 → **Share** → **Save Video**, and it’ll drop right into **Photos**.  
+
+So if your end goal is always *Photos*, Chrome is a bit cleaner than Safari + Files.  
+
+Want me to give you a dead-simple workflow: download in Chrome → one tap → save to Photos?
+
+AI: Here’s the cleanest workflow if you use **Chrome on iPhone** and want the video in **Photos**:  
+
+1. Open the site in **Chrome** and hit **Download**.  
+2. Tap the **three dots (⋮)** → **Downloads**. Your MP4 will be there.  
+3. Tap the file → it opens in Chrome’s viewer.  
+4. Tap **Share** (box with arrow) → **Save Video**.  
+5. The MP4 is now in your **Photos app (Recents + Videos album)**.  
+
+That’s it — no detour through the Files app.  
+
+Want me to also show you how to set Chrome as your **default browser** so all links open there automatically, sparing you Safari altogether?
+
+AI: You’re in the right place now — the video is playing inside Chrome. To save it into **Photos**:  
+
+1. While the video is open like that, tap and hold directly on the video.  
+2. A menu will pop up → choose **Save Video**.  
+3. That drops it straight into your **Photos app** (Recents + Videos album).  
+
+From then on, you’ll always be able to find it in Photos like any other video you’ve taken yourself.  
+
+Want me to also show you how to make Chrome your **default browser**, so every Makefilm link opens here instead of Safari?
+
+J: Holding on it didn't do anything
+
+AI: In Chrome, the trick isn’t a long-press like Safari. Do this instead:  
+
+1. While the video is playing (exactly like in your screenshot), tap the **share icon** in the top right (square with the arrow pointing up).  
+2. Scroll down in the menu that appears → choose **Save Video**.  
+3. That copies the MP4 directly into your **Photos app**.  
+
+From then on, it’ll sit in **Recents** and **Albums → Videos** just like if you’d shot it with your camera.  
+
+Want me to show you how to make that “Save Video” option appear even faster every time, without opening the video player first?
+
+AI: Got it — the reason you’re not seeing **Save Video** in that share sheet is because Chrome is treating this link as a **streamed video** instead of a **downloadable file**. iOS will only show “Save Video” if the file is actually cached locally.  
+
+Two ways to force it into Photos:  
+
+**Option A (from Chrome):**  
+1. While the video is playing, tap the **share icon** again.  
+2. Scroll all the way down → tap **“Open in…”** or **“Save to Files”**.  
+3. Save it into **Files → On My iPhone → Downloads**.  
+4. Open the **Files app**, find the MP4, long-press → **Share → Save Video** → now it’s in Photos.  
+
+**Option B (simpler, if available):**  
+Instead of tapping play, long-press the **download link itself** on the Makefilm page (before it opens the player). That often gives you a **Download ...

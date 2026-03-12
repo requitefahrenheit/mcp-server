@@ -1,0 +1,48 @@
+=== LLMs on Phones ===
+
+J: Are there any llm that fit on a phone
+
+AI: Yes, several LLMs can now run directly on modern phones, especially high-end models like recent iPhones (M1/M2 chips) or flagship Androids. Here are the key ones worth knowing:
+
+---
+
+### 🧠 **1. Phi-3 Mini (Microsoft)**
+- **Size**: 1.3B parameters
+- **RAM Required**: ~1.8 GB
+- **Performance**: Surprisingly capable for its size—can handle summarization, reasoning, and even basic coding.
+- **Best For**: On-device use, local inference, minimal latency.
+- **Runs On**: Android (via ONNX), iOS (via CoreML), Raspberry Pi 5.
+
+---
+
+### 🧠 **2. Mistral 7B (Quantized)**
+- **Size**: 7B parameters, but quantized to 4-bit or 3-bit for phone use
+- **RAM Required**: ~4–6 GB (for quantized version)
+- **Performance**: Solid generalist, outperforms LLaMA 2 at the same size.
+- **Runs On**: Android via GGUF/llam...
+
+J: What's the latency and quality like compared to the big boys
+
+AI: ### 🧪 LATENCY VS. QUALITY COMPARISON  
+Here's the blunt truth: you're trading raw horsepower for autonomy and privacy. But the trade-off is narrower than you’d think.
+
+---
+
+## ⚡ LATENCY (ON-DEVICE)
+
+| Model | Cold Start | Token Generation Speed |
+|-------|------------|------------------------|
+| **Phi-3 Mini (1.3B)** | ~1s | ~20–30 tokens/sec |
+| **TinyLlama (1.1B)** | <1s | ~25–40 tokens/sec |
+| **Mistral 7B (4-bit)** | 2–4s | ~5–15 tokens/sec |
+| **LLaMA 3 8B (4-bit)** | 3–5s | ~4–10 tokens/sec |
+
+> Assumes high-end phone (e.g., iPhone 15 Pro, Pixel 8 Pro). Budget Androids drop to 2–5 tokens/sec on larger models.
+
+---
+
+## 🎓 QUALITY (COMPARED TO GPT-4/Claude Opus)
+
+| Task Type | Phi-3 Mini | Mistral 7B | GPT-4 / Claude Opus |
+|-----------|------------|------------|----------------------|
+...

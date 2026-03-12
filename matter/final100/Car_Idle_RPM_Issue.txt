@@ -1,0 +1,28 @@
+=== Car Idle RPM Issue ===
+
+J: My brother has a 14 year old Toyota Corolla. Suddenly now, when he starts it it turns over and drives but it's reving incredibly fast. It s still drivable but it makes insane noise
+
+AI: That symptom pattern is classic: the engine is getting far more air than the computer thinks it is. It isn’t a transmission issue and it isn’t “normal high idle.” Something is holding the throttle open or letting air bypass it.
+
+The most common causes, in descending order of likelihood:
+
+A stuck throttle plate.  
+Carbon buildup or a mis-seated throttle cable can hold the plate partially open. When you start the car, it revs like you’re pressing the gas. This can happen suddenly.
+
+Idle Air Control (IAC) valve stuck open.  
+On older Corollas this valve meters idle air. If it fails open, the engine races immediately after start and stays loud but drivable.
+
+Vacuum leak.  
+A hose popping off or splitting lets unmetered air rush in. That spikes RPM instantly. This often happens “out of nowhere”...
+
+J: Is that with consistent with the catalytic converter having been stolen
+
+AI: No. A stolen catalytic converter does not cause high RPM.
+
+When a cat is cut out, the engine gets *louder*, harsher, almost metallic, sometimes tractor-like. Idle speed stays normal. Throttle response can feel weaker. You do not get a runaway rev on startup from missing exhaust hardware.
+
+What *is* consistent with a stolen cat is this specific noise profile: extremely loud exhaust, rattly, blatting sound from underneath, volume increases with RPM. What you described earlier was different—revving incredibly fast, like the engine itself is being commanded or allowed to spin too high.
+
+High idle comes from air/fuel control upstream of combustion. Throttle body, IAC valve, vacuum leak. Exhaust restriction or absence downstream doesn’t tell the ECU to open the throttle.
+
+There is one edge case ...

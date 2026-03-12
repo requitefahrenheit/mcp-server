@@ -1,0 +1,226 @@
+=== Compare files byte by byte ===
+
+J: on linux i have 2 directoies with file with the same names and size but i want to comapre them byte by byte. how
+
+AI: Use `cmp` or `diff` with the right options:
+
+### Option 1: `cmp`
+```bash
+cmp --silent dir1/file dir2/file || echo "Files differ"
+```
+To do it recursively over all matching files in two directories:
+
+```bash
+find dir1 -type f | while read -r f; do
+  f2="dir2/${f#dir1/}"
+  [ -f "$f2" ] && cmp -s "$f" "$f2" || echo "Mismatch: $f"
+done
+```
+
+### Option 2: `diff`
+To get byte-level differences:
+```bash
+diff -q dir1/file dir2/file
+```
+But `diff` isn’t truly byte-by-byte and may miss low-level mismatches if files are the same length. Use `cmp` for rigor.
+
+Want a recursive hash-based check instead? That’s faster but not byte-by-byte.
+
+J: what ill cmp show
+
+AI: `cmp` compares two files **byte by byte** and reports the *first* difference it finds.
+
+### Default output:
+```bash
+cmp file1 file2
+```
+If they differ:
+```
+file1 file2 differ: byte 127, line 4
+```
+This means: the first difference is at byte 127, in line 4.
+
+If they're identical:  
+→ No output, and exit status `0`.
+
+### With `-l` (long format):
+```bash
+cmp -l file1 file2
+```
+Shows **all** differing bytes, like:
+```
+127 141 142
+128 101 100
+```
+This means:
+- Byte 127: file1 has octal `141` ('a'), file2 has octal `142` ('b')
+- Byte 128: file1 has `101` ('e'), file2 has `100` ('d')
+
+### With `-s` (silent):
+```bash
+cmp -s file1 file2
+```
+Outputs nothing, just sets the exit code:
+- `0`: files are identical
+- `1`: files differ
+- `2`: error (e.g. file doesn’t exist)
+
+Use `cmp` when you need *exact*...
+
+J: and this?
+cmp --silent dir1/file dir2/file || echo "Files differ"
+
+AI: That command:
+
+```bash
+cmp --silent dir1/file dir2/file || echo "Files differ"
+```
+
+does the following:
+
+- `cmp --silent` (same as `cmp -s`) compares the files silently.
+- If the files are **identical**, it exits with status `0`, and nothing happens.
+- If the files **differ**, it exits with status `1`, triggering the `||` part.
+- `echo "Files differ"` is then executed.
+
+### Summary:
+- If the files are the same → no output.
+- If they differ → prints `Files differ`.
+
+This is useful in scripts where you only care about whether they differ, not how.
+
+J: how do i do it for each file in the two dirs
+
+AI: Here’s a script that walks both directories and compares files with the same relative paths, byte by byte, using `cmp`:
+
+```bash
+#!/bin/bash
+
+dir1="path/to/first/dir"
+dir2="path/to/second/dir"
+
+find "$dir1" -type f | while read -r file1; do
+  # Get the relative path
+  rel="${file1#$dir1/}"
+  file2="$dir2/$rel"
+
+  # Only compare if file2 exists
+  if [ -f "$file2" ]; then
+    cmp -s "$file1" "$file2" || echo "Files differ: $rel"
+  else
+    echo "Missing in $dir2: $rel"
+  fi
+done
+```
+
+### What it does:
+- Recursively finds files in `dir1`.
+- For each file, constructs the equivalent path in `dir2`.
+- If the file exists in `dir2`, it compares them with `cmp -s`.
+- Reports files that differ or are missing.
+
+### Example run:
+```bash
+$ ./compare_dirs.sh
+Files differ: subdir/file.txt
+Missing in /pat...
+
+J: can i give it absole patsh for dir1 and dir2?
+
+AI: Yes — absolute paths work fine.
+
+Just set them directly:
+
+```bash
+dir1="/absolute/path/to/dir1"
+dir2="/absolute/path/to/dir2"
+```
+
+The script logic remains unchanged. `find` and `cmp` both handle absolute paths without issue.
+
+Example:
+
+```bash
+dir1="/home/jeremy/data/a"
+dir2="/mnt/backup/data/a"
+```
+
+Make sure:
+- Both paths exist
+- Files under `dir1` and `dir2` have the same relative layout
+
+Then run the script. You'll get output only for mismatches or missing files.
+
+J: change so it just checks afainst the files in the dir1 against dir2
+
+AI: Here's the revised script. It checks only the files found in `dir1`, and compares them to corresponding paths in `dir2`. It doesn't complain about extra files in `dir2`:
+
+```bash
+#!/bin/bash
+
+dir1="/absolute/path/to/dir1"
+dir2="/absolute/path/to/dir2"
+
+find "$dir1" -type f | while read -r file1; do
+  rel="${file1#$dir1/}"
+  file2="$dir2/$rel"
+
+  if [ -f "$file2" ]; then
+    cmp -s "$file1" "$file2" || echo "Files differ: $rel"
+  else
+    echo "Missing in $dir2: $rel"
+  fi
+done
+```
+
+### Summary:
+- Recurses through `dir1`
+- For each file, checks if `dir2` has a file at the same relative path
+- If present, compares byte-for-byte
+- If missing or different, prints it
+
+It ignores any extra files that exist only in `dir2`.
+
+J: i dont think you did this right:
+sh ./compare.sh fra-sanity/ /home/jfischer/copies/fra
+Missing in /home/jfischer/copies/fra: fra-sanity/tokenizer_config.json
+Missing in /home/jfischer/copies/fra: fra-sanity/model.safetensors
+Missing in /home/jfischer/copies/fra: fra-sanity/label_score_thresholds.json
+Missing in /home/jfischer/copies/fra: fra-sanity/config.json
+Missing in /home/jfischer/copies/fra: fra-sanity/special_tokens_map.json
+Missing in /home/jfischer/copies/fra: fra-sanity/tokenizer.json
+Missing in /home/jfischer/copies/fra: fra-sanity/train_config.json
+Missing in /home/jfischer/copies/fra: fra-sanity/best_eval_result.json
+Missing in /home/jfischer/copies/fra: fra-sanity/train_log.json
+Missing in /home/jfischer/copies/fra: fra-sanity/training_args.bin
+Missing in /home/jfischer/copies/fra: fra-sanity/sentencepiece.bpe.model
+
+AI: You're right. The problem is that you're invoking the script like:
+
+```bash
+sh ./compare.sh fra-sanity/ /home/jfischer/copies/fra
+```
+
+And inside the script, it's still treating `dir1` as an absolute path when computing the relative path — so you get `fra-sanity/...` as part of the relative path, which is wrong.
+
+### Fix:
+
+Update the script to use the actual arguments, normalize the relative path **based on `dir1`**, and not let the name `fra-sanity` sneak into the relative path:
+
+```bash
+#!/bin/bash
+
+dir1="$1"
+dir2="$2"
+
+# Remove trailing slash if any
+dir1="${dir1%/}"
+dir2="${dir2%/}"
+
+find "$dir1" -type f | while read -r file1; do
+  # Get the path relative to dir1 (without dir1/ prefix)
+  rel="${file1#$dir1/}"
+  file2="$dir2/$rel"
+
+  if [ -f "$file2" ]; then
+    cmp -s "$file1" "$file2" ...

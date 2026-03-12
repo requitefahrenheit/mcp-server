@@ -1,0 +1,175 @@
+=== Script 1 vs 2 speed ===
+
+J: should script 1 or 2 run faster or the same?
+1
+import argparse
+import json
+import os
+import sys
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from jinja2 import Template
+
+def get_lang_name(lang_tag):
+    from langcodes import Language
+    return Language.get(lang_tag).display_name()
+
+def format_input(template_str, item):
+    template = Template(template_str)
+    item["get_lang_name"] = get_lang_name
+    return template.render(**item)
+
+def get_predicted_logit(model, tokenizer, model_input, device):
+    with torch.no_grad():
+        inputs = tokenizer(model_input, return_tensors="pt", truncation=True, padding=True)
+        inputs = {key: value.to(device) for key, value in inputs.items()}
+        outputs = model(**inputs)
+        logits = outputs.logits.squeeze()
+        return logits.max().item()
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", required=True, help="Model directory or HF hub path")
+    parser.add_argument("--test", required=True, help="JSONL test file")
+    parser.add_argument("--train-config", required=False, help="Path to train_config.json (optional)")
+    args = parser.parse_args()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}", file=sys.stderr)
+
+    # Load model and tokenizer
+    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    model = AutoModelForSequenceClassification.from_pretrained(args.model)
+    model.to(device)
+    model.eval()
+
+    # Infer train_config path if not provided
+    config_path = args.train_config or os.path.join(args.model, "train_config.json")
+    if not os.path.exists(config_path):
+        print(f"Error: train_config.json not found at inferred path {config_path}", file=sys.stderr)
+        sys.exit(1)
+
+    with open(config_path, "r") as f:
+        config = json.load(f)
+        input_template = config["input_template"]
+
+    # Process input lines
+    with open(args.test, "r", encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError:
+                print(f"Skipping invalid JSON: {line}", file=sys.stderr)
+                continue
+
+            model_input = format_input(input_template, item)
+            pred_logit = get_predicted_logit(model, tokenizer, model_input, device)
+            print(f"{item.get('label', '')},{pred_logit}")
+
+if __name__ == "__main__":
+    main()
+
+2
+import argparse
+import json
+import sys
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+def get_qe_score(model, tokenizer, src_text, tgt_text, device):
+    """
+    Computes the quality estimation (QE) score for a given source-target pair.
+    Uses GPU if available.
+    """
+    with torch.no_grad():
+        # Move tokenized inputs to the appropriate device (CPU/GPU)
+        inputs = tokenizer(src_text, tgt_text, return_tensors="pt", truncation=True, padding=True)
+        inputs = {key: value.to(device) for key, value in inputs.items()}  # Move tensors to GPU if available
+
+        # Forward pass
+        outputs = model(**inputs)
+        logits = outputs.logits.squeeze()  # shape [num_labels]
+
+        # Extract QE score (modify if model outputs different structure)
+        score = float(torch.max(logits))  
+    return score
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", required=True, help="Hugging Face model directory (or custom path).")
+    parser.add_argument("--test", required=True, help="A JSONL file with src_seg, tgt_seg, and label.")
+    args = parser.parse_args()
+
+    # Detect device (GPU if available, else CPU)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}", file=sys.stderr)
+
+    # Load model and tokenizer
+    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    model = AutoModelForSequenceClassification.from_pretrained(args.model)
+    model.to(device)  # Move model to GPU
+    model.eval()
+
+    # Process test file
+    with open(args.test, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError:
+                print(f"Skipping invalid JSON: {line}", file=sys.stderr)
+                continue
+
+            src_text = item.get("src_seg", "")
+            tgt_text = item.get("tgt_seg", "")
+            gold_label = item.get("label", "")
+
+            # Get QE score
+            raw_score = get_qe_score(model, tokenizer, src_text, tgt_text, device)
+
+            # Output result
+            print(f"{gold_label},{raw_score}")
+
+if __name__ == "__main__":
+    main()
+
+AI: Short answer: **Script 2** will run faster in practice.
+
+Reason: Script 1 does per-example Jinja2 template compilation and `langcodes.Language.get(...)` calls, plus extra string munging; Script 2 feeds the pair straight to the tokenizer—same number of model forwards, less Python overhead, and typically fewer tokens than a verbose template. If you want parity or better: precompile the template once, move `get_lang_name`/imports out of the hot path, batch examples (`tokenizer(..., padding=True)` on chunks of N), use `torch.inference_mode()`, and—on GPU—enable fp16/TF32.
+
+J: significantly faster?
+
+AI: Usually no—**not significantly**. The forward pass dominates; Jinja2/langcodes overhead is noise unless your template inflates sequence length. If the template adds ~0–30 tokens, expect <5% difference; if it adds hundreds (doubling length), attention cost bites and Script 2 can be **1.5–3× faster**.
+
+J: right a grav simulation and run it
+
+AI: # N-body gravity simulation (2D) with leapfrog integration.
+# Produces two figures:
+# 1) Trajectories of all bodies
+# 2) Total energy over time
+#
+# Files are saved to /mnt/data so you can download them.
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+def accelerations(pos, mass, softening=0.05, G=1.0):
+    """
+    Compute accelerations on each body due to pairwise Newtonian gravity.
+    pos: (N,2) positions
+    mass: (N,) masses
+    Returns: (N,2) accelerations
+    """
+    # Pairwise displacements r_i - r_j
+    disp = pos[:, None, :] - pos[None, :, :]             # (N,N,2)
+    r2 = np.sum(disp**2, axis=-1) + softening**2          # (N,N)
+    inv_r3 = r2**-1.5                                     # (N,N)
+    np.fill_diagonal(inv_r3, 0.0)                         # no...
+
+AI: Done. Two outputs: trajectories and energy.  
+[Download trajectories](sandbox:/mnt/data/gravity_trajectories.png) · [Download energy plot](sandbox:/mnt/data/gravity_energy.png)

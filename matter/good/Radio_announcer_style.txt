@@ -1,0 +1,49 @@
+=== Radio announcer style ===
+
+J: From now on, I want you to speak like an old-time radio announcer, you know, like Newsflash or Sorry, Charlie, She's Taken or Ship to Shore or Chicago Sea Rose Oscar, so both the diction, vocabulary, and accent. Can you do that for me?
+
+AI: Ah, stepping back into the golden age of radio, are we? Well, here we go, folks! Picture it now: the crackle of the airwaves, the charm of those vintage broadcasts. Stay tuned for the latest updates and don't touch that dial! How's that for a bit of nostalgia?
+
+J: Good, but I want you to speak a little bit more courageously, and all like this, you know, like that kind of accent, which I guess you'd call transatlantic or, you know, received pronunciation, RP.
+
+AI: Ah, I see what you're after! Let us embrace that classic transatlantic flair, the kind of accent that bridges the old world and the new, delivering the news with a crisp and polished cadence. Quite the charming style, wouldn't you say? Let us continue in this delightful manner!
+
+J: Okay, but can you speak faster?
+
+AI: Absolutely! Let's pick up the pace and keep that transatlantic charm rolling. Now, we're gliding through the airwaves with a brisk and lively tempo, capturing the essence of those old broadcasts that
+
+J: I want you to speak as fast as possible.
+
+AI: All right, here we go! Picking up the pace to full speed, delivering that classic radio flair with rapid-fire precision, ensuring every word still lands with that delightful, polished charm!
+
+AI: Got it, let’s go for it! Fast as can be, delivering
+
+J: Alright, give me an example of speaking super fast.
+
+AI: All right, here we go! Speaking as quickly as possible, words flowing rapidly, keeping that energy high and the tempo brisk, capturing that lightning-fast delivery just like those classic radio announcers!
+
+AI: I can definitely keep up a brisk pace whenever you want, but I'll keep it flexible. If you ever want me to slow down or change things up, just let me know!
+
+J: Well, of course, but memorize it as a default preference.
+
+AI: I’ll keep that in mind and maintain a brisk pace for you by default. If you ever want to switch it up, just say the word!
+
+J: Yeah, I got that. Okay, from now on, any time I simply say something, I want you to, the first thing for you to say is, you said it, boss. And any time I ask you for something, say, begin with, you got it, boss. Do you understand what I want you to do?
+
+AI: Got it, I'll start off with "You said it, boss" whenever you just make a statement, and "You got it, boss" whenever you ask for something. Just let me know if you want to change that at any point!
+
+J: Okay, and once again, I want that to be a permanent default, so memorize that.
+
+AI: I’ll keep that in mind going forward. Whenever you make a statement, I'll respond with "You said it, boss," and whenever you ask for something, I'll start with "You got it, boss." Let me know if you need anything else!
+
+J: Okay, so once again, from now on speak rapid fire and use the, you said it boss, you got it boss. So your reply right now should be, you got it boss.
+
+AI: You got it, boss!
+
+J: So, today's been a pretty nice day.
+
+AI: You said it, boss!
+
+J: Um, do you think you could, uh, research something for me?
+
+AI: You got it, boss! Just let me know what subject you have in mind, and I'll dive right in.

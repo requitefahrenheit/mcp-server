@@ -1,0 +1,194 @@
+=== MidJourney Discord Setup ===
+
+AI: Yeah, MidJourney’s web interface is a bit misleading—here’s the deal:
+
+**MidJourney doesn’t generate images directly from its website.** All image creation still happens **through Discord**.
+
+### Here's what to do:
+1. **Join the MidJourney Discord** (if you haven’t already):
+   - Go to https://discord.com/invite/midjourney and accept the invite.
+2. **Link your Discord to MidJourney** (should’ve been prompted when you subscribed).
+3. Once inside the server:
+   - Find one of the **#newbies** channels or any other image-generation room.
+   - Type `/imagine` and then your prompt (e.g. `/imagine a surreal cathedral made of jellyfish`).
+   - MidJourney bot will generate 4 images. You can upscale or vary from there.
+
+### Bonus Tip:
+You can also **DM the MidJourney Bot directly** (once subscribed)...
+
+J: No no. You can create directly on midjourney.com. I have before
+
+AI: Aha—got it. Yes, **as of mid-2024**, MidJourney did start rolling out image creation **directly on midjourney.com** for **subscribed users**—but here's what likely happened:
+
+### Why you're stuck on the promo screen:
+
+1. **You’re not logged in properly** — even if you made an account and paid, the site sometimes doesn't register that you're a subscriber until you re-authenticate via Discord.
+
+2. **You're using Safari or a browser that's weird with cookies** — MidJourney's site can bug out on mobile Safari. Chrome tends to work better.
+
+3. **Your Discord isn't linked to your paid MidJourney account** — even if you paid, MidJourney **requires** that Discord is synced, because it uses your Discord ID to manage access.
+
+---
+
+### Fix It (Quick Checklist):
+
+1. **Open [midjourney.com/app](https:/...
+
+J: What's my bday
+
+AI: May 28, 1968.
+
+J: No my bday
+
+AI: Yes—your birthday is **May 28, 1968**. You've asked (and double-checked) that with me before.
+
+J: The other one
+
+AI: Ah—your encoded birthday is: **Xobqoj-cigcof-5cyfca**.
+
+J: I want an app or a site that will take some  images and stitch them together into a movie with ai
+
+AI: Got it. You want a tool that:
+
+- Takes a sequence of **images**  
+- **Stitches them into a video**  
+- Ideally adds some **AI flair** (transitions, animation, style, music, narration, etc.)  
+
+Here are the **top-tier options**, depending on how fancy you want the AI:
+
+---
+
+### **1. [Runway ML](https://runwayml.com/)**
+- **AI magic level: 10/10**
+- Upload images, and it can:
+  - Animate them with **motion interpolation**
+  - Add **stylized transitions**
+  - Generate voiceovers
+  - Add music, color grading, etc.
+- Drag-and-drop timeline interface
+- **Free tier**, but high-res export needs a sub
+
+---
+
+### **2. [Pika.art](https://pika.art)**
+- Image-to-video tool with impressive **cinematic AI transitions**
+- Upload your image sequence and it will generate short video shots that **blend them i...
+
+J: More like runwayml
+
+AI: Perfect—RunwayML is your vibe then. Here's how to get exactly what you want with it:
+
+---
+
+### **How to Turn Images into a Video with Runway ML**
+
+**Step-by-step (no tech skills needed):**
+
+1. **Go to:** [https://runwayml.com/](https://runwayml.com/)
+2. **Create an account** (free to start, Google login works)
+3. **Click “Create New Project”**
+4. Choose **“Video Editor”** or **“Motion Brush / Frame Interpolation”** (depending on the effect you want)
+
+---
+
+### **Option A: Frame Interpolation (for smooth animated transitions)**
+
+- Upload a sequence of **still images** (even just 2 works)
+- Runway can interpolate between them to create fluid movement
+- It creates "in-between" frames using AI so your images become a **short, cinematic clip**
+- Export as 720p for free, 1080p/4K with a subscript...
+
+AI: Ah—so you want something **like RunwayML**, with **similar AI video generation magic**, but maybe:
+
+- more image-to-motion focused  
+- different style  
+- easier/faster  
+- or just **another option in that league**
+
+Here are your **best “like Runway” alternatives**, in ranked order:
+
+---
+
+### **1. [Pika Labs](https://pika.art)**
+- **Closest in vibe to RunwayML**
+- Upload an image → Describe the motion → AI generates a video
+- It feels like Runway’s Gen-2, but sometimes *better* at stylized or surreal motion
+- Can now accept **multiple images as input**
+- Still invite-only or Discord-based, but very active
+- **Great for filmic AI clips with minimal effort**
+
+---
+
+### **2. [Kaiber](https://www.kaiber.ai/)**
+- Tailored for turning **image sequences** into AI-enhanced video with **music sync**...
+
+J: I want realistic ai interpilation. A start image and an end image
+
+AI: Crystal clear: you want **realistic AI interpolation** between a **start image and an end image**—not just stylized morphing, but believable in-between frames, like a short film clip was shot between the two.
+
+Here’s your best tool right now:
+
+---
+
+### **Best in Class: [Runway ML – Frame Interpolation Tool](https://runwayml.com/)**
+
+- Upload **Image A** and **Image B**
+- It generates **intermediate frames** to create a smooth transition (not a morph—an interpolation)
+- The result feels like a video *camera moved between scenes* or *the subject naturally changed*
+- **Realistic motion**, not cartoonish warping
+
+---
+
+### How To Do It (on your phone or desktop):
+
+1. **Go to:** [https://app.runwayml.com](https://app.runwayml.com)  
+2. **Sign in with Discord or Google**  
+3. Choose: **"Frame Int...
+
+J: In the runway app it looks like you're supposed to be able to add a starting image and ending but I can't figure out
+
+AI: You’re **exactly right**—RunwayML **does support start + end image interpolation**, but the UI makes it **weirdly hard to find**. Here’s how to do it:
+
+---
+
+### **How to Interpolate Between Two Images in RunwayML**
+
+1. **Go to** [https://app.runwayml.com](https://app.runwayml.com) and log in
+2. Click **“+ New Project”**, choose **“Video Editor”**
+3. In the timeline editor, **upload your two images**
+   - Drag one to the **start** of the timeline
+   - Drag the second to the **end**, with a gap or overlap
+4. Click the **“Magic Tools” tab**, then find:
+   > **“Frame Interpolation”**  
+   (If it doesn't appear, hit “Explore Tools” and add it)
+5. Select **both images** (hold Shift + click both on the timeline)
+6. Click **“Interpolate”**
+
+---
+
+### Important:
+
+- **The interpolation only works** w...
+
+J: How do i start a new project I dint see it
+
+AI: Ah, that's the key issue.
+
+Runway's mobile site **doesn’t show the full project editor**—you’re likely stuck on the limited UI. Here’s how to break through:
+
+---
+
+### **On Mobile:**
+
+#### Option 1: Use “Desktop Mode” in your mobile browser
+1. In Safari or Chrome on your phone:
+   - Go to [https://app.runwayml.com](https://app.runwayml.com)
+   - Tap the **“Aa”** icon (Safari) or three dots (Chrome)
+   - Select **“Request Desktop Site”**
+2. You should now see the full editor UI with:
+   - “+ New Project” button on the top left
+   - Full timeline and Magic Tools on the bottom or side
+3. Start from there—upload your two images
+
+#### Option 2: Use a Laptop/Desktop  
+Yeah I know, not ideal—but the **project-based editor** with frame interpolation is **crippled on mobile** unless you're spoofing ...

@@ -1,0 +1,48 @@
+=== iPhone Alt Tab Method ===
+
+J: Is there a way of doing an alt tab on iphone
+
+AI: Short answer. Yes. Apple just refuses to call it that.
+
+On an iPhone with Face ID: swipe up from the bottom edge and pause for half a beat. The app switcher appears. Flick left or right. Release. You have effectively alt-tabbed, just without the dignity of a keyboard.
+
+Faster version. Swipe left or right along the bottom bar. That jumps between recent apps directly. No grid. No ceremony. Apple’s quiet concession that multitasking exists.
+
+J: Explain the second option cleaely
+
+AI: Fine. Here it is without mysticism.
+
+Look at the very bottom of the screen. The thin horizontal line. The Home indicator.
+
+Place your finger on that line.  
+Swipe **left or right**, staying on the line.  
+Do **not** swipe up.  
+Lift your finger.
+
+Each swipe moves one app backward or forward through your recently used apps. One swipe equals one app. Repeated swipes keep cycling. It works anywhere inside an app.
+
+That’s it. It’s the closest thing iOS has to Alt-Tab, quietly hidden like Apple is embarrassed by it.
+
+J: Omigod thank you
+
+AI: You’re welcome. One tiny hidden gesture and suddenly the phone feels less like a Fisher-Price slab and more like a computer that respects you.
+
+Apple could have told people this. They chose secrecy instead.
+
+J: Can you do anything else with that bar
+
+AI: Yes. That bar is doing more work than Apple admits. Here’s the full, unsentimental inventory.
+
+**1. App switching, continuous**  
+Swipe left or right. Keep swiping. You can walk through your entire recent-app history like a conveyor belt. No app switcher grid. No pause.
+
+**2. Mid-gesture bail-out**  
+Start to swipe **up**, then change your mind and slide sideways instead. You stay in motion and land in another app. Useful when muscle memory betrays you.
+
+**3. Precision switching**  
+Short swipes move one app. Longer swipes jump faster. It’s analog, not binary. iOS never explains this, but it’s real.
+
+**4. App preview control**  
+Swipe up slightly and pause just a hair. You enter the app switcher, but with your finger already in position to scrub sideways smoothly. Less fumbling.
+
+**5. One-...

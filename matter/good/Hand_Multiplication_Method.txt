@@ -1,0 +1,80 @@
+=== Hand Multiplication Method ===
+
+J: show me the -by hand way of multiplying 1.21 x 3.15
+
+AI: Write it exactly the way you would on paper. No shortcuts.
+
+First, ignore the decimals.
+
+  
+    121  
+×   315  
+———————
+
+Multiply by the bottom digit, starting right to left.
+
+5 × 121 = 605  
+
+Now the next digit is 1 (but it’s really **10**, so shift left one place):
+
+1 × 121 = 121 → write it as **1210**
+
+Next digit is 3 (really **300**, shift two places):
+
+3 × 121 = 363 → write it as **36300**
+
+Now add the partial products:
+
+  
+      605  
+     1210  
++   36300  
+———————  
+    38115
+
+So far, this is **121 × 315 = 38115**.
+
+Now fix the decimals.
+
+1.21 has **2 decimal places**.  
+3.15 has **2 decimal places**.  
+Total = **4 decimal places**.
+
+Move the decimal in 38115 four places from the right:
+
+  
+3.8115
+
+Final result:
+
+  
+**1.21 × 3.15 = 3.8115**
+
+That’s the full hand method. No tricks h...
+
+J: i just need the layout, not the gloss
+
+AI: ```
+    1.21
+×   3.15
+--------
+      605
+     1210
++  36300
+--------
+  3.8115
+```
+
+J: now 1.21 x 1.311
+
+AI: ```
+    1.21
+×  1.311
+--------
+     121
+    121
+   121
++15831
+--------
+  1.58631
+```

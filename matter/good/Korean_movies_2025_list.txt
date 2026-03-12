@@ -1,0 +1,71 @@
+=== Korean movies 2025 list ===
+
+J: Any good Korean movies this year?
+
+AI: Here are several notable **South Korean films released in 2025** worth checking:
+
+---
+
+## 🎥 Standouts at the box office
+
+- **Yadang: The Snitch** — Crime‑drama released April 16, 2025. Became the highest‑grossing Korean film of the year so far. Sharp, socially pointed narrative about corruption, built around Kang Ha‑neul and Yoo Hae‑jin. citeturn0search28turn0search1  
+- **Hitman 2** — Action‑comedy sequel that premiered January 22, 2025. Second highest‑grossing Korean title of 2025. Combines satire on webtoon culture and terrorism with Kwon Sang‑woo’s lead turn. citeturn0search31turn0search1  
+
+---
+
+## Genre variety
+
+- **Dark Nuns** (aka *The Priests 2*) — Supernatural thriller starring Song Hye‑kyo and Jeon Yeo‑been. Released January 24, 2025. Delivers tense exorcism plot built o...
+
+J: How about the year before
+
+AI: Here are standout **South Korean films from 2024**, showing range from blockbuster to indie:
+
+---
+
+## 🎬 Blockbusters and Powerhouse Hits
+
+- **Exhuma** – Jang Jae‑hyun’s folk‑horror thriller starring Choi Min‑sik, Kim Go‑eun, Yoo Hae‑jin, and Lee Do‑hyun. Released February 22, 2024; it became the highest‑grossing South Korean film of the year with over \$93 million globally and topped local box office charts with more than 10 million admissions citeturn0search26turn0search0.
+- **I, the Executioner** – Sequel to *Veteran*, directed by Ryoo Seung‑wan with Hwang Jung‑min and Jung Hae‑in. A serialized killer storyline steeped in justice vigilante themes; premiered at Cannes (May), local release September 13; surpassed 7 million admissions, grossing over \$52 million domestically citeturn0...
+
+J: Does  1 + x + x^2 + x^3...= 0
+Have a solution
+
+AI: You're asking whether the **infinite geometric series**
+
+\[
+1 + x + x^2 + x^3 + \cdots = 0
+\]
+
+has a solution. First, recall:
+
+\[
+\sum_{n=0}^\infty x^n = \frac{1}{1 - x} \quad \text{for } |x| < 1
+\]
+
+So **inside** the radius of convergence (|x| < 1), this series equals \( \frac{1}{1 - x} \). That expression equals zero when:
+
+\[
+\frac{1}{1 - x} = 0 \quad \Rightarrow \quad 1 - x = \infty
+\]
+
+Which is never true. So:  
+**Within its radius of convergence**, the series **never equals zero**.
+
+---
+
+### But what about formal solutions?
+
+If we ignore convergence and treat it formally—say, in the realm of **formal power series**—we can manipulate:
+
+\[
+\sum_{n=0}^\infty x^n = \frac{1}{1 - x}
+\]
+
+So setting this equal to 0:
+
+\[
+\frac{1}{1 - x} = 0 \Rightarrow 1 - x = \infty
+\]
+
+Again, meaningless un...

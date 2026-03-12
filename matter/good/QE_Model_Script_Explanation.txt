@@ -1,0 +1,646 @@
+=== QE Model Script Explanation ===
+
+J: what will this script do:
+
+import argparse
+import json
+import sys
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+def get_qe_score(model, tokenizer, src_text, tgt_text, device):
+    """
+    Computes the quality estimation (QE) score for a given source-target pair.
+    Uses GPU if available.
+    """
+    with torch.no_grad():
+        # Move tokenized inputs to the appropriate device (CPU/GPU)
+        inputs = tokenizer(src_text, tgt_text, return_tensors="pt", truncation=True, padding=True)
+        inputs = {key: value.to(device) for key, value in inputs.items()}  # Move tensors to GPU if available
+
+        # Forward pass
+        outputs = model(**inputs)
+        logits = outputs.logits.squeeze()  # shape [num_labels]
+
+        # Extract QE score (modify if model outputs different structure)
+        score = float(torch.max(logits))  
+    return score
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", required=True, help="Hugging Face model directory (or custom path).")
+    parser.add_argument("--test", required=True, help="A JSONL file with src_seg, tgt_seg, and label.")
+    args = parser.parse_args()
+
+    # Detect device (GPU if available, else CPU)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}", file=sys.stderr)
+
+    # Load model and tokenizer
+    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    model = AutoModelForSequenceClassification.from_pretrained(args.model)
+    model.to(device)  # Move model to GPU
+    model.eval()
+
+    # Process test file
+    with open(args.test, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError:
+                print(f"Skipping invalid JSON: {line}", file=sys.stderr)
+                continue
+
+            src_text = item.get("src_seg", "")
+            tgt_text = item.get("tgt_seg", "")
+            gold_label = item.get("label", "")
+
+            # Get QE score
+            raw_score = get_qe_score(model, tokenizer, src_text, tgt_text, device)
+
+            # Output result
+            print(f"{gold_label},{raw_score}")
+
+if __name__ == "__main__":
+    main()
+
+AI: This script runs a **Quality Estimation (QE)** pipeline for translation outputs. Here's what it does, step by step:
+
+---
+
+### 1. **Load a Model and Tokenizer**
+It loads a sequence classification model (e.g., `xlm-roberta-large`) from Hugging Face, meant for estimating the quality of a translation pair `(src_text, tgt_text)`.
+
+---
+
+### 2. **Input File**
+It expects a JSONL (`.jsonl`) file (`--test`) where each line is a JSON object with at least:
+
+- `"src_seg"`: the source text
+- `"tgt_seg"`: the translated text
+- `"label"`: the gold label (e.g., Good/Adequate/Poor)
+
+---
+
+### 3. **QE Scoring**
+For each line:
+- It tokenizes the source and target.
+- Runs them through the model (on GPU if available).
+- Extracts the **maximum logit** from the model’s output as the QE score.
+
+> ⚠️ This assumes a ...
+
+J: can you change so it print gold label, predicted label, score
+
+AI: Here’s the revised version of the script. It now prints:
+
+```
+gold_label,predicted_label,score
+```
+
+The predicted label is computed as the `argmax` over the logits.
+
+---
+
+```python
+import argparse
+import json
+import sys
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+def get_qe_score(model, tokenizer, src_text, tgt_text, device):
+    """
+    Computes the QE score and predicted label for a given source-target pair.
+    Returns: (predicted_label: int, score: float)
+    """
+    with torch.no_grad():
+        inputs = tokenizer(src_text, tgt_text, return_tensors="pt", truncation=True, padding=True)
+        inputs = {key: value.to(device) for key, value in inputs.items()}
+
+        outputs = model(**inputs)
+        logits = outputs.logits.squeeze()  # shap...
+
+J: look this list over. is it fair to say that the higher the second comma delimited field, the more likely the first field is Good?
+
+AI: Only conditionally.
+
+If the model was trained for **ordinal classification** with logits that reflect label confidence or ranking (e.g., logits ordered as `Poor < Adequate < Good`), then yes—**a higher `score = max(logits)` often implies greater confidence in a better class**, and you're *more likely* to see `Good` associated with higher scores.
+
+But:
+
+- If the model is poorly calibrated, or the logits aren’t well-separated, `max(logit)` might not reliably track with label quality.
+- If logits
+
+J: sorry i mean in this list:
+
+Adequate,-0.03533824905753136
+Adequate,0.14687776565551758
+Adequate,0.3083023726940155
+Good,0.6581515073776245
+Adequate,0.7417503595352173
+Adequate,0.750331699848175
+Good,0.8786268830299377
+Good,0.9047411680221558
+Adequate,0.9390615224838257
+Adequate,0.9725139141082764
+Adequate,0.9874163866043091
+Adequate,1.0166232585906982
+Good,1.0445239543914795
+Good,1.0484572649002075
+Good,1.0658092498779297
+Good,1.074972152709961
+Good,1.082115888595581
+Good,1.0848467350006104
+Adequate,1.0939521789550781
+Adequate,1.0952380895614624
+Good,1.0966336727142334
+Good,1.0992906093597412
+Adequate,1.1051278114318848
+Adequate,1.1073532104492188
+Adequate,1.1104079484939575
+Good,1.110595941543579
+Adequate,1.121545672416687
+Good,1.1291790008544922
+Good,1.1322392225265503
+Adequate,1.1463603973388672
+Adequate,1.1571478843688965
+Good,1.160951852798462
+Adequate,1.1689574718475342
+Adequate,1.1697313785552979
+Adequate,1.170301914215088
+Good,1.1737215518951416
+Adequate,1.1826707124710083
+Good,1.1854673624038696
+Adequate,1.2028672695159912
+Adequate,1.210007905960083
+Adequate,1.210510492324829
+Good,1.2161837816238403
+Adequate,1.2251712083816528
+Adequate,1.250927448272705
+Good,1.2531230449676514
+Good,1.2725542783737183
+Good,1.2887285947799683
+Good,1.3103471994400024
+Poor,1.317697286605835
+Good,1.329251766204834
+Adequate,1.3578791618347168
+Adequate,1.368596076965332
+Good,1.429246425628662
+Good,1.4316279888153076
+Good,1.4471598863601685
+Good,1.4813096523284912
+Good,1.5121889114379883
+Adequate,1.5459165573120117
+Good,1.5876173973083496
+Good,1.612783670425415
+Good,1.6416095495224
+Good,1.6457927227020264
+Adequate,1.6502406597137451
+Good,1.654533863067627
+Good,1.6585426330566406
+Adequate,1.6606148481369019
+Good,1.681800127029419
+Good,1.703056812286377
+Adequate,1.7148876190185547
+Good,1.733428716659546
+Adequate,1.7422361373901367
+Good,1.7572537660598755
+Good,1.7608413696289062
+Adequate,1.7629120349884033
+Adequate,1.780192255973816
+Good,1.7983877658843994
+Adequate,1.8192261457443237
+Good,1.829850435256958
+Adequate,1.846997857093811
+Adequate,1.863820195198059
+Adequate,1.8771106004714966
+Good,1.8772742748260498
+Good,1.8962223529815674
+Good,1.9050649404525757
+Adequate,1.908212661743164
+Adequate,1.9088237285614014
+Good,1.9162344932556152
+Adequate,1.923760175704956
+Adequate,1.9283828735351562
+Adequate,1.9377186298370361
+Adequate,1.9390136003494263
+Adequate,1.9435768127441406
+Good,1.948362112045288
+Adequate,1.9508874416351318
+Adequate,1.9517204761505127
+Adequate,1.9546222686767578
+Adequate,1.9547723531723022
+Adequate,1.9552090167999268
+Good,1.9561176300048828
+Adequate,1.956647276878357
+Adequate,1.9581246376037598
+Good,1.959681749343872
+Adequate,1.967786431312561
+Good,1.9703887701034546
+Adequate,1.9769604206085205
+Adequate,1.979109764099121
+Good,1.9833605289459229
+Adequate,1.9880021810531616
+Good,1.9909403324127197
+Adequate,1.9918699264526367
+Good,1.9942034482955933
+Adequate,1.9962480068206787
+Good,1.996315836906433
+Adequate,1.9968481063842773
+Good,1.997412919998169
+Good,2.0002760887145996
+Good,2.0010712146759033
+Adequate,2.002328872680664
+Good,2.003291606903076
+Good,2.004915475845337
+Good,2.0062875747680664
+Good,2.007582664489746
+Good,2.0098936557769775
+Good,2.010826826095581
+Good,2.010899305343628
+Adequate,2.013927459716797
+Adequate,2.0153968334198
+Adequate,2.0156140327453613
+Adequate,2.015650749206543
+Adequate,2.015690326690674
+Adequate,2.015706777572632
+Adequate,2.0173683166503906
+Good,2.0174713134765625
+Good,2.017706871032715
+Good,2.0177266597747803
+Good,2.0178885459899902
+Good,2.0181941986083984
+Good,2.0189385414123535
+Good,2.019122838973999
+Good,2.0196824073791504
+Good,2.0210397243499756
+Good,2.021151542663574
+Good,2.021224021911621
+Good,2.0217485427856445
+Good,2.0218257904052734
+Good,2.0218310356140137
+Good,2.021831750869751
+Good,2.0219178199768066
+Good,2.022045135498047
+Good,2.0221474170684814
+Good,2.0224342346191406
+Good,2.022458076477051
+Good,2.0224623680114746
+Good,2.022625684738159
+Good,2.0226917266845703
+Adequate,2.0227370262145996
+Good,2.022930860519409
+Good,2.023069381713867
+Good,2.0232322216033936
+Good,2.0232720375061035
+Good,2.0237293243408203
+Good,2.0237560272216797
+Good,2.023928165435791
+Good,2.024000644683838
+Good,2.024202823638916
+Good,2.024268388748169
+Adequate,2.0244452953338623
+Good,2.0244908332824707
+Good,2.0247857570648193
+Good,2.0249621868133545
+Good,2.0250630378723145
+Good,2.0253429412841797
+Good,2.025622606277466
+Good,2.0259346961975098
+Good,2.0261850357055664
+Good,2.026395559310913
+Adequate,2.026624917984009
+Good,2.0266823768615723
+Good,2.026808023452759
+Good,2.026904821395874
+Good,2.0269088745117188
+Good,2.0270309448242188
+Good,2.0270347595214844
+Good,2.027188301086426
+Good,2.027205228805542
+Good,2.0273354053497314
+Good,2.027376890182495
+Adequate,2.0274147987365723
+Good,2.027535915374756
+Good,2.027601718902588
+Adequate,2.0276856422424316
+Good,2.027949810028076
+Good,2.028027296066284
+Good,2.02816104888916
+Good,2.0285277366638184
+Good,2.0285353660583496
+Good,2.0285887718200684
+Good,2.0289902687072754
+Good,2.0289924144744873
+Good,2.0290427207946777
+Good,2.029095411300659
+Good,2.029116630554199
+Good,2.0292210578918457
+Good,2.0293455123901367
+Good,2.029534339904785
+Good,2.0296969413757324
+Good,2.029839038848877
+Good,2.029972553253174
+Good,2.0301108360290527
+Good,2.0302064418792725
+Good,2.0302505493164062
+Good,2.030395984649658
+Good,2.030451774597168
+Good,2.030547857284546
+Adequate,2.030691146850586
+Good,2.0307135581970215
+Good,2.030734062194824
+Good,2.0307674407958984
+Good,2.0309133529663086
+Good,2.031075954437256
+Good,2.0313003063201904
+Adequate,2.031372547149658
+Good,2.031435251235962
+Good,2.031545400619507
+Good,2.0316109657287598
+Good,2.031733989715576
+Good,2.031810998916626
+Good,2.032052993774414
+Good,2.0321197509765625
+Good,2.0321261882781982
+Good,2.032195568084717
+Good,2.032228946685791
+Good,2.0322299003601074
+Good,2.0322723388671875
+Adequate,2.0323023796081543
+Good,2.032348871231079
+Good,2.0324549674987793
+Good,2.0324649810791016
+Good,2.0325512886047363
+Good,2.0325756072998047
+Good,2.032651662826538
+Good,2.0326952934265137
+Good,2.032928943634033
+Good,2.0329322814941406
+Good,2.0329790115356445
+Good,2.033172607421875
+Good,2.0331931114196777
+Good,2.033266067504883
+Good,2.0333216190338135
+Good,2.0335283279418945
+Good,2.033531904220581
+Good,2.033618450164795
+Good,2.0336477756500244
+Good,2.033684253692627
+Good,2.0338399410247803
+Good,2.033902168273926
+Good,2.0340075492858887
+Good,2.034060478210449
+Adequate,2.034111738204956
+Good,2.0341997146606445
+Good,2.034339189529419
+Adequate,2.034457206726074
+Good,2.03460693359375
+Good,2.0346131324768066
+Good,2.0346360206604004
+Good,2.0346436500549316
+Good,2.034672260284424
+Good,2.034773588180542
+Adequate,2.0347795486450195
+Good,2.034787178039551
+Good,2.0348572731018066
+Good,2.034965991973877
+Good,2.034966468811035
+Good,2.035036325454712
+Good,2.035163640975952
+Good,2.035177707672119
+Good,2.0352230072021484
+Good,2.0354180335998535
+Good,2.0354363918304443
+Good,2.035515069961548
+Good,2.035578727722168
+Good,2.0355849266052246
+Good,2.0356853008270264
+Good,2.0358080863952637
+Good,2.0358705520629883
+Good,2.035937547683716
+Good,2.036107063293457
+Adequate,2.036156177520752
+Good,2.0362157821655273
+Good,2.0362415313720703
+Good,2.0362467765808105
+Good,2.036280632019043
+Good,2.036362886428833
+Good,2.0364136695861816
+Good,2.0364935398101807
+Good,2.036506175994873
+Good,2.0365376472473145
+Good,2.0365512371063232
+Good,2.036618709564209
+Good,2.0367133617401123
+Good,2.036781072616577
+Good,2.0368103981018066
+Good,2.0368361473083496
+Good,2.036846876144409
+Good,2.036898612976074
+Good,2.0369272232055664
+Good,2.0369856357574463
+Good,2.0370326042175293
+Good,2.0370359420776367
+Good,2.037144184112549
+Good,2.0371739864349365
+Good,2.037203311920166
+Good,2.0372142791748047
+Good,2.0373353958129883
+Good,2.037410259246826
+Good,2.037539005279541
+Good,2.0376176834106445
+Good,2.0376315116882324
+Good,2.0376670360565186
+Good,2.037777900695801
+Good,2.037869930267334
+Good,2.037881374359131
+Good,2.0378973484039307
+Good,2.038046360015869
+Adequate,2.038112163543701
+Good,2.0382089614868164
+Good,2.0382728576660156
+Good,2.0382885932922363
+Good,2.038290500640869
+Good,2.038327693939209
+Good,2.0383636951446533
+Good,2.0384318828582764
+Good,2.0385093688964844
+Good,2.038571357727051
+Good,2.03857159614563
+Good,2.038724899291992
+Good,2.038930892944336
+Good,2.0389490127563477
+Adequate,2.039154529571533
+Good,2.0391979217529297
+Good,2.0394058227539062
+Good,2.039435863494873
+Adequate,2.0394935607910156
+Good,2.0395114421844482
+Good,2.0396203994750977
+Good,2.0397489070892334
+Good,2.039781093597412
+Good,2.039808988571167
+Good,2.0398318767547607
+Good,2.039991855621338
+Good,2.039999008178711
+Adequate,2.0400218963623047
+Good,2.040172576904297
+Good,2.0401856899261475
+Good,2.0401859283447266
+Good,2.0402350425720215
+Good,2.0402586460113525
+Good,2.0404422283172607
+Good,2.0405101776123047
+Good,2.0405452251434326
+Good,2.040670156478882
+Adequate,2.0406746864318848
+Good,2.040832042694092
+Good,2.0409586429595947
+Good,2.041045665740967
+Good,2.041149139404297
+Good,2.0414845943450928
+Good,2.0414977073669434
+Good,2.0416276454925537
+Good,2.041637897491455
+Good,2.0418052673339844
+Good,2.0418448448181152
+Good,2.04189395904541
+Good,2.042090654373169
+Good,2.042144775390625
+Good,2.042198419570923
+Good,2.0422205924987793
+Good,2.0424232482910156
+Good,2.0424344539642334
+Good,2.042466640472412
+Good,2.0424842834472656
+Good,2.0428571701049805
+Good,2.042912006378174
+Good,2.0430400371551514
+Good,2.043060064315796
+Good,2.0433101654052734
+Good,2.0433461666107178
+Good,2.0434165000915527
+Good,2.0435705184936523
+Good,2.043571949005127
+Good,2.043607234954834
+Good,2.0436689853668213
+Good,2.0436689853668213
+Good,2.043694257736206
+Good,2.0437421798706055
+Good,2.0437564849853516
+Good,2.043818235397339
+Adequate,2.043879747390747
+Good,2.0440640449523926
+Good,2.0441300868988037
+Good,2.044283390045166
+Good,2.044375419616699
+Good,2.044377565383911
+Good,2.044614315032959
+Good,2.0446524620056152
+Good,2.044675827026367
+Good,2.0448920726776123
+Good,2.045050621032715
+Good,2.0450656414031982
+Good,2.0451369285583496
+Good,2.045142650604248
+Adequate,2.0454397201538086
+Good,2.0454516410827637
+Good,2.0454914569854736
+Good,2.0456435680389404
+Good,2.045658588409424
+Good,2.0457470417022705
+Good,2.045774459838867
+Good,2.045867443084717
+Good,2.0459985733032227
+Good,2.0460453033447266
+Good,2.0460798740386963
+Good,2.046107769012451
+Good,2.046142101287842
+Good,2.046290397644043
+Good,2.0464606285095215
+Good,2.0464885234832764
+Good,2.0465168952941895
+Good,2.046705484390259
+Good,2.046761989593506
+Good,2.0467782020568848
+Good,2.04681396484375
+Good,2.046837329864502
+Good,2.0468804836273193
+Good,2.0471034049987793
+Good,2.04712176322937
+Good,2.047151565551758
+Adequate,2.0477094650268555
+Good,2.0477240085601807
+Good,2.047771453857422
+Good,2.0478453636169434
+Good,2.04793119430542
+Good,2.0480103492736816
+Good,2.0481295585632324
+Good,2.0481505393981934
+Good,2.048239231109619
+Good,2.0484821796417236
+Good,2.0485267639160156
+Good,2.048553466796875
+Good,2.048692464828491
+Good,2.0489301681518555
+Good,2.049198627471924
+Good,2.049304485321045
+Good,2.049304723739624
+Good,2.0497710704803467
+Good,2.049790620803833
+Adequate,2.049852132797241
+Good,2.049868583679199
+Good,2.0498712062835693
+Good,2.049987316131592
+Good,2.049995183944702
+Good,2.050093173980713
+Good,2.050161600112915
+Good,2.050506830215454
+Good,2.0507607460021973
+Good,2.0512075424194336
+Good,2.051332473754883
+Good,2.0514111518859863
+Good,2.0516574382781982
+Good,2.051680088043213
+Good,2.0516908168792725
+Good,2.0529541969299316
+Good,2.0531277656555176
+Good,2.053187131881714
+Good,2.053347587585449
+Adequate,2.053584575653076
+Good,2.0548834800720215
+Good,2.0548930168151855
+Good,2.055333137512207
+Good,2.0557448863983154
+Good,2.056213855743408
+Adequate,2.0566625595092773
+Good,2.056896686553955
+Good,2.0571446418762207
+Good,2.0585124492645264
+Good,2.059056282043457
+Good,2.0591249465942383
+Good,2.0609958171844482
+Good,2.0619583129882812
+
+AI: Yes—with caveats, it’s fair to say:
+
+> **In this list, higher score values are strongly associated with the label “Good.”**
+
+### Evidence:
+- Every example labeled **"Good"** appears at a **score threshold above ~0.65**, with an upward concentration.
+- **No "Good" labels exist below 0.65**.
+- The **majority of "Adequate"** scores cluster lower but bleed into the upper range, up to ~2.05.
+- A single "Poor" instance appears at **1.3177**, which breaks monotonicity slightly but doesn’t undermine the general gradient.
+- The top ~200 scores (≥2.02) are **overwhelmingly "Good"**.
+
+### Implication:
+There’s a **clear monotonic trend**: higher scores correlate with higher perceived quality, at least between Adequate and Good.
+
+### Caution:
+- The boundary between **Adequate vs Good** isn’t clean. Man...

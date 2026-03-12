@@ -1,0 +1,79 @@
+=== French English Integration Analysis ===
+
+J: I'm interested in the unique way that the French drop English (particularly American) into their speach and written communication. It's hard to quantify what role or purpose it takes. I'm interested in essays that analyze this. Find a cross section of them and summarize the theories or explanations
+
+AI: Could you clarify what kind of sources you're most interested in? For example:
+
+1. Are you looking for academic essays (linguistics, cultural studies), popular journalism, or both?
+2. Do you want essays written in English, French, or both?
+3. Are you focused on recent phenomena (21st-century usage), or do you want a historical perspective too?
+
+Let me know so I can tailor the research better.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll gather a range of essays—academic and journalistic, in both French and English—that analyze how and why the French incorporate American English into their speech and writing. I’ll summarize the key theories and explanations from each piece, including historical, linguistic, and cultural perspectives.\n\nI’ll let you know when the findings are ready.",
+  "title": "Essays Analyzing the Use of American English in French Language",
+  "prompt": "Locate and summarize a cross section of essays—both academic and journalistic, in English and French—that examine how American English is used in French speech and written communication. Prioritize essays that analyze the sociolinguistic, ...
+
+AI: Got it. I’ll gather a range of essays—academic and journalistic, in both French and English—that analyze how and why the French incorporate American English into their speech and writing. I’ll summarize the key theories and explanations from each piece, including historical, linguistic, and cultural perspectives.
+
+I’ll let you know when the findings are ready.
+
+AI: # American English in Modern French: Roles, Perspectives, and Debates
+
+## Historical Backdrop: From *Franglais* to Global Influence  
+Borrowing from English is not new to French, but the scale and visibility of American English words in French has grown markedly since the mid-20th century. After World War II, American cultural influence (movies, music, fast food, technology) introduced a wave of English terms into everyday French【11†L189-L197】【11†L223-L231】. Concern over this “invasion” dates back at least to the 1960s: French essayist René Étiemble’s 1964 pamphlet *Parlez-vous franglais ?* warned that French was becoming a hybrid “franglais” language rife with Anglicisms【15†L53-L61】. The very word **“franglais”** – a portmanteau of *français* and *anglais* – was coined in 1955 by journali...
+
+J: List my work  list
+
+AI: Here’s your current **Work List**:
+
+1. **Spa vs Fra** – Examine the eval set. Why is Spanish (spa) so good and French (fra) so bad?
+2. **Monolingual Spanish harvesting**
+3. **Preliminary spa→eng training**
+4. **Create synthetic data for LPs that likely already contain one version of the translations (MT)**
+5. **EU citizenship**
+
+Let me know if you want to rename, reorder, or delete anything.
+
+AI: Deleted. Here's the updated **Work List**:
+
+1. **Spa vs Fra** – Examine the eval set. Why is Spanish (spa) so good and French (fra) so bad?  
+2. **Monolingual Spanish harvesting**  
+3. **Preliminary spa→eng training**  
+4. **Create synthetic data for LPs that likely already contain one version of the translations (MT)**
+
+J: Add : put all synthetic data on mdr
+
+AI: Added. Here's your updated **Work List**:
+
+1. **Spa vs Fra** – Examine the eval set. Why is Spanish (spa) so good and French (fra) so bad?  
+2. **Monolingual Spanish harvesting**  
+3. **Preliminary spa→eng training**  
+4. **Create synthetic data for LPs that likely already contain one version of the translations (MT)**  
+5. **Put all synthetic data on MDR**
+
+J: Add: give harvested Spanish to Steve for translation
+
+AI: Added. Here’s the updated **Work List**:
+
+1. **Spa vs Fra** – Examine the eval set. Why is Spanish (spa) so good and French (fra) so bad?  
+2. **Monolingual Spanish harvesting**  
+3. **Preliminary spa→eng training**  
+4. **Create synthetic data for LPs that likely already contain one version of the translations (MT)**  
+5. **Put all synthetic data on MDR**  
+6. **Give harvested Spanish to Steve for translation**
+
+J: Add: train a new base with robust and mt but without lm and pe
+
+AI: Added. Here's your updated **Work List**:
+
+1. **Spa vs Fra** – Examine the eval set. Why is Spanish (spa) so good and French (fra) so bad?  
+2. **Monolingual Spanish harvesting**  
+3. **Preliminary spa→eng training**  
+4. **Create synthetic data for LPs that likely already contain one version of the translations (MT)**  
+5. **Put all synthetic data on MDR**  
+6. **Give harvested Spanish to Steve for translation**  
+7. **Train a new base with robust and MT but without LM and PE**

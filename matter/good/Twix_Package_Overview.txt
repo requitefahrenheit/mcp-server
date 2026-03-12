@@ -1,0 +1,1395 @@
+=== Twix Package Overview ===
+
+J: look these over. im gonna ask you questions about it:
+
+# Twix Readme
+
+A Python package to support LLM and NMT/MTQE-enabled workflows.
+
+- [Twix Readme](#twix-readme)
+  - [Requirements](#requirements)
+  - [Installation](#installation)
+    - [Using pip](#using-pip)
+    - [Using uv](#using-uv)
+    - [Installing a specific version](#installing-a-specific-version)
+    - [Additional setup to eval in clearML](#additional-setup-to-eval-in-clearml)
+  - [CLI quickstart](#cli-quickstart)
+    - [twix evolve](#twix-evolve)
+      - [On CPU](#on-cpu)
+      - [On a GPU](#on-a-gpu)
+      - [I/O related options](#io-related-options)
+      - [XMT logging configuration](#xmt-logging-configuration)
+      - [Configuration via env variables](#configuration-via-env-variables)
+    - [twix eval](#twix-eval)
+    - [twix eval-clearml](#twix-eval-clearml)
+    - [twix eval-evolve](#twix-eval-evolve)
+    - [twix eval-evolve-clearml](#twix-eval-evolve-clearml)
+    - [twix eval-nmt](#twix-eval-nmt)
+    - [twix eval-nmt-clearml](#twix-eval-nmt-clearml)
+    - [twix decode](#twix-decode)
+    - [twix air-server-llm](#twix-air-server-llm)
+    - [twix air-server](#twix-air-server)
+    - [twix workflow](#twix-workflow)
+    - [twix eval-workflow-clearml](#twix-eval-workflow-clearml)
+  - [FAQs](#faqs)
+    - [How to use terminology-enabled LLMs?](#how-to-use-terminology-enabled-llms)
+    - [How to reuse pre-existing NMT outputs?](#how-to-reuse-pre-existing-nmt-outputs)
+    - [Why do I get a `HTTPConnectionPool(host='127.0.0.1', port=xxx): Max retries exceeded with url /health` error?](#why-do-i-get-a-httpconnectionpoolhost127001-portxxx-max-retries-exceeded-with-url-health-error)
+    - [How to select which LLMs to use?](#how-to-select-which-llms-to-use)
+      - [XMT (PROVIDER=LW)](#xmt-providerlw)
+      - [Hugging Face locally (PROVIDER=HF)](#hugging-face-locally-providerhf)
+      - [Hugging Face Inference API (PROVIDER=HFAPI)](#hugging-face-inference-api-providerhfapi)
+      - [Bedrock API (PROVIDER=BR)](#bedrock-api-providerbr)
+      - [OpenAI (PROVIDER=OAI)](#openai-provideroai)
+      - [Cohere (PROVIDER=CO)](#cohere-providerco)
+      - [Claude (PROVIDER=CL)](#claude-providercl)
+    - [I got an issue with LD\_LIBRARY\_PATH in MdR.](#i-got-an-issue-with-ld_library_path-in-mdr)
+    - [Issue with libsndfile.so](#issue-with-libsndfileso)
+    - [How to avoid empty outputs and/or omitting big chunks of text with LW LLM?](#how-to-avoid-empty-outputs-andor-omitting-big-chunks-of-text-with-lw-llm)
+    - [How to decode using locally deployed Cohere models?](#how-to-decode-using-locally-deployed-cohere-models)
+    - [How to Deep Translate with Cohere?]
+    - [How to use external NMT providers?](#how-to-use-external-nmt-providers)
+      - [DeepL](#deepl)
+      - [AWS](#aws)
+      - [Bing](#bing)
+      - [Google](#google)
+  - [Library usage](#library-usage)
+  - [Contributing](#contributing)
+    - [Installation](#installation-1)
+    - [Versioning](#versioning)
+    - [Testing](#testing)
+    - [Python type hints](#python-type-hints)
+    - [Publishing docs to Confluence](#publishing-docs-to-confluence)
+    - [Installing uv](#installing-uv)
+
+You can also read Twix's full documentation at [this Confluence page](https://rws-dev.atlassian.net/wiki/spaces/AIR/pages/858161314/Twix+docs+homepage).
+
+## Requirements
+
+- Python 3.12.4
+- XMT 15.0.0 or higher
+- `/llms` (or `/sgw_dev_lps`) and `/lps` to access LLMs (and run the tests). Contact Andrew Huang if you don't have those drives mounted.
+- **IMPORTANT**: LLM .yml configs (e.g. `llm-configs/LW_QWEN25BASE_1_0_1/llm_config.yml`) need to specify the underlying LLM model to be loaded under the `llm_info` section. See [this config](http://git.admin.rws.internal/lw-research/evolve-config-processor/-/blob/main/llm-configs/LW_QWEN25BASE_1_0_1/llm_config.yml#L3).
+
+## Installation
+
+`twix` requires **Python 3.12.4**.
+If you do not have Python 3.12.4 installed in your machine, you can install it easily with [uv](https://docs.astral.sh/uv/guides/install-python/#installing-a-specific-version) or [pyenv](https://github.com/pyenv/pyenv?tab=readme-ov-file#automatic-installer) or conda. If you want to ue uv, see the section [Installing uv](#installing-uv) for more info.
+
+### Using pip
+
+With your Python 3.12.4 env activated, run from the root of the repo:
+
+```sh
+export PIP_CONFIG_FILE=pip.conf
+pip install .
+```
+
+The `pip.conf` file allows pip to locate XMT's Python API bindings wheel, which are published to LW's private Nexus PyPI repository.
+
+### Using uv
+
+You can create a Python 3.12.4 venv with `uv venv --python 3.12.4`. After activation, run from the root of the repo:
+
+```sh
+export UV_DEFAULT_INDEX=http://nexus.ad.ai.sdl.com:8081/repository/pypi/simple
+uv pip install .
+```
+
+### Installing a specific version
+
+You can also install a specific version of the library directly from GitLab. See the commands below:
+
+```sh
+pip install git+http://git.admin.rws.internal/lw-research/twix.git  # installs from main branch
+pip install git+http://git.admin.rws.internal/lw-research/twix.git@v1.0.0  # installs from specific tag of main brach
+pip install git+http://git.admin.rws.internal/lw-research/twix.git@branch-name  # installs from <branch-name> branch
+```
+
+See [pip's docs on version control systems support](https://pip.pypa.io/en/stable/topics/vcs-support/) for more info.
+
+### Additional setup to eval in clearML
+
+The `eval-clearml` commands use clearML to upload scores and files. You need to configure your clearML account as indicated [here](https://rws-dev.atlassian.net/wiki/spaces/AIR/pages/450232321/ClearML+Onboarding)
+
+## CLI quickstart
+
+After installation, you can access the CLI by running `twix --help`. The `--help` flag shows all available options and default values. Note the `--dry-run` flag to just validate and print the configuration.
+
+### twix evolve
+
+`twix evolve` locally executes the Evolve workflow running in production as of December 2024. By default, it outputs JSON Lines records to stdout.
+
+Some configuration options are shared with other subcommands. Below are some sample commands, see `--help` for all available options.
+
+#### On CPU
+
+To run the Evolve workflow on **CPU**:
+
+```sh
+INPUT_FILE=tests/input.jsonl
+GEN_LP=llm-configs/EngIta_Generic_LLM_3_1_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+QE_LP=/lps/EngIta_Generic_SRV_QER_8_6_x_0
+
+twix evolve $INPUT_FILE \
+    --lp $GEN_LP \
+    --nmt-lp $NMT_LP \
+    --qe-lp $QE_LP \
+    --report-every 5 >output.jsonl 2> >(tee output.log >&2)
+```
+
+#### On a GPU
+
+To run it on a **GPU**, note how we set `--nmt.backend` to 2, to make use the NMT model uses the GPU for inference.
+
+```sh
+INPUT_FILE=tests/input.jsonl
+GEN_LP=llm-configs/EngIta_Generic_LLM_3_1_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+QE_LP=/lps/EngIta_Generic_SRV_QER_8_6_x_0
+
+twix evolve $INPUT_FILE \
+    --lp $GEN_LP \
+    --nmt-lp $NMT_LP \
+    --qe-lp $QE_LP \
+    --nmt.backend 2 \
+    --report-every 5 >output.jsonl 2> >(tee output.log >&2)
+```
+
+#### I/O related options
+
+The command accepts either plain text, JSON Lines or yaml files as input. By default, output records are written in JSON Lines format to stdout.
+
+You can also pipe records from stdin and specify an output file like so (note the `-` dash argument and the `--input-format` and `--output` flags):
+
+```sh
+INPUT_FILE=tests/input.jsonl
+OUTPUT_FILE=output.jsonl
+GEN_LP=llm-configs/EngIta_Generic_LLM_3_1_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+QE_LP=/lps//EngIta_Generic_SRV_QER_8_6_x_0
+
+cat $INPUT_FILE | twix evolve - \
+    --input-format jsonl \
+    --output $OUTPUT_FILE \
+    --lp $GEN_LP \
+    --nmt-lp $NMT_LP \
+    --qe-lp $QE_LP \
+    --report-every 5 >output.jsonl 2> >(tee output.log >&2)
+```
+
+Optionally, pass a path to the `--stats` option. Pipeline statistics will be written to this file in JSON format.
+
+#### XMT logging configuration
+
+Both XMT's Python bindings and twix log to stderr by default. XMT logging can be pretty verbose and interfere with twix's own logging, making debugging difficult.
+
+It's thus recommended to supply log4cxx xml config files to redirect logging of each XMT component of the Evolve pipeline (LLMs, QE, MT) to a *file*.
+The `xmt-log-configs/` directory in this repo provides some ready-to-use or modify log4cxx xml config files, which redirect logging to a file in `/tmp`:
+
+```sh
+INPUT_FILE=tests/input.jsonl
+GEN_LP=llm-configs/EngIta_Generic_LLM_3_1_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+QE_LP=/lps//EngIta_Generic_SRV_QER_8_6_x_0
+
+LLM_LOG_CFG=xmt-log-configs/llm-file-info.xml
+NMT_LOG_CFG=xmt-log-configs/nmt-file-info.xml
+QE_LOG_CFG=xmt-log-configs/llm-file-info.xml
+
+twix evolve $INPUT_FILE \
+    --lp $GEN_LP \
+    --nmt-lp $NMT_LP \
+    --qe-lp $QE_LP \
+    --llm.lw.log-config $LLM_LOG_CFG \
+    --nmt.log-config $NMT_LOG_CFG \
+    --qe.log-config $QE_LOG_CFG \
+    --report-every 5 >output.jsonl 2> >(tee output.log >&2)
+```
+
+#### Configuration via env variables
+
+You can configure some global setting for twix via environment variables. Namely:
+
+- `TWIX_CACHE_DIR`: set this to a directory, e.g. `/tmp/twix`, to cache MT/QE and LLM predictions persistently across invocations. This is useful during data processing or even development. Directory will be created if not existent.
+- `TWIX_LW_LLMS`: by default, XMT LLMs are expected to be located in `/llms`. Set this environment variable to specify a different directory.
+- `TWIX_LPS`: by default, XMT QE/NMT LPs are expected to be located in `/lps`. Set this environment variable to specify a different directory.
+- `TWIX_LOG_LEVEL`: set this to "DEBUG", "ERROR" etc. to override twix's "INFO" default logging level.
+- `TWIX_LOG_CONF`: specify the path to a YAML file to customize twix's logging configuration. Contents of this file are passed to [logging.config.dictConfig](https://docs.python.org/3/library/logging.config.html#logging.config.dictConfig).
+- `TWIX_UVICORN_LOG_LEVEL`: set this to "DEBUG", "ERROR" etc. to override uvicorn's (library powering web-servers used by FastAPI) logging level.
+- `TWIX_ETS_PATH`: defaults to `/home/nbuild/pub/xmt-server-master/tools/ets-standalone`. Set it another location to use another ETS standalone binary.
+- `TWIX_XMT_ALLOW_MULTILINE_OUTPUT`: You can set it to "true" if you are working with segments containing '\n' in input or output.
+- `LW_METRICS_LCS_DIR`: needs to point to `path/to/dir/of/qtrack`, needed to find the LCS unit tests.
+- `CO_API_KEY` and `CO_API_URL`, to make use of Cohere models. See [How to decode using locally deployed Cohere models?](#how-to-decode-using-locally-deployed-cohere-models) and [Cohere (PROVIDER=CO)](#cohere-providerco).
+
+For instance:
+
+```sh
+export TWIX_CACHE_DIR="/tmp/twix"
+export TWIX_LOG_LEVEL="DEBUG"
+
+twix twix evolve $INPUT_FILE --foo bar --etc blabla
+```
+
+If you prefer, you can set the env variables in a `.env` file, e.g. `echo -e "TWIX_CACHE_DIR=/tmp/twix\nTWIX_LOG_LEVEL=DEBUG" > .env`, and place it in the directory from which you'll invoke the tool. The env variables will be loaded automatically by the library.
+You can also point twix to an .env file stored in an arbitary location, e.g.:
+
+```sh
+export TWIX_ENV_FILE="/tmp/twix/.env"
+twix twix evolve $INPUT_FILE --foo bar --etc blabla
+```
+
+### twix eval
+
+`twix eval` locally evaluates a LLM-based LP over one or more test sets and write results to an output directory.
+
+More specifically:
+
+1. it decodes each test supplied with each Evolve attempt type (e.g. 'post_edit', 'translation')
+2. calculates supplied MT evaluation metrics
+3. writes results to the given output directory (must be non-existent).
+
+Note how in step 1. we don't run the evolve workflow, we simply run the LLM against input test and lcs sets.
+
+Output directory will contain:
+
+1. A JSON file named after the LP, e.g. `EngIta_Generic_LLM_3_1_x_0.json` containing corpus level scores and other information to ensure reproducibility of the results.
+2. JSON Lines files with `{test_set_name}.{attempt_type}.jsonl` as name, containing test/lcs sets' records with segment level scores.
+3. all linked LLM directories referenced by the evolve attempts (e.g. `LW_QWEN25BASE_1_1_0/` instead of `LW_QWEN25BASE_LATEST/`), to ensure reproducibility.
+4. the LLM-based LP directory itself. Note that the LLM config versions under each attempt in the .yml config are resolved (e.g. '1_1_0' instead of 'LATEST'), again, to ensure reproducibility.
+
+Note that the `test-sets` directories must contain two txt files named `src.txt` and `ref.txt`.
+
+Also note that the `lcs-sets` paths have to be relative paths to the `lcs` folder under the corresponding language pair in the qtrack repo. For instance, if the absolute path of an lcs set is `/home/jcambra/repos/qtrack/data/eng-ita/test/lcs/numbers/currency_eng-ita.tsv`, you just need to pass `numbers/currency_eng-ita.tsv`. Make sure you have the [setup to score lcs files](http://git.admin.rws.internal/lw-research/lw_mt_metrics#additional-setup-to-score-with-lcs-files)
+
+Here is a sample command, see `--help` for all available options:
+
+```sh
+export LW_METRICS_LCS_DIR=repo/to/dir/qtrack
+GEN_LP=llm-configs/EngIta_Generic_LLM_3_1_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+TEST_SETS=tests/testset=eurlex sdl2018 # local paths (tests/testset=eurlex) and/or dataset names (sdl2018)
+LCS_SETS=numbers/currency_eng-ita.tsv numbers/alphanumeric_eng-ita.tsv
+METRICS="chrf bleu"
+OUTPUT_DIR=output_dir/
+
+twix eval $GEN_LP \
+  --test-sets $TEST_SETS \
+  --lcs-sets $LCS_SETS \
+  --output-dir $OUTPUT_DIR \
+  --nmt-lp $NMT_LP \
+  --metrics $METRICS \
+  --ets.extract-constraints \
+  --report-every 5 2> >(tee output.log >&2)
+```
+
+Note the presence of the `--ets.extract-constraints` flag. This ensures that, for each test set having a file named `glossary.tsv` file, terminology constraints are extracted and feeded to NMT, LLMs and evaluation metrics.
+
+By default the command will error out if a GPU could not be detected. Pass `--no-ensure-cuda` to disable this behavior.
+
+```{tip}
+You can easily pass multiple test sets directories by making use of shell globbing, e.g. `--test-sets /sgw_lw_data/datarepo/llms/test/src_lang=en/tgt_lang=it/testset=*/` (note the final wildcard and forward slash).
+```
+
+### twix eval-clearml
+
+`twix eval-clearml` evaluates a LLM-based LP over one or more test/lcs sets as with `twix eval` but reports the results to ClearML.
+
+```sh
+GEN_LP=llm-configs/EngSpa_Generic_LLM_2_1_x_1-eurollm
+NMT_LP=/lps/EngSpa_Generic_SRV_TNM_8_6_x_6
+TEST_SETS=tests/testset=eurlex sdl2018 # either local paths (tests/testset=eurlex) or just dataset names (sdl2018)
+LCS_SETS=numbers/currency_eng-ita.tsv numbers/alphanumeric_eng-ita.tsv
+METRICS="chrf bleu"
+twix eval-clearml $GEN_LP \
+ --nmt-lp $NMT_LP \
+ --test-sets $TEST_SETS \
+ --lcs-sets $LCS_SETS
+ --model-id eurollm \
+ --project the_benchmark_you_want
+ --metrics $METRICS \
+ --report-every 5 \
+ --n-shot 0
+```
+
+### twix eval-evolve
+
+`twix eval-evolve` evaluates the full evolve pipeline over one or more test sets and reports the results to an output directory.
+
+Output directory will contain:
+
+1. A JSON file named after the LP, e.g. `EngIta_Generic_LLM_3_1_x_0.json` containing corpus level scores and other information to ensure reproducibility of the results.
+2. JSON Lines files with `{test_set_name}.evolve_pipeline.jsonl` as name, containing test/lcs sets' records with segment level scores.
+3. all linked LLM directories referenced by the evolve attempts to ensure reproducibility.
+4. the LLM-based LP directory itself. Note that the LLM config versions under each attempt in the .yml config are resolved (e.g. '1_1_0' instead of 'LATEST'), again, to ensure reproducibility.
+
+Note that the `test-sets` directories must contain two txt files named `src.txt` and `ref.txt`.
+
+Also note that the `lcs-sets` paths have to be relative paths to the `lcs` folder under the corresponding language pair in the qtrack repo. For instance, if the absolute path of an lcs set is `/home/jcambra/repos/qtrack/data/eng-ita/test/lcs/numbers/currency_eng-ita.tsv`, you just need to pass `numbers/currency_eng-ita.tsv`. Make sure you have the [setup to score lcs files](http://git.admin.rws.internal/lw-research/lw_mt_metrics#additional-setup-to-score-with-lcs-files
+
+```sh
+GEN_LP=llm-configs/EngSpa_Generic_LLM_2_1_x_1-eurollm
+NMT_LP=/lps/EngSpa_Generic_SRV_TNM_8_6_x_6
+QE_LP=/lps/EngSpa_Generic_SRV_QER_8_6_x_1
+TEST_SETS=tests/testset=eurlex sdl2018 # either local paths (tests/testset=eurlex) or just dataset names (sdl2018)
+LCS_SETS=numbers/currency_eng-ita.tsv numbers/alphanumeric_eng-ita.tsv
+METRICS="chrf bleu"
+OUTPUT_DIR=output_dir/
+
+twix eval-evolve --lp $GEN_LP \
+--nmt-lp $NMT_LP \
+--qe-lp $QE_LP \
+--test-sets $TEST_SETS \
+--lcs-sets $LCS_SETS \
+--output-dir $OUTPUT_DIR \
+--metrics $METRICS \
+--report-every 5 2> >(tee output.log >&2)
+```
+
+### twix eval-evolve-clearml
+
+`twix eval-evolve-clearml` evaluates the full evolve pipeline over one or more test sets and reports the results to ClearML.
+
+```sh
+GEN_LP=llm-configs/EngSpa_Generic_LLM_2_1_x_1-eurollm
+NMT_LP=/lps/EngSpa_Generic_SRV_TNM_8_6_x_6
+QE_LP=/lps/EngSpa_Generic_SRV_QER_8_6_x_1
+TEST_SETS=tests/testset=eurlex sdl2018 # either local paths (tests/testset=eurlex) or just dataset names (sdl2018)
+LCS_SETS=numbers/currency_eng-ita.tsv numbers/alphanumeric_eng-ita.tsv
+METRICS="chrf bleu"
+twix eval-evolve-clearml \
+--lp $GEN_LP \
+--nmt-lp $NMT_LP \
+--qe-lp $QE_LP /
+--test-sets $TEST_SETS \
+--model-id eurollm_evolve \
+--project the_benchmark_you_want
+--metrics $METRICS  \
+--report-every 5
+--n-shot 0
+```
+
+
+### twix eval-nmt
+
+`twix eval-nmt` evaluates an NMT LP over one or more test sets and reports the results to an output directory locally.
+
+```sh
+NMT_LP=/lps/EngIta_NetApp_SRV_TNMV_8_5_x_0/
+TEST_SETS=tests/testset=eurlex sdl2018 # either local paths (tests/testset=eurlex) or just dataset names (sdl2018)
+LCS_SETS=numbers/currency_eng-ita.tsv numbers/alphanumeric_eng-ita.tsv
+METRICS="chrf bleu"
+
+twix eval-nmt $NMT_LP \
+--test-sets $TEST_SETS \
+--lcs-sets $LCS_SETS \
+--metrics $METRICS  \
+--report-every 5
+```
+
+### twix eval-nmt-clearml
+
+`twix eval-nmt-clearml` evaluates an NMT LP over one or more test sets and reports the results to ClearML.
+
+```sh
+NMT_LP=/lps/EngIta_NetApp_SRV_TNMV_8_5_x_0/
+TEST_SETS=tests/testset=eurlex sdl2018 # either local paths (tests/testset=eurlex) or just dataset names (sdl2018)
+LCS_SETS=numbers/currency_eng-ita.tsv numbers/alphanumeric_eng-ita.tsv
+METRICS="chrf bleu"
+
+twix eval-nmt-clearml $NMT_LP \
+--test-sets $TEST_SETS \
+--lcs-sets $LCS_SETS \
+--metrics $METRICS  \
+--model-id EngIta_NetApp_SRV_TNMV_8_5_x_0 \
+--project whatever \
+--report-every 5
+```
+
+### twix decode
+
+`twix decode` allows to decode input records using a given attempt type (e.g. translation, post_edit) given an a LLM-based LP.
+
+It accepts either plain text or JSON Lines files as input, and outputs JSON Lines records to stdout. It's also possible to pipe records from stdin. Sample command below. See `--help` for all available options.
+
+```sh
+INPUT_FILE=tests/input.jsonl
+GEN_LP=llm-configs/EngIta_Generic_LLM_3_1_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+
+twix decode $INPUT_FILE \
+  --lp $GEN_LP \
+  --attempt-type post_edit \
+  --nmt-lp $NMT_LP \
+  --report-every 5 >output.jsonl 2> >(tee output.log >&2)
+```
+
+### twix air-server-llm
+
+`twix air-server-llm` command allows you to start a HTTP server to serve LLMs supported by XMT (see `ls /llms/` for the full list). It takes only one argument - the name of the LLM directory.
+
+It's meant to be used for testing LLMs and to aid prototyping of LLM-based workflows. See `--help` for more details, but basically, run:
+
+```sh
+twix air-server-llm qwen2.5-0.5Bf16-instruct --port 8008
+```
+
+You can then get predictions from the LLM by sending POST requests to `http://127.0.0.1:8008/generate`. The text generation parameters accepted conform to [HuggingFace's TGI](https://github.com/huggingface/text-generation-inference/blob/main/clients/python/text_generation/types.py#L203).
+For the sake of example, run the following in another terminal tab:
+
+```sh
+curl -i -X 'POST' \
+  'http://127.0.0.1:8008/generate' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "inputs": ["How do you say 'Hello' in Italian?", "How do you say 'Hello' in Spanish?"],
+  "parameters": {
+    "seed": 66,
+    "temperature": 0.01
+  }
+}'
+```
+
+You should get an output similar to the below. Note how the `x-process-time` field in the response header: it reports the seconds spent during inference.
+
+```bash
+HTTP/1.1 200 OK
+date: Wed, 11 Jun 2025 10:11:54 GMT
+server: uvicorn
+content-length: 96
+content-type: application/json
+x-process-time: 1.2767885449993628
+
+{"generated_texts":[" In Italian, \"Hello\" is said as \"Ciao\". Here's a simple translation:"]}
+```
+
+Note that there is also another `/tokenize` endpoint that accepts POST requests.
+
+```{tip}
+For more interactivity, you can try out the API calls directly in your browser via the Swagger UI. Navigate to http://127.0.0.1:8008/docs#/. You'll see all available endpoints. Unfold the `/generate` section and click on `Try it out`. You'll then get a text box to type your JSON requests and visualize their responses.
+```
+
+### twix air-server
+
+`twix air-server` is identical to `twix air-server-llm`, the only difference being that it serves any model supported by XMT. It wraps XMT's Python bindings, so it implements the same interface to get predictions.
+
+For instance, to serve a MT model:
+
+```sh
+twix air-server /lps/EngIta_Generic_SRV_TNM_8_6_x_6/ --backend 13 --port 8009
+```
+
+Then, from another terminal tab, run this to obtain predictions:
+
+```sh
+curl -X 'POST' \
+  'http://127.0.0.1:8001/generate' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "inputs": [
+    "I love pizza!"
+  ],
+  "pipeline": "decode_q2",
+  "overrides": null,
+  "join_spaces": false
+}'
+```
+
+You'll get `{"outputs":["Adoro la pizza! "]}` as response.
+
+### twix workflow
+
+`twix workflow` locally executes a workflow and writes output records to a local file or to stdout.
+See [this Confluence page](https://rws-dev.atlassian.net/wiki/spaces/CLOUDMT/pages/1207534734/Workflow+Configs) for more info on workflows.
+
+The below command uses LLM, Languages and Step configs that come in [Workflow Configs](http://git.admin.rws.internal/lw-research/workflow-configs) in order to configure the workflow. These configs are used in production.
+
+```sh
+INPUT_FILE=tests/input-worflows.jsonl
+WORKFLOW_CFG=workflow-configs/workflows/generic_plus.yml
+
+twix workflow $INPUT_FILE \
+  --workflow-cfg $WORKFLOW_CFG \
+  --src-lang eng \
+  --tgt-lang fra > output.jsonl 2> >(tee output.log >&2)
+```
+
+You can pass additional flags to override such configurations given local .yaml files or directories containing .yaml config:
+
+```sh
+INPUT_FILE=tests/input-worflows.jsonl
+WORKFLOW_CFG=workflow-configs/workflows/generic_plus.yml
+
+twix workflow $INPUT_FILE \
+  --workflow-cfg $WORKFLOW_CFG \
+  --src-lang eng \
+  --tgt-lang fra \
+  --wcp.lang-configs-dir workflow-configs/languages \
+  --wcp.llm-configs-dir workflow-configs/llms \
+  --wcp.steps-cfg workflow-configs/steps/steps.yml > output.jsonl 2> >(tee output.log >&2)
+```
+
+### twix eval-workflow-clearml
+
+`twix eval-workflow-clearml` evaluates a Workflow as defined in [`twix workflow`](#twix-workflow) over one or more test sets and reports the results to ClearML.
+
+```bash
+TEST_SETS=tests/testset=eurlex sdl2018 # either local paths (tests/testset=eurlex) or just dataset names (sdl2018)
+LCS_SETS=multisense/multisense_eng-fra.tsv numbers/codes_eng-fra.tsv
+WORKFLOW_CFG=workflow-configs/workflows/generic_plus.yml
+twix eval-workflow-clearml \
+  --workflow-cfg $WORKFLOW_CFG \
+  --src-lang eng \
+  --tgt-lang fra \
+  --test-sets $TEST_SETS \
+  --lcs-sets $LCS_SETS \
+  --metrics wmt22_comet_da chrf \
+  --workflow-id workflow_test \
+  --project some_project \
+  --lang-configs-dir workflow-configs/languages \
+  --llm-configs-dir workflow-configs/llms \
+  --steps-cfg workflow-configs/steps/steps.yml
+
+
+CONDOR_REQUIREMENTS='(Target.Machine == "gpu-a6001.languageweaver.com")' /home/tools/condor/cr -m 10240 -g 1 -i \
+'TEST_SETS=/home/jcambra/repos/twix/tests/testset=eurlex &&
+WORKFLOW_CFG=/home/jcambra/repos/twix/workflow-configs/workflows/generic_plus.yml &&
+twix eval-worfklow-clearml \
+  --workflow-cfg $WORKFLOW_CFG \
+  --src-lang eng \
+  --tgt-lang fra \
+  --test-sets $TEST_SETS \
+  --metrics wmt22_comet_da chrf \
+  --workflow-id workflow_test \
+  --project final_benchmark \
+  --lang-configs-dir /home/jcambra/repos/twix/workflow-configs/languages \
+  --llm-configs-dir /home/jcambra/repos/twix/workflow-configs/llms \
+  --steps-cfg /home/jcambra/repos/twix/workflow-configs/steps/steps.yml'
+```
+
+## FAQs
+
+### How to use terminology-enabled LLMs?
+
+First thing, we need to generate the term contraints in yaml format using ets standalone. These will be fed to the NMT engines and to LLMs. Make sure to select an Evolve LP referencing a terminology-enabled LLM (see `llm-configs/EngSpa_GenericTerm_LLM_2_2_x_0` and `llm-configs/LW_SMOLLM2-1.7B-TERM_1_0_0` in this repo). The prompts for these instruct the LLM to respect terminology constraints.
+
+The easiest way to do produce such input YAML term constraints is to let twix take care of it. Note the additional `ets.xxx` flags:
+
+```sh
+INPUT=tests/input.jsonl
+GEN_LP=llm-configs/EngSpa_GenericTerm_LLM_2_2_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+GLOSSARY=tests/terminology/car.dict.tsv
+
+twix decode $INPUT \
+  --lp $GEN_LP \
+  --attempt-type translation \
+  --nmt-lp $NMT_LP \
+  --glossary $GLOSSARY \
+  --ets.extract-constraints \
+  --ets.src-lang eng \
+  --ets.use-fluent-terminology
+  --report-every 5 >output.jsonl 2> >(tee output.log >&2)
+```
+
+Note how the `ets.src_lang` option required by ETS standalone takes a non-standard three letter language code.
+
+Alternatively, you can use produce the yaml input with term constraints using ets yourself with this sample command (for both on AWS or on MdR):
+
+```sh
+/home/nbuild/pub/xmt-server-master/tools/ets-standalone generate-constraints \
+  --src eng \
+  --input tests/terminology/input-term.txt \
+  --ifmt text/x-line \
+  --dict-paths=tests/terminology/car.dict.xml \
+  --custom-attribute "jobEngine.useFluentTerminology:false" > ets-term-constraints.yaml
+```
+
+Then, you can pass the yaml term constraints generated above earlier as input to twix subcommands:
+
+```sh
+YAML_INPUT=tests/terminology/input-term-constraints.yaml
+GEN_LP=llm-configs/EngSpa_GenericTerm_LLM_2_2_x_0
+NMT_LP=/lps/EngIta_Generic_SRV_TNM_8_6_x_6
+
+twix decode $YAML_INPUT \
+  --lp $GEN_LP \
+  --attempt-type translation \
+  --nmt-lp $NMT_LP \
+  --report-every 5 >output.jsonl 2> >(tee output.log >&2)
+```
+
+More info on terminology support in ETS standalone at this [Confluence page](https://rws-dev.atlassian.net/wiki/spaces/CA/pages/40120685/ets-standalone) and [this one](https://rws-dev.atlassian.net/wiki/spaces/MTCS/pages/35587816/Debugging+fluent+terminology+examples+with+ets-standalone+and+xmt).
+
+See the final note in [this section](#twix-eval) on how to make use of glossaries when using `twix eval`.
+
+### How to reuse pre-existing NMT outputs?
+
+Producing NMT segments is the first step of the Evolve worfklow. However, on occasions we might want to already use existing NMT outputs (e.g. a customer provided their own). To do so:
+
+1. Provide JSON Lines input records containing *both* a `src_seg` and a `nmt_seg` key value pair, see `tests/input-existing-nmt.jsonl` for an example.
+2. Pass the `--reuse-existing-nmt` flag to the twix subcommand you are using.
+
+If you pass `--reuse-existing-nmt`, you can do without providing an existing directory path to the `--nmt-lp` option. Don't worry if you pass it, the NMT model won't be loaded anyway.
+
+Example commands to illustrate the above:
+
+```sh
+JSONL_INPUT='{"src_seg": "Hello world!","nmt_seg": "Ciao mondo!"}'
+GEN_LP=llm-configs/EngIta_Generic_LLM_3_1_x_0
+QE_LP=/lps/EngIta_Generic_SRV_QER_8_6_x_0
+
+echo $JSONL_INPUT | twix evolve - \
+    --input-format jsonl \
+    --lp $GEN_LP \
+    --qe-lp $QE_LP \
+    --reuse-existing-nmt \
+    --report-every 1 >output.jsonl 2> >(tee output.log >&2)
+
+echo $JSONL_INPUT | twix decode - \
+  --input-format jsonl \
+  --lp $GEN_LP \
+  --attempt-type post_edit \
+  --reuse-existing-nmt \
+  --report-every 1 >output.jsonl 2> >(tee output.log >&2)
+```
+
+### Why do I get a `HTTPConnectionPool(host='127.0.0.1', port=xxx): Max retries exceeded with url /health` error?
+
+When loading XMT models using a webserver in a separate process, twix throws an error if models are not loaded within a certain amount of time (see the `--llm.lw.start-timeout` or `--qe.start-timeout` options).
+Accessing models from `/lps` or `/llms` on MdR can be really slow (~20 minutes to load a model), so such timeout options now have a very generous default value (3600 seconds, i.e. 1 hour).
+
+This error is now caught (see the logs below). Should you still run into it, try setting an even higher timeout value for the `--llm.lw.start-timeout` and `--qe.start-timeout` options
+
+```log
+2025-05-20 07:24:08,410 - INFO - twix.air_server      - Waiting for server at URL 'http://127.0.0.1:16636' to load model '/llms/eurollm-9Bf16-base'... (174.83 seconds elapsed, 5.1699999999999875 left before giving up).
+2025-05-20 07:24:13,587 - INFO - twix.air_server      - Waiting for server at URL 'http://127.0.0.1:16636' to load model '/llms/eurollm-9Bf16-base'... (180.01 seconds elapsed, -0.009999999999990905 left before giving up).
+2025-05-20 07:24:13,592 - ERROR - twix.app             - Got HTTPConnectionPool(host='127.0.0.1', port=16636): Max retries exceeded with url: /health (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7efd7685e330>: Failed to
+ establish a new connection: [Errno 111] Connection refused')).
+This is usually happens when it takes too long for servers to load XMT models. Try setting a higher timeout value for the '--llm.lw.start-timeout' and '--qe.start-timeout' options.
+```
+
+### How to select which LLMs to use?
+
+- If you want to use an LLM from one of the CLI entrypoints, you need to create an LLM config folder named `[PROVIDER]_[LLM-NAME-IN-UPPERCASE]_[VERSION]` (e.g., `LW_EUROLLM_1_0_0`) with a file named `llm_config.yml`.
+You can then create the GenAI LP folder, e.g. `EngSpa_GenericTerm_LLM_2_2_x_0`, with an `evolve_pipeline_config.yml` that reference the LLM.
+You can find plenty of these configs in the [evolve-config-processor](http://git.admin.rws.internal/lw-research/evolve-config-processor) repository (hosts the config used in prod), or at the `llm-configs` folder in this repo (used for testing twix).
+
+- You can use the python library directly:
+
+```python
+from twix.core import TextGenerationParams
+from twix.llms import get_llm
+provider= "PROVIDER"
+model_name= "llm_name"
+prompt= "Translate Hello to Italian: "
+
+params = {
+        "temperature": 0.000001,
+        "top_p": 0.9,
+        "max_new_tokens": 200,
+        ...
+    }
+with get_llm(model_name=model_name, provider=provider, llm_providers_cfg=None) as llm:
+  output = llm.generate(prompt, TextGenerationParams(**params))
+```
+
+You can use **4 different providers**.
+
+#### XMT (PROVIDER=LW)
+
+Uses LLMs via XMT's Python bindings. Closest to what happens in production.
+
+#### Hugging Face locally (PROVIDER=HF)
+
+Downloads models from HuggingFace and runs it locally. Note that at the moment inference with Hugging Face models requires a GPU. **CPU inference is not supported**.
+
+#### Hugging Face Inference API (PROVIDER=HFAPI)
+
+It interacts with Hugging Face LLMS through its Inference API to avoid running the model locally. In order to call LLMs from your machine, you will need to store the Hugging Face API token (of a paying account) in an environment variable `HF_API_TOKEN`:
+
+```bash
+export HF_API_TOKEN=your_hf_api_token
+```
+
+**Note:** Only models with available [inference endpoints](https://huggingface.co/models?other=endpoints_compatible&sort=trending) will work.
+
+#### Bedrock API (PROVIDER=BR)
+
+It interacts with LLMs (like Claude, Mistral or LLama) through the Bedrock API. The available models can be found [here](https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/model-catalog?region=us-west-2&status=Access+granted).
+In order to call all LLMs from your machine, you will need to store your AWS credentials under `~/.aws/credentials` as follows:
+
+```
+[default]
+aws_access_key_id = your_aws_access_key_id
+aws_secret_access_key = your_aws_secret_access_key
+```
+
+#### OpenAI (PROVIDER=OAI)
+
+This allows interacting with OpenAI models from their python SDK. You will need to ask Dragos for an API token/key to get access. You then have to store it as follows:
+
+```bash
+export OPENAI_API_KEY=your_open_api_key
+```
+
+#### Cohere (PROVIDER=CO)
+
+This allows interacting with Cohere models from their python SDK. You will need to ask Dragos for an API token/key to get access if you want to access their hosted models. You then have to store it as follows:
+
+```bash
+export CO_API_KEY=cohere_api_key
+```
+
+Otherwise, to use them locally, see [How to decode using locally deployed Cohere models?](#how-to-decode-using-locally-deployed-cohere-models).
+
+#### Claude (PROVIDER=CL)
+
+This allows interacting with Claude models from their python SDK. You will need to ask Dragos/Kyle for an API token/key to get access if you want to access their hosted models. You then have to store it as follows:
+
+```bash
+export ANTHROPIC_API_KEY=anthropic_api_key
+```
+
+### I got an issue with LD_LIBRARY_PATH in MdR.
+
+In MdR, you might get an error related to the xmt library not finding LD_LIBRARY_PATH. To fix it, you just need to do:
+
+```bash
+export LD_LIBRARY_PATH=/home/nbuild/pub/xmt/xmt_version_installed/lib/
+```
+
+For example, if your xmt version installed is 16.0.34 it should be:
+
+```bash
+export LD_LIBRARY_PATH=/home/nbuild/pub/xmt/16.0.34/lib/
+```
+
+### Issue with libsndfile.so
+
+If you encounter the error
+
+```
+RuntimeError: Failed to import transformers.trainer because of the following error (look up to see its traceback):
+cannot load library 'libsndfile.so': libsndfile.so: cannot open shared object file: No such file or directory
+```
+
+This usually happens because you are doing some metricx evaluation with lw_mt_metrics. No worries! The solution to make libsndfile available is [here](http://git.admin.rws.internal/lw-research/lw_mt_metrics#minimum-installation-to-get-scores-with-python-library)
+
+
+### How to avoid empty outputs and/or omitting big chunks of text with LW LLM?
+
+As seen in this [ticket](https://rws-dev.atlassian.net/browse/AIR-1133?focusedCommentId=974173), this happens when the LLM produces '\n' in the output. XMT post-processes the output by splitting with '\n' and returning the output until the first newline appears because `stop_at_nl=True` by default. To solve this you need to:
+- skip the '\n' splitting by setting
+```sh
+export TWIX_XMT_ALLOW_MULTILINE_OUTPUT=true
+```
+and setting `stop_at_nl=False` in the inference parameters
+
+### How to decode using locally deployed Cohere models?
+
+First you need to get the container up and running, see the [How to run Cohere models locally with Docker on a p4](.cohere-docker.md) page. Official Cohere docs for reference are [here](https://docs.cohere.com/docs/single-container-on-private-clouds).
+
+```sh
+export CO_API_URL=http://localhost:8080  # depends on container
+export CO_API_KEY='string-not-empty'  # really, just need to be set to something - cannot be empty!
+INPUT_FILE=tests/input.jsonl
+GEN_LP=/local/air/evolve-config-processor/llm-configs/EngIta_GenericPlusA_LLM_2_3_x_0
+
+twix decode $INPUT_FILE --lp $GEN_LP --attempt-type translation >output.jsonl 2> >(tee output.log >&2)
+```
+
+A note, mainly for developers: the Cohere Python client does not seem to care about the `model` name arg, as long as you set the `CO_API_URL` env variable correctly. See at `src/twix/llms/cohere.py`, around line 160. You can set the model arg to whatever, it works:
+
+```py
+response = self.client.chat(
+    model='gelato', messages=messages, **filter_params
+      )
+```
+
+### How to Deep Translate with Cohere?
+
+The CohereLLMConfig accepts the `deep_translation` argument to decide whether to use the deep translation approach from Cohere defined in their [cohere_deep_translation.md](docs/cohere_deep_translation.md) document. As for now, to decode in this manner you need to:
+- set `deep_translation` as True in the python API or set `--llm.co.deep-translation` in the cli (`decode`, `eval-clearml`...)
+- set the `deep_translation_language` in the Python API or `--llm.co.deep-target-language` in the cli
+- **make sure you don't pass any prompt as input** but just the segment or list of segments you want to translate (you can see a config example [here](llm-configs/CO_DEEP_COHERE-EXPERT-MT_1_0_0/)). The prompts are defined internally and not intended to be modified.
+
+
+### How to use external NMT providers?
+
+The python API offers a way to do inference with deepL, bing, aws and google NMT providers. You can check [external_nmt_eval.py](scripts/external_nmt_eval.py) to see an example of how to use it.
+
+#### DeepL
+
+You will need to set the corresponding API key
+
+```bash
+export DEEPL_API_KEY=the_api_key
+```
+
+#### AWS
+
+You will need to set the corresponding API key and secret
+
+```bash
+export AWS_NMT_KEY_ID=the_key_id
+export AWS_NMT_SECRET_KEY=the_secret_key
+```
+
+#### Bing
+
+You will need to set the corresponding API key
+
+```bash
+export BING_NMT_KEY=the_bing_key
+```
+
+#### Google
+
+You will need to set the corresponding API key
+
+```bash
+export GOOGLE_NMT_KEY=the_google_key
+```
+
+## Library usage
+
+twix is designed as a Python library. This means you can import individual objects in your code to build what you need. For instance, to run inference with an LLM:
+
+```py
+from twix.core import TextGenerationParams
+from twix.llms.lw import LWLLM, LWLLMConfig
+
+prompt= "Translate Hello to Italian: "
+cfg = LWLLMConfig(backend=14, log_level='info')
+with LWLLM('eurollm-9BQ8-instruct', cfg) as llm:
+    output = llm.generate(prompt, TextGenerationParams(seed=42))
+    assert output == 'Ciao '
+```
+
+Almost all public objects are type-hinted and documented with docstrings that will show up in your IDE or in the API reference on Confluence.
+
+Please see the tests to see usage examples of its components.
+
+## Contributing
+
+### Installation
+
+Refer to the installation instructions above to make sure pip can locate LW's private Nexus PyPI repository.
+Then run below command to install the package in editable mode + development dependencies and pre-commit hooks:
+
+```sh
+pip install -e .[dev]  # or uv pip install -e .[dev]
+pre-commit install
+```
+
+Now, before each commit, a series of checks will be run against the codebase. In case of violations, some changes may be applied automatically, some may not. In this case, re-stage and try to re-commit the files again.
+
+### Versioning
+
+The library uses [setuptools_scm](https://github.com/pypa/setuptools_scm), which automatically extracts package version information from Git metadata. To set a version, tag a commit on the main branch (e.g., `git tag 1.0.0`) and push the tag with `git push origin --tags`. The library will automatically adopt the same version. You can check the current version by running `twix version`.
+
+### Testing
+
+With your virtual environment activated, run `make pytest`. To display log messages emitted by the library while running the tests. See the Makefile in the repo for more examples on how to run the tests.
+
+### Python type hints
+
+Please make sure to include type hints in your code. If you are not familiar with them, please feel free to get in touch with Andrea Alfieri to get some resources to get started.
+
+### Publishing docs to Confluence
+
+Run `make publish-docs`. Make sure you have installed all development dependencies beforehand, e.g. `pip install -e .[dev]`.
+
+### Installing uv
+
+You can install `uv` and create a virtual environment with this simple commands:
+
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv python install 3.12.4
+uv venv --python 3.12.4
+source .venv/bin/activate
+```
+
+You can then turn prefix your `pip` commands with `uv`, e.g. `uv pip install foo` to make use of `uv`.
+
+AI: Read it. I’ll be useful fastest if I pin down what Twix “is” from this README, then list the sharp edges and the parts that are easiest to misunderstand.
+
+Twix is a Python 3.12.4 package with a CLI and a library API that glues together (a) XMT-served LLMs, (b) NMT LPs, (c) QE LPs, and (d) evaluation (metrics + LCS/qtrack), plus some “serve a model over HTTP” helpers. It’s explicitly designed around reproducibility: eval commands snapshot resolved LLM directories (no LATEST), copy LP configs, and dump corpus + segment JSON/JSONL artifacts into a fresh output dir.
+
+The CLI surface area, as described here:
+- `twix evolve`: run the Evolve workflow locally (prod-aligned as of Dec 2024). Default output JSONL to stdout. Supports CPU/GPU for NMT via `--nmt.backend` and uses separate XMT components...
+
+J: basically i want to try a simple example. translatate an english file into, say, french using cohere. what do i need to do first?
+
+AI: Do it with `twix decode`, using a Cohere-backed LLM LP, and make sure the Cohere client can actually talk to a Cohere endpoint. There are two different “Cohere” modes in this README: hosted Cohere (needs a real API key) and locally deployed Cohere (docker, with `CO_API_URL` pointing at localhost and `CO_API_KEY` set to any non-empty string).
+
+1) Decide which Cohere you’re using.
+- Hosted Cohere: set `CO_API_KEY` to a real key. You usually do not set `CO_API_URL` unless your org has a proxy/gateway.
+- Local Cohere container: get the container running (the README points to `.cohere-docker.md`), then:
+  - `export CO_API_URL=http://localhost:8080` (or whatever port your container uses)
+  - `export CO_API_KEY='string-not-empty'`
+
+2) Install/activate Twix in a Python 3.12.4 environment.
+- `pip i...
+
+J: lets insall Twix first. whats the pip.conf need to have in it
+
+AI: `pip.conf` exists for one reason here: letting pip see RWS/LW’s private Nexus PyPI so it can pull XMT wheels. If that repo isn’t visible, `pip install .` will fail even though Twix itself is local.
+
+The minimal, sane `pip.conf` looks like this:
+
+```
+[global]
+index-url = http://nexus.ad.ai.sdl.com:8081/repository/pypi/simple
+trusted-host = nexus.ad.ai.sdl.com
+```
+
+That’s usually sufficient.
+
+If you already rely on public PyPI as well, and you don’t want to override it completely, use this instead:
+
+```
+[global]
+index-url = https://pypi.org/simple
+extra-index-url = http://nexus.ad.ai.sdl.com:8081/repository/pypi/simple
+trusted-host = nexus.ad.ai.sdl.com
+```
+
+Then, before installing:
+
+```
+export PIP_CONFIG_FILE=/full/path/to/pip.conf
+pip install .
+```
+
+Things that go wrong in practice:
+- `PIP...
+
+J: il go with the first version. i created that file, now what?
+
+AI: Good. From here it’s mechanical.
+
+1) Make sure you’re actually in a clean Python 3.12.4 environment. Do not skip this.
+```
+python --version
+```
+If it’s not 3.12.4, stop and fix that first.
+
+2) Point pip at the config you just created.
+Use the full path. Relative paths bite people.
+```
+export PIP_CONFIG_FILE=/full/path/to/pip.conf
+```
+
+3) From the **root of the Twix repo**, install.
+```
+pip install .
+```
+
+That’s it for installation.
+
+What success looks like:
+- No errors about missing XMT wheels.
+- No complaints about Python version.
+- The install finishes in under a minute.
+
+Immediate sanity check:
+```
+twix --help
+```
+
+If that prints usage text, Twix is installed and wired correctly.
+
+If it fails, the failure will fall into one of three buckets:
+- pip can’t reach Nexus → network / VPN issue...
+
+J: im using python 3.11.8. should i create a new conda env?
+
+AI: Yes. Don’t try to push Twix onto 3.11. It’s pinned to 3.12.4 and the XMT wheels follow that pin.
+
+Use conda if that’s already your muscle memory. Do it cleanly.
+
+1) Create a new env with the exact version:
+```
+conda create -n twix python=3.12.4
+```
+
+2) Activate it:
+```
+conda activate twix
+```
+
+3) Verify:
+```
+python --version
+```
+You want to see `Python 3.12.4`.
+
+4) Re-export the pip config:
+```
+export PIP_CONFIG_FILE=/full/path/to/pip.conf
+```
+
+5) From the Twix repo root:
+```
+pip install .
+```
+
+After that:
+```
+twix --help
+```
+
+If you prefer `uv`, it’s slightly cleaner and faster, but conda is fine here and predictable on corporate setups.
+
+J: oops:
+
+cat pip.conf 
+[global]
+index-url = http://nexus.ad.ai.sdl.com:8081/repository/pypi/simple
+trusted-host = nexus.ad.ai.sdl.com
+(twix) /home/jfischer/cohere>pip install .
+ERROR: Directory '.' is not installable. Neither 'setup.py' nor 'pyproject.toml' found.
+
+AI: You’re not in the Twix repo. You’re in `/home/jfischer/cohere`. Pip is telling you there’s no Python package metadata in the current directory.
+
+Do this:
+
+1) Go to the Twix repo root (the directory that contains `pyproject.toml` or `setup.py`):
+```
+cd /path/to/twix
+ls
+```
+You should see `pyproject.toml` (or `setup.py`) and the source tree.
+
+2) Re-run the install from there:
+```
+export PIP_CONFIG_FILE=/full/path/to/pip.conf
+pip install .
+```
+
+3) Sanity check:
+```
+twix --help
+```
+
+If you don’t know where the Twix repo is on that machine, find it:
+```
+cd ~
+find . -maxdepth 4 -type f \( -name pyproject.toml -o -name setup.py \) 2>/dev/null | grep -i twix
+```
+
+Once you’re in the right directory, that original error disappears. The next likely error will be Nexus access or an XMT wheel resolutio...
+
+J: i dont know where the twix repo is
+
+AI: Then you don’t have it yet. You need to clone it first.
+
+Twix lives in LW’s internal GitLab. Do this from anywhere sensible, like your home directory.
+
+1) Pick a place and clone:
+```
+cd ~
+git clone http://git.admin.rws.internal/lw-research/twix.git
+```
+
+If that prompts for credentials, use the same ones you use for other LW internal repos.
+
+2) Go into the repo:
+```
+cd twix
+ls
+```
+You should see things like `pyproject.toml`, `src/`, `tests/`, `llm-configs/`, `workflow-configs/`.
+
+3) Make sure your conda env is active:
+```
+conda activate twix
+python --version
+```
+Confirm it says 3.12.4.
+
+4) Export the pip config and install:
+```
+export PIP_CONFIG_FILE=/full/path/to/pip.conf
+pip install .
+```
+
+5) Verify:
+```
+twix --help
+```
+
+If the `git clone` itself fails, that’s a network or permissions iss...
+
+J: i dont have access at the moment to git. what i do have is a colleagues repo, i think:
+
+ll /home/sdeneefe/work/twix | grep -v condor | grep -v clear
+total 37720
+-rw-r--r--  1 sdeneefe ai   2472 Feb 11  2025 pyproject.toml.fixed
+drwxr-xr-x  3 sdeneefe ai   4096 Feb 12  2025 llms
+-rw-r--r--  1 sdeneefe ai   2472 Feb 12  2025 pyproject.toml.steve
+-rw-r--r--  1 sdeneefe ai    300 Apr 24  2025 .gitignore
+-rw-r--r--  1 sdeneefe ai    893 Apr 24  2025 .pre-commit-config.yaml
+-rw-r--r--  1 sdeneefe ai    872 Apr 24  2025 build-docs.sh
+-rw-r--r--  1 sdeneefe ai    172 Apr 24  2025 pip.conf
+drwxr-xr-x  2 sdeneefe ai   4096 Apr 24  2025 xmt-log-configs
+drwxr-xr-x  4 sdeneefe ai   4096 Apr 24  2025 build
+-rw-r--r--  1 sdeneefe ai   2803 May 29  2025 pyproject.toml-steve-1.3.0
+-rw-r--r--  1 sdeneefe ai   2669 May 29  2025 pyproject.toml-steve-1.4.1
+-rw-r--r--  1 sdeneefe ai    722 Jun  2  2025 ll
+-rw-r--r--  1 sdeneefe ai     45 Jun 18  2025 .example.env
+-rw-r--r--  1 sdeneefe ai    850 Jun 18  2025 Makefile
+-rw-r--r--  1 sdeneefe ai   2669 Jul  3  2025 pyproject.toml.mine2
+drwxr-xr-x  8 sdeneefe ai   4096 Jul 18 13:04 eval-out
+drwxr-xr-x  2 sdeneefe ai   4096 Jul 18 18:55 logs
+-rw-r--r--  1 sdeneefe ai   2687 Aug  1 09:11 pyproject.toml.edited
+-rw-r--r--  1 sdeneefe ai 323682 Aug 14 10:24 fixed.xml
+-rw-r--r--  1 sdeneefe ai   2695 Aug 15 09:59 pyproject.toml-steve-1.8.0-plus
+-rw-r--r--  1 sdeneefe ai   6656 Sep 24 08:00 glossary_test.py
+-rw-r--r--  1 sdeneefe ai   2689 Oct 14 23:03 pyproject.toml.mine3
+drwxr-xr-x  4 sdeneefe ai   4096 Oct 14 23:03 .venv1
+drwxr-xr-x  2 sdeneefe ai   8192 Oct 22 10:53 stuff~
+drwxr-xr-x 71 sdeneefe ai  16384 Oct 22 11:54 ..
+drwxr-xr-x  2 sdeneefe ai   4096 Oct 23 11:39 docs
+drwxr-xr-x 26 sdeneefe ai   4096 Oct 23 11:39 llm-configs
+drwxr-xr-x  2 sdeneefe ai   4096 Oct 23 11:39 scripts
+drwxr-xr-x  6 sdeneefe ai   4096 Oct 23 11:39 tests
+-rw-r--r--  1 sdeneefe ai     88 Oct 23 11:47 uv.toml.backup
+drwxr-xr-x  6 sdeneefe ai   4096 Oct 23 15:15 src
+-rw-r--r--  1 sdeneefe ai   3343 Oct 23 15:32 pyproject.toml.backup-good
+-rw-r--r--  1 sdeneefe ai 335296 Oct 23 15:32 uv.lock
+drwxr-xr-x  5 sdeneefe ai   4096 Oct 23 15:33 .venv
+-rw-r--r--  1 sdeneefe ai   3156 Oct 23 15:52 pyproject.toml
+-rwxrwxrwx  1 sdeneefe ai      0 Oct 23 18:08 uv-e81a492e3ba15219.lock
+drwxr-xr-x 17 sdeneefe ai 143360 Dec 10 13:49 .
+-rw-r--r--  1 sdeneefe ai  40087 Dec 10 13:49 Readme.md
+drwxr-xr-x  8 sdeneefe ai   4096 Dec 10 13:49 .git
+(twix) /home/jfischer/cohere>
+
+AI: That’s a Twix checkout. It even has `.git`. You can install from that directory without needing your own Git access.
+
+Do this:
+
+1) Go to that repo root and confirm it’s installable.
+```
+cd /home/sdeneefe/work/twix
+ls pyproject.toml
+```
+
+2) Use your conda env (3.12.4) and point pip at your pip.conf (or you can use theirs).
+- If you want to keep using the one you made:
+```
+conda activate twix
+export PIP_CONFIG_FILE=/full/path/to/your/pip.conf
+```
+- Or use the one already in that repo:
+```
+conda activate twix
+export PIP_CONFIG_FILE=/home/sdeneefe/work/twix/pip.conf
+```
+
+3) Install Twix from source:
+```
+pip install .
+```
+
+4) Verify:
+```
+twix --help
+```
+
+Two likely permission snags:
+- If you can’t read that directory fully, pip will error while building. Quick test:
+```
+python -c "import pathli...
+
+J: none of this will effect sdneefe's repo right?
+
+AI: Correct. Installing from that directory does **not** modify your colleague’s repo.
+
+What `pip install .` does here:
+- Reads the source files.
+- Builds a wheel in a temporary directory owned by **you**.
+- Installs the package into **your** conda environment.
+- Leaves the working tree unchanged.
+
+What it does *not* do:
+- No commits.
+- No file edits.
+- No writes to tracked files.
+- No changes to `.git`, configs, or sources.
+
+The only caveat is permissions:
+- If you lack write access, pip may fail during build. That’s why `pip install -e .` is sometimes safer; it still does not modify the repo, it just references it.
+
+If you want absolute zero-risk optics, you can sanity-check before and after:
+```
+cd /home/sdeneefe/work/twix
+git status
+```
+Run install. Then:
+```
+git status
+```
+It should be id...
+
+J: hmm:
+
+cat  /home/sdeneefe/work/twix/pip.conf 
+[global]
+index = http://nexus.ad.ai.sdl.com:8081/repository/pypi/pypi
+index-url = http://nexus.ad.ai.sdl.com:8081/repository/pypi/simple
+trusted-host = nexus.ad.ai.sdl.com
+(twix) /home/jfischer/cohere>cat  /home/sdeneefe/work/twix/pip.conf 
+[global]
+index = http://nexus.ad.ai.sdl.com:8081/repository/pypi/pypi
+index-url = http://nexus.ad.ai.sdl.com:8081/repository/pypi/simple
+trusted-host = nexus.ad.ai.sdl.com
+(twix) /home/jfischer/cohere>export PIP_CONFIG_FILE=/home/sdeneefe/work/twix/pip.conf
+(twix) /home/jfischer/cohere>pip install .
+ERROR: Directory '.' is not installable. Neither 'setup.py' nor 'pyproject.toml' found.
+(twix) /home/jfischer/cohere>
+
+AI: You exported the right `PIP_CONFIG_FILE`, then you ran `pip install .` from the wrong directory again (`/home/jfischer/cohere`). Pip is judging “.”, not the Twix tree.
+
+Do exactly this:
+
+```
+conda activate twix
+cd /home/sdeneefe/work/twix
+pwd
+ls pyproject.toml
+export PIP_CONFIG_FILE=/home/sdeneefe/work/twix/pip.conf
+pip install .
+twix --help
+```
+
+If `ls pyproject.toml` fails, you’re not in the repo root.
+
+If `pip install .` fails *after* you’re in `/home/sdeneefe/work/twix`, paste the error. The next culprits will be: no permission to read files in that tree, no permission to build (rare), or Nexus connectivity.
+
+One more thing: your `pip.conf` includes `index = ...` which is unusual/legacy; `index-url` is the real one. It won’t cause the “no pyproject.toml” error, but if you hit weird res...
+
+J: but i dont want to be in /home/sdeneefe/work/twix when i do this. i dont want to efffect that env
+
+AI: That instinct is reasonable, but the premise is slightly off. **Being in that directory is not what “affects” it. Writing to it does.** You can read from it safely.
+
+You have two clean options that do **not** modify your colleague’s repo.
+
+Option A — install from a path, without changing directories  
+You can stay wherever you are and point pip at the Twix path explicitly.
+
+From anywhere:
+
+```
+conda activate twix
+export PIP_CONFIG_FILE=/home/sdeneefe/work/twix/pip.conf
+pip install /home/sdeneefe/work/twix
+```
+
+Pip will:
+- Read `pyproject.toml`
+- Build in a temp dir under `/tmp` or your conda env
+- Install into **your** environment
+
+It will not write into `/home/sdeneefe/work/twix`.
+
+This is the cleanest mental model.
+
+Option B — editable install, still no repo mutation  
+If permissions are...
+
+J: hmm:
+
+pip install /home/sdeneefe/work/twix
+Looking in indexes: http://nexus.ad.ai.sdl.com:8081/repository/pypi/simple
+Processing /home/sdeneefe/work/twix
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... error
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [50 lines of output]
+      Traceback (most recent call last):
+        File "/home/jfischer/miniconda3/envs/twix/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+        File "/home/jfischer/miniconda3/envs/twix/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/jfischer/miniconda3/envs/twix/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+                 ^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/build_meta.py", line 331, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())
+        File "<string>", line 1, in <module>
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/__init__.py", line 115, in setup
+          return distutils.core.setup(**attrs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/_distutils/core.py", line 148, in setup
+          _setup_distribution = dist = klass(attrs)
+                                       ^^^^^^^^^^^^
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/dist.py", line 321, in __init__
+          _Distribution.__init__(self, dist_attrs)
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 309, in __init__
+          self.finalize_options()
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools/dist.py", line 784, in finalize_options
+          ep(self)
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools_scm/_integration/setuptools.py", line 159, in infer_version
+          result.apply(dist)
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools_scm/_integration/version_inference.py", line 28, in apply
+          version_string = infer_version_string(
+                           ^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools_scm/_integration/version_inference.py", line 98, in infer_version_string
+          maybe_version = _get_version(
+                          ^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools_scm/_get_version_impl.py", line 118, in _get_version
+          write_version_files(config, version=version_string, scm_version=parsed_version)
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools_scm/_get_version_impl.py", line 94, in write_version_files
+          write_version_to_path(
+        File "/tmp/pip-build-env-booh8u_0/overlay/lib/python3.12/site-packages/setuptools_scm/_integration/dump_version.py", line 128, in write_version_to_path
+          target.write_text(content, encoding="utf-8")
+        File "/home/jfischer/miniconda3/envs/twix/lib/python3.12/pathlib.py", line 1047, in write_text
+          with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/jfischer/miniconda3/envs/twix/lib/python3.12/pathlib.py", line 1013, in open
+          return io.open(self, mode, buffering, encoding, errors, newline)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      PermissionError: [Errno 13] Permission denied: 'src/twix/_version.py'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'file:///home/sdeneefe/work/twix' when getting requirements to build wheel
+
+AI: Good, this is concrete. `setuptools_scm` is trying to **write** `src/twix/_version.py` into your colleague’s tree, and you don’t have permission. That’s the blocker.
+
+You have three workable ways out. Pick the one that matches what you can do on that machine.
+
+Option 1 (cleanest): copy the repo to a directory you own, then install from your copy  
+This avoids touching their filesystem permissions and keeps setuptools_scm happy.
+
+```
+mkdir -p ~/work
+rsync -a --exclude '.venv' --exclude '.venv1' --exclude 'eval-out' --exclude 'logs' \
+  /home/sdeneefe/work/twix/ ~/work/twix/
+
+conda activate twix
+export PIP_CONFIG_FILE=~/work/twix/pip.conf
+pip install ~/work/twix
+twix --help
+```
+
+Option 2: install in editable mode but still from a writable copy (same idea, slightly different install)
+```
+pip ...

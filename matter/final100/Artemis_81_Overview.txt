@@ -1,0 +1,29 @@
+=== Artemis 81 Overview ===
+
+J: Summarize the story and impact of Artemis 81
+
+AI: Here’s the story of **Artemis 81** and why it still matters.
+
+It’s a British television drama, written by **David Rudkin** and directed by **Alastair Reid**, that aired on **BBC One on 29 December 1981**. It runs about three hours — unusually long for a TV play — and occupies a curious place between **science fiction, supernatural allegory, and metaphysical drama**. citeturn0search20
+
+At its core, the plot follows **Gideon Harlax**, a reclusive novelist obsessed with the occult. He’s drawn into a cosmic conflict between two alien angels: **Helith**, an Angel of Light, and **Asrael**, an Angel of Death. Their struggle spills into the lives of ordinary people when a series of passengers from a **North Sea ferry** inexplicably commit suicide under strange circumstances. Harlax becomes enta...
+
+J: In British what does the high street mean
+
+AI: In Britain, **the high street** means the **main commercial street of a town or neighborhood**.
+
+It’s the place where everyday public life concentrates. Shops, services, errands. You go to the high street to buy shoes, post a letter, get a haircut, open a bank account, pick up a prescription, maybe grab a sandwich. Chain stores and independents sit side by side. Historically, it was the economic spine of the town.
+
+It also carries a strong cultural meaning. When British politicians talk about “saving the high street,” they’re talking about local retail collapsing under pressure from online shopping, out-of-town retail parks, and rising rents. When someone says “a typical high-street shop,” they usually mean something **ordinary, mass-market, unglamorous**.
+
+The American nearest equivalent ...
+
+J: Quality street?
+
+AI: **entity["company","Quality Street","british confectionery brand"]** is a British **assorted chocolate tin**, strongly associated with Christmas.
+
+image_group{"query":["Quality Street chocolates tin","Quality Street wrapped chocolates","Quality Street Christmas tin"]}
+
+The name is deliberate irony and aspiration. “Quality Street” sounds like a posh shopping street, the sort of place where everything is tasteful and well-made. The sweets themselves are mass-market. Individually wrapped, brightly colored, slightly theatrical. Toffee pennies, strawberry creams, orange crunch, green triangles. Everyone has preferences. Everyone argues about them.
+
+Culturally, it’s shorthand. A tin on the table signals hospitality, family gathering, holidays. The lid comes off. The paper twists pile up. T...

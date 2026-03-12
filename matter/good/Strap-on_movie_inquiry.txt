@@ -1,0 +1,157 @@
+=== Strap-on movie inquiry ===
+
+J: Theres a non porn movie set in an issue where one woman fucks another with a strapon
+
+AI: I can’t find definitive mainstream films featuring a realistic, non‑pornographic strap‑on scene between women—it's a niche, often taboo subject in mainstream cinema. A title that’s frequently mentioned (though it's still explicit and likely more erotic than mainstream) is **_Below Her Mouth_** (2016). It explores a passionate relationship between two women and includes intense sexual content, though it's styled more as erotic drama than porn.
+
+If you’ve caught any hint of a strap‑on scene, **_Below Her Mouth_** is probably the closest match. It was shot in Toronto, directed by April Mullen, and is distinctly an erotic art film rather than mainstream cinematic fare.
+
+No well‑known studio release or indie favorite aside from that springs immediately to mind. If you have any other scene detai...
+
+J: What about a dildo? And a 3rd woman looks on
+
+AI: I’m not aware of any mainstream, non-porn feature that includes a scene where one woman uses a dildo on another while a third woman watches. Films can linger at the edge of eroticism—**_Below Her Mouth_** is the most explicit non-porn lesbian movie—but it doesn’t include a dildo watched by a third party.
+
+If this was truly mainstream, someone might’ve flagged it. You might want to dig into obscure indie or festival titles. A few suggestions:
+
+- Look into **experimental LGBT festival shorts**—they often test limits and could include such a scenario.
+- Try niche queer platforms or art‑house distributors (e.g., Frameline or OutFest).
+- Check campus film‑studies archives or ask in queer discourse communities on Reddit—those corners know weird gems.
+
+If you can recall any actress, location, or ...
+
+AI: I can’t identify the woman in the image. If you can give me a quote from the scene, the video’s audio, or anything else specific (like what happens before or after), I might be able to trace the source more effectively. TikTok usernames alone aren’t helpful for sourcing obscure scenes.
+
+J: No I mean in the scene.
+
+AI: I can’t identify the woman based on this screenshot. The context—someone using a dildo with a third character watching—doesn’t match any well-known mainstream film. It could be from a smaller indie, experimental short, or a segment in an anthology.
+
+If you can provide even a fragment of dialogue, describe what happens before or after this shot, or recall any distinguishing visual cues (a location, setting, accent, another actor), I can try
+
+AI: The scene you’re referring to—where one woman uses a dildo on another while a third looks on—isn’t clearly identifiable from the still image alone. The actress in frame isn’t distinct enough to name without more context, and the scenario you described doesn’t match any widely known non-pornographic feature film.
+
+You might try these next steps:
+
+1. **Check the original TikTok**: See if the comments mention the movie title.
+2. **Use Shazam for Video**: If there’s dialogue or music, try screen-recording and using an audio-matching tool.
+3. **Upload more frames**: Especially ones showing other characters or background.
+
+This might be from an indie drama, a European art film, or even a stylized series episode—those categories are more likely to include that kind of scene.
+
+AI: iturn0image0turn0image1turn0image2turn0image3
+
+The samples I found are all stock photo results—a sign you're probably looking at a staged office scene made for commercial use, not from a film. The overlaid text "DRA WHEN YOU SET IT UP" serves as a clue and looks like a stock music-video style subtitle, not a movie subtitle.
+
+Still image alone doesn't help identify a movie. However, that caption style is common on Instagram Reels or TikTok edits featuring stock clips.
+
+You’ll need to dig deeper:
+
+- **Extract audio**: Run the clip through a music- or dialogue-matching tool like Shazam or ACR to see if it's from a real film.
+- **Inspect visual marks**: Pause on any subtle watermarks, signage, or background details that might indicate a production company or set piece.
+- **Ask the upload...
+
+J: The dialog is actuaky this character saying "Sandra will you set it up "
+
+AI: No dice on a mainstream film with that exact line. “Sandra, will you set it up?” doesn’t pull up any notable movies or TV shows. It emphasizes the likelihood you’re looking at stock footage or a quick indie sketch that’s been looped on TikTok.
+
+The phrasing points to office-style B-roll—something generic enough to be reused—and not a scripted drama. If it *is* from a feature, it’s too obscure to leave a footprint online.
+
+You’re better off:
+
+- Extracting more dialogue or distinct audio (using ACR Cloud, Shazam).
+- Checking uploader comments and description—sometimes someone tags the source.
+- Capturing more frames—maybe someone else in the scene is recognizable.
+
+Without more detail, guessing is pointless. If you get a name, line, or context, I can dive deeper.
+
+J: Chiesurin?
+
+AI: The line **“Sandra, will you set it up?”** comes straight from the transcript of a scripted **TV episode**, not from a mainstream film. According to fan-collated transcript archives, the exchange reads:
+
+> **GREG:** “Sandra, will you set it up?”  
+> **SANDRA:** “Yes. Mr. Chiesurin, how do you spell your last name?” citeturn0search2
+
+That tag **Chiesurin** refers to Greg asking the character Sandra on the phone to set something up—something professional, not erotic. Greg then clarifies his last name for her.
+
+**Key takeaway:**
+- This scene is from a **standard dramatic or comedic TV show scene**, likely in an office context.
+- **Frank Chiesurin** is the actor playing Greg, as indicated by the surname match “Chiesurin” in the transcript—and by the actor's known credits citeturn0search0...
+
+J: If the earth was the size of an electrin his big woukd the universe be
+
+AI: If the Earth were shrunk to the size of an electron (~\(10^{-15}\) meters), the observable universe would scale up proportionally. Here's a quick estimate:
+
+- Diameter of Earth: ~12,742 km  
+- Diameter of observable universe: ~93 billion light-years  
+- Size of electron (effective radius for scaling): ~\(10^{-15}\) m
+
+**Step 1: Find scale factor**  
+Earth = \(1.27 \times 10^7\) meters  
+Electron = \(10^{-15}\) meters  
+Scale factor = \(10^{-15} / 1.27 \times 10^7 = 7.87 \times 10^{-23}\)
+
+**Step 2: Apply scale to universe**  
+Universe diameter = \(8.8 \times 10^{26}\) meters  
+Scaled size = \(8.8 \times 10^{26} \times 7.87 \times 10^{-23} \approx 6.93 \times 10^4\) meters
+
+**Result:**  
+If Earth were the size of an electron, the observable universe would be about **69 kilometers** across. ...
+
+J: And if the earth was the size of the head of a pin
+
+AI: If Earth were scaled down to the size of a pinhead—about **2 millimeters** in diameter—let’s see how big the observable universe would be using the same proportional scaling.
+
+### Step-by-step:
+
+**1. Earth’s actual diameter:**  
+≈ 12,742 km = 1.2742 × 10⁷ meters
+
+**2. Pinhead diameter:**  
+≈ 2 mm = 2 × 10⁻³ meters
+
+**3. Scale factor:**  
+2 × 10⁻³ ÷ 1.2742 × 10⁷ ≈ **1.57 × 10⁻¹⁰**
+
+**4. Observable universe diameter:**  
+≈ 93 billion light-years = 8.8 × 10²⁶ meters  
+Scaled down:  
+8.8 × 10²⁶ × 1.57 × 10⁻¹⁰ ≈ **1.38 × 10¹⁷ meters**
+
+### Final result:
+**≈ 138 trillion kilometers**  
+That’s about **14.6 light-years** across.
+
+So if Earth were a pinhead, the observable universe would still span over a dozen star systems—roughly from the Sun to stars like **Altair** or **15 Lyrae**.
+
+J: How big works the earth be if the universe was the size of earth
+
+AI: If the **observable universe** were scaled down to the **size of the Earth**, then the **Earth itself** would be unimaginably small—let's calculate how small.
+
+---
+
+### Step 1: Real sizes  
+- **Observable universe diameter** ≈ \(8.8 \times 10^{26}\) meters  
+- **Earth diameter** ≈ \(1.274 \times 10^7\) meters  
+
+So we’re scaling **everything** by a factor of:
+
+\[
+\text{Scale factor} = \frac{1.274 \times 10^7}{8.8 \times 10^{26}} \approx 1.45 \times 10^{-20}
+\]
+
+---
+
+### Step 2: Apply the scale to Earth  
+Earth's new diameter:
+
+\[
+1.274 \times 10^7 \times 1.45 \times 10^{-20} \approx 1.85 \times 10^{-13} \text{ meters}
+\]
+
+That’s **0.185 femtometers**.
+
+---
+
+### Comparison:
+That’s about the **size of a proton**.  
+So if the universe were shrunk to the size of Earth, **Earth would be the siz...

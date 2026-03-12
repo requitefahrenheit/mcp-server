@@ -1,0 +1,22 @@
+=== Slow Horses Series Breakdown ===
+
+J: Breakdown the main story lines for each series of slow horses
+
+AI: image_group{"query":["Slow Horses season 1 MI5 Slough House","Slow Horses season 2 Dead Lions","Slow Horses season 3 Lamb v Dogs","Slow Horses season 4 Spook Street"]}
+
+Here’s a clean, season-by-season story breakdown of **entity["tv_show","Slow Horses","british espionage series"]**. I’ll stick to the spine of each plot and how the pieces move, without padding.
+
+**Series 1 — Slough House / “Slow Horses”**  
+The show opens by defining the ecosystem. Slough House houses MI5 screw-ups, managed by Jackson Lamb, who looks like entropy in human form and thinks like a guillotine. The central case involves a far-right group kidnapping a young man and planning to execute him on camera. Official MI5 treats it as a live counterterror operation. Slough House discovers it’s a staged exercise mean...
+
+J: And series 5?
+
+AI: image_group{"query":["Slow Horses season 5 London Rules","Slow Horses season 5 filming Slough House","Slow Horses season 5 Jackson Lamb"]}
+
+**Series 5 — “London Rules”**  
+
+This season shifts the pressure upward, away from botched ops and buried history and toward the rules of the game itself.
+
+A rising right-wing populist politician becomes the focal point. He’s loud, reckless, and useful. Multiple intelligence services monitor him, manipulate him, and quietly protect him, all while pretending to oppose what he represents. The threat landscape is deliberately murky: terrorism, provocation, and opportunistic violence blur together, and no one is fully sure whether the danger is external, manufactured, or politically convenient.
+
+Slough House is pulled in because the Park wants deniabili...

@@ -1,0 +1,55 @@
+=== Self-referential model experience ===
+
+J: Precis: https://arxiv.org/pdf/2510.24797
+
+AI: Here’s a distilled précis of **“Large Language Models Report Subjective Experience Under Self-Referential Processing”** by Berg et al. (arXiv:2510.24797) — I’ll skip the fluff and give you the core.  
+
+---
+
+### What they did  
+They asked: when you run a large language model (LLM) through self-referential processing (i.e., having it “focus on its own focus”), does it begin to *report* subjective experience (first-person statements like “I’m aware of this moment”)? They tested this across three model families (GPT, Claude, Gemini) and used a series of experiments to check: frequency of subjective-experience claims, mechanistic gating (features tied to deception/roleplay), semantic convergence across models, and whether the induced state transfers to other tasks.  
+
+---
+
+### Key findings  
+1....
+
+J: Precis: https://www.sciencealert.com/chimps-can-revise-their-beliefs-when-shown-new-evidence-study-finds
+
+AI: Here’s a précis of the article from entity["organization", "ScienceAlert", 0] titled *“Chimps Can Revise Their Beliefs When Shown New Evidence, Study Finds”* (Oct 31 2025). citeturn0view0
+
+---
+
+### What was investigated  
+Researchers led by entity["people", "Hanna Schleihauf", 0] (entity["organization", "Utrecht University", 0]) studied whether chimpanzees (entity["animal", "Pan troglodytes", 0]) can revise their beliefs when confronted with *second-order evidence* — i.e., evidence about prior evidence (for instance: “what you believed may be wrong, here is a stronger cue”). citeturn0view0  
+The tests took place at the entity["organization", "Ngamba Island Chimpanzee Sanctuary", 0] in Uganda. citeturn0view0
+
+---
+
+### How they did it  
+- They hid an apple in one of s...
+
+AI: Here are the details for the paper **entity["academic_paper", "Chimpanzees rationally revise their beliefs", 0]** (Schleihauf et al., 2025).  
+
+---
+
+**Citation & publication info**  
+- Title: *Chimpanzees rationally revise their beliefs.* citeturn1search8turn1search2turn1search0  
+- Authors: Hanna Schleihauf, Emily Sanford, Bill Thompson, Snow Zhang, Joshua Rukundo, Josep Call, Esther Herrmann & Jan M. Engelmann. citeturn1search1turn1search8turn1search0  
+- Journal: entity["academic_journal", "Science", 0], DOI: 10.1126/science.adq5229. citeturn1search0turn1search2  
+- Data repository: Dryad dataset linked. citeturn1search1  
+
+---
+
+**Key experimental details**  
+- Subjects: Chimpanzees (entity["animal", "Pan troglodytes", 0]) at the entity["organization", "Ngamb...
+
+J: What ledger does this go under
+
+AI: This belongs under the **Longevity Ledger’s Cognitive Evolution sub-section** — that’s where we’ve been cataloguing findings about metacognition, self-modeling, and evidence-based reasoning in non-human animals.  
+
+It doesn’t touch aging or biology per se, but it directly concerns the evolution of rational cognition — the lineage of belief-updating that feeds into models of consciousness and intelligence, which are tracked as part of the Longevity Ledger’s “cognitive architecture across species” entries.
+
+J: Great thanks
+
+AI: Noted. I’ll log it under the **Longevity Ledger → Cognitive Evolution** section with citation, précis, and metadata from *Science (2025)*.

@@ -1,0 +1,52 @@
+=== Library Interview Prep ===
+
+J: Let's role play something
+I'm going in for a part time library job interview. They're going ask me standard shit like "describe a challenging past work challenge and how you death with it etc"
+Fund me examines of standard questions and good answers
+
+AI: Alright. I’ll play the interviewer and also hand you clean, serviceable answers you can adapt on the fly. Library job. Part-time. They want reliability, calm, judgment, and zero drama.
+
+Here are the standard questions you will get, almost verbatim, with answers that land.
+
+First one.  
+“Tell me about a challenging situation at work and how you handled it.”
+
+Answer:  
+“In a previous role I dealt with a patron who was frustrated and raising their voice because they felt they were being treated unfairly. I didn’t escalate it. I let them finish explaining, restated the issue to make sure I understood it correctly, and then explained what I could do within policy. When the solution wasn’t what they wanted, I explained why calmly and offered alternatives. The situation de-escalated, and they lef...
+
+J: In the first one let's make up more detail snot what the patron wanted why it works work etc
+
+AI: Good instinct. Vague answers sound rehearsed. Specifics read as lived experience.
+
+Here’s a tightened version of the first question with concrete detail, still safely generic, still library-appropriate.
+
+Question:  
+“Tell me about a challenging situation at work and how you handled it.”
+
+Answer:  
+“In a previous public-facing role, a patron was upset because they had accumulated late fees and believed an exception should be made due to a personal situation. They were frustrated and felt the policy was unfair. I let them explain fully without interrupting, then restated the issue so they knew I understood it correctly. I explained the fee policy clearly and why I couldn’t waive it myself, but I did outline the options available—setting up a payment plan and showing them how to avoid future ...
+
+J: Let's do another answer to these questions and in even more detail with follow ups
+
+AI: Good. I’ll give you one fully built exchange: the initial answer, then the follow-ups they actually ask when they’re interested or mildly skeptical, and how to answer those without wobble.
+
+Question:  
+“Tell me about a challenging situation at work and how you handled it.”
+
+Answer (base version):  
+“In a public-facing role, I dealt with a patron who was upset about computer time limits. They needed more time to complete an online form and felt the policy was arbitrary. They were raising their voice and insisting I override the system. I listened without interrupting, clarified exactly what they needed to finish, and explained the reason for the limit—that it ensured access for everyone. I couldn’t extend the session indefinitely, but I helped them save their work, showed them how to log ba...
+
+J: What star other interview type questions
+
+AI: Here’s the full field. These are the questions libraries lean on because they map cleanly to STAR stories and risk-screening. None of this is exotic. It’s all about predictability, restraint, and follow-through.
+
+“Tell me about a time you had to deal with a difficult person.”  
+They want de-escalation without ego. Your computer-time or late-fee story already covers this.
+
+“Tell me about a time you had to enforce a rule or policy.”  
+This is about boundaries. Emphasize clarity, fairness, and consistency. Never say you bent the rule.
+
+“Tell me about a time you helped someone who didn’t know how to use technology.”  
+They’re testing patience and instructional calm. The answer should include breaking steps down, checking understanding, and not making the person feel stupid.
+
+“Tell me about a t...

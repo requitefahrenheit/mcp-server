@@ -1,0 +1,34 @@
+=== 3i/atlas anomalies query ===
+
+J: What anomalies has 3i/atlas demonstrated
+
+AI: Could you clarify what you mean by "3i/atlas"? Are you referring to a specific company, project, software platform, or something else? Any context about the industry (e.g., biotech, finance, AI) or source would also help narrow the scope.
+
+J: It's an interstellar body  behaving   oddly as it enters  the solar system
+
+AI: Understood. I’ll investigate the anomalies associated with the interstellar object 3I/Atlas—its observed behavior as it enters the solar system, including any unusual trajectory, composition, or other scientific findings.
+
+I’ll get back to you shortly with the key observations and interpretations from reliable astronomical sources.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll investigate the anomalies associated with the interstellar object 3I/Atlas—its observed behavior as it enters the solar system, including any unusual trajectory, composition, or other scientific findings.\n\nI’ll get back to you shortly with the key observations and interpretations from reliable astronomical sources.",
+  "title": "Anomalous Behavior of Interstellar Object 3I/Atlas",
+  "prompt": "Investigate the anomalies exhibited by the interstellar object 3I/Atlas as it enters the solar system. Focus on any unusual behavior related to its trajectory, speed, light curve, composition, or interactions with solar radiation or gravity. Include interpretations from astronomer...
+
+AI: # Anomalies of Interstellar Object **3I/ATLAS** in the Solar System
+
+## Background  
+3I/ATLAS is the third-known interstellar object to enter our solar system, following 1I/ʻOumuamua (2017) and 2I/Borisov (2019)【1†L177-L185】. Discovered on July 1, 2025 by the ATLAS survey in Chile, it was immediately recognized as interstellar due to its high incoming speed and hyperbolic trajectory【7†L101-L109】. Astronomers quickly confirmed it was moving far too fast to be bound by the Sun’s gravity, indicating an origin from outside the solar system【7†L97-L104】. The object is officially designated **3I/ATLAS** (and also C/2025 N1 ATLAS) and is thought to be an interstellar comet – an icy body carrying pristine material from another star system【7†L42-L49】【7†L101-L109】. 
+
+The discovery of 3I/ATLAS is huge...
+
+AI: Here’s the TL;DR on entity["celestial_object", "3I/ATLAS", 0]:
+
+- It’s an interstellar comet entering our solar system on a hyperbolic (escape) trajectory, inbound speed ~58 km/s.  
+- Its orbit is unusual for an interstellar object: low inclination (~5°), nearly in the ecliptic plane, and retrograde.  
+- It shows weird features: a sun-pointing tail (anti-tail) instead of a strong standard tail.  
+- Its chemistry is odd: high carbon dioxide, very low water, strong nickel vapor but little to no iron emission.  
+- Its dust and light-scattering behavior are anomalous: unusually deep negative polarization, suggesting unusual dust grain properties.  
+- Most scientists consider it a “strange but natural” comet from another star system. A minority suggest it could be something artificial, thoug...

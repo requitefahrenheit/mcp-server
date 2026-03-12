@@ -1,0 +1,29 @@
+=== Albuterol as Vasodilator ===
+
+J: Is albuterol a vasodilator
+
+AI: Short answer: yes, but only incidentally.
+
+Albuterol is a **β₂-adrenergic agonist**. Its main job is bronchodilation in the lungs. The same receptor lives on vascular smooth muscle, especially in skeletal muscle beds, so you get **mild peripheral vasodilation** as a side effect.
+
+Clinical reality, since biology enjoys irony:  
+- **Local effect:** modest vasodilation in some vascular beds.  
+- **Systemic effect:** often feels like the opposite because β₂ stimulation can cause **tachycardia, tremor, and palpitations**, which people interpret as “amped up” circulation rather than relaxed vessels.  
+- **Not used as a vasodilator.** If someone prescribed it for that, they misunderstood the assignment.
+
+Bottom line: albuterol can dilate blood vessels a bit, but it’s a lung drug that happens to m...
+
+J: Are vasodilator helpful for some kind of headaches
+
+AI: Yes, for some headaches. Also no. Biology enjoys messing with people.
+
+**Helpful cases:**  
+- Certain **secondary headaches** where vasoconstriction or poor perfusion is part of the mechanism. Examples include headaches triggered by cold exposure, exertion, or some drug-induced vasospasm. In those niches, vasodilation can relieve pain.  
+- A few rare headache syndromes respond indirectly when vasodilators improve downstream blood flow or relax smooth muscle.
+
+**More common reality:**  
+- **Migraine** and **cluster headache** are usually *provoked* by vasodilation, not relieved by it. Nitroglycerin is used in research because it reliably *causes* migraine.  
+- Many people get headaches *from* vasodilators. That throbbing temple pain is practically their calling card.
+
+**Net effect:**  
+Vaso...

@@ -1,0 +1,385 @@
+=== MetricX Translation Evaluation ===
+
+J: search for metricx from google, a package for evaluating translations. is there a way of running with a source, a candidate transalation (hypothesis) -and- a reference?
+
+AI: The package you’re referring to is Google’s **MetricX** — a learned regression-based metric that can operate both reference‑based and reference‑free. As of the **MetricX‑24** release (submitted for WMT 2024), the hybrid model accepts the **source**, the **candidate translation (hypothesis)**, **and optionally a reference**. It predicts a numerical score (e.g. error count) showing translation quality — lower is better in the MQM scale citeturn0search13turn0search11.
+
+That means yes: you can run MetricX with **all three inputs simultaneously**: source, hypothesis, and reference, when using the hybrid model. When the reference is omitted, it behaves as a quality estimation (QE) model using only source+hypothesis. When the source is empty and only candidate and reference are provided, it f...
+
+J: im runing it like this....doe sthis look rifht/
+
+AI: Paste the exact command you’re running. I need to see the full line — script, flags, inputs — to tell you if it’s correct.
+
+J: export CUDA_VISIBLE_DEVICES=$2
+
+PYTHONPATH=./metricx python -m metricx24.predict \
+    --tokenizer google/mt5-xxl \
+    --model_name_or_path google/metricx-24-hybrid-xxl-v2p6-bfloat16 \
+    --max_input_length 1536 \
+    --batch_size 1 \
+    --input_file $1 \
+    --output_file $1-scores \
+    --qe >$1-out 2>$1-err
+
+AI: Your command is mostly correct **if** your goal is to run MetricX in **reference-free QE mode** (i.e., source + hypothesis only). But you’ve added the `--qe` flag, which **disables use of the reference** even if it’s present in your input JSONL.
+
+### To summarize:
+
+#### Your command (current):
+```bash
+--qe
+```
+→ Forces **QE mode**: model only looks at `"source"` and `"hypothesis"`, ignores `"reference"`.
+
+If you want to evaluate using **all three inputs** — `source`, `hypothesis`, and `reference` — **remove the `--qe` flag**.
+
+---
+
+### Correct version **with reference** (full hybrid evaluation):
+```bash
+export CUDA_VISIBLE_DEVICES=$2
+
+PYTHONPATH=./metricx python -m metricx24.predict \
+    --tokenizer google/mt5-xxl \
+    --model_name_or_path google/metricx-24-hybrid-xxl-v2p6-bfloat16 \
+   ...
+
+J: so like this:
+
+PYTHONPATH=./metricx python -m metricx24.predict \
+    --tokenizer google/mt5-xxl \
+    --model_name_or_path google/metricx-24-hybrid-xxl-v2p6-bfloat16 \
+    --max_input_length 1536 \
+    --batch_size 1 \
+    --input_file $1 \
+    --output_file $1-scores \
+    >$1-out 2>$1-err
+
+AI: Yes. That command is correct for running **full hybrid evaluation** — using all three fields: `source`, `hypothesis`, and `reference`.
+
+Just ensure each line of your `$1` input file is structured like this:
+
+```json
+{
+  "source": "Le chat dort sur le canapé.",
+  "hypothesis": "The cat is sleeping on the couch.",
+  "reference": "The cat sleeps on the sofa."
+}
+```
+
+No `--qe` flag, so reference is used.
+
+You’re set.
+
+J: i want to take data like this:
+All CALPADS data are maintained in compliance with state and federal privacy laws, and parents and legal guardians have the right to access records related to their children that are maintained by school districts.  Se conservan todos los datos de CALPADS en cumplimiento con las leyes de privacidad estatales y federales, y los padres y tutores legales tienen el derecho a acceder a los registros relacionados con sus hijos que son conservados por los distritos escolares.
+Attendance verifier provided support to families to increase student attendance at school.      El verificador de asistencia brinda apoyo a las familias para aumentar la asistencia estudiantil en la escuela.
+I will use proper etiquette at mealtimes and during free times. Mostraré buenos modales durante la hora de la comida y tiempo libre.
+National Geographic Kids:       National Geographic Kids:
+
+and conert it to this:
+
+{"source": "La Sra. Moreno informó sobre la sesión del DELAC en noviembre.", "reference": "Ms. Moreno reported on the DELAC meeting held in November."}
+{"source": "El Sr. Espinoza compartió otra celebración que MCHS está ayudando a otras escuelas que tienen interés en empezar Middle Colleges y salvar la brecha de rendimiento.", "reference": "Mr. Espinoza shared another celebration that MCHS is helping other schools that are interested in starting Middle Colleges and saving the performance gap."}
+
+where the first field from the input becomes source and the second reference
+
+AI: Here's a script that takes a plain-text file where each **even-numbered line is a source** (Spanish) and the **preceding odd-numbered line is the reference** (English), and emits properly formatted JSONL with `{"source": ..., "reference": ...}` per pair.
+
+Save as `make_metricx_jsonl.py`:
+
+```python
+import sys
+import json
+
+def make_jsonl(input_path):
+    with open(input_path, 'r', encoding='utf-8') as f:
+        lines = [line.strip() for line in f if line.strip()]
+
+    if len(lines) % 2 != 0:
+        raise ValueError("Line count is not even. Input must contain pairs of lines: reference, then source.")
+
+    for i in range(0, len(lines), 2):
+        reference = lines[i]
+        source = lines[i + 1]
+        print(json.dumps({"source": source, "reference": reference}))
+
+if __name__ == "__main_...
+
+J: now i have two files as shown here:
+
+head -3 domain-source-hypothesis.jsonl 
+{"source": "La Sra. Moreno informó sobre la sesión del DELAC en noviembre.", "hypothesis": "Ms. Moreno reported on the DELAC meeting held in November."}
+{"source": "El Sr. Espinoza compartió otra celebración que MCHS está ayudando a otras escuelas que tienen interés en empezar Middle Colleges y salvar la brecha de rendimiento.", "hypothesis": "Mr. Espinoza shared another celebration that MCHS is helping other schools that are interested in starting Middle Colleges and saving the performance gap."}
+{"source": "Enseñanza Primaria y Enseñanza Secundaria principalmente dirigirán apoyo a los alumnos de bajos ingresos, estudiantes de inglés y jóvenes en un hogar de crianza temporal para:", "hypothesis": "Primary and Secondary Education will primarily target support to low-income students, English learners and youth in a foster care home to:"}
+(base) /home/jfischer/spa-eng/mx/mx-with-ref>head -3 domain-source-reference.jsonl 
+{"source": "Ms. Barthelemy nominated Rosemary Galarza Sagastume for Chair.\tLa Srta. Barthelemy propuso a Rosemary Galarza Sagstume para presidente.", "reference": "Shannon Cabanas requested parent input and asked if anyone had questions or comments about Richardson\u2019s Parent and Family Engagement Policy and School-Parent Compact.\tShannon Cabanas pidi\u00f3 las opiniones y sugerencias de los padres y pregunt\u00f3 si alguien ten\u00eda una pregunta o comentario sobre la Pol\u00edtica de la Participaci\u00f3n de los Padres y Familia y el Pacto entre la Escuela y los Padres de Richardson."}
+{"source": "All CALPADS data are maintained in compliance with state and federal privacy laws, and parents and legal guardians have the right to access records related to their children that are maintained by school districts.\tSe conservan todos los datos de CALPADS en cumplimiento con las leyes de privacidad estatales y federales, y los padres y tutores legales tienen el derecho a acceder a los registros relacionados con sus hijos que son conservados por los distritos escolares.", "reference": "To what degree does my child\u2019s school provide information about the importance of regular attendance, completing assignments, and grade level expectations?\t\u00bfHasta qu\u00e9 punto la escuela de mi hijo brinda informaci\u00f3n sobre la importancia de la asistencia con regularidad, finalizar trabajos y expectativas del grado?"}
+{"source": "I will use proper etiquette at mealtimes and during free times.\tMostrar\u00e9 buenos modales durante la hora de la comida y tiempo libre.", "reference": "Attendance verifier provided support to families to increase student attendance at school.\tEl verificador de asistencia brinda apoyo a las familias para aumentar la asistencia estudiantil en la escuela."}
+
+i want a script where i specify the name of the two files on the cmd line, read in the files, and merge them if they have the same source, and output source hypothesis and reference in the same format? should i clarify or do you get what i mean....
+
+AI: Crystal clear. You're asking for a script that:
+
+- Takes two files: one with `source + hypothesis`, the other with `source + reference`.
+- Matches entries **by exact `source` string**.
+- Emits a new JSONL with:
+  ```json
+  {"source": ..., "hypothesis": ..., "reference": ...}
+  ```
+
+Here's a script that does exactly that:
+
+```python
+import sys
+import json
+
+def load_jsonl_by_source(path, value_key):
+    """Load JSONL file and map source → other value (hypothesis or reference)."""
+    data = {}
+    with open(path, 'r', encoding='utf-8') as f:
+        for line in f:
+            obj = json.loads(line)
+            source = obj["source"]
+            value = obj[value_key]
+            data[source] = value
+    return data
+
+def main(hyp_path, ref_path):
+    # Load both files keyed by source
+    hypo...
+
+J: File "/.auto/home7a/jfischer/spa-eng/mx/mx-with-ref/merge.py", line 33, in <module>
+    main(sys.argv[1], sys.argv[2])
+  File "/.auto/home7a/jfischer/spa-eng/mx/mx-with-ref/merge.py", line 17, in main
+    hypotheses = load_jsonl_by_source(hyp_path, "hypothesis")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/.auto/home7a/jfischer/spa-eng/mx/mx-with-ref/merge.py", line 11, in load_jsonl_by_source
+    value = obj[value_key]
+            ~~~^^^^^^^^^^^
+KeyError: 'hypothesis'
+
+AI: That traceback tells us at least one line in your `domain-source-hypothesis.jsonl` file is missing the `"hypothesis"` key. Two options:
+
+---
+
+### **Option 1: Strict mode with error context**
+
+If you want to fail fast **with a useful error message**, update the `load_jsonl_by_source()` function to:
+
+```python
+def load_jsonl_by_source(path, value_key):
+    data = {}
+    with open(path, 'r', encoding='utf-8') as f:
+        for i, line in enumerate(f, 1):
+            obj = json.loads(line)
+            if value_key not in obj:
+                raise KeyError(f"Missing key '{value_key}' on line {i} of {path}")
+            source = obj["source"]
+            value = obj[value_key]
+            data[source] = value
+    return data
+```
+
+This will show you which line is malformed.
+
+---
+
+### **Option 2:...
+
+J: i cant find a line that doesnt have hypthesis. i did this:
+
+cat domain-source-hypothesis.jsonl | grep -v hypothesis
+(base) /home/jfischer/spa-eng/mx/mx-with-ref>
+
+AI: Your `grep -v hypothesis` filters lines that *don’t contain the word* “hypothesis” — but that’s insufficient. Here's why:
+
+- A malformed JSON line might **include the word** `"hypothesis"` but not as a top-level key.
+- Or it might be invalid JSON (e.g., unescaped characters, tabs inside values, trailing commas).
+- Or `source` might be duplicated or missing entirely.
+
+Let’s debug precisely.
+
+---
+
+### 🔍 Step-by-step validator script
+
+Save this as `validate_jsonl.py`:
+
+```python
+import sys
+import json
+
+def validate(path, required_keys):
+    with open(path, 'r', encoding='utf-8') as f:
+        for i, line in enumerate(f, 1):
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError as e:
+                print(f"[Line {i}] Invalid JSON: {e}")
+              ...
+
+J: the validation script didnt reveal antthing. i m also showing how i ran merge.py:
+
+python val.py domain-source-hypothesis.jsonl  source hypothesis
+(base) /home/jfischer/spa-eng/mx/mx-with-ref>python val.py domain-source-reference.jsonl source reference
+(base) /home/jfischer/spa-eng/mx/mx-with-ref>python val.py domain-source-hypothesis.jsonl  source hypothesis^C
+(base) /home/jfischer/spa-eng/mx/mx-with-ref>python merge.py domain-source-reference.jsonl domain-source-hypothesis.jsonl 
+Traceback (most recent call last):
+  File "/.auto/home7a/jfischer/spa-eng/mx/mx-with-ref/merge.py", line 33, in <module>
+    main(sys.argv[1], sys.argv[2])
+  File "/.auto/home7a/jfischer/spa-eng/mx/mx-with-ref/merge.py", line 17, in main
+    hypotheses = load_jsonl_by_source(hyp_path, "hypothesis")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/.auto/home7a/jfischer/spa-eng/mx/mx-with-ref/merge.py", line 11, in load_jsonl_by_source
+    value = obj[value_key]
+            ~~~^^^^^^^^^^^
+KeyError: 'hypothesis'
+(base) /home/jfischer/spa-eng/mx/m
+
+AI: You’ve reversed the argument order. The merge script expects:
+
+```bash
+python merge.py <source-hypothesis.jsonl> <source-reference.jsonl>
+```
+
+But you ran:
+
+```bash
+python merge.py domain-source-reference.jsonl domain-source-hypothesis.jsonl
+```
+
+So it tried to pull `"hypothesis"` from a file that only has `"reference"` — hence the `KeyError`.
+
+---
+
+### Correct it like this:
+
+```bash
+python merge.py domain-source-hypothesis.jsonl domain-source-reference.jsonl > merged.jsonl
+```
+
+That will run cleanly assuming your files match on the `source` field.
+
+J: i ran like this, but got no output:
+
+python merge.py domain-source-hypothesis.jsonl domain-source-reference.jsonl
+
+AI: Silence means one of two things:
+
+1. **No overlapping `source` values** between the files — even character-level mismatches will prevent a match.
+2. Your `source` strings may contain hidden formatting: e.g., tabs, newlines, Unicode differences.
+
+Let’s confirm that with a diagnostic version of the merge script that **logs mismatches** and shows you why it’s empty:
+
+---
+
+### 🔍 Debugging version of `merge.py`
+
+Replace the `main()` function with this:
+
+```python
+def main(hyp_path, ref_path):
+    hypotheses = load_jsonl_by_source(hyp_path, "hypothesis")
+    references = load_jsonl_by_source(ref_path, "reference")
+
+    hyp_keys = set(hypotheses)
+    ref_keys = set(references)
+    common = hyp_keys & ref_keys
+
+    print(f"# hypothesis entries: {len(hyp_keys)}", file=sys.stderr)
+    print(f"# refe...
+
+J: i realize i made a mistake. i need to take this file:
+Such relations may lead to favoritism of a student or subordinate employee with whom the teacher or superior is sexually involved and where such favoritism adversely affects other students and/or employees.  Dichas relaciones pueden llevar al favoritismo de un alumno u empleado subordinado con quien el maestro o superior están implicados sexualmente y donde dicho favoritismo afecta adversamente a otros alumnos y/o empleados.
+
+and have it create 
+{"reference": "La Sra. Moreno informó sobre la sesión del DELAC en noviembre.", "source": "Ms. Moreno reported on the DELAC meeting held in November."}
+
+the first field -> reference, second -> source
+
+AI: Understood. You want to process a plain text file where **each line has two segments**:
+
+```
+<reference sentence>  <source sentence>
+```
+
+Delimited by **two or more spaces** or a tab — and output:
+
+```json
+{"reference": "...", "source": "..."}
+```
+
+Here’s a script that does that:
+
+---
+
+### ✅ `make_ref_source_jsonl.py`
+
+```python
+import sys
+import json
+import re
+
+def convert(path):
+    with open(path, 'r', encoding='utf-8') as f:
+        for i, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            # Split on 2+ spaces or a tab
+            parts = re.split(r'\s{2,}|\t', line)
+            if len(parts) != 2:
+                print(f"[Line {i}] Skipped: can't split into exactly 2 parts", file=sys.stderr)
+                continue
+ ...
+
+J: why am i seeing :
+[Line 1501] Skipped: can't split into exactly 2 parts
+[Line 1530] Skipped: can't split into exactly 2 parts
+[Line 1607] Skipped: can't split into exactly 2 parts
+[Line 1614] Skipped: can't split into exactly 2 parts
+[Line 1629] Skipped: can't split into exactly 2 parts
+[Line 1758] Skipped: can't split into exactly 2 parts
+[Line 1763] Skipped: can't split into exactly 2 parts
+[Line 1792] Skipped: can't split into exactly 2 parts
+[Line 1799] Skipped: can't split into exactly 2 parts
+[Line 1822] Skipped: can't split into exactly 2 parts
+[Line 1839] Skipped: can't split into exactly 2 parts
+[Line 1867] Skipped: can't split into exactly 2 parts
+
+AI: You're seeing those warnings because the script couldn’t split the given line into **exactly two parts** using the rule `\s{2,}|\t` — meaning: **two or more spaces** or a **tab** as the delimiter.
+
+This can happen for a few reasons:
+
+---
+
+### 🔍 Possible causes:
+
+1. **Only one sentence on that line**  
+   E.g.:
+   ```
+   National Geographic Kids:
+   ```
+
+2. **More than two segments** (e.g., accidental extra delimiter)  
+   E.g.:
+   ```
+   A B    C    D
+   ```
+
+3. **No tab or multiple spaces between parts** (e.g., exactly one space)  
+   E.g.:
+   ```
+   This is English. Esto es español.
+   ```
+
+---
+
+### 🧪 How to check?
+
+Run:
+
+```bash
+awk 'NR==1501 || NR==1530 || NR==1607 || NR==1614 || NR==1629 || NR==1758 || NR==1763 || NR==1792 || NR==1799 || NR==1822 || NR==1839 || NR==1867' yourfile.txt
+...

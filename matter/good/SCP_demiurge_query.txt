@@ -1,0 +1,44 @@
+=== SCP demiurge query ===
+
+J: Is there an scp about the demiurge
+
+AI: Yes. Several SCPs allude to or directly play with the Gnostic figure of the Demiurge, though none are canonical in the theological sense.  
+
+- **SCP-343 (“God”)** sometimes gets interpreted by readers as a Demiurge-like entity, since he embodies a benevolent “creator” but leaves unanswered whether he is *the* God or a self-appointed architect.  
+- **SCP-001 (The Gate Guardian, by S. Andrew Swann)** is often read through a Gnostic lens, with the Guardian acting as an enforcer of a higher will that may or may not be benevolent.  
+- **SCP-2995 (“The Harvesters”)** explicitly references Gnostic cosmology and depicts creators of worlds that resemble Demiurgic figures.  
+- **SCP-2747 (“The Sword, The Snake, and the Strangers”)** invokes strong Gnostic overtones about flawed creation and false go...
+
+AI: Here’s a curated list of SCP entries and related materials where the **Demiurge**—sometimes under names like Yaldabaoth, Saklas, or Samael—is explicitly invoked. No gloss, just raw intersections with Gnostic or demiurgic themes:
+
+---
+
+##  Key SCP Instances Featuring the Demiurge
+
+### **1. SCP-3457 – “Rite of Solomon”**  
+Executes a two-part occult ritual culminating in the creation of a deific entity—a **demiurge**—capable of reshaping thaumaturgy itself. The outcome: establishment of a powerful being with control over magical fundamentals.  citeturn0search0
+
+---
+
+### **2. SCP-2480**  
+Within the lore of “Adytum’s Wake,” a cult venerates a statue of the **Demiurge**, also known as *Yaldabaoth*, *Saklas*, or *Samael*. The statue—depicted with a leonine head and vermiform body—reflects Gn...
+
+J: Creggan white hare chords?
+
+AI: The traditional ballad *The Creggan White Hare* is usually played in **G major** in session settings. A common chord progression goes like this:
+
+**Verse progression**  
+```
+[G]                  [C]             [G]  
+In the lowlands of Creggan there lives a white hare,  
+        [C]             [G]          [D]            [G]  
+As swift as the swallow that flies through the air.  
+[G]                        [C]               [G]  
+You may tramp the world over but none to compare,  
+         [C]             [G]          [D]        [G]  
+To the pride of old Creggan, that bonnie white hare.  
+```
+
+**Chorus / repeat verses** usually stays on the same G–C–G–D–G cycle.  
+
+Do you want me to chart out the **full lyrics with chords on every line**, or just the core progression so you can play it in...

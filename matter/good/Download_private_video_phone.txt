@@ -1,0 +1,58 @@
+=== Download private video phone ===
+
+J: I have a private video I made on YouTube. Using just my phone there must be a way to download. Short of screen recording. I dint want to use my laptop as an intermediary
+
+AI: You don’t need a computer. You can pull down your own private uploads straight onto your phone via Google’s apps:
+
+- **Via the main YouTube app (Android only)**  
+  1. Open YouTube, tap your profile icon (bottom-right).  
+  2. Tap **Your videos**, switch to the **Videos** tab.  
+  3. Find your private clip, tap the ⋮ menu, then **Save to device**.  
+
+- **Via YouTube Studio (Android & iOS)**  
+  1. Install and open the **YouTube Studio** app.  
+  2. Tap **Content** (bottom menu), then the **Videos** tab.  
+  3. Locate your private video, tap ⋮ → **Save to device**.  
+
+That saves an MP4 (up to 720 p or 360 p) directly into your gallery or camera roll—no laptop required. You can download each video up to five times per 24 hours citeturn1search0.
+
+J: I have an iPhone sadly
+
+AI: The standard YouTube app on iOS won’t let you pull down your own private uploads. Instead:
+
+1. **Install YouTube Studio** from the App Store.  
+2. Open it and go to **Content → Videos**.  
+3. Find your private video, tap the **⋯** menu, then **Download video**.  
+
+That saves an MP4 (up to 720 p) straight into your Photos—no laptop or screen-recording required.
+
+J: Thing is it's a private video
+
+AI: YouTube’s only built-in “download” for your own uploads on iPhone is the **Save to device** button in YouTube Studio—which, for some users and some private videos, simply doesn’t work (you’ll see “Unable to save”) citeturn0search0.  
+
+Your only phone-only fallback is Google Takeout:  
+1. In Safari, go to **takeout.google.com** and sign in.  
+2. Under “Select data to include,” deselect everything except **YouTube and YouTube Music → Videos you’ve uploaded**.  
+3. Scroll down and hit **Next step → Create export**.  
+4. When the export is ready (you’ll get an email), open the link in Safari. Download the .zip, then tap it in the Files app to unzip. You’ll get the original MP4.  
+
+It takes a few hours—possibly longer if you’ve got many uploads—but it runs entirely on your phone, no screen-r...
+
+J: Can i select exactly which videos I want
+
+AI: No—Takeout only lets you export every upload at once, not pick-and-choose. To grab specific videos on iPhone you’ll need to download each one individually via YouTube Studio’s “Download” button (or temporarily switch it to Unlisted and hit “Save to device” in the main app, then revert). There’s no built-in selector for individual private videos.
+
+J: No other way? I mean i couod twatch it on my phone and do a screan report
+
+AI: No. Short of temporarily flipping the video to Unlisted (download-then-revert) your only purely on-phone fallback is screen-recording. iOS won’t let you grab the MP4 internally for a truly private clip. If you go the screen-record route:
+
+1. Swipe down from the top-right to open Control Center.  
+2. Tap the **Screen Record** button (or add it in Settings → Control Center if missing).  
+3. Start recording, play your private video full-screen, then stop.  
+4. Find the clip in Photos → you’ll have exactly what you saw.  
+
+It’s the only way on iPhone without using a computer or re-publishing the video.
+
+J: How large works a ten  minute 720 video be
+
+AI: Roughly 1.5–2.5 Mb/s video plus audio at 720 p means about 1.6–2.7 Mb/s total. Over 600 s (10 min) that’s ≈120–200 MB. If YouTube uses a higher ~5 Mb/s encode you’d see closer to 375 MB.

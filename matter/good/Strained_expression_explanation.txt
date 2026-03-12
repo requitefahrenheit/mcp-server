@@ -1,0 +1,57 @@
+=== Strained expression explanation ===
+
+AI: Jaw tight. Lips pulled back from the teeth. Chin lifted a touch. The whole lower face braced like she’s pushing through something uncomfortable or exerting herself.  
+
+It reads as *strain edging into irritation*: teeth set, mouth half-open, breath forced, neck tendons showing. A moment of effort where the body leaks a hint of anger.  
+
+**Lay summary:** a strained, tense, slightly aggravated expression.
+
+J: What does it conote, she will have her revenge?
+
+AI: It doesn’t signal “revenge.” The energy is more immediate and physical.  
+
+The tension sits in the jaw and lower face rather than the eyes. That usually marks **effort, discomfort, or bracing**, not plotting or resolve. Revenge requires a stillness or a narrowed, calculating gaze; this is kinetic, reactive.  
+
+If you wanted a narrative read: she’s *pushing through something she doesn’t like but isn’t backing away from*. Determined in the moment, not scheming for later.
+
+J: In the original context she's short to do something taboo to someone
+
+AI: Then the read shifts, but only a little.  
+
+This expression doesn’t map to *anticipatory malice* or “I’ll get you back.” It maps to **crossing a line while bracing for the impact of it**—the way someone looks when they’re about to do something they know is forbidden, charged, or socially off-limits, and their body tightens a split second before they commit.  
+
+The jaw tension and the slight baring of teeth suggest **immediacy, transgression, and focus**, not revenge. More *I’m about to do this and I feel the jolt of it*, rather than *you’ll pay for this later*.  
+
+**Short version:** it connotes taboo momentum—right on the edge of the act, not plotting after the fact.
+
+J: How to succinctly duster that in an llm prompt
+
+AI: Here’s a tight prompt-ready line that captures that edge:
+
+**“Her expression is tense and transgressive: jaw clenched, teeth slightly bared, poised in the split-second before committing to a taboo act.”**
+
+If you want it even leaner:
+
+**“Jaw tight, teeth bared, a braced expression right before crossing a taboo line.”**
+
+J: Jaw jutting forward too?
+
+AI: You can fold that in cleanly:
+
+**“Jaw jutting forward, teeth slightly bared—a tense, braced expression in the split-second before she commits to a taboo act.”**
+
+Or the ultra-compact version:
+
+**“Jaw jutted, teeth bared, a tense pre-taboo expression.”**
+
+J: Her expressiin: tense jaw jutting forward, teeth bared, shot to get her revenge
+
+AI: If you want it prompt-tight and coherent:
+
+**“Tense jaw jutting forward, teeth bared, an expression fixed on delivering her revenge.”**
+
+If you want to stress the immediacy:
+
+**“Jaw jutted, teeth bared—an intent, forward-driven expression aimed at carrying out her revenge.”**
+
+**Lay summary:** a revenge-charged, jaw-driven snarl.

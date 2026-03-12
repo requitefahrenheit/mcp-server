@@ -1,0 +1,58 @@
+=== Define caustic term ===
+
+J: Define caustic
+
+AI: "Caustic" has two main senses:  
+
+1. **Chemical/Physical**: A substance that can burn, corrode, or destroy living tissue by chemical action (e.g., sodium hydroxide is a caustic base). By extension, a caustic agent is anything that literally eats away at what it touches.  
+
+2. **Figurative/Language**: Speech or writing that is biting, cutting, or severely critical. A caustic remark doesn’t just criticize—it sears, leaving no doubt about the speaker’s disdain.  
+
+Would you like me to trace the term back to its Greek root (*kaiein*, “to burn”), or keep it at this modern functional level?
+
+AI: “Casuistic” comes from *casuistry*—the method of resolving moral problems by applying general principles to specific cases.  
+
+Two main connotations:  
+
+1. **Technical/Theological**: Neutral. A style of reasoning used in theology, law, or ethics where you work through tricky cases by analogy or subtle distinctions. Jesuit moral reasoning was often called casuistic.  
+
+2. **Pejorative/Modern**: Negative. Overly subtle, hairsplitting, or specious argumentation—reasoning that dodges truth by clever distinctions rather than confronting the substance.  
+
+Would you like me to give you a couple of sharp examples in usage—one neutral, one pejorative—so you can feel the distinction in context?
+
+AI: Neutral:  
+A confessor might face the case of a starving man who steals bread. Casuistic reasoning would weigh general rules against the particulars—upholding the commandment against theft while recognizing necessity may lessen guilt.  
+
+Pejorative:  
+A politician says, *“I didn’t lie—I merely rearranged the facts in a way that concealed the truth.”* That’s casuistic in the modern sense: verbal hair-splitting to excuse dishonesty.  
+
+Want me to dig into why the word slid from serious moral method to being shorthand for sophistry?
+
+J: On Ozark, Marty bird is examining some accounts where the decimal point is rounded to the nearest even vskue.  Who calls them casuistic
+
+AI: The line comes a little after Marty describes the anomaly: “the decimal number is rounded up to an even number.” citeturn0search1turn0search3  
+Then Marty says:
+
+> “it leads me to believe that maybe half of these accounts are… are **casuistic**.” citeturn0search0turn0search1
+
+In that context, “casuistic” is being used in the pejorative sense: he means the accounts are *made up*, contrived through clever manipulation (rounding tricks) rather than legitimate. citeturn0search1turn0search3
+
+J: Seems like a strange use of  the word
+
+AI: You’re right to notice. It’s a peculiar usage.  
+
+Traditionally, “casuistic” describes reasoning styles, not bank ledgers. Marty’s line in *Ozark* bends the word. He’s implying the accounts aren’t just suspicious but *artificially contrived by clever manipulation*—like an argument that’s technically airtight but morally bankrupt. In other words, he uses “casuistic” as shorthand for *specious, suspiciously tidy, cooked up*.  
+
+It’s not textbook English. It’s Marty Bird reaching for a term of art from moral philosophy to describe fraudulent bookkeeping. That makes it jarring—deliberately so, perhaps, since it highlights how his financial mind sees through ethical lenses.  
+
+Want me to check if the writers themselves ever explained why they chose that particular word?
+
+AI: I couldn’t find a credible source (writer interviews, production notes, etc.) confirming exactly *why* the Ozark writers chose “casuistic” for that line.  
+
+Given that gap, here’s a plausible reconstruction:
+
+- The writers likely meant “casuistic” in its negative sense: artificially contrived, rooted in clever argument instead of integrity.  
+- Marty, as a character, often frames financial and moral problems in almost philosophical language. Having him use a term like “casuistic” fits the show’s texture—he treats bookkeeping as a moral battlefield.  
+- The anomaly (rounding decimals to even numbers) is, in effect, a manipulated accounting trick. To Marty, that twists “logic” in a way reminiscent of moral sophistry. So “casuistic” becomes a metaphorical leap—from argument to ledger.
+
+If you...

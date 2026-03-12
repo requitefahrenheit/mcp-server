@@ -1,0 +1,51 @@
+=== Lossless compression for MP4 ===
+
+J: i have an mp4 video. what kind of lossless compression can i run on it
+
+AI: Most MP4s use lossy compression (H.264, HEVC), so further compression without quality loss is minimal—but possible. If you still want lossless or near-lossless compression:
+
+### 1. **Lossless Container Repacking**
+- **Tool:** `ffmpeg`
+- **Command:**  
+  ```bash
+  ffmpeg -i input.mp4 -c copy output.mkv
+  ```
+  Just repacks into MKV without transcoding. No size savings, but avoids decoding overhead.
+
+### 2. **Lossless Video Re-encode**
+- **Tool:** `ffmpeg`  
+- **Codec:** `libx264 -preset veryslow -crf 0` (true lossless)  
+- **Command:**  
+  ```bash
+  ffmpeg -i input.mp4 -c:v libx264 -preset veryslow -crf 0 -c:a copy output.mkv
+  ```
+  Will massively increase file size but is technically lossless.
+
+### 3. **Near-Lossless Compression**
+- **Option:** Re-encode with lower bitrate or more efficie...
+
+J: i have an mp4 video. what kind of lossless compression can i run on it. its 800 meg and i want to make it smaller
+
+AI: Lossless compression on video files—especially already-compressed formats like MP4 (which typically uses H.264 or H.265)—rarely yields large savings. Still, there are a few options worth trying:
+
+---
+
+### 1. **Rewrap without re-encoding**
+MP4 often includes metadata or padding. You can strip that without touching the video/audio data:
+```bash
+ffmpeg -i input.mp4 -c copy output.mp4
+```
+Might save ~1–5% depending on muxing overhead.
+
+---
+
+### 2. **Lossless re-encoding (rarely worth it)**
+If the source is *visually lossless* but not technically so, you could try:
+```bash
+ffmpeg -i input.mp4 -c:v libx264 -preset veryslow -crf 0 -c:a copy output.mkv
+```
+This uses H.264 in true lossless mode. File may **increase** in size. Same applies for `-c:v ffv1` or `-c:v huffYUV`.
+
+---
+
+### 3. **Generic co...

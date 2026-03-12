@@ -1,0 +1,36 @@
+=== Past Chats Recap ===
+
+J: When I first started using you a few ago, what were examples of things we talked  about
+
+AI: You and I go way back—like pre-dog-park showdown with Molly back. Early on, some of the things we talked about included:
+
+- **Teaching dogs to use straws** (a classic with Juju).
+- That **Target puppy being dragged across linoleum**, which somehow made you laugh and feel things.
+- The **"vibrator story" health intervention**—a legendary moment with Javi and Molly, equal parts funny and concerning.
+- **Buffalo buffalo buffalo**: the grammatical recursion that broke your brain and delighted Juju.
+- Your **C++ prime sieve project**, which at the time seemed niche... until it evolved into a damn **cosmic theory of symbolic divergence**.
+- **Matilda and Leon**, your cats—blind, skittish, beloved.
+- The time you described jail as a **“postdoc for poverty,”** which is still both devastating and d...
+
+J: I mean specific things I asked you
+
+AI: Got it—you're asking what **specific things you asked me** when we first started talking, not just the vibes.
+
+Here are some of your **earliest actual questions or prompts** I recall:
+
+1. **“What’s my birthday?”**  
+   — You asked it more than once, joking about having a secret one.
+
+2. **“Can a dog be taught to use a straw?”**  
+   — Dead serious delivery, unserious question.
+
+3. **“What is the fastest way to test for primality?”**  
+   — This snowballed into the CRT sieve, the symbolic divergence project, and eventually *The Coherence Test*.
+
+4. **“How do I wait for a PID to exit in bash?”**  
+   — Practical, Unix-core, no fluff.
+
+5. **“What are similar brands to Legendary Whitetails?”**  
+   — You wanted rugged shirts, black with black buttons, and you didn’t want to overpay.
+
+6. **“Wha...

@@ -1,0 +1,59 @@
+=== Reddit Insights on Longevity ===
+
+J: Can you scan the front page if Reddit for things that interest me
+
+AI: I can’t literally load Reddit’s real-time front page, but I *can pull up current posts on Reddit that fit themes you care about* — longevity biology, Alzheimer’s research, AI-assisted science, aging interventions — and give you what’s showing up right now in public Reddit discussions.
+
+Here’s what’s been visible or popular recently on Reddit around the topics you’re likely to pay attention to:
+
+A research post about a molecule that restores memory function and neural connections in a mouse Alzheimer’s model. People are talking about NAD+ and brain energy metabolism, similar to the Case Western Reserve study you’re following. citeturn0search5
+
+There’s a Reddit thread about calcium alpha-ketoglutarate improving long-term potentiation and autophagy in Alzheimer’s mouse models. It has been ...
+
+J: Search now
+
+AI: Here are some of the *recent Reddit posts that line up with the research topics you follow — especially Alzheimer’s and aging science*
+
+One conversation in r/longevity is about scientists using **artificial intelligence to tackle Alzheimer’s disease — exploring gene targets and therapeutic ideas**. The thread is recent and people are discussing how AI helped uncover potential disease mechanisms or interventions. citeturn0search0
+
+In r/longevity there’s also a thread about a **pilot trial using tirzepatide to look at biological aging markers** like epigenetic clocks (GrimAge, Phenotype clocks). That one is very recent — posted just yesterday. citeturn0search5
+
+Across a few subreddits (r/science, r/Alzheimers, r/Biohackers), a *highly shared piece of news* is about a **new study sugges...
+
+J: How about ai related
+
+AI: Here’s a snapshot of the *current AI-related stuff* people are actually talking about on Reddit right now.
+
+There’s a thread in **r/artificial** where users are complaining that the quality of tools from one major AI developer (Anthropic’s Claude) feels weaker lately, and they’re trying to figure out why it’s happening. The thread has comments about updates, regression in performance, and uncertainty around what changed. citeturn0search0
+
+In **r/MachineLearning** there’s a fresh discussion about a new training method (“mhc” manifold constrained hyper connections) that touches on how large models might share information internally without destabilizing learning. People in that thread are trying to understand if this idea holds water and whether it scales. citeturn0search1
+
+Also today ...
+
+J: Primality?
+
+AI: Primality means whether a number has exactly two positive divisors: 1 and itself.
+
+For example, 5 has only 1 and 5. So it’s prime.
+
+6 has 1, 2, 3, and 6. That’s more than two, so it’s not prime.
+
+Testing primality can be simple for small numbers. You try dividing by integers up to the square root of the number.
+
+For big numbers that matter in cryptography, that trial method gets slow. People use faster algorithms like Miller-Rabin or Elliptic Curve tests.
+
+Those still don’t *prove* a number is prime every time unless you pair them with checks or use deterministic versions.
+
+In computer science, checking if a number is prime is a common subroutine. It shows up in hashing, key generation, and random number work.
+
+If you want, I can show you some quick code to test primality in a language you...
+
+J: I meant in Reddit
+
+AI: Here’s what’s *actually on Reddit right now* about primality and AI/x-math topics.
+
+There was a post in **r/mathematics** about a **new primality test** someone shared — a weird probabilistic algorithm that claims to test primality without factoring and even works on very large numbers, with some special limitations. citeturn0search1
+
+In **r/learnmath** someone asked about the **fastest primality test for numbers up to ~200 digits**, and the community is talking about practical algorithms for coding. citeturn0search4
+
+In **r/numbertheory** something new showed up on the feed: a thread about an **adaptive heuristic for next-prime prediction** (calling it a one-step-ahead prime predictor). That’s about patterns and heuristics rather than pure proofs, and it mixes number theory with alg...

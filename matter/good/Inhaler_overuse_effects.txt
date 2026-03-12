@@ -1,0 +1,74 @@
+=== Inhaler overuse effects ===
+
+J: I have an image of a woman in profile. In the parlance of ai image -> video, how do i tell the camera to orbit around her 90 degrees so we see her face on
+
+AI: In AI image-to-video parlance, what you want is usually phrased as a **camera orbit** instruction. Since you already have a profile view, the prompt needs to specify both the axis and the arc.  
+
+Typical phrasing:  
+- *“Camera orbits 90° around the subject from left profile to frontal view.”*  
+- *“Smooth dolly-orbit, pivoting around subject’s vertical axis, rotating 90° until subject faces camera.”*  
+- *“Arc shot: begin at side profile, orbit horizontally around subject’s head to a full front-on view.”*  
+
+The key is:  
+- **“Orbit”** or **“arc shot”** tells the model the camera moves, not the subject.  
+- **“90 degrees”** specifies the arc length.  
+- **“Around subject’s vertical axis”** clarifies rotation direction.  
+- Optionally add *“smooth,” “continuous,”* or *“cinematic”* if you wa...
+
+J: What would happen if I kept using my albuturol inhaler repeatedly
+
+AI: If you kept hitting an albuterol inhaler repeatedly in a short span, the drug’s beta-2 agonist effect would overstimulate your system. You’d feel jittery, shaky, maybe develop a racing heart, chest tightness, and anxiety. With enough dosing, potassium in the blood drops (hypokalemia), which can trigger dangerous arrhythmias. The airways can paradoxically worsen too, because constant overuse desensitizes the receptors the medicine relies on.  
+
+It’s treated as a medical red flag—needing it that often usually signals uncontrolled asthma or another acute issue that needs direct treatment, not just more puffs.  
+
+Do you want me to lay out what the medical “overuse” threshold is usually considered (like how many puffs in how much time starts to be risky)?
+
+J: How many usages works start to be dangerous, lethal?
+
+AI: A standard albuterol metered-dose inhaler delivers **90 micrograms per puff**. Therapeutic use is usually **1–2 puffs every 4–6 hours**, with a rough ceiling of **12 puffs in 24 hours**.  
+
+Past that, risk rises fast.  
+- **>12 puffs/day** → overuse, strong signal of uncontrolled asthma.  
+- **20–30 puffs in a short span** → common to trigger tremor, palpitations, anxiety, low potassium.  
+- **50–100 puffs** in a binge or within hours → documented cases of arrhythmia, severe hypokalemia, even cardiac arrest.  
+- **Lethal range** isn’t a fixed number—it depends on body weight, heart health, other meds—but case reports of deaths often involve **hundreds of puffs** or concentrated nebulizer overdoses.  
+
+In practice, the danger threshold comes long before “lethal”: if someone is needing more ...
+
+AI: What you’ve shown is a kind of “aesthetic glyph string” — a mash-up of Unicode symbols, emojis, esoteric characters, mixed scripts, and fragments of words. In the context of prompting AI, it often functions less as semantic content and more as **style-conditioning**. Models interpret such strings as cues for surrealism, occult symbolism, cyber-esoterica, or “chaotic sigil” aesthetics.  
+
+If you fed it to an image-to-video or text-to-image system, it would likely:  
+- Treat the ordinary words (“Cowboy,” “Autoagnostic Superintelligence”) as grounding anchors.  
+- Use the symbols (♰, ⚫, ◇, ∞, 🐝, 🍁) as stylistic hints, sometimes literal (bee, maple leaf), sometimes abstract (void, infinity).  
+- Interpret the overall runic / glitch-like quality as a request for “mystical cyberpunk” or “occult ...
+
+J: I meant prompt you with it
+
+AI: Ah, I see. If you gave me that string as the *prompt*, I’d treat it as a deliberately noisy, symbol-dense input. I’d read it on two levels:  
+
+1. **Literal layer** – fragments like “Cowboy,” “BeaKar,” “Autoagnostic Superintelligence” would register as candidate concepts. The emojis would supply literal imagery (bee, maple leaf, pawn, globe). The esoteric symbols (crosses, stars, triangles, yin-yang, runes) would suggest occult or mystical context.  
+
+2. **Meta-layer** – the sheer sprawl of Unicode creates the impression of a sigil or incantation. The density signals you might want me to parse it as *code*, *cipher*, or *aesthetic moodboard* rather than as plain text. It carries the “prompt as spell” quality: chaotic, symbolic, evocative rather than propositional.  
+
+If you fed it to me raw...
+
+J: What about an all purpose, orbit 90 degrees around? How woyld I do that
+
+AI: If you want a reusable way to say “orbit 90° around the subject” in image→video prompts, you can boil it down to a stock instruction. The trick is to standardize the axis and the arc, while leaving the subject flexible.  
+
+A general-purpose phrasing:  
+
+- **“Camera performs a smooth 90-degree orbit around the subject’s vertical axis, shifting from side profile to full frontal view.”**  
+- Alternate: **“Arc shot, rotating the camera 90° around the subject, revealing the face from profile to front.”**  
+
+That’s the core formula. You can drop in “left” or “right” if direction matters. Add “cinematic,” “continuous,” or “seamless” if you want fluidity.  
+
+Would you like me to collapse this into a single ultra-compact line you can paste into any prompt, regardless of subject, like a kind of macr...
+
+AI: Here’s the compact, all-purpose version you can just tack on to any prompt:  
+
+**“90° camera orbit around subject’s vertical axis, from profile to frontal view.”**  
+
+That’ll usually register with image→video models as the instruction for a side-to-front orbit.  
+
+Want me to also give you the inverse (frontal → profile) and the full circle (360°) versions for your toolkit?

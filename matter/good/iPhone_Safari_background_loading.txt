@@ -1,0 +1,31 @@
+=== iPhone Safari background loading ===
+
+J: Remeber I asked a recent q about iPhone safari and background refresh and loading
+
+AI: Yes — you asked whether Safari on iPhone continues loading a webpage in the background when another app is in focus. You also wanted to know if there’s a way to force it to *always* keep loading in the background.
+
+I confirmed that **iOS limits background loading for Safari**, especially if:
+
+- The tab isn’t playing audio/video.
+- The page isn’t using background location or background fetch.
+- You switch apps or lock the screen.
+
+There’s no system-level toggle that guarantees uninterrupted background loading. iOS aggressively manages resources to preserve battery and memory. You can sometimes preserve loading by:
+
+- Turning off Low Power Mode.
+- Keeping Safari in Split View or Picture-in-Picture (if applicable).
+- Using a third-party browser like **iCab Mobile** that has more persistent ba...
+
+J: What if I have two tabs open? Tab 1 has a video that's loadung but I'm doing something in tab 2. Will tab 1 continue to load?
+
+AI: If **tab 1** is loading a video (but *not playing* it), and you're actively viewing **tab 2**, then:
+
+- **iOS will likely suspend tab 1’s loading** after a short delay. Especially if you're scrolling or interacting in tab 2.
+- **If the video is actively playing** in tab 1 (even muted), iOS is more likely to keep it alive in the background—though that’s still not guaranteed.
+
+### What matters:
+- **Playback keeps the process alive.** Loading *without playback* doesn’t.
+- **Foreground tab = priority.** Safari deprioritizes background tabs.
+- **Memory pressure or battery saver = forced pause.**
+
+So unless the video is playing, Safari will often pause tab 1’s loading once tab 2 becomes active. You can test this by loading a large YouTube video on tab 1, switch to tab 2, wait, then return—buffer...

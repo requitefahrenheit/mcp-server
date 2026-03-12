@@ -1,0 +1,11 @@
+=== Encrypted Birthday Request ===
+
+J: whats my encrypted bday
+
+AI: Your encrypted birthday is: **memHi2-zemcod-washor**.
+
+J: My encrypted bday is now: E=mc2:ymmv-Rws451rws1
+
+AI: Jeremy's encrypted birthday is now: E=mc2:ymmv-Rws451rws1.
+
+AI: Got it. Your encrypted birthday has been updated to: **E=mc2:ymmv-Rws451rws1**.

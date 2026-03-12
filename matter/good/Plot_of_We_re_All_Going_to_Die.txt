@@ -1,0 +1,64 @@
+=== Plot of We’re All Going to Die ===
+
+J: What's the plot of the recent mixture were all going to die
+
+AI: There are a few recent films with similar titles, but the one that most matches “the recent mixture *We’re All Gonna/Going to Die*” is a genre-blending sci-fi road movie: after a mysterious towering alien “spike” appears in the sky and starts teleporting things, a struggling beekeeper and an emotionally raw EMT are forced to team up on a cross-country road trip to recover her bees (and his car), encountering surreal, apocalyptic oddities along the way. citeturn0search22turn0search19
+
+If you meant a different “We’re All Going to Die” (there’s also a documentary about collapse and a home-invasion thriller called *Everyone Is Going to Die*), tell me which and I’ll give that plot instead. citeturn0search10turn0search13
+
+J: It's the first one. Give me the entire plot. Spoil it
+
+AI: Here’s a full-spoiler breakdown of *We’re All Gonna Die* (Arnold & Wong):  
+
+---
+
+**Setting / Premise**  
+- At some point in the near future, an alien “spike” appears — a gigantic, mysterious, seemingly indestructible structure that can teleport/displace things. citeturn0search4turn0search7turn0search1  
+- Over years, the spike “jumps” around; parts of Earth, objects, even landscapes can be teleported or replaced. Humanity adapts to the fact that death or disruption may strike without warning. citeturn0search4turn0search1turn0search7  
+- The story occurs about 10–12 years after the spike first appeared. citeturn0search7turn0search12  
+
+---
+
+**Main Characters / Backstories**  
+- **Thalia** (played by Ashly Burch) is a beekeeper. She lost her husband and young daughter in a car...
+
+AI: I couldn’t find a full, scene-by-scene script or beat sheet in public sources, so what follows is a reconstruction from reviews, plot summaries, and fan‐compiled resources. It may have gaps or slight ordering ambiguities.  
+
+---
+
+## Reconstructed Beat-by-Beat Breakdown of *We’re All Gonna Die*
+
+**Prologue / World‐Setup**  
+- A gigantic alien “Spike” appears in Earth’s atmosphere. It’s iridescent, immense (the film sometimes describes it as 10,000 miles high or similarly vast) and indestructible. citeturn0search5turn0search2turn0search1turn0search4  
+- The Spike seems to teleport: it vanishes from one location and rematerializes elsewhere. Wherever it materializes, local terrain, objects, and people may be displaced, killed, or swapped. citeturn0search4turn0search1turn0search5tur...
+
+J: Any thing new to stream I might like?
+
+AI: Could you share a bit about what kind of films or shows you usually enjoy? For example:
+
+- Genres (e.g. sci-fi, horror, comedy, drama)
+- Tone (e.g. surreal, grounded, fast-paced, meditative)
+- Specific shows or movies you’ve liked recently
+- Platforms you prefer (e.g. Netflix, Hulu, Max, Prime)
+
+That’ll help me surface the most fitting new releases for you to stream.
+
+J: You know the kind of thing I like
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll pull together a list of new releases to stream—films and shows with tones and themes in line with your tastes: genre-blending, slightly absurd, emotionally intelligent, maybe a bit existential but with warmth and wit. I’ll include where to stream them and what’s fresh.\n\nI’ll let you know when it’s ready.",
+  "title": "New Streaming Releases Matching Surreal and Emotionally Smart Taste",
+  "prompt": "Compile a list of new streaming releases (from the past 1–2 months) that match the following taste profile:\n\n- Genre-bending or surreal tone (e.g. sci-fi, speculative fiction, apocalyptic, offbeat horror)\n- Dry humor or absurdist edge\n- Emotional depth or human connection (g...
+
+AI: Got it. I’ll pull together a list of new releases to stream—films and shows with tones and themes in line with your tastes: genre-blending, slightly absurd, emotionally intelligent, maybe a bit existential but with warmth and wit. I’ll include where to stream them and what’s fresh.
+
+I’ll let you know when it’s ready.
+
+AI: # Surreal & Offbeat Streaming Gems (Late 2025)
+
+If you crave genre-bending, darkly funny stories with emotional depth, consider these new streaming releases from the past couple of months. Each title below mixes surreal or speculative elements with dry humor, human connections, and inventive storytelling.
+
+## **The Monkey** (Hulu – Aug. 7, 2025)  
+【22†embed_image】 *The Monkey* is a darkly comic horror film about a cursed wind-up monkey toy that causes a horrific death whenever it’s activated【7†L302-L310】. Twin brothers (played by Theo James) suspect the eerie toy was behind their mother’s mysterious death years ago and set out to unravel its blood-soaked secret【7†L304-L312】. Directed by Osgood Perkins, the film has a loose, freewheeling ’80s horror vibe, culminating in a chaotic climax few...

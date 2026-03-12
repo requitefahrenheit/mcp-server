@@ -1,0 +1,58 @@
+=== How to use Agent ===
+
+J: how do i use the new agent feature?
+
+AI: Want to use the new ChatGPT Agent feature? Here’s how:
+
+1. **You need a Pro, Plus, or Team plan.** Free users don’t get access yet. citeturn0search2turn0news14  
+2. **Open any ChatGPT conversation.**  
+3. **Activate agent mode** using either:  
+   - The tools dropdown → select **Agent mode**, or  
+   - Type `/agent` in the composer. citeturn0search2turn0search0  
+4. **Describe your task.** It can be multi-step—researching, browsing, booking, making spreadsheets or slideshows—all in one go. It’ll pause for your approval before any sensitive action. citeturn0search0turn0news15  
+5. **Monitor and control.** You see what it’s doing, you can interrupt, adjust instructions, schedule recurring tasks, or take over manually at any point. citeturn0search0turn0search3  
+
+Here’s a walk...
+
+AI: Here’s how to trigger Agent Mode and get it working:
+
+1. **Confirm your plan** – this feature is rolling out now to Pro, Plus, and Team subscribers only citeturn0news12turn0search11.
+
+2. **Activate it** – in any chat:
+   - Click the **Tools** dropdown above the message box and select **Agent mode**, or  
+   - Simply type `/agent` and hit Enter citeturn0search3turn0search0.
+
+3. **Give it a task** – tell it what you need. Anything from:
+   - “Summarize my calendar and prep talking points for Monday’s meeting.”  
+   - “Plan a Japan trip: compare flights, hotels, create slides.”  
+   - “Wire up a spreadsheet with live Sales ↓ data and generate a dashboard slide deck.”
+
+   It breaks your request into steps, picks the right tools (browser, terminal, code, slides, spreadsheets), and start...
+
+J: give me some more complicated examples of stuff i can do with agents
+
+AI: Here’s a batch of **complex, multi-step Agent tasks** you can run. These are designed to stress-test the orchestration capabilities and showcase how deeply Agents can handle real-world workflows.
+
+---
+
+### 🔧 **Technical & Research Ops**
+- **“/agent Clone the GitHub repo [X], run its benchmark suite, compare the results against repo [Y], and summarize the findings in a markdown report.”**
+- **“/agent Find all recent transformer-based MT papers with code on arXiv, cluster them by method type, and generate a 5-slide overview.”**
+- **“/agent Crawl [10] legal documents, extract indemnity clauses, flag risk language, and prepare a redline summary PDF.”**
+
+---
+
+### 🧠 **Data & Analytics**
+- **“/agent Connect to my Google Sheet ‘Q2 Metrics’, calculate YoY changes by product line, and produce charts...
+
+J: on huggingface, whats the model card name for xlmr roberta large?
+
+AI: The official Hugging Face model card for XLM‑RoBERTa Large is:
+
+```
+facebook/xlm-roberta-large
+```
+
+You can find it under the **FacebookAI** organization with the exact card title **facebook/xlm-roberta-large**, also referred to as **FacebookAI/xlm-roberta-large** citeturn0search0turn0search5.
+
+That's the canonical name you should use if you're loading or referencing the model (e.g., via `AutoModelForMaskedLM.from_pretrained("facebook/xlm-roberta-large")`).

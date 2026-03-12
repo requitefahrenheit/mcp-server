@@ -1,0 +1,39 @@
+=== Actress name inquiry ===
+
+J: What's that actress name last name smart very pretty
+
+AI: Too vague. "Smart" could be the last name—like *Jean Smart*—or a descriptor. If it's the latter, give me more. Hair color, movies, era, anything. Even just the vibe.
+
+J: Her last name is "smart". She's in the transporter movies
+
+AI: You're thinking of **Amber Valletta**. But her last name isn’t *Smart*.
+
+The actress with the last name **Smart** who’s best known is **Jean Smart**, but she’s not in *The Transporter* movies.
+
+No actress named **Smart** appears in the main cast of *The Transporter* films. The female leads are:
+
+- **Shu Qi** in *The Transporter* (2002)
+- **Amber Valletta** in *Transporter 2* (2005)
+- **Natalya Rudakova** in *Transporter 3* (2008)
+
+So either the “Smart” name is a misremembering, or you're conflating her with someone else. Want to narrow it down more?
+
+J: Who the lead
+
+AI: The lead actor in all three original *Transporter* films is **Jason Statham**, playing **Frank Martin**.
+
+The lead actresses are:
+
+- **Shu Qi** as *Lai* in **The Transporter** (2002)  
+- **Amber Valletta** as *Audrey Billings* in **Transporter 2** (2005)  
+- **Natalya Rudakova** as *Valentina* in **Transporter 3** (2008)
+
+None of them have the last name “Smart.” You might be mixing it up with another movie or actress. Want to describe the scene or character you’re thinking of?
+
+J: Jason Statham is in a more where he has sex in public
+
+AI: You're thinking of **Crank** (2006).
+
+In *Crank*, Jason Statham plays **Chev Chelios**, a hitman who has to keep his adrenaline up to stay alive after being poisoned. There's a notorious scene where he has sex in public with his girlfriend, played by **Amy Smart**.
+
+That’s the actress you were trying to name: **Amy Smart**.

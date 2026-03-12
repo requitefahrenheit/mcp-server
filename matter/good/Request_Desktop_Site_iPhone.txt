@@ -1,0 +1,70 @@
+=== Request Desktop Site iPhone ===
+
+J: On chrome for iPhone how do you request the desktop version  of a site
+
+AI: On Chrome for iPhone, you can request the desktop version of a site like this:
+
+1. Open the website in Chrome.
+2. Tap the **three dots** (⋮) in the bottom-right corner.
+3. Select **"Request Desktop Site"** from the menu.
+
+That’s it — Chrome will reload the page as if you're on a computer.
+
+AI: Yeah, looks like Chrome on your iPhone is hiding the “Request Desktop Site” deeper in the UI. Here’s what to do instead:
+
+1. Tap the **three dots** (⋮) **again** (top-right of the webpage, not the bottom toolbar).
+2. Scroll down in **that second menu** — you should see **“Request Desktop Site”** there.
+
+If you don’t see it:
+- You might be in an app-wrapper (like Flow via a shortcut), which suppresses certain browser features.
+- Try **holding the refresh icon** in the URL bar — that sometimes brings up the desktop option.
+
+Let me know what happens after step 1.
+
+J: Can you search for info on how to get to  the scene-designer for flow on chrome  for iPhone
+
+AI: Accessing the Scene Designer in Flow on Chrome for iPhone can be a bit tricky due to iOS limitations. Here's what you can try:
+
+1. **Request Desktop Site**: Tap the three-dot menu in Chrome and select "Request Desktop Site." This may load the full version of Flow, including the Scene Designer.
+
+2. **Use Safari**: Sometimes, Safari handles desktop sites differently. Try opening Flow in Safari and requesting the desktop version there.
+
+3. **Use a Computer**: For full functionality, including the Scene Designer, accessing Flow on a desktop browser is recommended.
+
+If these steps don't help, please provide more details about the specific Flow application you're using, so I can assist you further.
+
+J: Search reddit for info
+
+AI: I couldn't find specific Reddit discussions about accessing the Scene Designer in Flow on Chrome for iPhone. However, based on general user experiences and iOS limitations, here are some steps you can try:
+
+1. **Request Desktop Site**: In Chrome, tap the three-dot menu and select "Request Desktop Site." This may load the full version of Flow, including the Scene Designer.
+
+2. **Use Safari**: Sometimes, Safari handles desktop sites differently. Try opening Flow in Safari and requesting the desktop version there.
+
+3. **Use a Computer**: For full functionality, including the Scene Designer, accessing Flow on a desktop browser is recommended.
+
+If these steps don't help, please provide more details about the specific Flow application you're using, so I can assist you further.
+
+J: Banks are insured to 250k visa fdic. What about brokerage accounts
+
+AI: Brokerage accounts aren’t covered by **FDIC**, but they *are* usually protected by **SIPC** — the **Securities Investor Protection Corporation**.
+
+- **SIPC coverage**: Up to **$500,000 total**, including up to **$250,000 in cash** (e.g., uninvested cash sitting in your account).
+- SIPC doesn't protect against investment losses — just theft, fraud, or broker failure.
+- Some brokerages also have **private excess insurance** that extends beyond SIPC limits (check with your broker).
+
+So:  
+**FDIC** = bank deposits.  
+**SIPC** = brokerage firm failure, *not* market losses.
+
+AI: Brokerage accounts are **not FDIC insured**, but they **are protected by SIPC** (Securities Investor Protection Corporation):
+
+- **Coverage limit**: Up to **$500,000 total**, which includes up to **$250,000 in cash**.
+- SIPC protects **against loss of securities** (stocks, bonds, etc.) if the brokerage fails—not against bad investments or market losses.
+- Some brokers have **additional private insurance** (like Lloyd’s of London) beyond SIPC.
+
+So:  
+- FDIC → banks, cash only, up to $250K.  
+- SIPC → brokerages, securities + cash, up to $500K total.  
+
+Let me know if you're wondering about crypto, futures, or margin accounts—they can get weirder.

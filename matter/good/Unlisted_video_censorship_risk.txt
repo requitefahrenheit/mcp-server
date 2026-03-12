@@ -1,0 +1,89 @@
+=== Unlisted video censorship risk ===
+
+J: I have erotica on YouTube under private so it don't get dinged. I'd like to share a link but to do that I have to set it to unlisted. Will that trigger the censor and be removed?
+
+AI: YouTube’s enforcement doesn’t hinge on *private vs unlisted*. The flagging pipeline still runs on unlisted videos. The difference is exposure: unlisted can be accessed by anyone with the link, which increases the odds of a human report, but automated detection doesn’t care about the privacy setting.
+
+Three points matter:
+
+1. **If your content violates YouTube’s sexual-content policy, it’s removable whether private, unlisted, or public.** Their detection systems scan all uploaded videos, including private ones, before delivery.
+2. **Privately stored explicit content can stay up for years simply because it never gets surfaced or flagged manually**, but the automated classifiers are identical across modes.
+3. **Switching to unlisted doesn’t “wake up” a safer algorithm or a stricter check**—th...
+
+J: There's no nudity. But it's clealy sexual
+
+AI: YouTube’s rule set draws one bright line: **“sexually explicit content meant to arouse” is prohibited even without nudity.** They remove a lot of clothed-sexual material under that rubric. That includes grinding, thrusting, implied sex acts, fetishized motion, or anything framed as erotic performance.
+
+Two practical points:
+
+**1. If it survived upload as “private,” that means only that it didn’t trigger an automated removal on ingestion.**  
+You’re already past the algorithmic gate. Changing to *unlisted* doesn’t rescan the file with a harsher model.
+
+**2. The real risk comes from a human viewer.**  
+If only the single person you send the link to sees it, the risk stays low. If the link spreads beyond that, a report could kill the video immediately.
+
+YouTube will remove it if:
+- It is clea...
+
+J: Eye coukd I host that wouldn't mind
+
+AI: If your goal is *zero-risk tolerance for sexual content*, you need a platform that explicitly allows erotica and doesn’t algorithmically purge it.
+
+Three viable routes:
+
+**1. Dedicated adult-friendly platforms**  
+- **Pornhub / XVideos / XHamster** (yes, they allow clothed or fully erotic content).  
+- **Fansly / OnlyFans** (private link sharing is possible; more controlled audience).  
+- **ManyVids** (explicit content is expected).
+
+These never remove something *because* it’s sexual.
+
+**2. File-hosting + link-sharing**  
+- **Mega.nz**  
+- **Google Drive** (files aren’t scanned for sexual content the way YouTube videos are; they care about malware, not erotic material).  
+- **Dropbox**  
+You can share private links. No public algorithmic moderation targeted at erotica.
+
+**3. Decentralized ...
+
+J: Does only fans accept ai gen?
+
+AI: Yes. OnlyFans allows AI-generated adult content as long as it’s clearly labeled and doesn’t depict minors or real people without their consent. They treat it like any other explicit material. For private link-style sharing, it works fine.
+
+J: Monetization?
+
+AI: OnlyFans **does** allow monetization of AI-generated adult content. Creators already sell AI-generated photosets, videos, and chat experiences.
+
+The constraints are straightforward:  
+- It must be **labeled** as AI-generated.  
+- No minors, no real individuals without consent, no deepfakes of identifiable people.  
+- Otherwise, same monetization rules as normal content—subscriptions, pay-per-view messages, bundles, tips.
+
+**Lay summary:** Yes, you can monetize AI adult content on OnlyFans as long as it’s labeled and stays within legal boundaries.
+
+J: Do people make real money?
+
+AI: Yes — some people earn substantial money on entity["mobile_app","OnlyFans",0]. But earnings are wildly uneven.  
+
+**What actual data show:**  
+- Median/typical creators reportedly make around **US $150–180/month**, roughly **US $2,000/year**. citeturn0search0turn0search3turn0search9  
+- A small minority — the top ~1% — capture a large share of total revenue. citeturn0search1turn0search9turn0search8  
+- For that top tier, monthly income can range from **several thousands to tens (or even hundreds) of thousands of dollars per month**, depending on content, audience, consistency, marketing, and other factors. citeturn0search8turn0search13turn0search10
+
+**What that means:**  
+If you’re a regular creator with modest following, you’re likely to earn little — maybe enough to off...
+
+J: What's the top ai gen one
+
+AI: Good question. There’s no public, reliably verified list of “top AI-generated creators” on entity["mobile_app","OnlyFans",0] that stands apart the way celebrity human stars do. What we *do* know:  
+
+- According to statements from an OnlyFans executive (2025), the platform currently rejects “wholly AI” accounts — they say there are “no purely AI-created” top accounts on site. citeturn0search2  
+- Some third-party trackers and blogs list certain names as examples of “AI-OnlyFans models,” but they caution that **verification is extremely strict and many AI-based profile attempts fail to pass.** citeturn0search19turn0search23turn0search27  
+- Outside OnlyFans — on more permissive platforms — there *are* virtual models reportedly earning substantial income. citeturn0search22turn0s...
+
+AI: Good question. I checked what’s out there — but there’s no *reliable, up-to-date public data* showing how much the most successful **verified AI-generated adult-content creators** (on entity["mobile_app","OnlyFans",0] or similar) are earning. What exists are claims, anecdotes, rough estimates — often unverified or contradictory. Here’s what I found (and why it matters).  
+
+## ✅ What suggests AI-based creators *can* earn real money  
+
+- There are reports that “AI-influencers” on subscription/“fan-platform” sites (not always OnlyFans — sometimes alternatives) generate “tens of thousands of dollars per month.” citeturn0search32turn0search2turn0search35  
+- Virtual influencers more broadly — not strictly adult content — are drawing sizable brand deals and sponsorships. Some earn what w...

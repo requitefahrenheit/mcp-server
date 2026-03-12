@@ -1,0 +1,49 @@
+=== Sinus volume comparison ===
+
+J: For an average head how much sinus volume is there total. The size of an orange?
+
+AI: If you mean all the paranasal sinuses together (maxillary + ethmoid + frontal + sphenoid), a decent ballpark for an average adult is around 50 mL of air space total. One MRI-based volumetric study put the mean total sinus-cavity volume at about 48.6 mL. citeturn0search0
+
+That’s nowhere near an orange. A medium orange is usually on the order of 150–250 mL by volume, depending on size, so an orange is several times bigger.
+
+A better mental object is a shot glass: 50 mL is basically one. Sinus size varies a lot across people (and side-to-side), so think “roughly one shot, give or take.”
+
+J: So all the sinuses communicate
+
+AI: Yes, they do, though the wiring matters.
+
+All the paranasal sinuses drain into the nasal cavity. None of them are sealed off. Air and mucus move through small openings called ostia.
+
+The maxillary, frontal, and anterior ethmoid sinuses all drain into the same neighborhood, the middle meatus, via the ostiomeatal complex. That’s the choke point. Swelling there can block several sinuses at once.
+
+The ethmoid sinuses sit in the middle and act like a hub. They interconnect extensively, which is why ethmoid inflammation often spreads and feels diffuse.
+
+The sphenoid sinus is the odd one out. It drains separately into the sphenoethmoidal recess, higher and farther back. It still communicates with the nasal cavity, just through a different corridor.
+
+So they all communicate indirectly through the ...
+
+J: And the Ostia?
+
+AI: The ostia are the small openings that connect each sinus to the nasal cavity. They matter more than the sinus size itself.
+
+Each sinus has one or more ostia. They are narrow. Millimeters, not centimeters. Air exchange and mucus clearance depend on them staying open.
+
+The maxillary sinus usually has a single main ostium high on its medial wall. High is the problem. Drainage has to go uphill. That makes it sensitive to swelling.
+
+The frontal sinus drains through a long, thin channel into the middle meatus. It is narrow and tortuous. Easy to block.
+
+The ethmoid sinuses are a honeycomb. Many small cells, many small ostia, mostly draining into the middle meatus. This is why ethmoid disease spreads easily and why inflammation here gums up the whole system.
+
+The sphenoid sinus has one ostium, dra...
+
+J: Through the mouth or noise can you get to the maxillary via the ostia
+
+AI: Via the nose, yes. Via the mouth, no, at least not directly.
+
+The maxillary sinus ostium opens into the nasal cavity, specifically the middle meatus. Air reaches it when you breathe through your nose. Mucus drains the same way. That is the only normal route.
+
+The mouth has no direct connection to the maxillary sinus. The oral cavity is separated by bone. Under normal anatomy, nothing you do through the mouth ventilates a sinus.
+
+There is an indirect path people sometimes mean. When you breathe through your mouth, air still moves through the nasopharynx and can equilibrate pressure in the nasal cavity, so pressure changes can transmit. That is pressure coupling, not airflow through the ostium.
+
+There are exceptions. Dental work can create an oroantral fistula, a hole between an upper molar ...

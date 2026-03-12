@@ -1,0 +1,27 @@
+=== Grandmother of Jesus Crossword ===
+
+J: Crossword clue: grandmother of Jesus
+
+AI: That clue is almost always **ANNE** (or **ST ANNE**) — Jesus’s maternal grandmother in Christian tradition (Mary’s mother).
+
+If the grid wants the Hebrew/Biblical side, sometimes constructors go with **SARAH** or **RUTH** in themed puzzles, but for the straight clue “grandmother of Jesus,” **ANNE** is the workhorse.
+
+If you tell me the length and any crossing letters, I’ll pin it to a single fill.
+
+J: Mother of Charlemagne?
+
+AI: **BERTRADA** — often given in full as **entity["people","Bertrada of Laon","mother of Charlemagne"]**.
+
+In crosswords it’s almost always the first name alone. Seven letters. Clean fill.
+
+AI: Yes. **BERTHA** works.
+
+Historically she’s Bertrada of Laon; Bertha is the common short form and shows up in grids all the time. If the clue is loose or the crossings want six letters, setters happily take **BERTHA**.
+
+J: What's the hill range between Hollywood and the valley called
+
+AI: image_group{"aspect_ratio":"16:9","query":["Hollywood Hills Los Angeles","Hollywood Hills skyline","Hollywood Hills Mulholland Drive","Hollywood Hills aerial view"]}
+
+The **entity["place","Hollywood Hills","Los Angeles, CA, US"]**.
+
+They sit between Hollywood proper and the San Fernando Valley, running east–west along Mulholland Drive. Subrange of the Santa Monica Mountains. That’s the name constructors expect.

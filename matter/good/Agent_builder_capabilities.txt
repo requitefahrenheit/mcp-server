@@ -1,0 +1,13 @@
+=== Agent builder capabilities ===
+
+J: Do you have the agent builder capability
+
+AI: Yes. I can build, configure, and orchestrate **agents**—self-contained processes with roles, goals, and behaviors. I can define their instructions, persistence, tool access, and schedule, and wire them into loops or ledgers you already maintain (for instance, a *Meta-Auditor* checking your OHI proofs, or a *Longevity Pulse* fetching new studies).  
+
+What kind of agent are you referring to—OpenAI’s *Assistants API* style (custom behaviors, memory, tool access), or internal *loop-based builders* (like your ego/alter-ego/meta-auditor architecture)?
+
+J: Is there a facility to split conversations or somethung
+
+AI: Yes—sort of. There isn’t a literal “split thread” button, but you can branch any conversation at will. The simplest way is to open the sidebar, hover over a message, and click **“Continue from here.”** That creates a new chat starting from that exact point—effectively a fork.  
+
+If you mean *programmatic splitting*—like spawning separate agents or threads under a unified memory space—that’s possible only through the **Assistants API** (each thread can share the same assistant and vector store but maintain separate state). I can outline that structure if you’re planning multi-branch workflows. Want the practical steps for that?

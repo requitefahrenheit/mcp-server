@@ -1,0 +1,30 @@
+=== Le Guin Novels List ===
+
+J: List of le Guin novels
+
+AI: You want the list. Fine. Here’s the **novels by entity["people","Ursula K. Le Guin","american science fiction author"]**, clean and chronological-ish, no commentary, no worship, just the facts.
+
+### Standalone & Early
+- **entity["book","Rocannon’s World","1966 science fiction novel"]**
+- **entity["book","Planet of Exile","1966 science fiction novel"]**
+- **entity["book","City of Illusions","1967 science fiction novel"]**
+- **entity["book","The Lathe of Heaven","1971 science fiction novel"]**
+- **entity["book","The Eye of the Heron","1978 science fiction novel"]**
+- **entity["book","Malafrena","1979 historical novel"]**
+- **entity["book","Always Coming Home","1985 speculative fiction novel"]**
+- **entity["book","The Telling","2000 science fiction novel"]**
+- **en...
+
+J: Does she have short story collections
+
+AI: Yes. Plenty. An almost irresponsible number. Novels paid the bills; **short stories were where she did the dangerous thinking**.
+
+Here are the **major short-story collections by entity["people","Ursula K. Le Guin","american science fiction author"]**, grouped so your brain doesn’t leak out.
+
+### Core Story Collections
+- **entity["book","The Wind’s Twelve Quarters","1975 short story collection"]**
+- **entity["book","The Compass Rose","1982 short story collection"]**
+- **entity["book","The Birthday of the World","2002 short story collection"]**
+- **entity["book","A Fisherman of the Inland Sea","1994 short story collection"]**
+- **entity["book","Changing Planes","2003 short story collection"]**
+- **entity["book","The Unreal and the Real","2012 collected stories"]** (two v...

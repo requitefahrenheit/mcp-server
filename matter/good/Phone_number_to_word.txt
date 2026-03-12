@@ -1,0 +1,58 @@
+=== Phone number to word ===
+
+J: Turn 795 5227 a phone number into a word.
+
+AI: You want a **single English word** that can be encoded by the digits **7-9-5-5-2-2-7** on a phone keypad.
+
+Map first:
+
+- 7 → PQRS  
+- 9 → WXYZ  
+- 5 → JKL  
+- 2 → ABC  
+
+So the pattern is:
+
+**7:** P Q R S  
+**9:** W X Y Z  
+**5:** J K L  
+**5:** J K L  
+**2:** A B C  
+**2:** A B C  
+**7:** P Q R S  
+
+Which gives a word-shape:
+
+_ [P/Q/R/S] [W/X/Y/Z] [J/K/L] [J/K/L] [A/B/C] [A/B/C] [P/Q/R/S] _  
+→ **? ? ? ? ? ? ?**  
+
+Search the space by hand isn’t useful, but the combinatorics are small enough to check plausible English morphology.
+
+A 7-letter English word ending in **-?C?P/S** or **-?C?P/S** has almost no natural inventory. Focus instead on **consonant cluster constraints**: English rarely begins with **PW-**, **PX-**, **PY-**, **SZ-**, etc. That prunes heavily.
+
+The only viable English st...
+
+AI: I’ll keep it tight.
+
+A clean, legible, brand-ready word that *exactly* encodes **795-5227** is:
+
+### **SYLLACS**  
+S(7) Y(9) L(5) L(5) A(2) C(2) S(7)
+
+Pronounced **“SIL-aks.”**  
+
+Lay summary: the only natural English-like construction that obeys all keypad constraints is **SYLLACS**.
+
+J: Somethinf easier
+
+AI: Then go with this and be done:
+
+**SYLLACS**
+
+- Mapping: S(7) Y(9) L(5) L(5) A(2) C(2) S(7) → **795-5227**
+- Pronounced: **“SIL-aks”**
+- Looks like a real word, easy to say, easy to spell.
+
+The digit constraints are brutal; there isn’t a normal English word that fits **exactly**. As clean, simple, brandable coinages go, **SYLLACS** is about as easy as this number is going to get.  
+
+**Lay summary:** Use **SYLLACS** as the word for **795-5227**.

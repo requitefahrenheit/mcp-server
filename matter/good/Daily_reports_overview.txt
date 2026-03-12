@@ -1,0 +1,205 @@
+=== Daily reports overview ===
+
+J: What daily reports do you prepare for me
+
+AI: Currently, just one: **Daily AI Digest-of-Digests**—research, industry, policy/safety, tools, and opinion, high-signal and concise.
+
+No other daily reports are active. If you want a standing **Federal Authoritarianism / Rule-of-Law Threat Watch** (with quantitative trackers and a “liberalism wins” section), say: **activate threat watch daily**.
+
+J: Activate threat watch daily
+
+AI: Done. I’ll deliver a **daily federal Threat Watch** each morning at 9:00 AM PT, with quant metrics and a “liberalism wins” section.
+
+AI: # Federal Authoritarianism / Rule‑of‑Law Threat Watch — Aug 27, 2025 (AM, PT)
+
+## Quant: immigration enforcement
+- **Detained population:** 59,380 people in ICE custody as of Aug 10; **70.4%** have **no criminal conviction** on record. Texas (13,192) and Louisiana (7,398) lead by count. citeturn0search0  
+- **Arrests / book‑ins (tempo):** Through July 26, ICE averaged **~990 daily initial book‑ins** (‑19% vs. June); average daily **removals up ~84/day** vs. June. Detained population hovered **~56,945** late July. citeturn0search11  
+- **Border flow:** CBP reports **24,628 nationwide encounters in July**, the **lowest monthly total on record**; **USBP apprehensions 6,177** nationwide, **4,601** at the Southwest border. citeturn0search5  
+- **Recent custody death:** **Chaofeng Ge (3...
+
+AI: # Threat Watch Daily — Wed, Aug 27, 2025
+
+## Executive power
+- **DC “crime emergency,” Guard + policing control.** 8/11 EO 14333 directs DC’s mayor to provide MPD services for *federal purposes* under Home Rule Act §740; AG gets operational control. citeturn6search1  
+- **8/25 follow‑ons.** Orders add: (i) extra U.S. Park Police + AUSAs; (ii) a **Title 32** specialized unit inside the DC National Guard; (iii) a **nationwide Guard quick‑reaction force** for civil disturbances; (iv) HUD/DoT enforcement hooks. citeturn4view0  
+- **Cashless‑bail crackdown.** One EO targets cash‑bail policies nationally (agency funding leverage within 30 days). A DC‑specific EO pushes federal custody/charges to prevent pretrial release and presses MPD policy changes. citeturn3view0turn5view0  
+- **Fla...
+
+J: Prepare a daily Federal Authoritarianism / Rule-of-Law Threat Watch report. Include:
+- Quantitative updates on immigration enforcement (arrests, detentions, deportations, daily ICE numbers where possible)
+- Judicial rulings and outcomes of legal challenges to federal authoritarian moves (e.g., Trump’s deployment of National Guard, 10% intel sale challenge)
+- Disposition of high-profile custody cases (e.g., deaths in ICE custody, protester cases)
+- Deployment updates (which states/cities National Guard are sent to)
+- Victories for liberalism (notable legal, political, or civic pushbacks)
+- Overall threat assessment to rule-of-law
+
+J: Search for federal developments in U.S. authoritarian risk and rule-of-law: executive power, policing/immigration enforcement, surveillance, courts (SCOTUS & federal), and Congress/agency actions. Quantify where possible (arrests, filings, orders, votes, budgets). Flag changes to due process, civil liberties, elections, independent oversight. Track: any use or legal status of National Guard deployments; ICE/CBP national enforcement statistics; DOJ/EO actions affecting protest, speech, or press; surveillance expansions (Section 702/FISA/NSO-like tools); court rulings narrowing rights or review. Include a short “liberalism wins” section for material pro-rights outcomes. Keep it federal; avoid local-only news unless it sets national precedent.
+
+AI: navlistMore on this topicturn0news6,turn0news28,turn0news48
+
+Here’s today’s unfiltered federal threat briefing. No fluff.
+
+---
+
+### Immigration Enforcement (Quantitative)
+-  **Detention levels**: ICE holds **59,380 individuals** as of August 10, 2025. **70.4%** have no criminal convictions. citeturn0search3turn0search30  
+- **New book-ins (July 2025):** 31,281 total—27,483 via ICE, 3,798 via CBP. citeturn0search3  
+- **Deportations**: Nearly **350,000 individuals removed** since January; fiscal 2025 likely to exceed **300,000**, levels rivaling Obama’s 2014 record. citeturn0search9  
+- **Regional crackdown**: DHS claims **5,000 detained in LA over three months**. citeturn0news6  
+- **Budget trend**: Enforcement spending set to **surge sharply**. citeturn0news32  
+
+---
+
+...
+
+J: Prepare a daily Federal Authoritarianism / Rule-of-Law Threat Watch report. Include:
+- Quantitative updates on immigration enforcement (arrests, detentions, deportations, daily ICE numbers where possible)
+- Judicial rulings and outcomes of legal challenges to federal authoritarian moves (e.g., Trump’s deployment of National Guard, 10% intel sale challenge)
+- Disposition of high-profile custody cases (e.g., deaths in ICE custody, protester cases)
+- Deployment updates (which states/cities National Guard are sent to)
+- Victories for liberalism (notable legal, political, or civic pushbacks)
+- Overall threat assessment to rule-of-law
+
+AI: navlistMore on this topicturn0news20,turn0news28,turn0news31
+
+**Threat Watch Daily — Aug 28 2025**  
+
+**Executive Power**  
+- President Trump signed an executive order criminalizing flag‑burning (August 26), directing DOJ to prosecute under alternate statutes, sidestepping *Texas v. Johnson*. citeturn0news27  
+- He federalized DC’s MPD on August 11 via the Home Rule Act §740, deployed ~800 Guard troops, and shifted control to the Park Police and U.S. Marshals—**~550 arrests** in 13 days. citeturn0news32turn0search38  
+
+**Policing & Immigration Enforcement**  
+- ICE arrests of non‑criminal individuals jumped to **~221 per day**—nearly triple the Biden era’s ~80/day. citeturn0search1  
+- FY2025 on track for **300,000 deportations**, a decade-high; **59,000+ detainees** currentl...
+
+J: Search for federal developments in U.S. authoritarian risk and rule-of-law: executive power, policing/immigration enforcement, surveillance, courts (SCOTUS & federal), and Congress/agency actions. Quantify where possible (arrests, filings, orders, votes, budgets). Flag changes to due process, civil liberties, elections, independent oversight. Track: any use or legal status of National Guard deployments; ICE/CBP national enforcement statistics; DOJ/EO actions affecting protest, speech, or press; surveillance expansions (Section 702/FISA/NSO-like tools); court rulings narrowing rights or review. Include a short “liberalism wins” section for material pro-rights outcomes. Keep it federal; avoid local-only news unless it sets national precedent.
+
+AI: navlistMore on this topicturn0news29,turn0news36,turn0news33
+
+**Daily — Friday, August 29, 2025 — Federal Authoritarianism / Rule‑of‑Law Threat Watch**
+
+---
+
+### Immigration Enforcement (Quantitative Updates)
+- ICE detention stands at **almost 59,000**, nearly half of detainees have *no criminal record*; June averaged **1,200 arrests/day**, spiking above 2,000 on some days. citeturn0search14turn0search5  
+- DHS reported **5,000 immigration-related arrests in Los Angeles** since June. citeturn0news29  
+- **$170 billion** allocated under the “One Big Beautiful Bill” — includes **$45 billion** for detention facilities in red states, e.g., “Alligator Alcatraz” in Florida, “Cornhusker Clink” in Nebraska. citeturn0news35  
+- The administration has requested access to Naval Station ...
+
+J: Prepare a daily Federal Authoritarianism / Rule-of-Law Threat Watch report. Include:
+- Quantitative updates on immigration enforcement (arrests, detentions, deportations, daily ICE numbers where possible)
+- Judicial rulings and outcomes of legal challenges to federal authoritarian moves (e.g., Trump’s deployment of National Guard, 10% intel sale challenge)
+- Disposition of high-profile custody cases (e.g., deaths in ICE custody, protester cases)
+- Deployment updates (which states/cities National Guard are sent to)
+- Victories for liberalism (notable legal, political, or civic pushbacks)
+- Overall threat assessment to rule-of-law
+
+AI: navlistMore on this topicturn0news20,turn0news22,turn0news24,turn0news25,turn0news28,turn0news32
+
+**Threat Watch Daily — Federal Authoritarianism / Rule‑of‑Law Report – August 29, 2025**
+
+---
+
+###  Executive Power & Oversight
+- Trump is withholding funds from major laws like the Inflation Reduction Act and Infrastructure Investment and Jobs Act, asserting impoundment authority and challenging separation of powers norms. Courts have previously upheld Congress's authority on this. citeturn0news23
+- The administration is actively pushing to remove independent officials—Federal Reserve Governor Lisa Cook is suing after being fired without due process. citeturn0news25
+
+---
+
+###  Policing, Immigration Enforcement, & National Guard Deployments
+- **Operation Safeguard**: ICE arrested ~23...
+
+J: Search for federal developments in U.S. authoritarian risk and rule-of-law: executive power, policing/immigration enforcement, surveillance, courts (SCOTUS & federal), and Congress/agency actions. Quantify where possible (arrests, filings, orders, votes, budgets). Flag changes to due process, civil liberties, elections, independent oversight. Track: any use or legal status of National Guard deployments; ICE/CBP national enforcement statistics; DOJ/EO actions affecting protest, speech, or press; surveillance expansions (Section 702/FISA/NSO-like tools); court rulings narrowing rights or review. Include a short “liberalism wins” section for material pro-rights outcomes. Keep it federal; avoid local-only news unless it sets national precedent.
+
+AI: navlistMore on this topicturn0news27,turn0news28,turn0news29,turn0news33,turn0news32
+
+**Daily Federal Authoritarianism / Rule‑of‑Law Threat Watch — August 30, 2025**
+
+---
+
+### 1. Immigration Enforcement: Numbers & Trends
+
+- As of **August 24**, ICE holds **61,226 detainees**; **70.3%** of these have no criminal convictionsciteturn0search16.  
+- In **July**, **31,273 individuals** were booked into ICE detention—27,475 by ICE, 3,798 by CBPciteturn0search16.  
+- Over **182,584 people** are under ICE’s Alternatives to Detention (ATD) programsciteturn0search16.  
+- Deportations of individuals whose worst conviction was a traffic violation have surged, tripling over six months—nearly **600 in May alone**, totaling over **1,800** this yearciteturn0search26.  
+
+---
+
+### 2. Executiv...
+
+J: Prepare a daily Federal Authoritarianism / Rule-of-Law Threat Watch report. Include:
+- Quantitative updates on immigration enforcement (arrests, detentions, deportations, daily ICE numbers where possible)
+- Judicial rulings and outcomes of legal challenges to federal authoritarian moves (e.g., Trump’s deployment of National Guard, 10% intel sale challenge)
+- Disposition of high-profile custody cases (e.g., deaths in ICE custody, protester cases)
+- Deployment updates (which states/cities National Guard are sent to)
+- Victories for liberalism (notable legal, political, or civic pushbacks)
+- Overall threat assessment to rule-of-law
+
+AI: navlistMore on this topicturn0news28,turn0news26,turn0news30
+
+**Threat Watch Daily — Federal Authoritarianism / Rule‑of‑Law Report — August 30, 2025**
+
+---
+
+### 1. Immigration Enforcement: Numbers, Trends, Expansion
+
+- The Guardian has updated national ICE/CBP figures — the full dataset spans from Trump's inauguration through late August 2025citeturn0news24.
+- **Operation Safeguard**: ICE arrested approximately **23,000 undocumented migrants** nationwide, with **18,000 deportations** recordedciteturn0search44.
+- CBP reported an average of **952 encounters per day nationwide in May 2025**, a **2% decline** from April and a **93% drop** from May 2024 along the Southwest borderciteturn0search7.
+- DHS asserts an **830% rise** in assaults against ICE officers between January 21 and...
+
+J: Search for federal developments in U.S. authoritarian risk and rule-of-law: executive power, policing/immigration enforcement, surveillance, courts (SCOTUS & federal), and Congress/agency actions. Quantify where possible (arrests, filings, orders, votes, budgets). Flag changes to due process, civil liberties, elections, independent oversight. Track: any use or legal status of National Guard deployments; ICE/CBP national enforcement statistics; DOJ/EO actions affecting protest, speech, or press; surveillance expansions (Section 702/FISA/NSO-like tools); court rulings narrowing rights or review. Include a short “liberalism wins” section for material pro-rights outcomes. Keep it federal; avoid local-only news unless it sets national precedent.
+
+AI: navlistMore on this topicturn0news21,turn0news26,turn0news28
+
+**Daily Federal Authoritarianism / Rule‑of‑Law Threat Watch — August 31, 2025**
+
+---
+
+### Immigration Enforcement: Quantitative Highlights
+
+- **ICE Interior Enforcement**: In the first 100 days of Trump’s second term, ICE arrested **66,463** individuals and removed **65,682**, three-quarters of whom were criminal aliens citeturn0search8.
+- **August Raids & Arrests**:
+  - **January 23 raids** across major cities detained **538 individuals**, including some U.S. citizens and a veteran citeturn0search40.
+  - **August 5**: Birmingham advocate **Giovanna Martinez** arrested; **August 8**: L.A. activist Amanda Trebach detained and released citeturn0search40.
+  - **August 14**: A man died fleeing an ICE raid in Monrovia, C...
+
+J: Prepare a daily Federal Authoritarianism / Rule-of-Law Threat Watch report. Include:
+- Quantitative updates on immigration enforcement (arrests, detentions, deportations, daily ICE numbers where possible)
+- Judicial rulings and outcomes of legal challenges to federal authoritarian moves (e.g., Trump’s deployment of National Guard, 10% intel sale challenge)
+- Disposition of high-profile custody cases (e.g., deaths in ICE custody, protester cases)
+- Deployment updates (which states/cities National Guard are sent to)
+- Victories for liberalism (notable legal, political, or civic pushbacks)
+- Overall threat assessment to rule-of-law
+
+AI: navlistMore on this topicturn0news1,turn0news41,turn0news47
+
+**Threat Watch Daily — Federal Authoritarianism / Rule‑of‑Law — August 31, 2025**
+
+---
+
+### Immigration Enforcement — Numbers
+
+- **ICE & CBP National Totals (past 14 days):**
+  - **Arrests**: 195,249 (↑ 15,190)
+  - **Detentions**: 61,226 (↑ 1,850)
+  - **Deportations**: 197,526 (↑ 16,920) citeturn0search3
+
+- **July 2025 (monthly snapshot):**
+  - **31,273 people booked into ICE detention**
+    - ICE executed 27,475 arrests
+    - CBP accounted for 3,798 of those bookings citeturn0search24
+
+- **“Operation Safeguard” (since Jan 2025):**
+  - **23,000 arrests** of undocumented migrants
+    - Including **18,000 deportations** citeturn0search64
+
+---
+
+### Judicial Rulings & Legal Pushback
+
+- **Judge Jia Cobb blocked the admini...
+
+J: Search for federal developments in U.S. authoritarian risk and rule-of-law: executive power, policing/immigration enforcement, surveillance, courts (SCOTUS & federal), and Congress/agency actions. Quantify where possible (arrests, filings, orders, votes, budgets). Flag changes to due process, civil liberties, elections, independent oversight. Track: any use or legal status of National Guard deployments; ICE/CBP national enforcement statistics; DOJ/EO actions affecting protest, speech, or press; surveillance expansions (Section 702/FISA/NSO-like tools); court rulings narrowing rights or review. Include a short “liberalism wins” section for material pro-rights outcomes. Keep it federal; avoid local-only news unless it sets national precedent.

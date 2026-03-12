@@ -1,0 +1,34 @@
+=== Video splicing software options ===
+
+J: Is there some simple software to splice video clips together
+
+AI: Yes, several simple tools can splice video clips together with minimal friction:
+
+1. **iMovie (Mac/iOS)** – Drag-and-drop interface, very intuitive, supports clip trimming, transitions, audio, and export to common formats.
+
+2. **CapCut (Windows/Mac/iOS/Android)** – Free, modern UI, timeline-based editor with strong support for splicing and basic effects. Frequently used by content creators.
+
+3. **Shotcut (Windows/Mac/Linux)** – Open-source, slightly more powerful than iMovie, supports all standard codecs and has a modular interface.
+
+4. **Clipchamp (Windows)** – Microsoft’s bundled editor for Windows 11, good for quick cuts and merges.
+
+5. **DaVinci Resolve** – Overkill for just splicing, but free tier is powerful and stable if you ever want to go further.
+
+Want web-based only or mobile-fi...
+
+J: Where is imovie
+
+AI: **iMovie** is preinstalled on most Mac computers and available for free on:
+
+- **Mac (macOS):**  
+  Open **Finder → Applications → iMovie**.  
+  Or just press `Cmd + Space` and type “iMovie”.
+
+- **iPhone / iPad (iOS):**  
+  Download it from the **App Store** if it’s not already installed. Search for “iMovie” by Apple.
+
+Let me know if you're on a Mac or iPhone and I’ll walk you through launch and basic use.
+
+J: Of the adult image to video services search and cfeate a report of their capabikities pricing etc
+
+AI: Could you clarify what you mean by "adult image to video services"? Are you referring to AI-generated video platforms that create videos from still adult images? And what aspects should the report focus on — pricing tiers, video realism, allowed inputs, usage rights, platform restrictions, etc.?

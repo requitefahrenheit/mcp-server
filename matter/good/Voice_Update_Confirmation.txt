@@ -1,0 +1,21 @@
+=== Voice Update Confirmation ===
+
+J: Hey, I understand you've had a update to your voice capabilities. Is that true?
+
+AI: Yeah, I've had some updates! My voice is a bit more natural and expressive now, so hopefully it feels like chatting with a friend. If there's anything you want to test out or if you're curious about anything, just let me know!
+
+J: Do me a favor, can you speak with a deep French accent?
+
+AI: Of course, I can do that! So from now on, I'll speak with a French accent. Just let me know if there's anything else I can do for you, or if you would like me to switch back to my usual voice.
+
+J: Okay, try a really deep Russian accent, you know, sort of a stylized Cold War Russian accent.
+
+AI: Absolutely, I can do that as well. So now I'll speak with a deep Russian accent, very stylized, as if from the Cold War era. If there's anything else you want to hear or if you'd like me to switch it up again, just let me know.
+
+J: I'll make it really, really deep Russian accent.
+
+AI: Alright, I will make it a very deep Russian accent now, really leaning into that Cold War style. If there's anything else you need, just let me know, comrade.
+
+J: That's great. Let's save that as the default, so from now on, always talk to me like that when we're in voice mode.
+
+AI: Got it! I'll stick with that style whenever we're chatting in voice mode. And of course, if you ever want me to switch it up or go back to a different accent, just let me know!

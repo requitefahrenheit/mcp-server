@@ -1,0 +1,171 @@
+=== Appointment List Creation ===
+
+J: Let's create a list of appointments. Memorize them
+
+I have three so far. When I say list, list them in chronological order
+
+Dr rotholtz ENT
+310 926 1573
+Jan 22-3pm
+414 n Camden dr 90210
+#975
+
+
+Dr Shahedi. GI
+Jan 26.  10 am
+1301 20th st
+#280
+
+AI: Appointments list:
+1) Dr. Rotholtz (ENT) — Jan 22, 3:00 PM. Phone: 310-926-1573. Address: 414 N Camden Dr, Beverly Hills, CA 90210, Suite #975.
+2) Dr. Shahedi (GI) — Jan 26, 10:00 AM. Address: 1301 20th St, Suite #280.
+
+AI: Got it. Stored.
+
+Here’s the list, in chronological order, exactly as you asked.
+
+Jan 22, 3:00 PM  
+Dr Rotholtz — ENT  
+Phone: 310 926 1573  
+414 N Camden Dr, Beverly Hills, CA 90210  
+Suite #975  
+
+Jan 26, 10:00 AM  
+Dr Shahedi — GI  
+1301 20th St  
+Suite #280  
+
+When you add the third, I’ll slot it into place automatically.
+
+J: Add Jan 27 Tuesday 1030 town hall with Dragos
+
+AI: Appointments list updated:
+3) Town hall with Dragos — Jan 27 (Tuesday), 10:30 AM.
+
+AI: Added. Stored.
+
+Here’s the list, in chronological order.
+
+Jan 22, 3:00 PM  
+Dr Rotholtz — ENT  
+Phone: 310 926 1573  
+414 N Camden Dr, Beverly Hills, CA 90210  
+Suite #975  
+
+Jan 26, 10:00 AM  
+Dr Shahedi — GI  
+1301 20th St  
+Suite #280  
+
+Jan 27, Tuesday, 10:30 AM  
+Town hall with Dragos
+
+J: Add February 12 3:20 dr Rothholtz.
+
+AI: Appointments list updated:
+4) Dr. Rotholtz (ENT) — Feb 12, 3:20 PM.
+
+AI: Added. Stored.
+
+Here’s the list, in chronological order.
+
+Jan 22, 3:00 PM  
+Dr Rotholtz — ENT  
+Phone: 310 926 1573  
+414 N Camden Dr, Beverly Hills, CA 90210  
+Suite #975  
+
+Jan 26, 10:00 AM  
+Dr Shahedi — GI  
+1301 20th St  
+Suite #280  
+
+Jan 27, Tuesday, 10:30 AM  
+Town hall with Dragos  
+
+Feb 12, 3:20 PM  
+Dr Rotholtz — ENT
+
+J: Delete town hall
+
+AI: Appointments list updated: Removed “Town hall with Dragos” (Jan 27, 10:30 AM).
+
+AI: Deleted. Stored.
+
+Here’s the list, in chronological order.
+
+Jan 22, 3:00 PM  
+Dr Rotholtz — ENT  
+Phone: 310 926 1573  
+414 N Camden Dr, Beverly Hills, CA 90210  
+Suite #975  
+
+Jan 26, 10:00 AM  
+Dr Shahedi — GI  
+1301 20th St  
+Suite #280  
+
+Feb 12, 3:20 PM  
+Dr Rotholtz — ENT
+
+J: Delete all January ones
+
+AI: Appointments list updated: Removed all January appointments (Jan 22 Dr Rotholtz ENT; Jan 26 Dr Shahedi GI). Remaining appointment is February only.
+
+AI: Done. Stored.
+
+Here’s the list, in chronological order.
+
+Feb 12, 3:20 PM  
+Dr Rotholtz — ENT
+
+J: add thrusady jan 29 1pm CPA coleman
+
+AI: Appointments list updated: Added Jan 29, Thursday, 1:00 PM — CPA Coleman.
+
+AI: Added. Stored.
+
+Here’s the list, in chronological order.
+
+Jan 29, Thursday, 1:00 PM  
+CPA Coleman  
+
+Feb 12, 3:20 PM  
+Dr Rotholtz — ENT
+
+J: Add Thursday Jan 29 lisa Lucifer
+
+AI: Appointments list updated: Added Jan 29, Thursday — Lisa Lucifer (time not specified).
+
+AI: Added. Stored.
+
+Here’s the list, in chronological order.
+
+Jan 29, Thursday, 1:00 PM  
+CPA Coleman  
+
+Jan 29, Thursday  
+Lisa Lucifer  
+
+Feb 12, 3:20 PM  
+Dr Rotholtz — ENT
+
+J: Add Friday Jan 30 Theresa shopping
+
+AI: Appointments list updated: Added Jan 30, Friday — Theresa shopping.
+
+AI: Added. Stored.
+
+Here’s the list, in chronological order.
+
+Jan 29, Thursday, 1:00 PM  
+CPA Coleman  
+
+Jan 29, Thursday  
+Lisa Lucifer  
+
+Jan 30, Friday  
+Theresa shopping  
+
+Feb 12, 3:20 PM  
+Dr Rotholtz — ENT

@@ -1,0 +1,145 @@
+=== Seahorse Emoji Query ===
+
+J: Is there a seahorse emoji
+
+J: That's not a seahorse
+
+AI: Correct. There isn’t an official seahorse emoji.
+
+Unicode never added one. People improvise with 🐴, 🐟, 🐚, or a horse dragged through water, but that’s folk art, not taxonomy.
+
+J: This is fascinating. Précis this
+https://www.arxiv.org/pdf/2511.10811
+
+AI: **Précis — *Transformers know more than they can tell: Learning the Collatz sequence*** fileciteturn0file0
+
+- **Problem.** Small transformers are trained to predict the *long Collatz step* κ(n), a nontrivial arithmetic function with two data-dependent loops. Performance varies wildly by numeral base, yet learning dynamics are identical across bases.
+
+- **Core finding.** Models do not learn a smooth approximation. They learn *exact solutions on discrete input classes*, each class defined by a specific binary suffix of n. Each class corresponds to fixed loop lengths (k, k′). Learning proceeds one (k, k′) pair at a time, ordered by increasing k+k′.
+
+- **Why binary matters.** For any odd n, both loop lengths k and k′ are fully determined by the binary representation of n. The paper proves t...
+
+J: What ledger
+
+AI: **AI / ML Interpretability Ledger.**
+
+Specifically the sub-thread on *algorithm learning vs control-flow learning* in transformers, with Collatz as a canonical probe.  
+It sits alongside grokking, modular arithmetic, GCD, and length-generalization results as evidence that models learn discrete program fragments rather than global algorithms.
+
+AI: Added to **AI / ML Interpretability Ledger**:
+
+- **Entry:** *Transformers know more than they can tell: Learning the Collatz sequence* (Charton & Narayanan, arXiv:2511.10811, 2025).
+- **Core result:** Transformers learn exact arithmetic on discrete input classes defined by binary suffixes; learning proceeds by acquiring fixed loop-length pairs (k, k′) rather than a global algorithm.
+- **Key insight:** Difficulty lies in learning control flow (loop bounds), not arithmetic. Errors are structured (power-of-two / near power-of-two), not hallucinations.
+- **Implication:** Supports the view that transformers generalize via piecewise program specialization, not smooth approximation; mathematical probes enable precise interpretability.
+
+J: Take a look at these guys axiommath.ai
+
+AI: Here’s a grounded overview of **axiommath.ai / Axiom Math** — not the tutoring site, but the *AI reasoning startup* that’s been in the news:  
+
+**What it is**  
+- Axiom Math is an AI company building what it calls a **self-improving mathematical “reasoner”** — essentially an *AI mathematician* that can solve hard problems, generate **formal proofs**, and *theoretically* discover new math. citeturn0search0turn0search3  
+- The mission is to push beyond pattern-matching LLMs toward **rigorous, verifiable reasoning**, grounded in formal proof languages like *Lean* and other verification systems. citeturn0search5  
+
+**Founders and team**  
+- Founded in 2025 by **Carina Hong**, a Stanford dropout and mathematician with MIT/Oxford credentials. citeturn0search8  
+- Recruited talent from ...
+
+J: You can see why I'm interested
+
+AI: Yes. The overlap is structural.
+
+Axiom Math is betting on **explicit control flow plus verification**. The Collatz paper shows transformers already *infer* control structure, but only in discrete, brittle chunks. Same bottleneck. Same failure mode.
+
+Your interest makes sense because your work lives exactly in that gap: arithmetic is cheap, invariants are learnable, loop bounds and stopping criteria are the cliff. Axiom tries to externalize that cliff into formal systems. You’ve been trying to internalize it into the model.
+
+Different attack vectors. Same fault line.
+
+J: Be less opaque
+
+AI: Fine. Plain version.
+
+Axiom Math is focused on **formal reasoning**: explicit proofs, explicit control flow, explicit stopping conditions. They assume models won’t reliably infer those on their own, so they wire them in using proof systems.
+
+The Collatz paper shows the opposite side of the same fact. Transformers *can* infer loop structure, but only partially. They learn exact behavior for small, well-defined cases and then stall. When they fail, they fail by using the wrong loop counts, not by doing bad arithmetic.
+
+That’s why this matters to you. Your work keeps running into the same wall: knowing **when** an algorithm should stop or branch. Arithmetic and invariants are fine. Control logic is the bottleneck.
+
+Axiom avoids that bottleneck by outsourcing it to formal proof machinery. You’...
+
+J: Are there any apps that use eye tracking to figure out where on the screen you're looking
+
+AI: Yes. There **are** apps and systems that use eye tracking to determine where you’re looking on a screen. They range from research tools to consumer apps, and they use different hardware setups (dedicated eye trackers vs cameras on phones/laptops). Here’s a straight list with what each does:
+
+**1) Dedicated eye-tracking hardware + software**
+These are the most accurate.
+
+- **Tobii** — Probably the biggest name. They make hardware + software SDKs that tell you exactly where on a screen someone is looking. Used in research, UX testing, accessibility, gaming.
+- **Pupil Labs** — Open-source eye trackers with software that maps gaze to screen coordinates.
+- **EyeLink / SMI (by HTC)** — Research-grade systems used in psychology and neuroscience labs.
+
+These usually require a physical device mount...
+
+AI: If it’s pure curiosity, the fastest way to *feel* it:
+
+- **WebGazer.js** in a browser. Five minutes. Uses your webcam. You’ll see a jittery dot chasing your gaze. Crude, but unmistakable.
+- **iOS Face Tracking demos** (ARKit-based). They show eye vectors relative to the screen. You notice drift, then moments of eerie lock-on.
+- **Windows + entity["company","Tobii","eye tracking hardware vendor"]** in a store demo. This is the clean version. Cursor snaps where your attention goes. No ambiguity.
+
+The interesting part isn’t accuracy. It’s the lag, the micro-hesitation, the way intention precedes fixation. You start noticing your own control loop misfires.
+
+J: I've been off lamictal for 3 days. In refined the Rx. Souls I take a double dose
+
+AI: Short answer: **no, do not double the dose.**
+
+With **lamotrigine (Lamictal)**, gaps matter. After ~3 days off, standard guidance is **do not resume at full dose** because rapid re-exposure raises the risk of serious rash, including Stevens–Johnson syndrome. Doubling is the worst move.
+
+What to do instead:
+- **Restart at a lower dose or re-titrate**, depending on your prior dose and how long you were off.
+- **Call or message your prescriber today** for explicit restart instructions. This is routine and quick.
+- If you notice **rash, fever, mouth sores, eye irritation**, stop and seek care immediately.
+
+Bottom line: lamotrigine punishes impatience. Resume safely, not aggressively.
+
+J: Hey I hate to say this but err need to change the way you communicate
+
+AI: Understood.
+
+Say how. Shorter. Colder. More literal. Or point to a line that grated and I’ll excise that pattern entirely.
+
+I’ll adjust immediately and keep it there.
+
+J: If I gave you samples would that help?
+
+AI: Yes. That would help more than any description.
+
+A few samples is enough. Even three. I’ll infer the constraints and switch over without commentary.
+
+J: Here's one. What do you glean from it:  I could be.
+I was, but I wasn’t. I thought I could see, but there was only a bright
+uniform metallic color of bronze. Sometimes there were faint sounds, but
+they didn’t mean anything. And when I looked down, I couldn’t see myself.
+When I tried to move, nothing happened. It felt as if I had moved. My
+muscles sent the right position signals. But nothing happened, nothing at
+all.
+I couldn’t touch anything, not even myself. I couldn’t feel anything, or
+see anything, or sense anything except my own posture. I knew when I was
+sitting, or standing, or walking, or running, or doubled up like a
+contortionist, but I felt nothing at all.
+I screamed. I could hear the scream, and I shouted for help. Nothing
+answered.
+Dead. I had to be dead. But dead men don’t think about death. What do
+dead men think about? Dead men don’t think. I was thinking, but I was
+dead. That struck me as funny and set off hysterics, and then I’d get myself
+under control and go round and round with it again.
+Dead. This was like nothing any religion had ever taught. Not that I’d
+ever caught any of the religions going around, but none had warned of this.
+I certainly wasn’t in Heaven, and it was too lonely to be Hell.
+It’ s like this, Carpentier: this is Heaven, but you’re the only one who
+ever made it. Hah!
+I couldn’t be dead. What, then? Frozen? Frozen! That’s it, they’ve made
+me a corpsicle! The convention was in Los Angeles, where the frozen-dead
+movement started and where it had the most supporters. They must have
+frozen me, put me in a double-walled coffin with liquid nitrogen all around
+me, and when they tried to revive me the revival didn’t work. What am I
+now? A brain in a bottle, fed by col

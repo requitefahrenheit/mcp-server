@@ -1,0 +1,142 @@
+=== Image to video comparison ===
+
+J: I find Google flow to be pretty restrictive. Which of  the commercial   image to video services are the most permissive
+
+AI: If Google’s flow feels restrictive, here's a direct comparison of major commercial-level **image‑to‑video AI services** based on the **most permissive licensing** for commercial use:
+
+---
+
+## 1. **Adobe Firefly – Generate Video (Image‑to‑Video)**
+- Available in public beta since February 2025. Offers both image‑to‑video and text‑to‑video capabilities up to 1080p, 5‑second clips citeturn1news30.
+- Trained exclusively on licensed or public domain content. Adobe markets it as “commercially safe,” letting users use outputs in professional production without legal risk citeturn1search12turn1news30.
+- Unless flagged as a beta feature explicitly disallowing commercial use, you may use outputs in commercial projects — attribution not required citeturn1search12.
+
+**🟢 Most permissive in te...
+
+J: I meant permissive as in adult
+
+AI: You want adult‑permissive image-to-video AI tools—platforms that allow you to generate explicit content (NSFW) from still images. Here's what's out there, based on current reports and policy details:
+
+---
+
+## 🧨 Platforms Known for Permissive NSFW Video Generation
+
+### MakeFilm (also “AI Pirate” clone)
+- Offers an **NSFW image-to-video** generator that explicitly supports adult content.
+- Promises **user ownership of outputs** and emphasizes no retention of data after processing citeturn0search0.
+- The platform’s marketing touts advanced customization, artistic control, and commercial/creative freedom within the NSFW space: explicitly adult‑rated options are included citeturn0search0.
+
+### FunFun AI’s NSFW Video Generator
+- Clarifies its **NSFW video tool is explicitly adult**, allows...
+
+J: Do any of these slow you to continue a video you've already made
+
+AI: None of the platforms we've discussed—MakeFilm, FunFun AI, PixelDojo, or SendFame—currently offer the ability to *extend or continue* an existing video once it’s been generated. Here's what the current landscape shows:
+
+---
+
+### ❌ Adult‑permissive platforms (MakeFilm, FunFun AI, PixelDojo, SendFame)
+- They allow you to upload images and generate new short NSFW videos.
+- They do **not** offer a feature to take an existing video and continue it with new frames or extended scenes.
+- No documentation or user reports support the existence of a continuation/extend workflow for already-generated videos.
+
+---
+
+### ✅ Platforms with video extension features (non-adult‑permissive)
+- **Runway Gen‑4** includes an **Extend** tool—but only on videos **originally generated within Runway**, not videos crea...
+
+J: What's the most permissive  that allows video extension
+
+AI: As of now, the **most permissive platform that allows video extension**—though **not for NSFW or adult content**—is:
+
+---
+
+### 🔶 **Runway (Gen‑2 & Gen‑3/4)**
+- **Extension Capability**: Yes. Runway allows seamless video extension through its “**Extend**” tool. You can generate a new clip from the end of a previous one, guided by text or image prompts. Chaining multiple extensions can get you up to ~40s total.
+- **Input Requirements**: Only works on **Runway-generated** videos. You cannot upload arbitrary external video and extend it.
+- **Permissions**: Commercial use is allowed. You own the output fully. However, **Runway strictly prohibits NSFW, violent, or sexually explicit content** in any form ([Runway TOS](https://runwayml.com/legal/acceptable-use-policy?utm_source=chatgpt.com)).
+- **...
+
+J: Of the commercial adult image to video services you mentioned search and cfeate a report of their capabikities pricing etc
+
+J: Of the commercial adult image to video services you mentioned search and cfeate a report of their capabikities pricing etc
+
+AI: To create a detailed report on commercial adult image-to-video services, could you please confirm which specific providers you want covered? You previously mentioned MakeFilm, FunFun AI, PixelDojo, and SendFame. Should I focus only on these, or include others as well? Also, let me know if you're interested in any of the following: 
+
+1. Pricing tiers (free vs paid features)
+2. Video duration limits and resolution
+3. NSFW content rules and moderation (how restrictive or permissive)
+4. Upload vs generate vs extend options
+5. Output ownership and licensing
+
+Please confirm or add more points you'd like covered.
+
+J: Include all. I care about 1,2,3,4
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll compile a detailed report on commercial adult image-to-video services, including MakeFilm, FunFun AI, PixelDojo, SendFame, and any other relevant platforms. The report will cover pricing tiers, video duration and resolution, NSFW content rules, upload vs generation vs extension capabilities, and more.\n\nI'll let you know as soon as the report is ready.",
+  "title": "Adult Image-to-Video Services: Capabilities and Pricing Comparison",
+  "prompt": "Create a comprehensive report comparing commercial adult image-to-video AI services, including MakeFilm, FunFun AI, PixelDojo, SendFame, and any other relevant or leading platforms that allow NSFW content. For each platform, inc...
+
+AI: Understood. I’ll compile a detailed report on commercial adult image-to-video services, including MakeFilm, FunFun AI, PixelDojo, SendFame, and any other relevant platforms. The report will cover pricing tiers, video duration and resolution, NSFW content rules, upload vs generation vs extension capabilities, and more.
+
+I'll let you know as soon as the report is ready.
+
+AI: # Comparison of NSFW Image-to-Video AI Services
+
+This report compares several commercial **adult image-to-video AI services** – **MakeFilm**, **FunFun AI**, **PixelDojo**, **SendFame**, and **SoulGen** – across key aspects. For each platform, we detail pricing plans, video length/resolution limits, NSFW content policies, input methods (upload vs. generation vs. extension), and content ownership rights. A summary table is provided below, followed by detailed breakdowns per platform.
+
+## Summary of Key Features
+
+| Platform    | Free Tier          | Paid Plans (Monthly)            | Max Video Length       | Max Resolution        | NSFW Content Policy                 | Input Methods                   | Ownership/Use Rights                   |
+|-------------|--------------------|---------------...
+
+J: create a table listing time and dollar per time for each one
+
+AI: To create the table accurately, can you clarify what you mean by "time"? Are you referring to:
+
+1. Video duration per generation (e.g., 6 seconds per clip)
+2. Time taken to generate one video (e.g., 30 seconds to process)
+3. Amount of video time you get per dollar spent (e.g., total video seconds/minutes per dollar)
+
+Let me know which interpretation you want, or if it's a combination.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I'll calculate and compare the approximate video duration you get per dollar spent for each platform, based on their pricing and generation limits. This will give you a quick TL;DR-style view of value per dollar.\n\nI'll report back shortly with the table.",
+  "title": "TL;DR Table: Video Duration Per Dollar for NSFW Image-to-Video AI Tools",
+  "prompt": "Produce a TL;DR-style summary table for adult-permissive image-to-video AI platforms, including MakeFilm, FunFun AI, PixelDojo, SendFame, and SoulGen.\n\nThe table should estimate the amount of video duration (in seconds or minutes) a user gets per dollar spent. Include these metrics:\n- Platform name\n- Monthly subscription cost...
+
+AI: Got it. I'll calculate and compare the approximate video duration you get per dollar spent for each platform, based on their pricing and generation limits. This will give you a quick TL;DR-style view of value per dollar.
+
+I'll report back shortly with the table.
+
+AI: Here’s the TL;DR table showing **video time per dollar** across top NSFW image-to-video AI tools:
+
+| Platform     | Cost/mo | Avg Clip Length | Est. Clips/mo | Total Video Time | $/Minute Video |
+|--------------|---------|------------------|----------------|------------------|----------------|
+| **MakeFilm** | $29     | 6 sec            | ~53            | ~5.3 min         | **$5.47**      |
+| **FunFun AI**| $12     | 6 sec            | ~100*          | ~10 min*         | **$1.20**      |
+| **PixelDojo**| $25     | 5 sec            | ~80            | ~6.7 min         | **$3.73**      |
+| **SendFame** | $25     | 5 sec            | ~50            | ~4.2 min         | **$6.00**      |
+| **SoulGen**  | $12.99  | 6–20 sec         | ~60*           | ~6–20 min*       | **$0.65–2.16** |
+
+**Notes:*...
+
+J: I only want permissive image to video
+
+AI: Understood. Here's the **revised TL;DR table** showing only **adult-permissive** (NSFW-allowed) **image-to-video** services and their estimated video output value:
+
+---
+
+### 🟣 **NSFW Image-to-Video: Cost Efficiency per Minute**
+
+| Platform     | Monthly Cost | Avg Clip Length | Est. Clips/Month | Total Video Time | Cost per Minute |
+|--------------|--------------|------------------|-------------------|------------------|-----------------|
+| **SoulGen**  | $12.99       | 6–20 sec         | ~60*              | 6–20 min         | **$0.65–2.16**  |
+| **FunFun AI**| $12          | 6 sec            | ~100*             | 10 min           | **$1.20**       |
+| **PixelDojo**| $25          | 5 sec            | ~80               | 6.7 min          | **$3.73**       |
+| **MakeFilm** | $29          | 6...

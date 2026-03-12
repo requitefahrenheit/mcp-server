@@ -1,0 +1,26 @@
+=== Wegovy Side Effects ===
+
+J: What Ste the side effects of wagovy and related drugs
+
+AI: Here’s a direct list of the **side effects associated with Wegovy and related drugs** (Ozempic, Rybelsus, Mounjaro, Zepbound, etc.). These belong to a class called **GLP-1 receptor agonists** (gut hormone mimics used for weight loss and/or diabetes).
+
+**1. Very common / expected (digestive system effects)**  
+These happen in many people, especially early in treatment:  
+• **Nausea** — the most common complaint. citeturn0search1turn0search2  
+• **Vomiting** and **diarrhea**. citeturn0search1  
+• **Constipation** and **stomach pain**. citeturn0search1  
+• **Bloating, gas, belching**. citeturn0search1  
+• **Headache, fatigue, dizziness**. citeturn0search1
+
+**2. Less common / moderate**  
+• **Low blood sugar (hypoglycemia)** in people with diabetes, especially if used with insu...
+
+J: Did anyone whine the impact sights of the wtc survive on 9/11
+
+AI: Yes. A small number of people **inside the impact zones** of the entity["point_of_interest","World Trade Center","New York City, US"] survived on 9/11.
+
+**North Tower (WTC 1)**  
+entity["sports_event","September 11 attacks","2001 US terrorist attacks"] context first. entity["sports_event","American Airlines Flight 11","hijacked flight 2001"] struck floors 93–99. At least **18 people** from those floors escaped. Stairwell A remained passable, smoke-filled but intact. They moved down through chaos and lived.
+
+**South Tower (WTC 2)**  
+entity["sports_event","United Airlines Flight 175","hijacked flight 2001"] hit floors 77–85. Here the story thins. **About five people** from the impact zone survived. One cluster emerged from floor 78 using Stairwell A after navigating around blast...

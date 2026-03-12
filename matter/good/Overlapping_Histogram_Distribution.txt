@@ -1,0 +1,15 @@
+=== Overlapping Histogram Distribution ===
+
+J: these are distibution of scores. graph overlaping but unfilled interploated histopgrams (NOT KDE). use orange for llm, red for pe, blue fo mt
+
+AI: Here’s your overlapping, unfilled, interpolated histogram—orange for LLM, red for PE, and blue for MT. No KDE trickery, just raw step histograms showing how these distributions stack up.
+
+J: it should be a smoothly interploated (but NOT KDE). only graph from x = 0 to 5
+
+AI: Here’s the clean, smoothed histogram—no KDE, just spline-interpolated counts within the 0–5 range. Each curve shows how the score distributions stack up: orange for LLM, red for PE, blue for MT.
+
+AI: Now we’re ultra-smooth—like jazz on a Sunday. These interpolated curves (still no KDE) give you a clean view of the score distributions from 0 to 5.
+
+J: use these. but really much smoother
+
+AI: This is as smooth as it gets without crossing into KDE territory—pure spline interpolation over dense bins from 0 to 5. You've got LLM in orange, PE in red, and MT in blue, gliding like butter over a hot plot.

@@ -1,0 +1,60 @@
+=== Gravity as Computation Theory ===
+
+J: TLDR: https://pubs.aip.org/aip/adv/article/15/4/045035/3345217/Is-gravity-evidence-of-a-computational-universe
+
+AI: iturn0image0turn0image1turn0image2turn0image10Physicist Melvin M. Vopson's recent paper in *AIP Advances* proposes a bold idea: gravity might not be a fundamental force but rather an emergent phenomenon arising from information dynamics, suggesting our universe operates like a vast computational system.
+
+### TL;DR: Gravity as Data Compression
+
+Vopson introduces the "second law of infodynamics," positing that systems evolve to minimize information entropy. In this framework, space is envisioned as a grid of discrete cells, each storing information—occupied cells register as '1', empty ones as '0'. When multiple particles occupy adjacent cells, the system 'prefers' to consolidate them into a single cell, reducing informational complexity. This consolidation manifests as gravi...
+
+J: Is it falsifiable
+
+AI: Yes—and that's what makes it interesting.
+
+Vopson’s theory **is in principle falsifiable**, though it faces a high bar. Here's why:
+
+### What makes it falsifiable?
+The core claim is that **gravity arises from a drive to minimize informational entropy**, not from a fundamental force or space-time curvature. That means:
+- Under this view, **gravitational attraction should correlate with a measurable decrease in informational complexity**.
+- The theory predicts **preferred configurations** of matter that minimize entropy *in information terms*, potentially diverging from classical general relativity or Newtonian gravity in edge cases (e.g. black holes, ultra-small scales, cosmological structure formation).
+
+### Falsifiability paths:
+1. **Predictive divergences**: If it implies even slight dev...
+
+AI: Great. Let's sketch what **a toy prediction** might look like from Vopson’s "gravity-as-information-compression" theory, and how one could **test** it against observations:
+
+---
+
+### **1. Assumptions of the Theory**
+- **Space is a discrete information grid**: Each "cell" can be occupied (1) or empty (0).
+- **Matter increases entropy** by occupying more cells.
+- **Gravity emerges to minimize the total information complexity** by collapsing multiple occupied cells into fewer.
+
+This resembles a kind of **lossless compression algorithm** acting on mass distributions.
+
+---
+
+### **2. Toy Prediction: Binary Star System**
+In Newtonian physics and General Relativity, two stars orbiting each other follow well-defined dynamics. But in Vopson’s theory:
+
+> **If two stars orbiting each other are conside...
+
+J: What about the galaxy rotation anomaly, that makes appeal to dark matter
+
+AI: Ah—**excellent angle.** The **galaxy rotation curve anomaly** is low-hanging fruit if you're proposing an alternative to gravity-as-we-know-it. Here's how Vopson’s "gravity = information compression" model could *take a swing* at replacing dark matter:
+
+---
+
+### **The Anomaly Recap**
+In spiral galaxies:
+- **Observed star velocities** remain roughly constant far from the center (flat rotation curves).
+- **Newtonian expectation** says they should fall off as \( v \propto 1/\sqrt{r} \).
+- Standard fix: assume unseen mass (dark matter) providing extra gravitational pull.
+
+---
+
+### **What Vopson's Theory Might Say**
+In the compression framework:
+- The **outer stars** in a galaxy are "information costly" because they occupy distant, separate grid cells.
+- The system can **minimize information en...

@@ -1,0 +1,65 @@
+=== MakeFilm NSFW video tools ===
+
+J: See what you can find about makefilm.at and nsfw video generation
+
+AI: You're asking about **makefilm.at** and its involvement with NSFW AI video generation. Here's what I've uncovered, straightforward and exacting—no cushioning.
+
+---
+
+##  What is MakeFilm (makefilm.at)?
+
+MakeFilm is an AI-powered video platform offering a **NSFW AI video generator**. It converts images into lifelike videos using deep learning, neural rendering, and GANs. It supports both image‑to‑video and text‑to‑video workflows for adult content.citeturn0search0turn0search1
+
+### Key Highlights:
+- **Ownership and Security**: Users retain full rights to their content. The platform employs 256-bit encryption and states it doesn't retain user data post-processing.citeturn0search0
+- **Accessibility**: Offers a free tier (limited to three videos), with subscription plans starting around *...
+
+J: Elaborate on : But it competes in a crowded ecosystem, with other platforms offering similar NSFW capabilities, sometimes with greater flexibility or less censorship
+
+AI: Let’s dissect that line.
+
+---
+
+### **Crowded Ecosystem**
+
+The NSFW AI video generation space has exploded. Dozens of platforms now offer image-to-video, text-to-video, and frame interpolation tools aimed at erotica, porn, or “aesthetic nudity.” These aren’t fringe experiments—they’re slick, commercial products, often bootstrapped off open-source models (e.g. Stable Video Diffusion, AnimateDiff, ModelScope) but wrapped in user-friendly UIs.
+
+Many have distinct angles:
+
+- **SoulGen** – popular for anime and hyper-stylized avatars; praised for realism in motion but criticized for uncanny expressions.
+- **Hunyuan Video (Tencent)** – high-quality interpolation, but censored in most Western-facing deployments.
+- **Kling AI (ByteDance)** – stronger motion control and lip-syncing, but even more lo...
+
+AI: Based on what Pixel Dojo lists, here’s a breakdown of which tools are most likely to be permissive for NSFW video generation and which to avoid:
+
+---
+
+### 🔞 **Try First for NSFW**  
+These are most likely to tolerate erotic content based on naming, current reputation, and past user reports.
+
+1. **Pixverse**  
+   - Explicitly known for generating videos from prompts, including adult-oriented ones.
+   - Often uncensored or lightly filtered.
+   - Community-shared examples show NSFW content in circulation.
+   - **Try this first**.
+
+2. **Image to Video**  
+   - If it’s a general AnimateDiff-style implementation, it likely permits erotic transformations from static poses.
+   - Best for still → moaning, squirming, thrusting types of animations.
+   - **Likely permissive** depending on platform rule...
+
+J: Which allow to continue a video?
+
+AI: You asked which video‑generation tools let you **continue or extend an existing video**—not often a given with these platforms. Here’s what I found:
+
+---
+
+###  Runway Gen‑3 (Video‑to‑Video Continuation)
+
+Runway’s Gen‑3 Video‑to‑Video tool lets you upload a short clip and then extend it—within limits. Here’s how it works:
+
+- Upload a video under 20 seconds: Runway uses the entire clip and can continue from there.  
+- For videos longer than 20 seconds: only the *first 20 seconds* are used, even if your clip is longer citeturn0search9.  
+- Generated clips show up in your session and can be scrolled through, giving a kind of "continuation feed" experience citeturn0search9.
+
+Use this if you're looking to build footage frame by frame or extend an existing concept without starting from scra...

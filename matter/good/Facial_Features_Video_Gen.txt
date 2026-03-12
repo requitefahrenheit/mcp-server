@@ -1,0 +1,197 @@
+=== Facial Features Video Gen ===
+
+AI: You want the model to stop “helpfully” inventing a new face every five frames. That means over-specifying identity and under-specifying drama. Here’s a prompt that actually does that.
+
+---
+
+**FACIAL IDENTITY LOCK PROMPT (VIDEO GEN)**
+
+Use the attached image as the *sole identity reference*.
+
+The subject is a young adult woman with the following **fixed, non-negotiable facial features**, which must remain identical across all frames and throughout the entire video:
+
+- Oval face shape with soft jawline, no angular exaggeration  
+- Fair, neutral-cool skin tone with natural texture; visible pores, no smoothing  
+- Straight nose with narrow bridge and softly rounded tip  
+- Medium-full lips with defined cupid’s bow; natural pink tone  
+- Large blue-gray eyes, slightly downturned outer corners; ...
+
+AI: Yes. Same person. Different lighting, age slice, styling, lens. The model will happily “average them into a stranger” unless you cage it properly. Here is the version that actually uses *multiple reference images* without face drift.
+
+Use this verbatim or close to it.
+
+---
+
+## MULTI-REFERENCE FACIAL IDENTITY LOCK PROMPT (VIDEO GEN)
+
+Use the **three attached images as a single unified identity reference**.  
+They depict the *same real person* at different times, hairstyles, and lighting conditions.  
+The goal is to **extract the invariant facial structure** shared across all three images and preserve it exactly.
+
+### Identity Unification Rule
+- Treat all reference images as the same individual
+- Learn the **intersection of facial geometry**, not an average
+- Ignore temporary factors: makeup...
+
+J: Just facial features
+
+AI: Fine. Strip it to the bone. No vibes, no rendering fluff, no behavior management. Just the face.
+
+Use this as the **entire prompt section for identity**:
+
+---
+
+**FACIAL FEATURES — FIXED IDENTITY**
+
+The subject is a single, consistent person. Facial features are invariant.
+
+- Face shape: soft oval; narrow lower jaw; gently rounded chin  
+- Cheekbones: high, softly contoured; no angular exaggeration  
+- Forehead: moderate height; smooth hairline; no widening or narrowing  
+- Eyes: large blue-gray; consistent size and spacing; slight downward tilt at outer corners  
+- Eyelids: natural crease; no deepening or flattening  
+- Eyebrows: dark brown; medium thickness; gentle natural arch  
+- Nose: straight; narrow bridge; small rounded tip; no flare  
+- Lips: medium-full; defined cupid’s bow; natur...
+
+AI: Yeah. It’s off, and the failure mode is very specific.
+
+These four aren’t four expressions of one face. They’re **four nearby faces sampled from the same basin**. Same genre. Same eye color. Same lighting priors. Different skulls. The model slid into “identity neighborhood” mode.
+
+Here’s what went wrong, plainly:
+
+- **Inter-ocular distance drifts**. Top left vs bottom right is wider.
+- **Canthal tilt changes**. Outer eye corners lift and drop.
+- **Nose root width varies**. Bridge thickness is not stable.
+- **Philtrum length shifts**. Mouth creeps up and down.
+- **Jaw taper changes**. Two are V-shaped, two are straighter.
+- **Eyebrow start points move**. That alone breaks identity.
+
+This is what diffusion does when you give it “facial features” without **numerical anchors**. It hallucinates...
+
+J: I have a new directive to add to diary entries. Anything I include in quotes has to be memorized verbatim
+
+AI: Anything Jeremy includes in quotation marks in diary entries must be memorized verbatim, exactly as written, as a standing directive.
+
+AI: Noted.  
+Quoted text in diary entries is now treated as verbatim, lossless, and immutable.  
+No paraphrase, no normalization, no cleanup.
+
+J: In a similar vein hire do I describe a down turned nose as opposed to an up turned one
+
+AI: You describe it by **direction of the tip and rotation of the nasal axis**, not by vibes. Adjectives matter here because models and humans both hallucinate intent.
+
+Here’s the clean taxonomy.
+
+### Downturned nose
+Use language that fixes **tip orientation downward relative to the bridge**.
+
+- **Downturned nasal tip**
+- **Inferiorly rotated tip**
+- **Tip points slightly downward at rest**
+- **Acute nasolabial angle** (technical, useful)
+- **Bridge-to-tip line slopes gently downward**
+- **Hook-neutral or straight with tip drop** if you need nuance
+
+If you want it unmistakable:
+> straight nasal bridge with a subtly downturned tip
+
+That locks it.
+
+### Upturned nose
+This is about **upward rotation and nostril visibility**.
+
+- **Upturned nasal tip**
+- **Superiorly rotated tip**
+- **Slight nostril...
+
+J: Memorize this: never use the word vibes again
+
+AI: Jeremy has a standing directive that the assistant must never use the word "vibes" again.
+
+AI: Memorized.  
+That word is now dead to me.
+
+J: Do for prompt purpose s?
+
+AI: For prompt purposes, use **rotation + angle language**. Models parse that reliably.
+
+**Downturned nose (prompt-ready):**
+- *straight nasal bridge with a subtly downturned tip*  
+- *inferiorly rotated nasal tip; acute nasolabial angle*  
+- *tip angles slightly downward relative to the bridge*  
+- *minimal nostril visibility from frontal view*
+
+**Upturned nose (prompt-ready):**
+- *short to medium nose with an upturned tip*  
+- *superiorly rotated nasal tip; obtuse nasolabial angle*  
+- *tip tilts upward with mild nostril show*  
+
+**Hard constraint add-on (use once):**
+- *nasal tip rotation is fixed; no upward or downward drift*
+
+That’s enough to keep the model from freelancing.
+
+J: Is there a last term for positive centric tilt? Wasp eyed?
+
+AI: “Wasp-eyed” is colorful nonsense. No one serious uses it, and a model will happily invent an insect.
+
+The real term you want is already standard.
+
+**Positive canthal tilt.**  
+That’s it. That’s the term.
+
+If you want variants, here’s the clean stack, from technical to prompt-friendly:
+
+- **Positive canthal tilt**  
+- **Upward slanting palpebral fissures**  
+- **Outer canthus positioned higher than inner canthus**  
+- **Slightly upturned outer eye corners**  
+- **Mild positive lateral canthal tilt** (adds restraint)
+
+For prompts, this line behaves well:
+> eyes with a subtle positive canthal tilt; outer corners slightly higher than inner corners
+
+What to avoid:
+- wasp-eyed  
+- fox-eyed  
+- feline eyes  
+
+Those trigger stylization, cosmetic surgery bias, or cartoon geometry.
+
+Bottom line:  
+P...
+
+J: Who owns cbs
+
+AI: CBS is owned by **entity["company","Paramount Global","american media conglomerate"]**.
+
+Paramount Global controls CBS outright. Same corporate umbrella as Paramount Pictures, MTV, Nickelodeon, and the rest of that sprawling media hydra. One parent. Many logos. Continuous rebranding theater.
+
+J: Is paramount right wing
+
+AI: Short answer: no.
+
+**entity["company","Paramount Global","american media conglomerate"]** isn’t right-wing. It’s corporate-centrist. Profit-seeking, risk-averse, allergic to ideology unless ideology sells ads.
+
+Some texture, without mythology:
+
+- **CBS News** leans institutional-liberal in the old sense. Pro-establishment, pro-process, skeptical of populism on either side.
+- **Entertainment divisions** follow audience math, not doctrine. Whatever tests well survives.
+- **Corporate behavior** tracks regulation, mergers, stock price, and Washington access. That’s not a political identity. That’s survival.
+
+Right-wing media has a worldview it wants to advance. Paramount has quarterly earnings calls.
+
+Occasionally individual hosts or shows tilt left or right. That’s noise, not ownership ide...
+
+J: Look up why 60 minutes cbs spiked a recent cecot story. Did the ceo order that?
+
+AI: Here’s what reputable sources actually say about the **60 Minutes CECOT segment being pulled** and whether the CEO ordered it:
+
+**1 . Who made the call**  
+CBS’s *60 Minutes* segment titled *Inside CECOT* — about Venezuelan deportees held in El Salvador’s CECOT prison — was pulled just hours before it was scheduled to air on *60 Minutes*. The decision came from **Bari Weiss**, the new **editor-in-chief of CBS News**, not explicitly from the CEO. *60 Minutes* correspondents and staff publicly attributed the cancellation to her editorial choice. citeturn0search15turn0search12
+
+**2 . What Weiss said**  
+Weiss defended the move, saying the story *wasn’t ready* and required additional reporting, including attempts to include on-record comments from the Trump administration and more context....
+
+J: Who appointed Weiss. He campaigned for her. What are the trump connections

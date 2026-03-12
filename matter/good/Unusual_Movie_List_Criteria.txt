@@ -1,0 +1,178 @@
+=== Unusual Movie List Criteria ===
+
+J: I want a list of the 100 best reviewed but unusual movies of this century. Foreign or domestic. First  just the titles then the stnopses
+
+AI: To make sure this list fits what you're after, could you clarify a few things:
+
+1. What qualifies as 'unusual'? Are you looking for surreal, experimental, genre-defying, narratively unconventional, or just under-the-radar films?
+2. Should these be feature-length only, or are short films acceptable?
+3. Are there specific regions, languages, or genres you want more of (e.g., more Asian cinema, horror, animation)?
+4. Do you want this list based strictly on critical reception (e.g., Rotten Tomatoes, Metacritic, Cannes winners), or should cult acclaim count too?
+5. Are you okay with including films up to the current year, 2025?
+
+Let me know so I can compile a precise and compelling list.
+
+J: 1. Hard to say. 2. Feature. 3 any. 4 50-50. 5 yes
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll gather a list of 100 of the best-reviewed, unusual feature-length films released since 2000—foreign and domestic—with a mix of critical acclaim and cult status. First, I’ll return just the titles. I’ll follow up with synopses afterward.",
+  "title": "100 Best Reviewed Unusual Films Since 2000",
+  "prompt": "Compile a list of 100 of the best-reviewed, unusual feature-length films released between 2000 and 2025. Films may be from any country and in any language. They should be considered unusual in form, content, structure, genre-bending, or tone—surrealism, experimentation, or distinctive storytelling all qualify. Include both critically acclaimed and cult-favorite titles,...
+
+AI: Understood. I’ll gather a list of 100 of the best-reviewed, unusual feature-length films released since 2000—foreign and domestic—with a mix of critical acclaim and cult status. First, I’ll return just the titles. I’ll follow up with synopses afterward.
+
+AI: # 100 Unusual Feature-Length Films (2000–2025)
+
+1. Mulholland Drive (2001)  
+2. Spirited Away (2001)  
+3. Pan's Labyrinth (2006)  
+4. Eternal Sunshine of the Spotless Mind (2004)  
+5. Synecdoche, New York (2008)  
+6. Dogville (2003)  
+7. Uncle Boonmee Who Can Recall His Past Lives (2010)  
+8. Everything Everywhere All At Once (2022)  
+9. Parasite (2019)  
+10. The Tree of Life (2011)  
+11. Holy Motors (2012)  
+12. The Lobster (2015)  
+13. Dogtooth (2009)  
+14. Under the Skin (2013)  
+15. Enter the Void (2009)  
+16. The Lighthouse (2019)  
+17. Memento (2000)  
+18. Werckmeister Harmonies (2000)  
+19. Songs from the Second Floor (2000)  
+20. Waking Life (2001)  
+21. Waltz with Bashir (2008)  
+22. Anomalisa (2015)  
+23. Black Swan (2010)  
+24. 3-Iron (2004)  
+25. Battle Royale (2000)  
+26. The ...
+
+J: And synposes
+
+AI: ### 98. **One Cut of the Dead (2017)**
+
+A low-budget Japanese zombie film flips expectations with a genius twist. A film crew spends the night shooting a one‑take horror movie inside an abandoned WWII-era water treatment plant. When real zombies attack, the cast and crew scramble for survival. As chaos erupts both in front of and behind the camera, the narrative wiggles through layers of reality—revealing an elaborate, affectionate, unexpectedly comedic love letter to indie filmmaking. What starts as shambling horror blossoms into clever, heartfelt meta-commentary on collaboration and creativity.
+
+---
+
+That’s the official synopsis for #98. Want me to keep going—synopses for 99 and 100? Or adjustments?
+
+AI: ### 93. **Mind Game (2004)**  
+A disillusioned young manga artist named Nishi reunites with his childhood crush, Myon, at her family's yakitori restaurant. Two yakuza burst in, and in a panic-filled moment, Nishi is shot and dies—only for his desperate plea to life to land him before a surreal, shape-shifting “God” in a psychedelic limbo citeturn0search0turn0search9. Defying oblivion, Nishi barges back into his own body and hijacks the gun—comically using his butt—killing the yakuza and plunging into a chaotic escape that ends with him, Myon, and her sister Yan swallowed whole by a colossal whale citeturn0search9turn0search10.
+
+Inside the whale’s belly, the trio encounters a former gangster who’s built a bizarre communal home amid surreal surroundings. As they adapt—learning to dra...
+
+AI: ### 92. **Atlantics (2019)**  
+Set in Dakar, Senegal, *Atlantics* follows a young woman named Ada, who is betrothed to a wealthy man but in love with a construction worker, Souleiman. After Souleiman and his fellow laborers disappear at sea—having left in protest over months of unpaid wages—strange phenomena begin to stir in the city.
+
+Soon, Ada’s wedding bed catches fire. Women fall into trances. Police investigations go nowhere. The missing men seem to return—inhabiting others’ bodies, seeking justice from the man who exploited them. What begins as a love story unfolds into a haunting fusion of romance, social realism, and ghost story—rendered through dreamlike cinematography and atmospheric restraint.
+
+Mati Diop’s debut won the Grand Prix at Cannes. It’s a political fable wrapped in mag...
+
+AI: ### 91. **Gandu (2010)**
+
+**Gandu** is a black-and-white Bengali art‑drama that centers on a nameless teenager in Kolkata, known only by a derogatory nickname. He channels his frustrations through impromptu rap performances, stealing money from his mother's boyfriend to fuel his drug use and dreams of escape citeturn0search0turn0search6. His life changes after befriending a rickshaw puller, and they embark on a drug-fueled hallucination fueled by datura, which shatters the boundary between reality and fantasy citeturn0search0turn0search8.
+
+During his trip, Gandu becomes aware—via a meta-reflexive scene—that he himself is a character in a film being shot. After winning a lottery, he spirals into a surreal climax, including an explicit sex scene presented in sudden bursts of color be...
+
+AI: ### 89. **November (2017)**  
+Set in a mythic 19th-century Estonian village, *November* is a surreal folk horror tale where werewolves, ghosts, plague-personified spirits, and mechanical demons called *kratts* coexist with starving peasants and doomed lovers. Liina, a peasant girl, longs for the heart of Hans, who is instead entranced by a German baroness.  
+Shot in stark, luminous black-and-white, the film is based on Estonian folklore and the novel *Rehepapp*. It weaves grotesque humor, gothic imagery, and pagan superstition into a hypnotic meditation on desire and death. Imagine Béla Tarr meets *The Brothers Grimm* by way of *The Witch*.  
+
+---
+
+### 86. **Mad God (2021)**  
+A nightmarish stop-motion descent into a decaying dystopia, *Mad God* is a dialogue-free odyssey through industria...
+
+AI: ### 85. **Neptune Frost (2021)**  
+A Rwandan Afrofuturist musical co-directed by Saul Williams and Anisia Uzeyman. The story follows an intersex hacker, Neptune, and a miner named Matalusa as they unite in a tech-revolution against oppressive extractive systems in a Burundi-like dystopia.  
+Set in a dreamlike world powered by discarded computer parts and poetic logic, the film is a rebellion staged through sound, myth, and glitch. Songs replace exposition. Genders shift. Reality bends. *Neptune Frost* is less plot-driven than it is an audiovisual manifesto on colonialism, data, and liberation.
+
+---
+
+### 84. **Annette (2021)**  
+Directed by Leos Carax, with music by art-pop duo Sparks, *Annette* is a rock opera about a narcissistic stand-up comic (Adam Driver) and an opera singer (Marion Co...
+
+AI: ### 81. **Symbol (2009)**  
+Directed by and starring Japanese comedian Hitoshi Matsumoto, *Symbol* is a two-part surrealist comedy. One storyline follows a Mexican wrestler preparing for a match; the other traps a pajama-clad man (Matsumoto) inside a blank white room with hundreds of cherubic penises protruding from the walls.  
+Each one triggers increasingly bizarre events—a brush, sushi, a ladder, a cannon—forcing him to solve this absurd escape room puzzle through trial, error, and cosmic slapstick. Eventually, the two plotlines converge in metaphysical madness. It’s *Buster Keaton trapped in a Borges story.*
+
+---
+
+### 80. **The Aerial (2007)**  
+A silent, visually ravishing dystopia from Argentina, *The Aerial* takes place in a city where voices have been stolen. Only one woman—known a...
+
+J: 81,80 79 77 76,75
+
+AI: ### 18. **Werckmeister Harmonies (2000)**  
+A bleak, hypnotic meditation on chaos and order, directed by Hungarian master Béla Tarr. Set in a small, wintry town gripped by malaise, the film follows a naive young man named János who becomes entranced by a traveling circus—specifically, a massive, decaying whale corpse hauled in on a trailer.  
+As the town descends into political unrest and violent mob behavior, the film explores entropy, tyranny, and metaphysical dread. Composed of only 39 long, fluid shots over 145 minutes, it unfolds like a slow-motion collapse of meaning. An austere, apocalyptic tone poem.
+
+J: List 1-75 with synopsis
+
+AI: The research tool I was using to fetch and structure those synopses is currently offline. I’ll proceed manually and give you the full synopses for entries 1–75 in batches. Here’s the first set—films 1 through 15:
+
+---
+
+### 1. **Mulholland Drive (2001)**  
+A fractured Hollywood noir by David Lynch. A woman with amnesia and a hopeful actress try to unravel her identity, but reality dissolves into dream logic, alternate identities, and erotic obsession. It’s a puzzle box of grief and delusion, widely hailed as one of the best films of the century.
+
+### 2. **Spirited Away (2001)**  
+Hayao Miyazaki’s animated masterpiece. A young girl is trapped in a magical bathhouse for spirits and must work to free her parents—transformed into pigs. It's a densely imaginative, emotionally resonant journey th...
+
+AI: Continuing with synopses for entries 16 through 30:
+
+---
+
+### 16. **The Lighthouse (2019)**  
+Two lighthouse keepers—one older and domineering, the other young and unstable—descend into madness on a remote, storm-wracked island. Shot in black and white with a square aspect ratio, Robert Eggers delivers a claustrophobic, myth-soaked psychological nightmare.
+
+### 17. **Memento (2000)**  
+A man with short-term memory loss hunts his wife’s killer, using Polaroids and tattoos to reconstruct events. Told in reverse chronological order, it’s a disorienting, puzzle-box thriller about memory, vengeance, and self-deception. Christopher Nolan’s breakout film.
+
+### 18. **Werckmeister Harmonies (2000)**  
+A massive whale carcass arrives in a Hungarian village, sparking social unrest and existential dre...
+
+AI: Continuing with synopses for entries 31 through 45:
+
+---
+
+### 31. **Dancer in the Dark (2000)**  
+Selma, a Czech immigrant going blind, works factory shifts to save money for her son's eye surgery. When her world collapses, she retreats into musical numbers. Lars von Trier’s devastating anti-musical stars Björk in a raw, heartbreaking performance.
+
+### 32. **Antichrist (2009)**  
+After the death of their child, a grieving couple retreats to a cabin called Eden. Nature becomes hostile, the woman descends into madness, and brutal violence erupts. Lars von Trier’s provocatively transgressive psychodrama fuses grief with mythic terror.
+
+### 33. **Melancholia (2011)**  
+As a rogue planet threatens to collide with Earth, two sisters confront dread in opposite ways—one crumbles, the other finds p...
+
+AI: Continuing with synopses for entries 46 through 60:
+
+---
+
+### 46. **The Babadook (2014)**  
+A widowed mother and her troubled son are haunted by a sinister figure from a mysterious pop-up book. But is it a demon, or grief made manifest? Jennifer Kent’s debut turns maternal exhaustion into psychological terror.
+
+### 47. **Oldboy (2003)**  
+A man is inexplicably imprisoned in a cell for 15 years, then released and given five days to find out why. The journey uncovers grotesque revelations. Park Chan-wook’s operatic revenge saga is ferocious, twist-heavy, and unforgettable.
+
+### 48. **Primer (2004)**  
+Two engineers accidentally invent a time machine in their garage. As they tinker with causality, paranoia and loops spiral out of control. Shane Carruth’s ultra-low-budget sci-fi is mathematica...
+
+AI: Here’s the final stretch of synopses for entries 61 through 75:
+
+---
+
+### 61. **A Field in England (2013)**  
+During the English Civil War, a group of deserters fall under the sway of an occult alchemist in a field of mushrooms and madness. Shot in stark black and white with hallucinatory flourishes, Ben Wheatley's film is a psychedelic historical nightmare.
+
+### 62. **Berberian Sound Studio (2012)**  
+A shy British sound engineer arrives in Italy to work on a giallo horror film—but the violence he edits begins to affect his psyche. As tape loops and screams blur into reality, the film becomes an eerie homage to auditory horror and psychological breakdown.
+
+### 63. **It Follows (2014)**  
+After a cursed sexual encounter, a young woman is pursued by a shapeshifting entity that can only walk...

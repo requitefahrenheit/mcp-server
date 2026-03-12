@@ -1,0 +1,353 @@
+=== Wandb installation error fix ===
+
+J: im trying to install a model called sentinel from huggingface. i ran into this:
+
+  Resolved https://github.com/prosho-97/guardians-mt-eval to commit 0230d53327ff88ac5eca1534a487a3c831e3ec8f
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Preparing metadata (pyproject.toml) ... done
+Requirement already satisfied: numpy>=1.24.4 in /home/jfischer/miniconda3/lib/python3.11/site-packages (from sentinel_metric==1.0) (1.26.4)
+Requirement already satisfied: pandas>=2.1.3 in /home/jfischer/miniconda3/lib/python3.11/site-packages (from sentinel_metric==1.0) (2.2.1)
+Requirement already satisfied: scipy>=1.11.3 in /home/jfischer/miniconda3/lib/python3.11/site-packages (from sentinel_metric==1.0) (1.12.0)
+Requirement already satisfied: transformers>=4.35.0 in /home/jfischer/miniconda3/lib/python3.11/site-packages (from sentinel_metric==1.0) (4.51.2)
+Requirement already satisfied: tokenizers>=0.14.1 in /home/jfischer/miniconda3/lib/python3.11/site-packages (from sentinel_metric==1.0) (0.21.1)
+Requirement already satisfied: sentencepiece>=0.1.99 in /home/jfischer/miniconda3/lib/python3.11/site-packages (from sentinel_metric==1.0) (0.2.0)
+Requirement already satisfied: torch>=2.1.0 in /home/jfischer/miniconda3/lib/python3.11/site-packages (from sentinel_metric==1.0) (2.2.1)
+Collecting pytorch-lightning>=2.1.1 (from sentinel_metric==1.0)
+  Downloading pytorch_lightning-2.6.0-py3-none-any.whl.metadata (21 kB)
+Collecting torchmetrics>=0.10.3 (from sentinel_metric==1.0)
+  Downloading torchmetrics-1.8.2-py3-none-any.whl.metadata (22 kB)
+Collecting wandb>=0.17.5 (from sentinel_metric==1.0)
+  Downloading wandb-0.24.0.tar.gz (44.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.2/44.2 MB 16.8 MB/s eta 0:00:00
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Preparing metadata (pyproject.toml) ... error
+  error: subprocess-exited-with-error
+  
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [2 lines of output]
+      Building wandb-core Go binary...
+      Did not find the 'go' binary. You need Go to build wandb from source. See https://go.dev/doc/install.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 24.3.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> See above for output.
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+
+AI: That error means pip tried to install wandb from source (sdist), and recent wandb releases bundle a Go component (“wandb-core”). If pip can’t find a compatible prebuilt wheel for your platform/Python combo, it falls back to building, and then it needs a `go` binary.
+
+The fastest fix is to upgrade your packaging toolchain, then force wheels.
+
+Run this first:
+
+python -m pip install -U pip setuptools wheel
+
+Then try installing wandb as a wheel only:
+
+python -m pip install "wandb==0.24.0" --only-binary :all:
+
+If that succeeds, re-run your sentinel install.
+
+If that still fails, it means “no wheel available for this environment” (common on older glibc / unusual Linux / constrained build images). In that case you have two practical paths.
+
+Path A: install Go so the source build can complete.
+
+On...
+
+J: i dont give a shit about wandb
+
+AI: Good. Don’t install it.
+
+Do this:
+
+python -m pip install --no-deps git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f
+
+Then make sure you have the real runtime deps (you already do, but this is the clean set):
+
+python -m pip install -U numpy pandas scipy transformers tokenizers sentencepiece torch pytorch-lightning torchmetrics
+
+Now check you didn’t accidentally pull wandb anyway:
+
+python -c "import importlib.util as u; print('wandb present:', bool(u.find_spec('wandb')))"
+
+If sentinel_metric later tries to import wandb unconditionally (dumb but common), you have two easy hacks that avoid installing wandb:
+
+1) Set the environment variable that makes many codepaths skip it:
+export WANDB_DISABLED=true
+
+2) Provide a tiny stub module so `import wandb` su...
+
+J: python -m pip install "wandb==0.24.0" --only-binary :all:
+ERROR: Ignored the following yanked versions: 0.10.0, 0.10.1, 0.10.6
+ERROR: Could not find a version that satisfies the requirement wandb==0.24.0 (from versions: 0.1.0, 0.2.0, 0.2.1, 0.2.2, 0.3.0, 0.3.1, 0.3.2, 0.4.0, 0.4.1, 0.4.2, 0.4.3, 0.4.4, 0.4.7, 0.4.8, 0.4.9, 0.4.10, 0.4.11, 0.4.12, 0.4.13, 0.4.14, 0.4.15, 0.4.16, 0.4.17, 0.4.18, 0.4.19, 0.4.20, 0.4.21, 0.4.22, 0.4.23, 0.4.24, 0.4.25, 0.4.26, 0.4.27, 0.4.28, 0.4.29, 0.4.30, 0.4.31, 0.4.32, 0.4.33, 0.4.34, 0.4.35, 0.4.36, 0.4.37, 0.4.38, 0.4.39, 0.4.40, 0.4.41, 0.4.42, 0.4.43, 0.4.44, 0.4.45, 0.4.46, 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.7, 0.5.8, 0.5.9, 0.5.10, 0.5.11, 0.5.12, 0.5.13, 0.5.14, 0.5.16, 0.5.17, 0.5.18, 0.5.19, 0.5.20, 0.5.21, 0.5.22, 0.6.2, 0.6.3, 0.6.4, 0.6.5, 0.6.6, 0.6.10, 0.6.11, 0.6.12, 0.6.13, 0.6.14, 0.6.15, 0.6.16, 0.6.17, 0.6.18, 0.6.19, 0.6.20, 0.6.21, 0.6.22, 0.6.23, 0.6.24, 0.6.25, 0.6.26, 0.6.29, 0.6.30, 0.6.31, 0.6.32, 0.6.33, 0.6.34, 0.6.35, 0.7.0, 0.7.1, 0.7.2, 0.7.3, 0.8.0, 0.8.1, 0.8.2, 0.8.3, 0.8.4, 0.8.5, 0.8.6, 0.8.7, 0.8.8, 0.8.9, 0.8.10, 0.8.11, 0.8.12, 0.8.13, 0.8.14, 0.8.15, 0.8.16, 0.8.17, 0.8.18, 0.8.19, 0.8.20, 0.8.21, 0.8.22, 0.8.23, 0.8.24, 0.8.25, 0.8.26, 0.8.27, 0.8.28, 0.8.29, 0.8.30, 0.8.31, 0.8.32, 0.8.33, 0.8.34, 0.8.35, 0.8.36, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7, 0.10.0rc1, 0.10.0rc2, 0.10.0rc3, 0.10.0rc4, 0.10.0rc5, 0.10.0rc6, 0.10.0rc7, 0.10.0rc8, 0.10.2, 0.10.3, 0.10.4, 0.10.5, 0.10.7, 0.10.8, 0.10.9, 0.10.10, 0.10.11, 0.10.12, 0.10.13, 0.10.14, 0.10.15, 0.10.16, 0.10.17, 0.10.18, 0.10.19, 0.10.20, 0.10.21, 0.10.22, 0.10.23, 0.10.24, 0.10.25, 0.10.26, 0.10.27, 0.10.28, 0.10.29, 0.10.30, 0.10.31, 0.10.32, 0.10.33, 0.11.0, 0.11.1, 0.11.2, 0.12.0, 0.12.1, 0.12.2, 0.12.3, 0.12.4, 0.12.5, 0.12.6, 0.12.7, 0.12.8, 0.12.9, 0.12.10, 0.12.11, 0.12.12, 0.12.13, 0.12.14, 0.12.15, 0.12.16, 0.12.17, 0.12.18, 0.12.19, 0.12.20, 0.12.21, 0.13.0rc1, 0.13.0rc2, 0.13.0rc3, 0.13.0rc4, 0.13.0rc5, 0.13.0rc6, 0.13.0, 0.13.1, 0.13.2, 0.13.3, 0.13.4, 0.13.5, 0.13.6, 0.13.7, 0.13.8, 0.13.9, 0.13.10, 0.13.11, 0.14.0, 0.14.1, 0.14.2, 0.15.0, 0.15.1, 0.15.2, 0.15.3, 0.15.4, 0.15.5, 0.15.6, 0.15.7, 0.15.8, 0.15.9, 0.15.10, 0.15.11, 0.15.12, 0.16.0b1, 0.16.0, 0.16.1, 0.16.2, 0.16.3, 0.16.4, 0.16.5, 0.16.6, 0.17.0rc1, 0.17.0rc2, 0.17.0, 0.17.1, 0.17.2, 0.17.3, 0.17.4, 0.17.5, 0.17.6, 0.17.7, 0.17.8rc1, 0.17.8, 0.17.9, 0.18.0rc1, 0.18.0, 0.18.1, 0.18.2, 0.18.3, 0.18.4, 0.18.5, 0.18.6, 0.18.7, 0.19.0rc1, 0.19.0, 0.19.1rc1, 0.19.1, 0.19.2, 0.19.3, 0.19.4rc1, 0.19.4, 0.19.5, 0.19.6rc4, 0.19.6, 0.19.7, 0.19.8, 0.19.9, 0.19.10, 0.19.11, 0.19.12rc1, 0.20.0, 0.20.1rc20250604, 0.20.1, 0.20.2rc20250616, 0.21.0, 0.21.1, 0.21.2, 0.21.3, 0.21.4, 0.22.0, 0.22.1, 0.22.2, 0.22.3, 0.23.0rc1, 0.23.0)
+ERROR: No matching distribution found for wandb==0.24.0
+
+AI: That output means your pip index simply doesn’t have wandb 0.24.0. So your earlier “Downloading wandb-0.24.0.tar.gz” came from somewhere else (a different index, a cache, or a direct URL), and now you’re asking pip to fetch 0.24.0 as a wheel and it can’t even see that version.
+
+Since you don’t care about wandb, stop chasing it and install sentinel without it.
+
+1) Install sentinel_metric (or the repo) without dependencies:
+
+python -m pip install --no-deps git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f
+
+If you were installing from a local checkout:
+python -m pip install --no-deps .
+
+2) Manually install the real deps (you already have most; this is safe):
+
+python -m pip install -U pytorch-lightning torchmetrics transformers tokenizers sentencepiece...
+
+J: cat a
+python -m pip install –no-deps git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f
+(base) /home/jfischer>sh ./a
+ERROR: Invalid requirement: '–no-deps': Expected package name at the start of dependency specifier
+    –no-deps
+    ^
+
+AI: That dash is the problem. You copied a Unicode en-dash, not two ASCII hyphens. Pip treats it as a character in a package name.
+
+You need plain hyphen hyphen.
+
+Run it exactly like this:
+
+python -m pip install --no-deps git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f
+
+If you’re pasting from somewhere that keeps “fixing” punctuation, type the two dashes by hand.
+
+You can sanity-check with:
+
+printf '%s\n' "--no-deps" | od -An -t x1
+
+You should see 2d 2d, not e2 80 93.
+
+After it installs, quick check:
+
+python - <<'PY'
+import sentinel_metric
+print("ok")
+PY
+
+If anything else trips, paste the exact traceback line, not the whole scroll.
+
+J: cat a
+python -m pip install -no-deps git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f
+(base) /home/jfischer>sh ./a
+sh: ../a: No such file or directory
+(base) /home/jfischer>sh ./a
+
+Usage:   
+  /home/jfischer/miniconda3/bin/python -m pip install [options] <requirement specifier> [package-index-options] ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] -r <requirements file> [package-index-options] ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] [-e] <vcs project url> ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] [-e] <local project path> ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] <archive url/path> ...
+
+no such option: -n
+
+AI: Two separate issues, both small.
+
+First, pip options that are more than one letter always need two dashes.  
+`-no-deps` is being read as `-n` plus garbage, so pip quite literally says “no such option: -n”.
+
+This is the only valid form:
+
+python -m pip install --no-deps git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f
+
+Type the two hyphens manually. Don’t copy them. Don’t shorten them.
+
+Second, the `cat a` / `sh ./a` stuff is just shell confusion.
+
+If `a` is a file containing that one line, you don’t need `cat` at all. You either:
+
+a) run the command directly in the shell (simplest), or  
+b) make the script executable and run it.
+
+If you want to use the script, do this once:
+
+chmod +x a
+
+Then run it:
+
+./a
+
+No `sh`, no `cat`.
+
+If you want zero ceremo...
+
+J: nope:
+
+chmod +x ./a
+(base) /home/jfischer>./a
+
+Usage:   
+  /home/jfischer/miniconda3/bin/python -m pip install [options] <requirement specifier> [package-index-options] ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] -r <requirements file> [package-index-options] ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] [-e] <vcs project url> ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] [-e] <local project path> ...
+  /home/jfischer/miniconda3/bin/python -m pip install [options] <archive url/path> ...
+
+no such option: -n
+
+AI: Your script still contains `-no-deps` (single dash), or it contains a Unicode dash again. Pip is telling you it’s seeing `-n`.
+
+Open the file and fix it in place.
+
+Run:
+
+sed -n '1,5p' ./a
+cat -A ./a
+
+You’ll see the exact characters.
+
+Now rewrite the file so it’s guaranteed clean ASCII and has the right option:
+
+cat > ./a <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+python -m pip install --no-deps "git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f"
+SH
+
+chmod +x ./a
+./a
+
+If you want to skip the script entirely, run the single line directly, but type the two hyphens yourself:
+
+python -m pip install --no-deps "git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f"
+
+If that still prints “no such option: -n”, then yo...
+
+J: put this cmd in a text box:
+python -m pip install -no-deps “git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f”
+
+AI: ```
+python -m pip install --no-deps "git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f"
+```
+
+J: put the actual sentinel pip cmd in a canvas
+
+AI: {"name":"Sentinel install command","type":"code/bash","content":"python -m pip install --no-deps \"git+https://github.com/prosho-97/guardians-mt-eval@0230d53327ff88ac5eca1534a487a3c831e3ec8f\""}
+
+J: hmm:
+
+
+cat judge.py 
+from sentinel_metric import download_model, load_from_checkpoint
+
+model_path = download_model("Prosho/sentinel-src-24")
+model = load_from_checkpoint(model_path)
+
+data = [
+    {"src": "Please sign the form."},
+    {"src": "He spilled the beans, then backpedaled—talk about mixed signals!"}
+]
+
+output = model.predict(data, batch_size=8, gpus=1)
+
+
+(base) /home/jfischer/sentinel>python ./judge.py 
+Traceback (most recent call last):
+  File "/.auto/home7a/jfischer/sentinel/./judge.py", line 1, in <module>
+    from sentinel_metric import download_model, load_from_checkpoint
+  File "/home/jfischer/miniconda3/lib/python3.11/site-packages/sentinel_metric/__init__.py", line 3, in <module>
+    from .models import load_from_checkpoint, download_model
+ModuleNotFoundError: No module named 'sentinel_metric.models'
+
+AI: That error is local and dumb: the `sentinel_metric` package you have installed does not actually contain a `models` module, but its `__init__.py` tries to import it anyway.
+
+So either (a) you installed the wrong distribution, or (b) the repo build left out the `sentinel_metric/models` package when it built/installed.
+
+First, verify what’s actually on disk.
+
+Run these exactly:
+
+python -c "import sentinel_metric, pathlib; p=pathlib.Path(sentinel_metric.__file__).parent; print('sentinel_metric at:', p); print('contents:'); [print('  ', x.name) for x in sorted(p.iterdir())]"
+
+python -m pip show -f sentinel-metric 2>/dev/null || true
+python -m pip show -f sentinel_metric 2>/dev/null || true
+
+One of those “show -f” calls will list the installed files. You’re looking for any path like `sentinel_m...
+
+J: and cmd you want me to run, you must put it in a text box
+
+AI: Got it. Every command, boxed.
+
+Run this one first. It only inspects what you actually installed.
+
+```
+python -c "import sentinel_metric, pathlib; p=pathlib.Path(sentinel_metric.__file__).parent; print('sentinel_metric at:', p); print('contents:'); [print('  ', x.name) for x in sorted(p.iterdir())]"
+```
+
+After that finishes, do **not** try anything else yet.  
+Paste the output exactly as it prints.
+
+J: python -c "import sentinel_metric, pathlib; p=pathlib.Path(sentinel_metric.__file__).parent; print('sentinel_metric at:', p); print('contents:'); [print('  ', x.name) for x in sorted(p.iterdir())]"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/jfischer/miniconda3/lib/python3.11/site-packages/sentinel_metric/__init__.py", line 3, in <module>
+    from .models import load_from_checkpoint, download_model
+ModuleNotFoundError: No module named 'sentinel_metric.models'
+
+AI: Right. Importing sentinel_metric triggers the bad import in its __init__.py, so we inspect the installed files without importing it.
+
+Run these.
+
+```
+python -c "import pkgutil; import sys; m=pkgutil.get_loader('sentinel_metric'); print('loader:', m); print('filename:', getattr(m, 'get_filename', lambda: None)())"
+```
+
+Then list what’s in that directory.
+
+```
+python -c "import pkgutil, pathlib; m=pkgutil.get_loader('sentinel_metric'); p=pathlib.Path(m.get_filename()).parent; print(p); print('---'); [print(x.name) for x in sorted(p.iterdir())]"
+```
+
+Then show which package name pip thinks it installed.
+
+```
+python -m pip show -f sentinel-metric || true
+```
+
+and also:
+
+```
+python -m pip show -f sentinel_metric || true
+```
+
+Once we see that, the fix is usually: uninstall it and reinstall from ...
+
+J: python -c "import pkgutil; import sys; m=pkgutil.get_loader('sentinel_metric'); print('loader:', m); print('filename:', getattr(m, 'get_filename', lambda: None)())"
+loader: <_frozen_importlib_external.SourceFileLoader object at 0x7ff24e7be590>
+filename: /home/jfischer/miniconda3/lib/python3.11/site-packages/sentinel_metric/__init__.py
+
+AI: Good. Now list the directory contents.
+
+```
+python -c "import pkgutil, pathlib; m=pkgutil.get_loader('sentinel_metric'); p=pathlib.Path(m.get_filename()).parent; print('dir:', p); print('---'); [print(x.name) for x in sorted(p.iterdir())]"
+```
+
+If that listing does not include models.py or a models/ directory, we’ll do the clean reinstall.
+
+When you’re ready to do that reinstall, run these next (also boxed):
+
+```
+python -m pip uninstall -y sentinel-metric sentinel_metric || true
+```
+
+```
+rm -rf /tmp/guardians-mt-eval
+git clone https://github.com/prosho-97/guardians-mt-eval /tmp/guardians-mt-eval
+cd /tmp/guardians-mt-eval
+python -m pip install --no-deps -e .
+```
+
+Then rerun your judge script.

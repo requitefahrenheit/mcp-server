@@ -1,0 +1,9 @@
+=== Peter Saarsgard speaking style ===
+
+J: Describe peter saarsgard distinct way of speaking  for audio generating
+
+AI: Short sentences, then a drift into something more elastic. He drags a vowel just long enough to make you lean in. Consonants soften. Volume tapers at the end of a thought, like he's letting the idea exhale. A slight rasp sits under everything. Pauses land with intent, not hesitation. The cadence feels private even when he’s speaking to a room.
+
+J: For an llm prompt to produce a vouce. Sucvinct
+
+AI: Low, intimate rasp; soft consonants; drawn-out vowels; murmured cadence with trailing sentence ends; deliberate pauses; quiet, inward tone.

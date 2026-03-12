@@ -1,0 +1,50 @@
+=== API stateful memory discussion ===
+
+J: Had openai or went off the big guys talked about letting the api henge memory? I'm other words  just like a conversation  thread we having now? Stateful?
+
+AI: Could you clarify what you mean by 'henge memory'? Are you asking whether OpenAI or other major providers have discussed allowing API-based stateful memory, where a user's conversation history or context is preserved across API calls like in a chat session?
+
+J: Persistent memory
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll look into whether OpenAI or other major AI providers have discussed or implemented persistent memory for their APIs—similar to how memory is used in conversation threads. I’ll let you know what I find.",
+  "title": "Persistent Memory in AI APIs",
+  "prompt": "Investigate whether OpenAI or other major AI providers (such as Anthropic, Google DeepMind, or Mistral) have implemented or publicly discussed persistent memory for their APIs—similar to memory used in chat threads that retain context over time. Specifically, determine whether developers can use their APIs to store and retrieve user-specific memory or context across sessions, enabling stateful interactions. Include curre...
+
+AI: Got it. I’ll look into whether OpenAI or other major AI providers have discussed or implemented persistent memory for their APIs—similar to how memory is used in conversation threads. I’ll let you know what I find.
+
+AI: # Persistent Memory in AI APIs: Current State and Plans
+
+Persistent memory refers to the ability of an AI system to **retain context or user-specific information across multiple sessions or API calls**, much like a chat thread that “remembers” earlier conversations. Below is an overview of how major AI providers – **OpenAI, Anthropic (Claude), Google DeepMind (Gemini/PaLM), and Mistral** – handle or plan for persistent memory in their APIs, including current capabilities, limitations, and any announced roadmaps.
+
+## OpenAI (ChatGPT/GPT APIs)
+
+**Current API Behavior:** OpenAI’s API (e.g. the Chat Completions endpoint) has historically been **stateless** – it does *not* automatically remember conversation history between calls. Each API request is independent, so developers must send prior m...
+
+AI: **TL;DR – Persistent Memory in API Calls**
+
+- **OpenAI**: Historically stateless, but now rolling out a **Conversations API** that lets developers maintain persistent conversation threads (like chat sessions). Memory still has limits (token window, summarization), but this is a major shift.
+
+- **Anthropic (Claude)**: No persistent memory in the API yet. Their chatbot (Claude Pro) has on-demand memory (recall past chats when prompted). Developers can simulate memory using massive context windows or retrieval tools, but it's not built-in.
+
+- **Google (Gemini)**: API is stateless, but supports huge context windows and **context caching**. Gemini Pro (for end-users) now includes **Personal Context**, a memory system that can recall past interactions. Developers must implement memory themselves...
+
+J: Can one access the memory explicitly or edit it
+
+AI: Here's where things stand as of September 2025:
+
+---
+
+### 🧠 **OpenAI (ChatGPT & API)**
+
+- **ChatGPT Web App**: Yes. You can view and edit what it “remembers” about you under **Settings > Personalization > Memory**. You can delete individual memory entries or wipe all memory. ChatGPT will also occasionally show memory updates as system messages ("I'm remembering you prefer XYZ").
+
+- **API**: Not yet. If you use the **Conversations API**, the server does retain the thread history, but **you cannot directly access or edit** that memory yet via API calls. You’d have to manage memory manually on your backend if you want editable state.
+
+---
+
+### 🤖 **Anthropic (Claude)**
+
+- **UI (Claude.ai)**: Yes, in a limited, opt-in way. Claude has **on-demand memory**, meaning it doesn’t use memory unless yo...

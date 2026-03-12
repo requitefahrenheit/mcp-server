@@ -1,0 +1,30 @@
+=== Refrigerated pepper burn ===
+
+J: Is there a reason why hour peppers seem to taste even hotter when they'd first refrigerated
+
+AI: Yes. There's a plausible reason why hot peppers can seem even hotter right after refrigeration:
+
+### Temperature dampens flavor *but sharpens pain*
+- **Capsaicin**, the active compound in hot peppers, activates TRPV1 pain receptors. This is not a taste sensation—it’s a chemical burn signal.
+- **Cold temperatures** temporarily **dull your taste buds**, but not pain receptors. So while some flavor might be muted, the sharp “burn” of capsaicin gets isolated—making it feel more intense.
+
+### Receptor contrast effect
+- When cold capsaicin hits your mouth, there's a **thermal mismatch**: your mouth warms the cold pepper rapidly, creating a **shock effect** at the nerve level. This sudden delta can spike perception of the burn.
+
+### Fat solubility dynamics
+- Capsaicin is **fat-soluble**. When ref...
+
+J: I dint mean ice cold
+
+AI: Got it. Even just **cooler-than-room-temperature** peppers can feel hotter for subtler, but real, reasons:
+
+### 1. **Capsaicin spread is slower but more localized**
+Cooler temps slightly **thicken plant oils** in the pepper flesh. So instead of quick dispersion, you get a **slower capsaicin release**, concentrated near where you bite. That makes the burn feel more surgical.
+
+### 2. **Reduced saliva flow**
+Cool foods tend to **reduce salivation**. Less saliva = **less dilution** of the capsaicin, which increases burn intensity and duration.
+
+### 3. **Numbing delay, burn clarity**
+Warm peppers often begin numbing you quickly. With cool ones, that initial **nerve desensitization is delayed**, so the receptors stay sharp—**pain hits cleaner** before the numbing kicks in.
+
+### 4. **Thermal cont...

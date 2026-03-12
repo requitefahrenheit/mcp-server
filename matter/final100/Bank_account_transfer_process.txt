@@ -1,0 +1,13 @@
+=== Bank account transfer process ===
+
+J: I have a question. We just discovered that my father, who is deceased, had a bank account at Wells Fargo, and I want to go over there and, you know, try to eventually get it transferred to me. What do you expect the procedure will be like?
+
+AI: Expect a fairly straightforward but detail-driven process. First, they'll want to see a death certificate and proof that you have the legal right to claim the account, which might mean showing a will or probate documentation. Once you have those in order, the bank will guide you through their own paperwork to transfer or close out the account. Keep your documentation ready and it'll move along.
+
+J: Would you be surprised if they didn't want to see a will?
+
+AI: Not particularly. Banks can vary. Sometimes they'll just need a death certificate and proof of your identity if the estate is simple or if you’re the named beneficiary. But if it’s more complex, they might want to see a will or probate documents anyway. In short, it’s not shocking if they’re flexible, and it’s not shocking if
+
+J: But a deemed beneficiary, would that indicate a will?
+
+AI: Not necessarily. Being a named beneficiary could just mean the account had a payable-on-death designation or some form of direct beneficiary form filed with the bank. That means it can pass to you without needing a will at all. A will comes

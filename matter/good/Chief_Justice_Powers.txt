@@ -1,0 +1,41 @@
+=== Chief Justice Powers ===
+
+J: What are the powers of the chief justice of sxotua
+
+AI: The Chief Justice of the United States (CJOTUS) has *formally limited* powers, but substantial influence. Here's a rundown:
+
+### 1. **Presides Over the Supreme Court**
+- Leads oral arguments.
+- Assigns majority opinion if in the majority—*a key source of ideological power*, since this controls the framing and scope of precedent.
+- Runs the internal conferences and helps set the tone of deliberation.
+
+### 2. **Presides Over Presidential Impeachment Trials**
+- Only applies to Senate trials of a sitting president. Purely procedural; no vote.
+
+### 3. **Administrative Head of the Federal Judiciary**
+- Chairs the Judicial Conference of the United States.
+- Appoints judges to various committees.
+- Oversees the Administrative Office of the U.S. Courts.
+
+### 4. **Appointive Powers**
+- Names the dir...
+
+J: What determines which cases are heard by the Supreme coudt
+
+AI: The U.S. Supreme Court hears **very few cases**—usually around **60–80 per year**—and the selection is tightly controlled. Here's what determines which ones get heard:
+
+---
+
+### 1. **Discretionary Jurisdiction (Almost All Cases)**
+- **Certiorari petitions**: Most cases reach the Court via a *petition for a writ of certiorari*.
+- It takes **four justices** (the “Rule of Four”) to grant cert—*not a majority*.
+- They grant cert if the case involves:
+  - **Circuit split**: Different appellate courts issued conflicting rulings.
+  - **Significant federal or constitutional question**.
+  - **National importance** or urgent legal clarification.
+
+---
+
+### 2. **Mandatory Jurisdiction (Very Rare)**
+- Congress has removed almost all mandatory jurisdiction.
+- Remains for some **voting rights** cases and...

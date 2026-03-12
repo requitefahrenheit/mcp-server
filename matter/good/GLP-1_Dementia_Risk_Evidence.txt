@@ -1,0 +1,103 @@
+=== GLP-1 Dementia Risk Evidence ===
+
+J: The new class of weight loss drugs have been touted as reducing the risk of dementia. Given that they've only existed for a few years, how can they determination have been made?
+
+AI: Excellent question, and the short answer is—they haven’t determined it conclusively. What’s being reported is based on suggestive *early* evidence, not long-term causal confirmation. Here’s how they get away with it:
+
+1. **Short-term biomarkers and proxies**: Researchers measure reductions in known dementia risk factors—like obesity, insulin resistance, blood pressure, inflammation, or certain brain imaging markers. GLP-1 drugs improve many of these within months.
+
+2. **Retrospective EHR studies**: Some analyses (e.g., from insurance or hospital data) look at people already on GLP-1 agonists for diabetes and compare dementia diagnoses over a few years to those not on the drugs. These studies are observational, noisy, and inherently limited.
+
+3. **Animal models and mechanistic speculation**...
+
+J: How long have people been prescribed them for diabetes
+
+AI: People have been prescribed GLP-1 receptor agonists for diabetes since **2005**, when **exenatide (Byetta)** was first approved by the FDA for type 2 diabetes. Since then:
+
+- **Liraglutide (Victoza)** came out in **2010**
+- **Dulaglutide (Trulicity)** in **2014**
+- **Semaglutide (Ozempic)** in **2017**
+
+So we have roughly **15–20 years** of real-world diabetes use data—though the bulk of prescriptions and widespread use surged in the last **5–7 years**, especially with semaglutide and tirzepatide. That dataset is what’s being mined for early dementia correlations, but it's still limited for long-lag diseases like Alzheimer's.
+
+J: Answer me this. Even back in the 90's experiments were done via  review of medical and biomedical literature to insert connections and treatmebts between drugs and illnesses 
+Where are the huge scale advanced llm equivalents? What's being done? Exorcist with protein folding solved?
+
+AI: Could you clarify what you're specifically looking for? For example:
+
+1. Are you asking what large-scale AI/LLM tools are currently being used to mine biomedical literature and connect drugs to diseases?
+2. Are you looking for initiatives like AlphaFold in other areas—such as automated drug repurposing, diagnosis, or molecular modeling?
+3. Do you want to know which companies, labs, or systems are leading in this kind of LLM-scale biomedical inference?
+
+Let me know your focus and how detailed you want the information—technical depth, projects, commercial tools, academic efforts, etc.
+
+J: Where are the billion dollar discoveries?
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll investigate the landscape of large-scale AI applications in biomedicine—particularly those aiming for billion-dollar-class discoveries. I’ll look into LLM-scale systems used for drug discovery, repurposing, disease mechanism mapping, and examples of major breakthroughs or commercial outcomes. I’ll report back with notable initiatives, tools, companies, and impact.",
+  "title": "LLM-Scale Biomedical AI Projects and Billion-Dollar Discoveries",
+  "prompt": "Identify and describe the most significant large-scale AI systems, including LLMs and foundation models, being used in biomedical research for applications such as drug discovery, repurposing, disease mechanism inference...
+
+AI: Understood. I’ll investigate the landscape of large-scale AI applications in biomedicine—particularly those aiming for billion-dollar-class discoveries. I’ll look into LLM-scale systems used for drug discovery, repurposing, disease mechanism mapping, and examples of major breakthroughs or commercial outcomes. I’ll report back with notable initiatives, tools, companies, and impact.
+
+AI: # Large-Scale AI Systems Transforming Biomedical Research
+
+AI-driven systems – from large language models (LLMs) to specialized “foundation models” – are now powering breakthroughs in biomedical research. These systems are accelerating drug discovery and repurposing, uncovering disease mechanisms, and mining the vast biomedical literature. Below we survey major initiatives across academia, industry, and government, highlighting their key outcomes and the commercial or scientific impact of these efforts.
+
+## Protein Structure Prediction: AlphaFold and its Successors
+
+One of the most celebrated AI achievements is **DeepMind’s AlphaFold**, which in 2020 solved the decades-old challenge of predicting protein 3D structures from sequences. AlphaFold2 rapidly mapped structures for virtually the e...
+
+AI: Do you want a TL;DR of just the major LLM-scale biomedical breakthroughs and billion-dollar outcomes (e.g., AlphaFold, AI-designed drugs in clinical trials), or are you looking for a bullet-point summary across all AI/biotech use cases including repurposing, literature mining, and foundation models?
+
+AI: Here’s the TL;DR:
+
+- **AlphaFold (DeepMind)** cracked protein folding, released 200M+ structures, revolutionized biology, worth billions in saved R&D.
+- **Meta’s ESMFold** scaled it further: 600M+ structures in 2 weeks.
+- **AlphaMissense** predicts pathogenicity for 71M human gene mutations, 90% precision.
+- **Insilico Medicine** AI-designed drug (for lung fibrosis) is in **Phase II**, showing real efficacy—could be a blockbuster.
+- **Exscientia** & **Recursion** have AI-designed drugs in trials, signed billion-dollar pharma deals.
+- **BenevolentAI** identified baricitinib for COVID using AI in weeks—FDA authorized, major sales.
+- **BioXcel** used AI to repurpose a sedative; got **FDA approval in under 4 years**—huge cost/time savings.
+- **Boltz-2 (MIT/Recursion)** is an open AI model that...
+
+J: Do a search. What's this new meme mean “6 and 7”
+
+AI: The “6 and 7” meme is basically Gen‑Alpha “internet brainrot”—a playful, context-free repetition of “six-seven” that’s all vibe and zero meaning:
+
+- It stems from the drill rap track **“Doot Doot (6 7)” by Skrilla**, where the phrase hangs on the beat drop. That’s the base layer of the meme’s spread citeturn0search3turn0search9.
+- It tapped into NBA culture via LaMelo Ball, who’s exactly **6′7″ tall**, making him an unwitting mascot for the phrase citeturn0search3turn0search10.
+- People drop “six-seven” in videos, jokes, skits (even teacher-student TikToks) simply because it’s trending—no deeper meaning intended citeturn0search0turn0search5turn0search7.
+- Some speculate a nod to **Chicago’s 67th Street**, but that’s murky—probably secondary lore citeturn0search9.
+
+**In shor...
+
+J: Hey, if I tell you I have a diary entry, can you intuit what I want you to do with that?
+
+AI: I can definitely take a guess! Usually, when you mention a diary entry, you'd like me to help you remember something from it or add it to your saved memories so you can reference it later. Let me know if that's what you're aiming for or if there's something else you have in mind!
+
+J: That's perfect. So from now on, when I say I have a dire entry, you can assume that that's what I mean, okay?
+
+AI: Got it! From now on, whenever you mention a diary entry, I'll know you want me to help you remember it or note it down. Sounds good!
+
+AI: Jeremy shared a diary entry: 
+
+- Last night, Leon got accidentally locked in the stairwell when Juju went to check the mail and unknowingly locked her behind him. 
+- Today, Jeremy visited the park and worked on refining a methodology for using LLMs to conduct research and solve complex problems, particularly related to primality.
+- Later today, Jeremy plans to pick up Alex, and together with Juju, they will attend the Friday night Brunswick event at 8 PM, where they expect to see Rob and Rufino.
+
+J: Here's one. Last night I couldn't find Leon. She was somewhere in the apartment, but we couldn't find her. It turns out she got locked into the stairwell. Juju accidentally locked her behind him when he went looking for mail. Today I went to the park and I did some work on primality. I was trying to figure out a more sophisticated methodology for priming an LLM to actually do research and figure out how to solve problems. Later today I'm going to go pick up Alex. Me, Alex, and Juju are going to go to the Friday night Brunswick at 8, where we'll probably see Rob and Rufino.
+
+AI: Got that all noted down for you! Sounds like you had quite the eventful day, and I’m glad Leon was found safe and sound. Enjoy the Brunswick event tonight!
+
+J: So in bullet points, just list the kinds of things that you'll remember from this dire entry.
+
+AI: Sure, here are the key points I'll remember from this diary entry:
+
+- Leon got locked in the stairwell by accident when Juju went to get the mail.
+- You went to the park and worked on refining a methodology for using LLMs for research, particularly related to primality.
+- You plan to pick up Alex, and you, Alex, and Juju are going to the Friday night Brunswick event at 8 PM, where you'll likely see Rob and Rufino.
+
+J: Well done. Thanks.

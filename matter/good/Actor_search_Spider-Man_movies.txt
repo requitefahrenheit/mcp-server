@@ -1,0 +1,53 @@
+=== Actor search Spider-Man movies ===
+
+J: Try to find any actor with the name Kirby in any of the Spiderman related movies
+
+AI: Could you clarify if you're looking for any actor with the first name 'Kirby,' last name 'Kirby,' or either? And should I include all Spider-Man related media, including animated films and spin-offs like Venom or Spider-Verse, or just the live-action Spider-Man movies?
+
+J: Any and all
+
+AI: Understood. I’ll look into all Spider-Man related movies—live-action, animated, and spin-offs like Venom or Spider-Verse—to identify any actors with the first or last name Kirby in the cast. I’ll get back to you with what I find.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll look into all Spider-Man related movies—live-action, animated, and spin-offs like Venom or Spider-Verse—to identify any actors with the first or last name Kirby in the cast. I’ll get back to you with what I find.",
+  "title": "Actors Named Kirby in Spider-Man Related Movies",
+  "prompt": "Identify any actor with the first name or last name 'Kirby' who appeared in any Spider-Man related movie. This includes all live-action Spider-Man films, animated features (such as the Spider-Verse series), and spin-offs like Venom, Morbius, or other Sony Marvel properties. Provide the actor's full name, the role they played, and the movie(s) in which they appeared. If possible, include ...
+
+AI: ## Actors Named “Kirby” in Spider‑Man Films
+
+- **George Kirby** – A British stunt performer **who doubled for Matt Smith’s villain Milo (Lucien)** in *Morbius* (2022)【49†L410-L417】. In the film, George Kirby performed the **action and fight sequences** for Milo, the vampiric antagonist and friend-turned-foe of Dr. Michael Morbius. (He also served as a fight coordinator on *Venom: Let There Be Carnage* but his on-screen stunt work as **Milo’s double in *Morbius*** is his prominent Spider‑Man franchise contribution【49†L410-L417】.) 
+
+*(Aside from George Kirby, no other major actor with the first or last name “Kirby” has a credited role in the live-action Spider‑Man movies or Sony’s spin-offs like *Venom* or *Into/Across the Spider-Verse*. Notably, comic legend **Jack Kirby** is **credited** i...
+
+J: It's not a major actor
+
+AI: Thanks—just to be precise, are you asking to find *any* credited actor or crew member with the name 'Kirby' (first or last), regardless of how minor their role was, across all Spider-Man related movies and spin-offs? Or are you specifically limiting this to only on-screen actors, excluding stunt doubles, voice extras, and behind-the-scenes crew?
+
+AI: Got it. I’ll search across all Spider-Man related films—including live-action, animated, and spin-offs like Venom or Spider-Verse—for anyone with the name 'Kirby' (first or last), whether actor, extra, stunt performer, or voice talent, regardless of how minor their credited role was.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll search across all Spider-Man related films—including live-action, animated, and spin-offs like Venom or Spider-Verse—for anyone with the name 'Kirby' (first or last), whether actor, extra, stunt performer, or voice talent, regardless of how minor their credited role was.",
+  "title": "All Individuals Named Kirby in Spider-Man Related Films",
+  "prompt": "Identify any person with the first or last name 'Kirby' who was credited in any Spider-Man related movie. This includes live-action films, animated features, and spin-offs like Venom, Morbius, or the Spider-Verse series. Include on-screen actors, extras, voice performers, stunt doubles, or any other credited individuals regar...
+
+AI: ## Individuals Named “Kirby” in Spider‑Man Films
+
+Below is a comprehensive list of all credited individuals with the first or last name “Kirby” in Spider‑Man related movies (including live-action Spider‑Man films, the animated Spider-Verse series, and spin-offs like *Venom* and *Morbius*). For each person, their full name is given along with their credited role/contribution and the specific film(s) they were involved in:
+
+- **Kate Kirby-O’Connell** – Credited as a *Character Shading & Groom Artist* on **Spider-Man 2** (2004)【56†L1785-L1793】. (Her name appears in the visual effects credits under the Character Shading & Groom department.)
+
+- **Kirby Miller** – Credited as an *FX Supervisor* on **The Amazing Spider-Man 2** (2014)【57†L1158-L1162】. (Listed in the film’s visual effects credits a...
+
+AI: TL;DR — These are all the “Kirby”s in Spider-Man-related films:
+
+- **Kate Kirby-O’Connell** – Character shading artist, *Spider-Man 2* (2004)  
+- **Kirby Miller** – FX supervisor, *Amazing Spider-Man 2* (2014)  
+- **Jack Kirby** – Credited in “Special Thanks,” *Homecoming* (2017) / *Far From Home* (2019)  
+- **Ryan Kirby** – CG supervisor, *Far From Home* (2019)  
+- **Kirby Montealto** – IT crew, *Far From Home* (2019)  
+- **Aaron Kirby** – Second assistant camera (2nd unit), *Venom* (2018)  
+- **George Kirby** – Fight coordinator in *Venom: Let There Be Carnage* (2021) and stunt double in *Morbius* (2022)

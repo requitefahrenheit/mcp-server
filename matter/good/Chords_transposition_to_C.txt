@@ -1,0 +1,63 @@
+=== Chords transposition to C ===
+
+J: Give me the chords to Asia heat is the moment transposed  to C
+
+AI: Here are the **transposed chords** for “**Heat of the Moment**” by Asia in the **key of C major**. The original is in D, so everything is lowered by a whole step.
+
+---
+
+### **Intro / Main Riff:**
+```
+C  G  F  G
+C  G  F  G
+```
+
+---
+
+### **Verse:**
+```
+C            G           F         G
+I never meant to be so bad to you
+
+C               G               F          G
+One thing I said that I would never do
+
+C                G                 F             G
+A look from you and I would fall from grace
+
+C             G                  F       G
+And that would wipe this smile right from my face
+```
+
+---
+
+### **Pre-Chorus:**
+```
+Am                 Em
+Do you remember when we used to dance?
+
+F                         G
+An incident arose from circumstance
+
+Am                Em
+One thing led to anot...
+
+J: I think it's G Am F G C
+
+AI: You're right to doubt the straightforward I–V–IV–V assumption. The actual **verse** and **chorus** movement in the original key (D) revolves around **D–A–G–A**, but it’s not harmonically flat—there’s nuance. Transposing to **C**, that becomes:
+
+> **C – G – F – G**
+
+That’s the official transposition and matches most chord sheets. But your ear hears:  
+> **G – Am – F – G – C**
+
+That’s not just a transposition. It’s a **reinterpretation**—and you’re onto something. That G–Am–F–G–C sequence adds **forward momentum** and implies resolution. It’s like you’re framing the progression **from the dominant** (G) rather than the tonic (C), which gives the chorus its “lift.”
+
+Here’s how to reconcile both:
+
+---
+
+### **Standard Transposed Chorus (from D to C):**
+```
+C       G      F        G
+It was the h...

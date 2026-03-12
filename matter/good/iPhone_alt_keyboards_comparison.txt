@@ -1,0 +1,32 @@
+=== iPhone alt keyboards comparison ===
+
+J: What Alt keyboarfs exist for iPhone? Somethung like swyft but that leaves your style if writing?
+
+AI: Here are some iPhone keyboard apps you can try—each with a distinct approach to typing assistance, prediction, and style adaptation.
+
+---
+
+### **1. Microsoft SwiftKey**
+Learns your writing style over time—including slang, emojis, nicknames—to offer personalized autocorrect and predictive suggestions. It gets more accurate the more you type. It supports both tapping and swipe typing. citeturn0search13turn0search4turn0search25
+
+---
+
+### **2. Gboard (Google)**
+Offers solid predictive text that adapts to your usage, supports over 125 languages on iOS, GIF/emoji search directly from the keyboard, voice dictation, one‑handed mode, floating keyboard, and themes. citeturn0search21turn0search9
+
+---
+
+### **3. Methodical & Privacy‑Focused: Typewise**
+Features a honeycomb hexagonal layout tha...
+
+J: Isn't inflation an ad hoc explanation
+
+AI: Yes, in its historical origins, cosmic inflation is very much an ad hoc hypothesis. It was introduced in 1980 by Alan Guth to solve three glaring problems with the standard Big Bang model:
+
+1. **Flatness problem** – Why is the universe so close to spatially flat today, despite curvature growing over time?
+2. **Horizon problem** – Why is the cosmic microwave background (CMB) so uniform in temperature across regions that were never in causal contact?
+3. **Monopole problem** – Why don’t we see magnetic monopoles predicted by Grand Unified Theories?
+
+Guth’s solution: posit a brief epoch of exponential expansion (inflation) driven by a scalar field (the “inflaton”) which stretches space so violently that:
+- Any initial curvature is flattened out,
+- All regions of our visible universe were once ...

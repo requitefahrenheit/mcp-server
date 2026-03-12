@@ -1,0 +1,25 @@
+=== Ethics qua Ethics Explained ===
+
+J: I've never understood qua
+
+Like ethics qua ethics
+
+AI: “Qua” just pins down *the aspect under consideration*. It means “considered as” or “in the capacity of.” No flourish. A scope marker.
+
+So “ethics qua ethics” means ethics examined strictly on its own terms—normative structure, internal principles, justification—without smuggling in psychology, sociology, theology, or outcomes. You’re bracketing everything else and asking what survives when ethics answers only to itself.
+
+Philosophers use it to prevent category drift. “Law qua law” targets validity and authority, not justice. “Mind qua mind” targets intentionality, not neurons. When it sounds pompous, it’s often because the speaker hasn’t earned the bracketing. When it’s doing real work, it’s fencing the problem so arguments stop sliding sideways.
+
+J: What's a synonymous phrase
+
+AI: Plain English versions, no ceremony:
+
+“considered as”  
+“insofar as it is”  
+“taken strictly as”  
+“viewed purely as”  
+“under the description of”  
+“in its role as”  
+“with respect to itself”
+
+So “ethics qua ethics” compresses to “ethics considered purely on its own terms.” When people keep the Latin, it’s usually to signal that the bracketing is doing argumentative work, not decoration.

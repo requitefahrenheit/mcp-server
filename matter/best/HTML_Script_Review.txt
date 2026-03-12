@@ -1,0 +1,970 @@
+=== HTML Script Review ===
+
+J: take a look at this script. dont comment:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PR Curves (Refined Styling)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 90vw;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      font-weight: 500;
+    }
+    .main-layout {
+      display: flex;
+      gap: 20px;
+    }
+    .datasets-container {
+      width: 240px;
+      min-width: 240px;
+      border-right: 1px solid #ddd;
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .file-input-area {
+      margin-bottom: 10px;
+    }
+    .datasets-list {
+      flex: 1 1 auto;
+    }
+    .dataset-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      margin-right: 6px;
+      border: 1px solid #aaa;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: transform 0.15s ease;
+    }
+    .color-swatch:hover {
+      transform: scale(1.06);
+    }
+    #toggleAllBtn, #gradientBtn {
+      margin-top: 10px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: #fafafa;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    #toggleAllBtn:hover, #gradientBtn:hover {
+      background-color: #f0f0f0;
+    }
+    #prCurveCanvas {
+      background-color: #fafafa;
+      border-radius: 4px;
+      width: 1400px;
+      height: 600px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    thead tr {
+      background-color: #f9f9f9;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+    th {
+      background-color: #f0f0f0;
+      font-weight: 500;
+    }
+    td.numeric-cell {
+      font-weight: 500;
+    }
+    #helpOverlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background-color: rgba(0,0,0,0.8);
+      color: #fff;
+      display: none;
+      z-index: 9999;
+      padding: 40px;
+      box-sizing: border-box;
+      font-size: 1.1rem;
+    }
+    #helpOverlay h2 {
+      font-weight: 500;
+      margin-top: 0;
+    }
+    label[for="fileInput"] {
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+    #fileInput {
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PR Curves (Refined Styling)</h1>
+
+    <div class="main-layout">
+      <div class="datasets-container">
+        <div class="file-input-area">
+          <label for="fileInput">Add Data:</label><br>
+          <input 
+            type="file" 
+            id="fileInput" 
+            multiple 
+            accept=".csv"
+          />
+        </div>
+
+        <div class="datasets-list" id="datasetsList"></div>
+        <button id="toggleAllBtn">Toggle All</button>
+        <button id="gradientBtn">Gradient</button>
+      </div>
+
+      <canvas id="prCurveCanvas" width="1400" height="600"></canvas>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Visible?</th>
+          <th>Color</th>
+          <th>Dataset</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>Threshold</th>
+          <th>F1</th>
+          <th>F0.5</th>
+          <th>AUC</th>
+        </tr>
+      </thead>
+      <tbody id="statsTableBody"></tbody>
+    </table>
+  </div>
+
+  <div id="helpOverlay">
+    <h2>Help / Explanation</h2>
+    <p>
+      <strong>Shift</strong>: Show F1/F0.5 markers<br>
+      <strong>1</strong>: Jump all visible sets to F1<br>
+      <strong>0</strong>: Jump all visible sets to F0.5<br>
+      <strong>h</strong>: Show/hide this overlay<br>
+      <strong>Hover color square (top)</strong>: Dim all other curves by 75%<br>
+      <strong>Gradient</strong>: Recolor all sets with a single hue from dark to light
+    </p>
+  </div>
+
+  <!-- SCRIPT WITH 'REMOVE' BUTTON -->
+  <script>
+  window.onload = function() {
+    let shiftKeyDown = false;
+    const helpOverlay = document.getElementById('helpOverlay');
+    let hoveredDataset = null; 
+    let dataSets = [];
+    let globalHue = null;
+
+    const fileInput = document.getElementById('fileInput');
+    const datasetsList = document.getElementById('datasetsList');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const gradientBtn = document.getElementById('gradientBtn');
+    const prCurveCanvas = document.getElementById('prCurveCanvas');
+    const prCtx = prCurveCanvas.getContext('2d');
+    const statsTableBody = document.getElementById('statsTableBody');
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Shift') {
+        shiftKeyDown = true;
+        updateCanvasAndTable();
+      } else if (e.key === '1') {
+        setSelectionToFscore('F1');
+      } else if (e.key === '0') {
+        setSelectionToFscore('F0.5');
+      } else if (e.key === 'h') {
+        helpOverlay.style.display = 'block';
+      }
+    });
+    document.addEventListener('keyup', e => {
+      if (e.key === 'Shift') {
+        shiftKeyDown = false;
+        updateCanvasAndTable();
+      } else if (e.key === 'h') {
+        helpOverlay.style.display = 'none';
+      }
+    });
+
+    fileInput.addEventListener('change', handleFilesSelected);
+    toggleAllBtn.addEventListener('click', handleToggleAll);
+    gradientBtn.addEventListener('click', ()=> {
+      applyGlobalGradient(true);
+      updateCanvasAndTable();
+    });
+
+    let isMouseDown = false;
+    prCurveCanvas.addEventListener('mousedown', e => {
+      isMouseDown= true; 
+      updateSelectedPoints(e);
+    });
+    prCurveCanvas.addEventListener('mousemove', e => {
+      if (isMouseDown) updateSelectedPoints(e);
+    });
+    prCurveCanvas.addEventListener('mouseup', ()=>{ isMouseDown=false;});
+    prCurveCanvas.addEventListener('mouseleave', ()=>{ isMouseDown=false;});
+
+    function setSelectionToFscore(which) {
+      for (let ds of dataSets) {
+        if (!ds.visible || !ds.prPoints.length) continue;
+        let target = (which === 'F1') ? ds.maxF1Point : ds.maxF05Point;
+        if (!target || !target.point) continue;
+        let idx = ds.prPoints.findIndex(pt =>
+          pt.precision === target.point.precision &&
+          pt.recall === target.point.recall &&
+          pt.threshold === target.point.threshold
+        );
+        if (idx >= 0) ds.selectedIndex = idx;
+      }
+      updateCanvasAndTable();
+    }
+
+    function handleFilesSelected(e) {
+      const files = e.target.files;
+      if (!files || !files.length) return;
+      for (let file of files) {
+        if (!file.name.toLowerCase().endsWith('.csv')) continue;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const contents = ev.target.result;
+          const name = file.name.replace(/\.csv$/i, '');
+          const ds = {
+            name,
+            color: '#888888',
+            visible: true,
+            listCheckbox: null,
+            tableCheckbox: null,
+            listColorSwatch: null,
+            tableColorSwatch: null,
+            colorPicker: null,
+            dataPoints: [],
+            prPoints: [],
+            maxF1Point: null,
+            maxF05Point: null,
+            selectedIndex: 0,
+            auc: 0
+          };
+          parseCSV(contents, ds);
+          computePRCurve(ds);
+          dataSets.push(ds);
+
+          // We do NOT automatically apply the gradient here
+          // so that custom colors remain for existing datasets.
+
+          renderDataSetList();
+          updateCanvasAndTable();
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function handleToggleAll() {
+      const anyOff = dataSets.some(ds => !ds.visible);
+      if (anyOff) {
+        dataSets.forEach(ds => ds.visible = true);
+      } else {
+        dataSets.forEach(ds => ds.visible = false);
+      }
+      renderDataSetList();
+      updateCanvasAndTable();
+    }
+
+    function applyGlobalGradient(forceNewHue=false) {
+      if (!dataSets.length) return;
+      if (forceNewHue || globalHue===null) {
+        globalHue = Math.floor(Math.random()*360);
+      }
+      const hue= globalHue;
+      const saturation= 70;
+      const n= dataSets.length;
+      const minLight= 30;
+      const maxLight= 80;
+      for(let i=0;i<n;i++){
+        const frac= (n===1)? 0.5 : (i/(n-1));
+        const light= minLight+ frac*(maxLight- minLight);
+        const color= `hsl(${hue}, ${saturation}%, ${light}%)`;
+        dataSets[i].color = color;
+        if (dataSets[i].listColorSwatch) {
+          dataSets[i].listColorSwatch.style.backgroundColor = color;
+        }
+        if (dataSets[i].tableColorSwatch) {
+          dataSets[i].tableColorSwatch.style.backgroundColor = color;
+        }
+      }
+    }
+
+    function parseCSV(csvText, ds) {
+      const lines= csvText.split(/\r?\n/).map(l=> l.trim()).filter(l=> l);
+      const points=[];
+      for(let line of lines){
+        const [actualLabel, scoreStr] = line.split(',');
+        const predicted= Number(scoreStr);
+        if(isNaN(predicted)) continue;
+        let actual= (actualLabel === 'Good') ? 1 : 0;
+        points.push({ actual, predicted});
+      }
+      ds.dataPoints= points;
+    }
+
+    function computePRCurve(ds) {
+      ds.prPoints=[];
+      if(!ds.dataPoints.length) return;
+      const sorted= [...ds.dataPoints].sort((a,b)=> b.predicted- a.predicted);
+      const totalPos= sorted.reduce((acc,d)=> acc+ d.actual, 0);
+      let tp=0, fp=0;
+      let prevScore= sorted[0].predicted+ 1;
+      const EPS=1e-7;
+      for(let i=0;i< sorted.length;i++){
+        const row= sorted[i];
+        if(row.predicted< prevScore- EPS){
+          const precision= (tp+fp)===0? 1: tp/(tp+fp);
+          const recall= (totalPos===0)?0: tp/ totalPos;
+          ds.prPoints.push({ precision, recall, threshold: prevScore});
+          prevScore= row.predicted;
+        }
+        if(row.actual===1) tp++; else fp++;
+      }
+      const precision= (tp+fp)===0?1: tp/(tp+fp);
+      const recall= (totalPos===0)?0: tp/ totalPos;
+      ds.prPoints.push({ precision, recall, threshold: sorted[sorted.length-1].predicted});
+
+      ds.prPoints.sort((a,b)=> a.recall- b.recall);
+      ds.auc= computeAUC(ds.prPoints);
+      ds.maxF1Point= findMaxFScorePoint(ds.prPoints,1);
+      ds.maxF05Point= findMaxFScorePoint(ds.prPoints,0.5);
+      ds.selectedIndex= ds.prPoints.length-1;
+    }
+
+    function computeAUC(points){
+      let area=0;
+      for(let i=1;i< points.length;i++){
+        const x1= points[i-1].recall;
+        const x2= points[i].recall;
+        const y1= points[i-1].precision;
+        const y2= points[i].precision;
+        const w= x2- x1;
+        const h= (y1+y2)/2;
+        if(w>0) area+= w*h;
+      }
+      return area;
+    }
+
+    function findMaxFScorePoint(points,beta){
+      let maxScore=0, bestP= points[0]||{ precision:0, recall:0, threshold:0};
+      for(let p of points){
+        const f= fScore(p.precision,p.recall,beta);
+        if(f> maxScore){
+          maxScore= f;
+          bestP= p;
+        }
+      }
+      return { point: bestP, score: maxScore };
+    }
+
+    function fScore(precision, recall, beta){
+      const b2= beta* beta;
+      if(precision===0 && recall===0) return 0;
+      return (1+b2)*(precision* recall)/(b2* precision+ recall);
+    }
+
+    function renderDataSetList(){
+      datasetsList.innerHTML='';
+      for(let ds of dataSets){
+        const div= document.createElement('div');
+        div.className='dataset-item';
+
+        const colorPicker= document.createElement('input');
+        colorPicker.type='color';
+        colorPicker.value= ds.color;
+        colorPicker.style.display='none';
+        colorPicker.addEventListener('input', ()=>{
+          ds.color= colorPicker.value;
+          if(ds.listColorSwatch) ds.listColorSwatch.style.backgroundColor= ds.color;
+          if(ds.tableColorSwatch) ds.tableColorSwatch.style.backgroundColor= ds.color;
+          updateCanvasAndTable();
+        });
+        ds.colorPicker= colorPicker;
+        div.appendChild(colorPicker);
+
+        const colorSwatch= document.createElement('div');
+        colorSwatch.className= 'color-swatch';
+        colorSwatch.style.backgroundColor= ds.color;
+        colorSwatch.addEventListener('mouseenter', ()=>{
+          hoveredDataset= ds;
+          updateCanvasAndTable();
+        });
+        colorSwatch.addEventListener('mouseleave', ()=>{
+          hoveredDataset= null;
+          updateCanvasAndTable();
+        });
+        colorSwatch.addEventListener('click', ()=>{
+          colorPicker.click();
+        });
+        ds.listColorSwatch= colorSwatch;
+
+        const checkbox= document.createElement('input');
+        checkbox.type='checkbox';
+        checkbox.checked= ds.visible;
+        checkbox.style.marginRight='6px';
+        checkbox.addEventListener('change', ()=>{
+          ds.visible= checkbox.checked;
+          updateCanvasAndTable();
+        });
+        ds.listCheckbox= checkbox;
+
+        const label= document.createElement('label');
+        label.textContent= ds.name;
+
+        // REMOVE button
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remove';
+        removeBtn.style.marginLeft = 'auto'; 
+        removeBtn.style.fontSize = '0.8rem';
+        removeBtn.addEventListener('click', () => {
+          dataSets = dataSets.filter(d => d !== ds);
+          renderDataSetList();
+          updateCanvasAndTable();
+        });
+
+        div.appendChild(checkbox);
+        div.appendChild(colorSwatch);
+        div.appendChild(label);
+        div.appendChild(removeBtn);
+
+        datasetsList.appendChild(div);
+      }
+    }
+
+    function updateSelectedPoints(event){
+      const rect= prCurveCanvas.getBoundingClientRect();
+      const x= event.clientX- rect.left;
+      const y= event.clientY- rect.top;
+
+      const { minP, maxP, minR, maxR }= computeVisiblePRRanges();
+      const padding= 40;
+      const chartWidth= prCurveCanvas.width- 2* padding;
+      const chartHeight= prCurveCanvas.height- 2* padding;
+      if(maxP=== minP|| maxR=== minR) return;
+
+      const fracX= (x- padding)/ chartWidth;
+      const guessP= minP+ fracX*(maxP- minP);
+      const fracY= (y- padding)/ chartHeight;
+      const guessR= maxR- fracY*(maxR- minR);
+
+      for(let ds of dataSets){
+        if(!ds.visible|| !ds.prPoints.length) continue;
+        let minDist= Infinity, bestIndex=0;
+        for(let i=0; i< ds.prPoints.length;i++){
+          const p= ds.prPoints[i];
+          const dx= p.precision- guessP;
+          const dy= p.recall- guessR;
+          const dist= Math.hypot(dx,dy);
+          if(dist< minDist){
+            minDist= dist;
+            bestIndex= i;
+          }
+        }
+        ds.selectedIndex= bestIndex;
+      }
+      updateCanvasAndTable();
+    }
+
+    function updateCanvasAndTable(){
+      drawPRCurves();
+      drawStatsTable();
+    }
+
+    function computeVisiblePRRanges(){
+      let minP= Infinity, maxP= -Infinity;
+      let minR= Infinity, maxR= -Infinity;
+      for(let ds of dataSets){
+        if(!ds.visible|| !ds.prPoints.length) continue;
+        for(let pt of ds.prPoints){
+          if(pt.precision< minP) minP= pt.precision;
+          if(pt.precision> maxP) maxP= pt.precision;
+          if(pt.recall< minR) minR= pt.recall;
+          if(pt.recall> maxR) maxR= pt.recall;
+        }
+      }
+      if(minP=== Infinity){
+        return { minP:0, maxP:1, minR:0, maxR:1};
+      }
+      let rangeP= maxP- minP;
+      let rangeR= maxR- minR;
+      if(rangeP<1e-6) rangeP=1e-6;
+      if(rangeR<1e-6) rangeR=1e-6;
+      const marginP= 0.1* rangeP;
+      const marginR= 0.1* rangeR;
+      let newMinP= minP- marginP;
+      let newMaxP= maxP+ marginP;
+      let newMinR= minR- marginR;
+      let newMaxR= maxR+ marginR;
+      if(newMinP<0) newMinP=0;
+      if(newMaxP>1) newMaxP=1;
+      if(newMinR<0) newMinR=0;
+      if(newMaxR>1) newMaxR=1;
+      return { minP:newMinP, maxP:newMaxP, minR:newMinR, maxR:newMaxR};
+    }
+
+    function drawPRCurves(){
+      prCtx.clearRect(0,0, prCurveCanvas.width, prCurveCanvas.height);
+
+      const padding= 40;
+      const chartWidth= prCurveCanvas.width- 2* padding;
+      const chartHeight= prCurveCanvas.height- 2* padding;
+      const { minP, maxP, minR, maxR }= computeVisiblePRRanges();
+
+      // if there's nothing to draw
+      if(minP=== maxP|| minR=== maxR){
+        prCtx.beginPath();
+        prCtx.moveTo(padding, padding);
+        prCtx.lineTo(padding, padding+ chartHeight);
+        prCtx.lineTo(padding+ chartWidth, padding+ chartHeight);
+        prCtx.stroke();
+        return;
+      }
+
+      // axes
+      prCtx.beginPath();
+      prCtx.moveTo(padding, padding);
+      prCtx.lineTo(padding, padding+ chartHeight);
+      prCtx.lineTo(padding+ chartWidth, padding+ chartHeight);
+      prCtx.strokeStyle='#333';
+      prCtx.lineWidth=1;
+      prCtx.stroke();
+
+      prCtx.font='12px Inter, sans-serif';
+      prCtx.fillStyle='#333';
+      prCtx.textAlign='center';
+      prCtx.fillText('Precision', padding+ chartWidth/2, padding+ chartHeight+30);
+
+      prCtx.save();
+      prCtx.translate(15, padding+ chartHeight/2);
+      prCtx.rotate(-Math.PI/2);
+      prCtx.fillText('Recall', 0, 0);
+      prCtx.restore();
+
+      // Ticks
+      prCtx.textAlign='right';
+      const steps=5;
+      for(let i=0;i<= steps;i++){
+        const frac= i/ steps;
+        const val= minR+ frac*(maxR- minR);
+        const y= padding+ ((maxR- val)/(maxR- minR))* chartHeight;
+        prCtx.beginPath();
+        prCtx.moveTo(padding-5,y);
+        prCtx.lineTo(padding,y);
+        prCtx.stroke();
+        prCtx.fillText(val.toFixed(2), padding-8, y+4);
+      }
+      prCtx.textAlign='center';
+      for(let i=0;i<= steps;i++){
+        const frac= i/ steps;
+        const val= minP+ frac*(maxP- minP);
+        const x= padding+ ((val- minP)/(maxP- minP))* chartWidth;
+        prCtx.beginPath();
+        prCtx.moveTo(x, padding+ chartHeight);
+        prCtx.lineTo(x, padding+ chartHeight+5);
+        prCtx.stroke();
+        prCtx.fillText(val.toFixed(2), x, padding+ chartHeight+20);
+      }
+
+      // draw each dataset
+      for(let ds of dataSets){
+        if(!ds.visible || ds.prPoints.length<2) continue;
+        let alpha=1.0;
+        if(hoveredDataset && hoveredDataset!== ds){
+          alpha=0.25; 
+        }
+        prCtx.save();
+        prCtx.globalAlpha= alpha;
+
+        prCtx.beginPath();
+        let x0= padding+ (ds.prPoints[0].precision- minP)/(maxP- minP)* chartWidth;
+        let y0= padding+ ((maxR- ds.prPoints[0].recall)/(maxR- minR))* chartHeight;
+        prCtx.moveTo(x0,y0);
+
+        for(let i=1;i< ds.prPoints.length;i++){
+          const p= ds.prPoints[i];
+          const px= padding+ (p.precision- minP)/(maxP- minP)* chartWidth;
+          const py= padding+ ((maxR- p.recall)/(maxR- minR))* chartHeight;
+          prCtx.lineTo(px, py);
+        }
+        prCtx.strokeStyle= ds.color;
+        prCtx.lineWidth=1;  // Thinner line for the dataset curves
+        prCtx.stroke();
+
+        if(shiftKeyDown && ds.maxF1Point && ds.maxF1Point.point){
+          const f1p= ds.maxF1Point.point;
+          const f1X= padding+ (f1p.precision- minP)/(maxP- minP)* chartWidth;
+          const f1Y= padding+ ((maxR- f1p.recall)/(maxR- minR))* chartHeight;
+          prCtx.beginPath();
+          prCtx.arc(f1X,f1Y,6,0,2*Math.PI);
+          prCtx.fillStyle='white';
+          prCtx.fill();
+          prCtx.strokeStyle='black';
+          prCtx.lineWidth=2;
+          prCtx.stroke();
+          prCtx.fillStyle='black';
+          prCtx.fillText('F1', f1X, f1Y-10);
+        }
+        if(shiftKeyDown && ds.maxF05Point && ds.maxF05Point.point){
+          const f05p= ds.maxF05Point.point;
+          const f05X= padding+ (f05p.precision- minP)/(maxP- minP)* chartWidth;
+          const f05Y= padding+ ((maxR- f05p.recall)/(maxR- minR))* chartHeight;
+          prCtx.beginPath();
+          prCtx.arc(f05X,f05Y,6,0,2*Math.PI);
+          prCtx.fillStyle='white';
+          prCtx.fill();
+          prCtx.strokeStyle='black';
+          prCtx.lineWidth=2;
+          prCtx.stroke();
+          prCtx.fillStyle='black';
+          prCtx.fillText('F0.5', f05X, f05Y-10);
+        }
+
+        // selected point
+        const sel= ds.prPoints[ ds.selectedIndex ];
+        const selX= padding+ (sel.precision- minP)/(maxP- minP)* chartWidth;
+        const selY= padding+ ((maxR- sel.recall)/(maxR- minR))* chartHeight;
+        prCtx.beginPath();
+        prCtx.arc(selX, selY,5,0,2*Math.PI);
+        prCtx.fillStyle='black';
+        prCtx.fill();
+        prCtx.strokeStyle='#fff';
+        prCtx.lineWidth=2;
+        prCtx.stroke();
+
+        prCtx.restore();
+      }
+    }
+
+    function drawStatsTable(){
+      statsTableBody.innerHTML= '';
+      for(let ds of dataSets){
+        const row= document.createElement('tr');
+
+        let tdVis= document.createElement('td');
+        let check= document.createElement('input');
+        check.type='checkbox';
+        check.checked= ds.visible;
+        check.addEventListener('change', ()=>{
+          ds.visible= check.checked;
+          updateCanvasAndTable();
+        });
+        tdVis.appendChild(check);
+        row.appendChild(tdVis);
+        ds.tableCheckbox= check;
+
+        let tdColor= document.createElement('td');
+        let colorSwatch= document.createElement('div');
+        colorSwatch.className='color-swatch';
+        colorSwatch.style.backgroundColor= ds.color;
+        colorSwatch.style.margin='0 auto';
+        colorSwatch.addEventListener('click', ()=>{
+          ds.colorPicker.click();
+        });
+        ds.tableColorSwatch= colorSwatch;
+        tdColor.appendChild(colorSwatch);
+        row.appendChild(tdColor);
+
+        let tdName= document.createElement('td');
+        tdName.textContent= ds.name;
+        row.appendChild(tdName);
+
+        if(!ds.prPoints.length){
+          for(let i=0;i<6;i++){
+            const td= document.createElement('td');
+            td.textContent='--';
+            row.appendChild(td);
+          }
+        } else {
+          const sel= ds.prPoints[ ds.selectedIndex ];
+          const prec= sel.precision.toFixed(3);
+          const rec= sel.recall.toFixed(3);
+          const thr= sel.threshold.toFixed(5);
+          const f1= fScore(sel.precision, sel.recall,1).toFixed(3);
+          const f05= fScore(sel.precision, sel.recall,0.5).toFixed(3);
+          const auc= ds.auc.toFixed(3);
+
+          let tdPrecision= document.createElement('td');
+          tdPrecision.className='numeric-cell';
+          tdPrecision.textContent= prec;
+          row.appendChild(tdPrecision);
+
+          let tdRecall= document.createElement('td');
+          tdRecall.className='numeric-cell';
+          tdRecall.textContent= rec;
+          row.appendChild(tdRecall);
+
+          let tdThr= document.createElement('td');
+          tdThr.className='numeric-cell';
+          tdThr.textContent= thr;
+          row.appendChild(tdThr);
+
+          let tdF1= document.createElement('td');
+          tdF1.className='numeric-cell';
+          tdF1.textContent= f1;
+          row.appendChild(tdF1);
+
+          let tdF05= document.createElement('td');
+          tdF05.className='numeric-cell';
+          tdF05.textContent= f05;
+          row.appendChild(tdF05);
+
+          let tdAUC= document.createElement('td');
+          tdAUC.className='numeric-cell';
+          tdAUC.textContent= auc;
+          row.appendChild(tdAUC);
+        }
+
+        statsTableBody.appendChild(row);
+      }
+    }
+  };
+  </script>
+</body>
+</html>
+
+AI: Understood.
+
+J: do you understand it?
+
+AI: Yes, I do.
+
+J: great. i want to make a change: and time a file is added or removed, i want them to be sorted by name. this applies to the section at the top and bottom. before proceding, do you understand what im asking for? ask any qestions you like to clarify
+
+AI: Right, so you want the displayed list of datasets (both in the side panel and in the table) to always appear in alphabetical order by dataset name after each file is added or removed. A few clarifications:
+
+- Should the sorting be case-sensitive or case-insensitive? (e.g., “Zebra” vs “apple”)
+- If there are any exact ties in the name, do you care about their relative order, or is that not a concern?  
+- Do you only want alphabetical sorting, or is there any secondary sorting criterion (like a tie-breaker by date added, or something else)? 
+
+Anything else I should know before diving in?
+
+J: case sensitive. i dont care if theres a tie. just simple alphabetical sorting
+
+AI: Alright, cool—totally clear. So you want all datasets to appear in case-sensitive alphabetical order by `ds.name` whenever files are added or removed, with no special tie-breakers and no ignoring of uppercase vs lowercase.
+
+No other hidden rules—just straight-up ASCII ordering. Got it!
+
+J: go ahead any apply the change and show me the result in its entirety
+
+AI: ```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PR Curves (Refined Styling)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 90vw;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      font-weight: 500;
+    }
+    .main-layout {
+      display: flex;
+      gap: 20px;
+    }
+    .datasets-container {
+      width: 240px;
+      min-width: 240px;
+     ...
+
+AI: From your screenshot, those filenames *are* in ascending order if we compare them as plain strings (“dev-0.25” < “dev-0.28” < “dev-0.31,” and so on). That means the standard `a < b ? -1 : a > b ? 1 : 0` comparison *is* working in a normal **lexicographical** sense.
+
+However, if you were hoping they’d sort by the numeric portion after “dev-,” that’s a different requirement. For example, string comparison sees “dev-0.4” as coming **after** “dev-0.37,” because “4” (ASCII 52) is greater than “3” (ASCII 51). Numerically though, 0.4 is indeed bigger than 0.37, so either way that ordering is correct. But if you had cases like `dev-0.100` vs `dev-0.4`, lex ordering would treat “0.100” < “0.4” because `“0.1”` is less than `“0.4”` in string comparison—yet numerically 0.100 > 0.4.
+
+So if your real go...
+
+J: my mistake, never mind....
+lets make. this change. you know how when we mouse over a color swatch in the top sectiom we dim the other curves?
+
+AI: Sure, I know exactly what you’re referring to: right now, if you hover over the color swatch in the **side panel** (the top section on the left), the code sets `hoveredDataset` and triggers a re-render so that every other dataset’s alpha is reduced. You want to replicate that effect somewhere else or modify it? Let me know precisely what change you have in mind—do you want to disable that dimming, or perhaps apply it when hovering over the color swatch in the **table** as well? Let me know, and we’ll make it happen.
+
+J: i want you now simply to reduce the alpha: i want you to make those other curves invisible
+
+AI: Sure thing! That means we just change:
+
+```js
+if (hoveredDataset && hoveredDataset !== ds) {
+  alpha = 0.25;
+}
+```
+
+to:
+
+```js
+if (hoveredDataset && hoveredDataset !== ds) {
+  alpha = 0.0;
+}
+```
+
+…so the other lines become fully transparent (invisible) when hovering over one dataset. Here’s the full updated script with that single change, highlighted around line 410-412 (the `alpha` logic in the `drawPRCurves()` function):
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PR Curves (Refined Styling)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-widt...
+
+AI: Below is a single, updated HTML file reflecting both requests:
+
+1. **Trim the first and last 5% of the PR points** so we only display the “middle 90%” in the chart and table. We do this right after we sort by recall in `computePRCurve()`, by slicing off the bottom 5% and top 5% of the `prPoints` array.
+
+2. **Default to a gradient from very dark blue to very light blue** instead of the uniform gray when files are first loaded. We do this by calling `applyGlobalGradient()` each time files are added, so that every time new datasets are introduced, we recalculate a dark-to-light blue color range for all datasets.
+
+Everything else remains the same. You can tweak the hue/saturation/lightness as you like, but here’s a reasonable example.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta ch...
+
+J: pproblem. pression 0 and 1 dont snap the points to the max f0.5 or max f1 anymore....do you know what i mean?
+
+AI: That usually happens because after trimming off the top/bottom 5% of points, the code is still trying to look up the exact “best F1” or “best F0.5” point by matching floating‐point values—but that “best” point might no longer exist in the trimmed array or may not match exactly due to small rounding differences. As a result, pressing “0” or “1” no longer snaps to anything.
+
+A simple fix is to record the **index** of the best F‐score point at the moment we compute it, rather than trying to find it again by matching floats. That way, if the best point is actually in the trimmed array, you can jump to it precisely. For example, in the `findMaxFScorePoint` function, return an object containing both the best point **and** its index in `ds.prPoints`:
+
+```js
+function findMaxFScorePoint(points, bet...
+
+J: no thats no correct. look at this image. the f05 and f1 point are indicated (from holding down the shift key), but the dark point is nowhere near those points: i tried hitting 0 and 1 and theres no effect. also, its almost impossible that trimming the top and bottom 2.5% of points would have the effect you claim: max f0.5 and f1 tend to be in the middle of the flock
+
+AI: Yeah, that happens because the code for pressing “0” or “1” tries to **re-find** the best point by exact float equality (matching `precision`, `recall`, and `threshold`)…but floating‐point rounding or trimming can cause that exact match to fail, so nothing happens.
+
+Meanwhile, your SHIFT-drawn circles for max F1 / F0.5 are based on stored values (`ds.maxF1Point.point` etc.), so you see them on the chart—but pressing “0” or “1” never snaps there if the exact equality check fails.
+
+A clean fix is to store the **index** of the best F‐score point at the time you compute it, then jump to that index directly instead of re‐finding by equality. Here’s how:
+
+1. **Return the best point’s index** in `findMaxFScorePoint`:
+   ```js
+   function findMaxFScorePoint(points, beta) {
+     let maxScore = -1;
+...
+
+J: no i disagree. thats not whats happening. do you concede the the max f0.5 or f1, even after trimming the top and bottom 2.5% of the points, will still be in the middle of the flock?
+
+AI: Let’s take a step back and break this down carefully:
+
+1. **Yes, I agree** that even after trimming the extreme 2.5% on each end, the max F1 or F0.5 point is almost always **somewhere in the middle**—which is exactly why we still see that circle drawn in the interior of the curve when holding Shift. So I’m with you: it’s not being trimmed away, and it’s usually not on the wild edges.
+
+2. **Then why do “0” or “1” not snap to that point?** The culprit is almost always that the keyboard shortcut code is trying to “re-find” the exact same `(precision, recall, threshold)` in the array but failing due to floating‐point differences or indexing mismatches.  
+   - For example, the snippet in your code (if it’s unchanged) does something like:
+     ```js
+     let idx = ds.prPoints.findIndex(pt =>
+   ...
+
+J: ok lets try that change. apply it and show me the entire fixed script
+
+AI: ```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PR Curves (Refined Styling)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 90vw;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      font-weight: 500;
+    }
+    .main-layout {
+      display: flex;
+      gap: 20px;
+    }
+    .datasets-container {
+      width: 240px;
+      min-width: 240px;
+     ...

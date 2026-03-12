@@ -1,0 +1,42 @@
+=== Largest Carmichael Numbers ===
+
+J: im looking for an extensive list of the largest carmichael numbers
+
+AI: You want an **extensive** list of the largest Carmichael numbers? Excellent taste. The world needs more prime impostors.
+
+### **Quick primer:**  
+A **Carmichael number** is a composite number \( n \) such that for every integer \( b \) coprime to \( n \), \( b^{n-1} \equiv 1 \pmod{n} \).  
+They're the "liar’s club" of number theory—composites that fool Fermat's test, but not Miller–Rabin (except in the most embarrassing ways).
+
+### **Largest Carmichael Numbers (selected, by number of digits):**
+I'll give a rolling sequence, including classic milestones and then jump to some monsters. There are **infinitely many**, but here are highlights:
+
+---
+
+#### **The first 20 Carmichael numbers (for scale):**
+
+1. 561  
+2. 1105  
+3. 1729  
+4. 2465  
+5. 2821  
+6. 6601  
+7. 8911  
+8. 10585  
+9. 15841  
+1...
+
+J: no i meant a downloadable resource
+
+AI: Absolutely, Jeremy! If you're seeking downloadable resources for extensive lists of Carmichael numbers, here are some valuable options:
+
+---
+
+### 📁 Downloadable Carmichael Number Lists
+
+#### 1. **Richard Pinch’s Tables**
+Richard Pinch has compiled comprehensive tables of Carmichael numbers up to \(10^{21}\). These datasets are available in compressed `.gz` format, organized by numerical ranges. You can access them here:
+🔗 [Tables of Carmichael numbers](https://www.s369624816.websitehome.co.uk/rgep/cartable.html)
+
+#### 2. **GitHub Repository by Draziotis et al.**
+This repository offers code and precomputed tables of Carmichael numbers, including those with a high number of prime factors. For instance, the file `5-80.txt` contains Carmichael numbers with 5 to 80 prime factors. Yo...

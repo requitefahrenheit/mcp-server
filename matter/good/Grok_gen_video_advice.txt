@@ -1,0 +1,60 @@
+=== Grok gen video advice ===
+
+AI: Short answer: **no, not reliably**—at least not with that prompt alone.
+
+What you have here triggers three failure modes in Grok video gen.
+
+**1) Identity averaging collapses faces.**  
+“Use the traits of all the women” invites centroid blending. Grok tends to smear landmarks—eyes drift, jawlines soften, mouths wobble frame-to-frame. Video amplifies this. What looks barely acceptable in a still becomes rubbery motion.
+
+**2) Mixed domains confuse the model.**  
+You’ve combined:
+- modern color photography  
+- high-contrast studio lighting  
+- a monochrome, older photographic style  
+
+Grok doesn’t treat that as stylistic contrast. It treats it as incompatible evidence. Result: it hallucinates repairs mid-sequence. Faces subtly re-author themselves.
+
+**3) The pasted-face artifacts will not be ...
+
+J: I want a prompt that will take n faces and create a new one
+
+AI: Here’s the hard constraint first, stated plainly:
+
+If you tell Grok “combine these faces,” it will try to *track identities*.  
+If you tell it “average these women,” it will *average landmarks*.  
+Both paths break video.
+
+So the prompt has to **forbid identity, forbid averaging, and force synthesis at the feature level**. You want *extraction → abstraction → re-instantiation*. The wording has to make that explicit.
+
+Below is a prompt that actually survives Grok’s tendencies.
+
+---
+
+## Grok Video Prompt — **n-Face Synthesis Without Identity Drift**
+
+> Analyze the provided reference images.  
+>  
+> Do **not** preserve or recreate any individual person.  
+> Do **not** blend or morph identities.  
+>  
+> Extract only **structural facial traits** shared across the references:
+> - skull width and ...
+
+J: Put it in one prompt
+
+AI: Here it is. One prompt. Tight. No escape hatches.
+
+---
+
+**Grok Video Prompt**
+
+> Analyze the provided reference images as a dataset. Treat them as structural input only, not as people.  
+>  
+> Do not preserve, recreate, track, blend, average, or morph any individual identity. No resemblance to any specific person should remain.  
+>  
+> Extract only abstract facial geometry and proportions shared across the references: skull width, facial ratios, cheekbone height and zygomatic strength, jaw taper and chin geometry, eye depth and lid weight, orbital spacing, nose bridge thickness and tip angle, mouth width and lip volume ratios.  
+>  
+> Using these abstracted traits, synthesize one entirely new woman with a single, coherent, original facial anatomy.  
+>  
+> The result must be one unified bon...

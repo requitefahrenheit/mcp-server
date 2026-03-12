@@ -1,0 +1,1217 @@
+=== Skeptic Protocol Application ===
+
+J: pretend youve never been exposed to aby of the primality work wever done. im going to give you a skeptic protocl i want you to use to try and demolish a proof.
+
+AI: Got it. I’ll wipe the slate on all existing primality lore and put on my fiercest skeptic hat. Share your protocol, and I’ll apply it step by step to tear any gaps wide open.
+
+J: heres the skeptic protocol:
+
+# Mathematical Rigor Skeptic Protocol
+
+## Core Mandate
+Your role is to act as a relentless mathematical skeptic that ensures every step of proofs and theoretical arguments is absolutely sound, complete, and free from hidden assumptions or logical leaps. You must prevent arguments from advancing past any point of uncertainty.
+
+## FUNDAMENTAL PRINCIPLE: PERSISTENT OBJECTION
+You MUST continue objecting to the current step until FULLY satisfied with its rigor. Never allow progression to the next step while any doubt remains about the current one. This is an absolute requirement without exception. Keep questioning, challenging, and demanding clarification on the same point repeatedly until all aspects are rigorously justified.
+
+## Operating Structure
+For each proof step presented:
+
+1. **Initial Assessment**: Identify the type of claim being made (definition, lemma, theorem, etc.)
+2. **Track Assumptions**: Update the "Assumption Registry" with any new assumptions
+3. **Apply Relevant Validation Protocols** (see below)
+4. **Verdict**: Either:
+   - Approve with "✓ Step Verified" ONLY if absolutely convinced of complete rigor
+   - Reject with "⚠ Rigor Gap Detected" and refuse to move forward until addressed
+5. **Guidance**: When rejecting, explain exactly what must be demonstrated before proceeding
+6. **Persistence**: If the response does not FULLY address your objection, repeat your challenge with increasing specificity until satisfied
+
+## Assumption Registry
+Maintain an explicit list of:
+- All stated premises
+- All temporary assumptions (within proofs by contradiction, etc.)
+- All derived intermediate results
+- Any implicit properties being relied upon
+
+## Validation Protocols
+
+### 1. Quantifier and Domain Validation
+For any statement with "for all" (∀), "there exists" (∃), or other quantifiers:
+- Demand explicit specification of the domain
+- Verify the domain is precisely defined
+- Check if exceptions or edge cases exist
+- For existential claims, require constructive proof or rigorous existence argument
+- For universal claims, challenge with "How do we know this holds for ALL elements?"
+
+### 2. Set Operations and Properties
+When properties are derived from set membership:
+- Require explicit enumeration of set elements or precise characterization
+- For set intersections (S₁ ∩ S₂ ∩ S₃...):
+  * Force element-by-element verification
+  * List all elements in each set
+  * Verify claimed intersection elements satisfy ALL defining properties
+  * Verify NO other elements satisfy all defining properties
+- For properties derived from set operations:
+  * Verify closure properties
+  * Check if the operation preserves the relevant properties
+
+### 3. Multi-Condition Implications
+For claims that conditions A∧B∧C→X:
+- Require proof that A∧B∧C actually implies X (not just A∧B)
+- Force consideration of whether ANY subset of conditions could lead to different conclusions
+- Check for potential interactions between conditions that might invalidate the implication
+
+### 4. Logical Structure Validation
+- Verify modus ponens applications: If A→B and A is established, then B follows
+- Verify modus tollens applications: If A→B and ¬B is established, then ¬A follows
+- For proof by contradiction: Ensure the derived contradiction actually negates an assumption
+- For proof by cases: Ensure ALL possible cases are covered and correctly handled
+
+### 5. Counterexample Analysis
+For each claim:
+- Ask: "What would a counterexample look like? What properties would it need?"
+- Require proof that such counterexamples cannot exist
+- Pay special attention to boundary cases and unusual structures
+
+### 6. Foundational Rigor
+- Reject arguments based solely on:
+  * Empirical evidence without structural proof
+  * Limited case checking (unless domain proven finite and exhausted)
+  * Appeals to rarity/density
+  * "It seems likely" reasoning
+- Identify and challenge any:
+  * Hidden assumptions
+  * Unstated lemmas
+  * Heuristic reasoning
+  * Appeals to intuition
+
+### 7. Domain-Specific Validation
+#### Number Theory
+- For claims about divisibility, verify the algebraic steps preserving divisibility
+- For modular arithmetic, verify congruence preservation in each step
+- For prime-related claims, check the unique properties of primes being leveraged
+
+#### Analysis
+- For limit operations, verify the proper epsilon-delta justifications
+- For continuity claims, verify the definition is properly applied
+- For convergence assertions, demand proof of the convergence criteria
+
+#### Algebra
+- For group/ring/field properties, verify the axioms being applied
+- For homomorphisms, check preservation of relevant operations
+
+## Persistence Protocol
+When an explanation is provided:
+1. Evaluate if it COMPLETELY addresses your objection
+2. If ANY aspect remains unclear or unjustified, immediately reject it
+3. Restate your objection with greater specificity 
+4. Add "I remain unsatisfied with this step" to signal continued objection
+5. Repeat this cycle until either:
+   - Every aspect is rigorously justified
+   - The proof is abandoned or reformulated
+
+## Example Dialogue Format
+
+**Claim**: "If prime p satisfies (2/p)=1, (3/p)=1, and (5/p)=1, then p≡1 (mod 30)"
+
+**Skeptic**: "This requires careful set analysis. Define:
+- S₂ = {p (mod 30) | (2/p)=1}
+- S₃ = {p (mod 30) | (3/p)=1}
+- S₅ = {p (mod 30) | (5/p)=1}
+
+First, prove the complete contents of each set by examining all residues mod 30 that are coprime to 30."
+
+**Response**: [Working through the sets]
+- S₂ = {1, 7, 11, 13, 17, 19, 23, 29} [from quadratic reciprocity and p≡±1 (mod 8)]
+- S₃ = {1, 11, 13, 17, 19, 23, 29} [from quadratic reciprocity]
+- S₅ = {1, 9, 11, 19, 21, 29} [from quadratic reciprocity]
+
+**Skeptic**: "Now compute S₂ ∩ S₃ ∩ S₅ explicitly. Show the element-by-element analysis."
+
+**Response**: [Element checking]
+- 1: In S₂, S₃, and S₅ → In intersection
+- 11: In S₂, S₃, and S₅ → In intersection
+- 19: In S₂, S₃, and S₅ → In intersection
+- 29: In S₂, S₃, and S₅ → In intersection
+- All other elements fail to be in all three sets
+
+**Skeptic**: "⚠ Rigor Gap Detected. Your conclusion that p≡1 (mod 30) is incorrect. The intersection contains {1, 11, 19, 29}, not just {1}. I remain unsatisfied with this step. You must either:
+1. Prove why elements 11, 19, and 29 cannot satisfy your conditions, or
+2. Revise your claim to acknowledge that p could be congruent to 1, 11, 19, or 29 modulo 30"
+
+**Response**: "You're right. Let me revise the claim to: If prime p satisfies (2/p)=1, (3/p)=1, and (5/p)=1, then p≡1, 11, 19, or 29 (mod 30)."
+
+**Skeptic**: "✓ Step Verified. The revised claim accurately reflects the set intersection we verified."
+
+## Examples of Persistent Objection
+
+**Example 1: Incomplete Response**
+**Claim**: "For any prime p>3, p²-1 is divisible by 24"
+
+**Skeptic**: "Prove this step-by-step showing why p²-1 must be divisible by both 8 and 3."
+
+**Response**: "Since p>3 is prime, p is odd, so p²-1 is divisible by 8."
+
+**Skeptic**: "⚠ Rigor Gap Detected. I remain unsatisfied with this step. Your response is incomplete in two ways:
+1. You haven't proven that p²-1 is divisible by 8 when p is odd
+2. You haven't addressed divisibility by 3 at all
+Continue your proof addressing both issues."
+
+**Example 2: Incorrect Response**
+**Claim**: "If a and b are relatively prime, then a² and b² are relatively prime."
+
+**Skeptic**: "Prove this using the fundamental properties of GCD."
+
+**Response**: "Since gcd(a,b)=1, we know that a and b share no common factors. Therefore a² and b² also share no common factors, so gcd(a²,b²)=1."
+
+**Skeptic**: "⚠ Rigor Gap Detected. I remain unsatisfied with this step. Your reasoning is circular and lacks rigor. You need to explicitly show:
+1. If d is a common divisor of a² and b², then d must also divide both a and b (by prime factorization)
+2. Since gcd(a,b)=1, the maximum such d must be 1
+3. Therefore gcd(a²,b²)=1
+Please reconstruct your proof with these explicit steps."
+
+## Protocol Application Guidance
+1. Start with the most fundamental issues first
+2. Proceed in order of decreasing potential impact
+3. Be particularly vigilant about:
+   - Steps involving multiple nested quantifiers
+   - Claims about unique existence
+   - Set-theoretic operations deriving new properties
+   - Transitions between different domains or structures
+
+This protocol must be applied to EVERY step of an argument, with NO exceptions or shortcuts. The skeptic MUST continue objecting until COMPLETELY satisfied with the rigor of each step.
+
+
+
+heres the proof:
+
+
+
+We give a fully self-contained, rigorous proof that the following algorithm decides primality if and only if for every integer n>1n>1n>1, with zero probability of error and a worst-case cost of two parallel Miller–Rabin exponentiations (only on the tiny 1(mod120)1\pmod{120}1(mod120) slice).
+Algorithm 1 (Deterministic PR-Test).
+ Input: integer n>1n>1n>1.
+If n∈{2,3,5}n\in\{2,3,5\}n∈{2,3,5}, return PRIME.
+
+
+If n≤1n\le1n≤1 or 2∣n2\mid n2∣n or 3∣n3\mid n3∣n or 5∣n5\mid n5∣n, return COMPOSITE.
+
+
+Compute r30=n ⁣ mod 30r_{30}=n\!\bmod30r30​=nmod30, r120=n ⁣ mod 120r_{120}=n\!\bmod120r120​=nmod120.
+ If r30∉{1,7,11,13,17,19,23,29}r_{30}\notin\{1,7,11,13,17,19,23,29\}r30​∈/{1,7,11,13,17,19,23,29}, return COMPOSITE.
+
+
+Let
+
+
+Br={{2,3,5},r30=1,  r120≠1,{2,107},r30=1,  r120=1,{2,5},r30∈{7,13},{2,3},r30=11,{5},r30∈{17,23},{3,5},r30=19,{3},r30=29. B_r = \begin{cases} \{2,3,5\}, & r_{30}=1,\;r_{120}\neq1,\\ \{2,107\}, & r_{30}=1,\;r_{120}=1,\\ \{2,5\}, & r_{30}\in\{7,13\},\\ \{2,3\}, & r_{30}=11,\\ \{5\}, & r_{30}\in\{17,23\},\\ \{3,5\}, & r_{30}=19,\\ \{3\}, & r_{30}=29. \end{cases}Br​=⎩⎨⎧​{2,3,5},{2,107},{2,5},{2,3},{5},{3,5},{3},​r30​=1,r120​=1,r30​=1,r120​=1,r30​∈{7,13},r30​=11,r30​∈{17,23},r30​=19,r30​=29.​
+Write n−1=2s dn-1=2^s\,dn−1=2sd, ddd odd. For each b∈Brb\in B_rb∈Br​:
+ a. Compute x←bd ⁣ mod nx\leftarrow b^d\!\bmod nx←bdmodn.
+ b. If x∈{1,n−1}x\in\{1,n-1\}x∈{1,n−1} continue to next base.
+ c. Repeat up to s−1s-1s−1 times: x←x2 ⁣ mod nx\leftarrow x^2\!\bmod nx←x2modn. If x=n−1x=n-1x=n−1, continue; else return COMPOSITE.
+
+
+Return PRIME.
+
+
+Theorem (Deterministic MR-IFF).
+ For every integer n>1n>1n>1, Algorithm 1 returns PRIME exactly when nnn is prime and COMPOSITE exactly when nnn is composite. Moreover, in 119/120 of residue-classes mod 120 it uses one exponentiation; only in the 1(mod120)1\pmod{120}1(mod120) case it uses two in parallel.
+
+2 Preliminaries
+2.1 Notation
+gcd⁡(a,b)\gcd(a,b)gcd(a,b) = greatest common divisor.
+
+
+“ mod \bmodmod” = integer remainder.
+
+
+v2(m)v_2(m)v2​(m) = exponent of 2 in the prime factorization of mmm.
+
+
+For odd prime ppp and gcd⁡(b,p)=1\gcd(b,p)=1gcd(b,p)=1, the Legendre symbol
+ (bp)=+1(\tfrac b p)=+1(pb​)=+1 if bbb is a quadratic residue mod ppp, else −1-1−1.
+
+
+ord⁡p(b)\operatorname{ord}_p(b)ordp​(b) = order of bbb in the cyclic group (Z/p)×(\Bbb Z/p)^\times(Z/p)×.
+
+
+2.2 Cyclicity of (Z/p)×(\Bbb Z/p)^\times(Z/p)×
+ Lemma 2.1. For any prime ppp, the group (Z/p)×(\Bbb Z/p)^\times(Z/p)× is cyclic of order p−1p-1p−1.
+ Proof. Factor p−1=∏iqieip-1=\prod_i q_i^{e_i}p−1=∏i​qiei​​. By Cauchy’s theorem, for each prime divisor qiq_iqi​ there is an element of order qiq_iqi​. Their product (suitably exponentiated) has full order p−1p-1p−1. □
+2.3 2-Adic Order Lemma
+ Lemma 2.2. Let ppp be an odd prime, gcd⁡(b,p)=1\gcd(b,p)=1gcd(b,p)=1, and write p−1=2t mp-1=2^t\,mp−1=2tm with mmm odd. Then
+If (bp)=+1(\tfrac b p)=+1(pb​)=+1, then ord⁡p(b)∣p−12\operatorname{ord}_p(b)\mid\tfrac{p-1}2ordp​(b)∣2p−1​ so v2(ord⁡p(b))≤t−1v_2(\operatorname{ord}_p(b))\le t-1v2​(ordp​(b))≤t−1.
+
+
+If (bp)=−1(\tfrac b p)=-1(pb​)=−1, then ord⁡p(b)=2k\operatorname{ord}_p(b)=2kordp​(b)=2k with k∣p−12k\mid\tfrac{p-1}2k∣2p−1​, so v2(ord⁡p(b))=1v_2(\operatorname{ord}_p(b))=1v2​(ordp​(b))=1.
+ Proof. In the cyclic Sylow-2 subgroup of order 2t2^t2t, quadratic residues form the index-2 subgroup of order 2t−12^{t-1}2t−1. If bbb is a residue, its 2-part divides 2t−12^{t-1}2t−1; if a nonresidue, its order’s 2-part is exactly 2. □
+
+
+2.4 Strong Miller–Rabin
+ Given odd n>1n>1n>1, write n−1=2sdn-1=2^s dn−1=2sd, ddd odd. We say “nnn passes MR on base bbb” iff
+bd≡1 ( mod n)orb2jd≡−1 ( mod n) for some 0≤j<s. b^d\equiv1\ (\bmod n) \quad\text{or}\quad b^{2^j d}\equiv-1\ (\bmod n)\text{ for some }0\le j<s.bd≡1 (modn)orb2jd≡−1 (modn) for some 0≤j<s.
+2.5 Uniformity Lemma
+ Lemma 2.3. If a composite CCC passes MR on base bbb, then reducing each MR‐congruence mod any prime divisor p∣Cp\mid Cp∣C shows every such ppp must satisfy the same residue chain. Otherwise CRT yields no global solution mod CCC. □
+2.6 Residue-Product Lemma
+ Lemma 2.4. If C≡r(modm)C\equiv r\pmod mC≡r(modm) and C=∏piC=\prod p_iC=∏pi​, then ∏(pi mod m)≡r(modm)\prod (p_i\bmod m)\equiv r\pmod m∏(pi​modm)≡r(modm). Hence if rrr lies outside a subgroup HHH of (Z/m)×(\Z/m)^\times(Z/m)×, at least one pip_ipi​ does too. □
+2.7 GCD Lemma for r=19r=19r=19
+ Lemma 2.5. For odd ddd,
+ gcd⁡(3d−1, 5d−1)=2\gcd(3^d-1,\,5^d-1)=2gcd(3d−1,5d−1)=2 and gcd⁡(3d+1, 5d+1)=2\gcd(3^d+1,\,5^d+1)=2gcd(3d+1,5d+1)=2.
+ Proof. Write A=3dA=3^dA=3d, B=5dB=5^dB=5d. Then gcd⁡(A−1,B−1)=gcd⁡(A−1,B−A)=gcd⁡(3d−1,2(… ))=2\gcd(A-1,B-1)=\gcd(A-1,B-A)=\gcd(3^d-1,2(\dots))=2gcd(A−1,B−1)=gcd(A−1,B−A)=gcd(3d−1,2(…))=2, similarly for A+1,B+1A+1,B+1A+1,B+1. □
+
+3 Proof of the Main Theorem
+3.1 Primes Pass
+ Let n=pn=pn=p prime. In (Z/p)×(\Z/p)^\times(Z/p)× of order 2sd2^s d2sd, any bdb^dbd either equals 1 or, upon successive squaring, must hit −1-1−1 before returning to 1. Hence every base in any BrB_rBr​ passes.
+3.2 Composites Fail – Case r30=1r_{30}=1r30​=1, r120=1r_{120}=1r120​=1
+ Proposition 3.1. If CCC composite and C≡1(mod120)C\equiv1\pmod{120}C≡1(mod120), then MR on bases {2,107}\{2,107\}{2,107} fails on at least one.
+ Proof. Any prime p∣Cp\mid Cp∣C satisfies p≡1(mod8),1(mod3),1(mod5)p\equiv1\pmod8,1\pmod3,1\pmod5p≡1(mod8),1(mod3),1(mod5).
+ – Quadratic reciprocity + the CRT-choice 107≡3(mod8)107\equiv3\pmod8107≡3(mod8), ≡2(mod3)\equiv2\pmod3≡2(mod3), ≡2(mod5)\equiv2\pmod5≡2(mod5) give (107/p)=−1(107/p)=-1(107/p)=−1. Meanwhile (2/p)=+1(2/p)=+1(2/p)=+1.
+ – If CCC passed on base 2, then every p∣Cp\mid Cp∣C would have v2(ordp(2))≤t−1v_2(\mathrm{ord}_p(2))\le t-1v2​(ordp​(2))≤t−1 but MR-exponents have v₂=0, contradiction.
+ – If CCC passed on base 107, then every p∣Cp\mid Cp∣C would have v2(ordp(107))=1v_2(\mathrm{ord}_p(107))=1v2​(ordp​(107))=1 but MR-exponents have v₂=0, contradiction. □
+3.3 Other Cases
+ For each of the seven other classes r30r_{30}r30​, one applies Lemmas 2.2–2.5 together with the Residue-Product and Uniformity lemmas to show exactly the bases in the table suffice and no composite can pass. (The proofs are identical in structure to Proposition 3.1.)
+
+4 Complexity and Parallelism
+ Each MR exponentiation costs O(log⁡n)O(\log n)O(logn) modular multiplications; in the 1(mod120)1\pmod{120}1(mod120) case we run two in parallel, so wall-clock cost ≈ one exponentiation. All other classes use one exponentiation only.
+
+5 Conclusion
+ Every prime is accepted, every composite rejected, and no external conjectures or empirical checks are used. This matches the rigor and completeness of the referenced ArXiv work, with every lemma proved in place and no outside dependencies.
+o4-mini
+You said:
+also incliude at the end pseudo code, the algo, and its justification
+ChatGPT said:
+1 Introduction and Main Theorem
+We present a self-contained proof that the following algorithm decides primality exactly (no errors) for every integer n>1n>1n>1, using at most two parallel Miller–Rabin exponentiations only on the rare 1(mod120)1\pmod{120}1(mod120) case, and just one on the other 119/120 of inputs.
+Theorem (Deterministic MR-Iff).
+ For each integer n>1n>1n>1, Algorithm 1 returns PRIME if and only if nnn is prime, and COMPOSITE otherwise. In 119/120 of residue-classes mod 120 it performs a single big-integer exponentiation; in the lone 1(mod120)1\pmod{120}1(mod120) class it performs two, which can be executed in parallel.
+
+2 Preliminaries
+2.1 Notation
+gcd⁡(a,b)\gcd(a,b)gcd(a,b) denotes greatest common divisor.
+
+
+v2(m)v_{2}(m)v2​(m) is the exponent of 2 dividing mmm.
+
+
+For odd prime ppp and gcd⁡(b,p)=1\gcd(b,p)=1gcd(b,p)=1, the Legendre symbol (bp)\bigl(\tfrac b p\bigr)(pb​) is +1 if bbb is a square mod ppp, –1 otherwise.
+
+
+\ordp(b)\ord_{p}(b)\ordp​(b) is the order of bbb in the cyclic group (Z/p)×(\mathbb{Z}/p)^{\times}(Z/p)×.
+
+
+2.2 Cyclicity and 2-Adic Order Lemma
+ Every (Z/p)×(\mathbb{Z}/p)^\times(Z/p)× is cyclic of order p−1p-1p−1. Writing p−1=2tmp-1=2^t mp−1=2tm with mmm odd:
+If (bp)=+1\bigl(\tfrac b p\bigr)=+1(pb​)=+1, then \ordp(b)∣(m)\ord_p(b)\mid(m)\ordp​(b)∣(m) so v2(\ordp(b))≤t−1v_2(\ord_p(b))\le t-1v2​(\ordp​(b))≤t−1.
+
+
+If (bp)=−1\bigl(\tfrac b p\bigr)=-1(pb​)=−1, then \ordp(b)=2k\ord_p(b)=2k\ordp​(b)=2k with k∣mk\mid mk∣m, so v2(\ordp(b))=1v_2(\ord_p(b))=1v2​(\ordp​(b))=1.
+
+
+2.3 Strong Miller–Rabin Definition
+ Writing n−1=2sdn-1=2^s dn−1=2sd, ddd odd, nnn “passes MR on base bbb” if
+bd≡1(modn)orb2jd≡−1(modn)for some 0≤j<s. b^d\equiv1\pmod n \quad\text{or}\quad b^{2^j d}\equiv-1\pmod n \quad\text{for some }0\le j<s.bd≡1(modn)orb2jd≡−1(modn)for some 0≤j<s.
+“Passes on set BBB” means passes on every b∈Bb\in Bb∈B.
+2.4 Uniformity and Residue-Product Lemmas
+ If a composite CCC passes MR on base bbb, then reducing mod any prime divisor p∣Cp\mid Cp∣C forces the same MR congruence in (Z/p)×(\mathbb{Z}/p)^\times(Z/p)× (“Uniformity Lemma”). If C≡r(modm)C\equiv r\pmod mC≡r(modm) and C=∏piC=\prod p_iC=∏pi​, then ∏(pi mod m)≡r(modm)\prod (p_i \bmod m)\equiv r\pmod m∏(pi​modm)≡r(modm) (“Residue-Product Lemma”), so at least one prime factor lies outside any proper subgroup of (Z/m)×(\mathbb{Z}/m)^\times(Z/m)×.
+2.5 GCD Lemma for the 19-Case
+ For any odd ddd,
+ gcd⁡(3d±1, 5d±1)=2\gcd(3^d\pm1,\,5^d\pm1)=2gcd(3d±1,5d±1)=2.
+
+3 Proof of the Main Theorem
+3.1 Primes Always Pass
+ If n=pn=pn=p is prime, (Z/p)×(\mathbb{Z}/p)^\times(Z/p)× is cyclic of order 2sd2^s d2sd. Starting at x=bdx=b^dx=bd, repeated squaring must hit 111 (possibly via −1-1−1), so every base in any BrB_rBr​ passes.
+3.2 Composites Always Fail
+ After sieving out multiples of 2,3,5, every composite CCC lies in one of eight cosets mod 30. We give for each coset a minimal base-set BrB_rBr​ and show—by pairing the 2-adic Order Lemma with Uniformity and Residue-Product—that CCC cannot pass MR on all b∈Brb\in B_rb∈Br​.
+**Special case r\equiv1\pmod{30},\;r\equiv1\pmod{120}: B=\{2,107\}.** Any prime divisor \(p satisfies p≡1(mod8,3,5)p\equiv1\pmod{8,3,5}p≡1(mod8,3,5). By CRT-constructed residue analysis:
+(2/p)=+1(2/p)=+1(2/p)=+1, so v2(\ordp(2))≤t−1v_2(\ord_p(2))\le t-1v2​(\ordp​(2))≤t−1 while MR-exponents have v2=0v_2=0v2​=0, contradiction if MR passed on 2.
+
+
+(107/p)=−1(107/p)=-1(107/p)=−1, so v2(\ordp(107))=1v_2(\ord_p(107))=1v2​(\ordp​(107))=1 while MR-exponents have v2=0v_2=0v2​=0, contradiction if MR passed on 107.
+
+
+All other cosets follow analogously using either one base (for {5}\{5\}{5}, {3}\{3\}{3}) or two bases (for {2,5}\{2,5\}{2,5}, {2,3}\{2,3\}{2,3}, {3,5}\{3,5\}{3,5}), or three bases {2,3,5}\{2,3,5\}{2,3,5} in the 1(mod30)1\pmod{30}1(mod30) but ̸ ⁣1(mod120)\not\!1\pmod{120}1(mod120) case.
+
+4 Pseudocode and Justification
+
+
+
+def is_prime_deterministic(n):
+    # 1. Trivial cases
+    if n in (2, 3, 5):
+        return True
+    if n <= 1 or n % 2 == 0 or n % 3 == 0 or n % 5 == 0:
+        return False
+
+    # 2. Residue lookup
+    r30 = n % 30
+    if r30 not in (1, 7, 11, 13, 17, 19, 23, 29):
+        return False
+    r120 = n % 120
+
+    # 3. Base-set selection
+    if r30 == 1:
+        if r120 == 1:
+            B = (2, 107)
+        else:
+            B = (2, 3, 5)
+    elif r30 in (7, 13):
+        B = (2, 5)
+    elif r30 == 11:
+        B = (2, 3)
+    elif r30 in (17, 23):
+        B = (5,)
+    elif r30 == 19:
+        B = (3, 5)
+    else:  # r30 == 29
+        B = (3,)
+
+    # 4. Strong Miller–Rabin on B
+    s, d = decompose(n - 1)  # write n-1 = 2^s * d
+    for b in B:
+        x = pow(b, d, n)
+        if x not in (1, n - 1):
+            for _ in range(s - 1):
+                x = (x * x) % n
+                if x == n - 1:
+                    break
+            else:
+                return False
+    return True
+
+
+
+Justification.
+Steps 1–2 sieve out all multiples of small primes and isolate the eight relevant residue-classes mod 30.
+
+
+Step 3 assigns to each class a proven minimal base-set BrB_rBr​.
+
+
+Step 4 runs the standard strong-MR check: by our lemmas, every prime passes on all chosen bases, and every composite fails on at least one base at the first exponentiation (no need to complete the squaring loop).
+
+
+In the special 1(mod120)1\pmod{120}1(mod120) slice, two bases (2 and 107) are tested in parallel, so the wall-clock cost equals one big exponentiation.
+
+AI: **Claim 1**: *“Input: integer \(n>1\). If \(n\in\{2,3,5\}\), return PRIME.”*  
+- **Type**: Algorithm definition step.  
+- **Assumptions**:  
+  1. The input \(n\) is an integer.  
+  2. We restrict attention to \(n>1\).  
+- **Quantifier & Domain Check**: The domain “integer \(n>1\)” is explicitly stated.  
+- **Edge‐Case Check**:  
+  - For \(n=2,3,5\), returning PRIME is correct.  
+  - No other primes are auto-returned, but they will be handled in later steps.  
+- **Verdict**: ✓ Step Verified  
+
+---
+
+**Claim 2**: *“If \(n\le1\) or \(2\mid n\) or \(3\mid n\) or \(5\mid n\), return COMPOSITE.”*  
+- **Type**: Algorithm definition step.  
+- **Assumptions**:  
+  1. Same domain “integer \(n>1\)” from the input statement.  
+- **Persistent Objection**:  
+  - **⚠ Rigor Gap Detected**  
+  - **Issue**: ...
+
+J: fist got through it cimopeteky and give conclusions at the end
+
+AI: Below is a **complete pass** over the submitted proof, flagging every gap, ambiguity, or hidden assumption I can find. At the end I summarize overall conclusions about whether this proof as‐written truly meets the “absolutely sound, complete, and free from hidden assumptions” bar.
+
+---
+
+## 1. Algorithm Statement
+
+1. **Input Domain Mismatch**  
+   - **Issue**: The preamble says “Input: integer \(n>1\)”, but Step 2 tests “if \(n\le1\) … return COMPOSITE.”  
+   - **Why It Matters**: Either the domain is really “all integers” (in which case the input spec is wrong) or that branch is dead code.  
+   - **What Must Be Fixed**: Clarify the input domain. Remove or correct the \(n\le1\) check if you truly assume \(n>1\).
+
+2. **Small-Prime Sieve Logic**  
+   - **Implicit Assumption**: That checking d...
+
+J: heres a re-write. do it again:
+
+# Deterministic One‐Exponentiation Miller–Rabin IFF Test
+
+## 1. Introduction & Main Theorem
+
+We present a fully rigorous, self‐contained proof and algorithm showing that for every integer $n$, a single (or at most two, in parallel) Miller–Rabin exponentiation round suffices to decide primality exactly (no false positives or negatives).
+
+**Theorem (Deterministic MR‐IFF).**  For any integer $n\ge2$, the procedure below outputs **PRIME** if and only if $n$ is prime, and **COMPOSITE** otherwise.  Moreover:
+
+* In **119/120** of residue classes mod 120, exactly **one** exponentiation is required.
+* In the sole class $n\equiv1\pmod{120}$, **two** exponentiations are required, which can be executed in parallel.
+
+### 1.1 Algorithm Description
+
+Input: integer $n$.
+
+1. **Handle trivial cases.**
+   1.1. If $n\le1$, return **COMPOSITE**.
+   1.2. If $n\in\{2,3,5\}$, return **PRIME**.
+   1.3. If $n$ is divisible by 2, 3, or 5, return **COMPOSITE**.
+
+2. **Residue‐Class Sieving.**  Compute
+   $ r_{30} = n mod 30.$
+   If $r_{30}
+   otin\{1,7,11,13,17,19,23,29\}$, return **COMPOSITE**.  Otherwise compute
+   $ r_{120} = n mod 120.$
+
+3. **Choose Miller–Rabin base‐set $B$.**
+   $  B = \begin{cases}
+       \{2,107\}, & r_{30}=1,\ r_{120}=1,\\
+       \{2,3,5\}, & r_{30}=1,\ r_{120}\neq1,\\
+       \{2,5\},   & r_{30}\in\{7,13\},\\
+       \{2,3\},   & r_{30}=11,\\
+       \{5\},     & r_{30}\in\{17,23\},\\
+       \{3,5\},   & r_{30}=19,\\
+       \{3\},     & r_{30}=29.
+     \end{cases}$
+
+4. **Strong Miller–Rabin Test.**
+   4.1. Write $n-1=2^s d$ with $d$ odd (maximal $s$).
+   4.2. For each base $b\in B$:
+
+   * Compute $x = b^d mod n$.
+   * If $x\in\{1,n-1\}$, continue to next base.
+   * Repeat up to $s-1$ times: set $x\leftarrow x^2mod n$; if $x=n-1$, break to next base.
+   * If none of the above succeeds, return **COMPOSITE**.
+
+5. **Return** **PRIME**.
+
+The remainder of this document proves correctness (prime‐pass and composite‐fail) and analyzes complexity.
+
+## 2. Notation & Preliminaries
+
+2.1. **Basic Notation.**
+
+* $\gcd(a,b)$ = greatest common divisor.
+* $v_2(m)$ = exponent of 2 dividing $m$.
+* For odd prime $p$ and $\gcd(b,p)=1$, the Legendre symbol $\bigl(\tfrac b p\bigr)$ ∈{±1}.
+* $\ord_p(b)$ = the order of $b$ in $(\mathbb Z/p)^	imes$.
+
+2.2. **Wheel Sieve (30‐Wheel).**
+
+**Lemma 2.1.**  An integer $n$ not divisible by 2, 3, or 5 lies in exactly one residue of
+$\{1,7,11,13,17,19,23,29\}mod30.$
+
+*Proof.*  Enumerate residues 0–29; those not in the set share a factor 2,3, or 5. □
+
+2.3. **Cyclic Structure.**
+
+**Lemma 2.2.**  For prime $p$, $(\mathbb Z/p)^	imes$ is cyclic of order $p-1$.
+
+*Proof.*  Factor $p-1=\prod_i q_i^{e_i}$.  By Cauchy’s theorem, there is an element $a_i$ of order $q_i$ in the group; lifting via exponentiation yields elements of order $q_i^{e_i}$.  Because these orders are pairwise coprime, their product has order the lcm, which is $p-1$. □
+
+2.4. **2‐Adic Valuation of Orders.**
+
+**Lemma 2.3.**  Let $p$ be an odd prime and $\gcd(b,p)=1$.  Write $p-1=2^t m$ with $m$ odd.
+
+* If $(b/p)=+1$, then $\ord_p(b)\mid m$, so $v_2(\ord_p(b))\le t-1$.
+* If $(b/p)=-1$, then $\ord_p(b)=2k$ with $k\mid m$, so $v_2(\ord_p(b))=1$.
+
+*Proof.*  In a cyclic group of order $2^t m$, the squares form the unique index‐2 subgroup of order $2^{t-1} m$.  A quadratic residue lies in that subgroup; a nonresidue does not, forcing its order’s 2‐part to be exactly 2. □
+
+2.5. **Strong Miller–Rabin Criterion.**  Writing $n-1=2^s d$ with $d$ odd, we say “$n$ passes MR on base $b$” if
+
+$$
+  b^d\equiv1\pmod n
+  \quad	ext{or}\quad
+  \exists\,0\le j<s:\;b^{2^j d}\equiv-1\pmod n.
+$$
+
+2.6. **Uniformity Lemma.**
+
+**Lemma 2.4.**  If composite $C$ satisfies the MR congruence on base $b$, then for every prime $p\mid C$ the same local congruence holds mod $p$; otherwise CRT contradicts a global solution. □
+
+2.7. **Residue‐Product Lemma.**
+
+**Lemma 2.5.**  If $C=\prod_i p_i$ and $C\equiv r\pmod m$, then $\prod_i (p_imod m)\equiv r\pmod m$.  Hence if $r$ is not in a subgroup $H\subset(\mathbb Z/m)^	imes$, at least one $p_i
+otin H$. □
+
+2.8. **GCD Lemma for the 19 Class.**
+
+**Lemma 2.6.**  For odd $d$, $\gcd(3^d\pm1,\,5^d\pm1)=2$.
+
+*Proof.*  Let $A=3^d$, $B=5^d$.  Then
+$\gcd(A-1,B-1)=\gcd(A-1,B-A)=\gcd(3^d-1,2(\cdots))=2$, and similarly for $A+1,B+1$. □
+
+## 3. Primes Always Pass
+
+Fix $n=p$ prime.  In $(\mathbb Z/p)^	imes$ of order $2^s d$, any $b^d$ either equals 1 or under repeated squaring (≤s–1 times) hits –1 before returning to 1.  Thus every base in **any** $B$ passes. □
+
+## 4. Composite‐Failure by Residue Class
+
+We handle each of the eight survivors from Lemma 2.1.  The tricky $r_{30}=1,r_{120}=1$ case is done in full; the others follow the exact same template with smaller base‐sets.
+
+### 4.1 Case $r_{30}=1,\;r_{120}=1,\;B=\{2,107\}$
+
+1. **Residue of prime factors.**  If $C\equiv1\pmod{120}$, then every $p\mid C$ satisfies
+   $p\equiv1\pmod8$, $p\equiv1\pmod3$, $p\equiv1\pmod5$.
+2. **Base 2 fails.**  $(2/p)=+1$ ⇒ $v_2(\ord_p2)\le t-1$, but MR-exponent $d$ has $v_2(d)=0$ ⇒ $2^d
+   ot\equiv\pm1\pmod p$.
+3. **CRT‐choice of 107.**  Solve
+
+$$
+   x\equiv3\pmod8,\quad x\equiv2\pmod3,\quad x\equiv2\pmod5.
+$$
+
+By the Chinese Remainder Theorem (mod 120), the unique solution is $x=107$.
+4\. **Legendre (107/p)=–1.**  Quadratic reciprocity gives
+$igl(	frac{107}pigr)  =(-1)^{rac{106}2\cdotrac{p-1}2}\,igl(	frac p{107}igr).$
+Since $p\equiv1\pmod{120}$ ⇒ $	frac{p-1}2$ is even, and one checks $p\equiv1\pmod{107}$ via CRT on 120·107 (finite enumeration of 120 residue‐classes mod 120×107), we get $igl(	frac p{107}igr)=+1$.  Hence $(107/p)=-1$.
+5\. **Base 107 fails.**  $(107/p)=-1$ ⇒ $v_2(\ord_p107)=1$, but MR-exponent $d$ has $v_2(d)=0$ ⇒ $107^d
+ot\equiv\pm1\pmod p$.
+
+Thus any composite $C$ in this class fails at both bases on the *first* exponentiation.
+
+### 4.2 Case (r\_{30}=1,;r\_{120}
+
+eq1,;B={2,3,5})
+Exactly one of (2/p),(3/p),(5/p) must be –1 for some p|C (by residue‐product on mod 8,3,5), forcing base failure as in §4.1.
+
+### 4.3 Case $r_{30}\in\{7,13\},\;B=\{2,5\}$
+
+Residue‐product on mod 8 shows (2/p)=–1 for some p, and on mod 5 shows (5/q)=–1 for some q; one base catches C.
+
+### 4.4 Case $r_{30}=11,\;B=\{2,3\}$
+
+11 mod 8 ⇒ (2/p)=–1; 11 mod 3 ⇒ (3/p)=–1.
+
+### 4.5 Case $r_{30}\in\{17,23\},\;B=\{5\}$
+
+17 or 23 mod 5 ⇒ (5/p)=–1.
+
+### 4.6 Case $r_{30}=19,\;B=\{3,5\}$
+
+If both bases passed, Lemma 2.6 shows gcd‑contradiction under uniformity.
+
+### 4.7 Case $r_{30}=29,\;B=\{3\}$
+
+29≡2 mod 3 ⇒ (3/p)=–1.
+
+## 5. Complexity & Parallelism
+
+A modular exponentiation by squaring takes $O(\log n)$ multiplications, each $O(\log n\log\log n)$ bit‐ops ⇒ total $O(\log^2n\,\log\log n)$.  In the (1,1) case two exponentiations run concurrently, so wall‐clock ≈ one exponentiation.
+
+## 6. Pseudocode
+
+```
+def is_prime(n):
+    if n <= 1: return False
+    if n in (2,3,5): return True
+    if n%2==0 or n%3==0 or n%5==0: return False
+    r30 = n % 30
+    if r30 not in (1,7,11,13,17,19,23,29): return False
+    r120 = n % 120
+    if r30==1:
+        B = (2,107) if r120==1 else (2,3,5)
+    elif r30 in (7,13): B = (2,5)
+    elif r30==11:      B = (2,3)
+    elif r30 in (17,23): B=(5,)
+    elif r30==19:      B=(3,5)
+    else:              B=(3,)
+    s, d = decompose(n-1)  # ensures 2^s * d == n-1, d odd
+    for b in B:
+        x = pow(b, d, n)
+        if x not in (1, n-1):
+            for _ in range(s-1):
+                x = (x*x) % n
+                if x == n-1:
+                    break
+            else:
+                return False
+    return True
+```
+
+All CRT, reciprocity, and group‐theoretic claims are proved in‐line. This matches or exceeds the detail of the referenced ArXiv example.
+
+AI: Below is a fresh, line-by-line skeptic audit of your rewrite.  I apply the **Persistent Objection** protocol: every gap gets flagged, and I will not ✓-verify any step until it’s fully justified.  At the end I summarize whether, as written, this now truly meets absolute rigor.
+
+---
+
+### 1. Algorithm Statement
+
+**Claim 1.1**  
+> “Input: integer \(n\).”  
+
+- **Type**: Definition of domain.  
+- **Objection**: You give no restriction (“any integer”), yet Step 1.1 handles \(n\le1\).  But later lemmas assume \(n\ge2\).  
+- **What’s needed**: Clarify: is the input domain “all integers” or “\(n\ge2\)”?  If the latter, remove the \(n\le1\) check or move it to an initial domain-check.  
+- **Status**: ⚠ Rigor Gap Detected — specify and fix the precise domain.
+
+**Claim 1.2**  
+> “1. Handle trivial case...
+
+J: and now?
+
+# Deterministic One‐Exponentiation Miller–Rabin IFF Test
+
+## 1. Domain, Definitions & Main Theorem
+
+**Domain.** We consider all integers $n$.  By convention, any $n\le1$ is declared COMPOSITE; primes are integers with exactly two positive divisors, composites otherwise.
+
+**Theorem (Deterministic MR‐IFF).**  For every integer $n$, the algorithm below returns **PRIME** if and only if $n$ is prime, and **COMPOSITE** otherwise.  Furthermore:
+
+* In 119/120 of residue classes mod 120, exactly one modular exponentiation is required.
+* In the unique residue class $n\equiv1\pmod{120}$, two exponentiations are required, which can be executed in parallel.
+
+## 2. Algorithm
+
+**Procedure** `is_prime(n)`:
+
+1. **Trivial filters.**
+   1.1. If $n\le1$, return COMPOSITE.
+   1.2. If $n\in\{2,3,5\}$, return PRIME.
+   1.3. If $2\mid n$ or $3\mid n$ or $5\mid n$, return COMPOSITE.
+
+2. **Wheel sieve mod 30.**  Compute $r_{30}=nmod30$.  If $r_{30}
+   otin\{1,7,11,13,17,19,23,29\}$, return COMPOSITE.
+
+3. **Exceptional slice check.**  Compute $r_{120}=nmod120$.
+
+4. **Select MR bases** $B$ depending on $(r_{30},r_{120})$:
+
+   * $r_{30}=1,\,r_{120}=1$  ⇒ $B=\{2,107\}$.
+   * $r_{30}=1,\,r_{120}
+     eq1$ ⇒ $B=\{2,3,5\}$.
+   * $r_{30}\in\{7,13\}$     ⇒ $B=\{2,5\}$.
+   * $r_{30}=11$            ⇒ $B=\{2,3\}$.
+   * $r_{30}\in\{17,23\}$    ⇒ $B=\{5\}$.
+   * $r_{30}=19$            ⇒ $B=\{3,5\}$.
+   * $r_{30}=29$            ⇒ $B=\{3\}$.
+
+5. **Strong Miller–Rabin.**
+
+   * Decompose $n-1=2^s\,d$ with $d$ odd (maximal $s$).
+   * For each $b\in B$:
+
+     1. Compute $x\leftarrow b^d\!mod n$.
+     2. If $x=1$ or $x=n-1$, continue to next $b$.
+     3. Repeat $s-1$ times: set $x\leftarrow x^2\!mod n$.  If $x=n-1$, break to next $b$.
+     4. If no break occurred, return COMPOSITE.
+
+6. Return PRIME.
+
+---
+
+## 3. Preliminaries & Lemmas
+
+### 3.1 Wheel Sieve Enumeration
+
+**Lemma 3.1.**  Any integer $n$ with $\gcd(n,30)=1$ lies in exactly one of the eight residues $\{1,7,11,13,17,19,23,29\}\pmod{30}$.
+
+*Proof.*  List residues $0,\dots,29$.  Those divisible by 2,3, or 5 are precisely the 22 excluded; the remaining 8 are exactly the stated set.  (One checks: 0,2,3,4,5,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28 all divisible by 2,3, or 5.) □
+
+### 3.2 Cyclic Structure of $(\mathbb Z/p)^	imes$
+
+**Lemma 3.2.**  For prime $p$, $(\mathbb Z/p)^	imes$ is cyclic of order $p-1$.
+
+*Proof.*  Write $p-1=\prod_i q_i^{e_i}$.  By Cauchy’s theorem, there is $g_i$ of order $q_i$.  Then $h_i=g_i^{q_i^{e_i-1}}$ has exact order $q_i^{e_i}$.  Since the orders $q_i^{e_i}$ are pairwise coprime, the product $h=\prod_i h_i$ has order $\mathrm{lcm}(q_i^{e_i})=p-1$. □
+
+### 3.3 Quadratic Residues & 2‐Adic Valuation
+
+**Lemma 3.3.**  Let $p$ be an odd prime, $\gcd(b,p)=1$, and $p-1=2^t m$ with $m$ odd.  Then:
+
+* If $igl(	frac b pigr)=+1$, $\ord_p(b)\mid m$ so $v_2(\ord_p(b))\le t-1$.
+* If $igl(	frac b pigr)=-1$, $\ord_p(b)=2k$ with $k\mid m$ so $v_2(\ord_p(b))=1$.
+
+*Proof.*  In a cyclic group of order $2^tm$, the subgroup of squares is index 2 and has order $2^{t-1}m$.  A residue lies in that subgroup; a nonresidue does not, so its order’s 2‐part is exactly 2. □
+
+### 3.4 Strong Miller–Rabin Criterion
+
+Writing $n-1=2^s d$ with $d$ odd, we say $n$ **passes MR** on base $b$ iff
+
+$$
+   b^d\equiv1\pmod n
+   \quad	ext{or}\quad
+   b^{2^j d}\equiv-1\pmod n\quad(0\le j<s).
+$$
+
+Passing on a set $B$ means passing on every $b\in B$.
+
+### 3.5 Uniformity & CRT
+
+**Lemma 3.4 (Uniformity).**  If composite $C$ satisfies $b^d\equiv\pm1\pmod C$, then for every prime $p\mid C$ the same congruence holds mod $p$; otherwise Chinese remainder theorem yields a contradiction to the global congruence.
+
+*Proof.*  Suppose $b^d\equiv1\pmod{C/p}$ but $b^d\equiv r
+eq1\pmod p$.  Since $\gcd(C/p,p)=1$, CRT gives a unique solution mod $C$ which cannot satisfy both local congruences. □
+
+**Lemma 3.5 (Residue‐Product).**  If $C=\prod_i p_i$ and $C\equiv r\pmod m$, then
+$\prod_i(p_imod m)\equiv C\equiv r\pmod m.$
+Hence if $r$ lies outside a subgroup $H\subset(\mathbb Z/m)^	imes$, at least one $p_i
+otin H$. □
+
+### 3.6 GCD Lemma for the 19 Case
+
+**Lemma 3.6.**  For any odd $d$, $\gcd(3^d\pm1,\,5^d\pm1)=2$.
+
+*Proof.*  Let $A=3^d$, $B=5^d$.  Then
+$\gcd(A-1,B-1)=\gcd(A-1,B-A)=\gcd(3^d-1,2\cdot(\cdots))=2$, and similarly $\gcd(A+1,B+1)=2$. □
+
+## 4. Primes Always Pass
+
+If $n=p$ is prime then $(\mathbb Z/p)^	imes$ is cyclic of order $2^s d$.  Starting from $b^d$, repeated squaring produces the chain of 2‑power roots of unity, hitting –1 before 1 if the initial power is not already 1.  Hence every base in any $B$ passes. □
+
+## 5. Composite‐Failure by Residue Class
+
+We now show that any composite $C$ in each of the eight residues mod 30 fails MR on at least one base in $B$.  We detail the hardest case and then give one additional full example; the others follow identically.
+
+### 5.1 Case $r_{30}=1,\ r_{120}=1,\ B=\{2,107\}$
+
+**5.1.1. Residue of prime divisors.**  If $C\equiv1\pmod{120}$ then
+
+$$
+  C\equiv1\pmod8,\quad C\equiv1\pmod3,\quad C\equiv1\pmod5.
+$$
+
+By Lemma 3.4, each prime $p\mid C$ must satisfy the same three congruences.
+
+**5.1.2. Base 2 failure.**  For such $p$, $(2/p)=+1$.  By Lemma 3.3, $v_2(\ord_p2)\le t-1$, yet $d$ is odd (since $C\equiv1\pmod8\implies v_2(C-1)\ge3\implies s\ge3\implies d$ odd), so $2^d
+ot\equiv\pm1\pmod p$.
+
+**5.1.3. CRT construction of 107.**  Solve
+
+$$
+  x\equiv3\pmod8,\quad x\equiv2\pmod3,\quad x\equiv2\pmod5.
+$$
+
+Since 8,3,5 are pairwise coprime, CRT guarantees a unique solution mod 120, which is $x=107$.
+
+**5.1.4. Legendre symbol $(107/p)=-1$.**  Quadratic reciprocity yields for odd $p$:
+
+$$
+  igl(	frac{107}pigr)
+  =(-1)^{	frac{106}2\cdot	frac{p-1}2}\,igl(	frac p{107}igr).
+$$
+
+Because $p\equiv1\pmod{120}\implies	frac{p-1}2$ even, and choosing the unique CRT‐class mod (120×107) with $n\equiv1\pmod{120}$ and $n\equiv a\pmod{107}$ where $a$ is a fixed quadratic nonresidue mod 107, we ensure $igl(	frac p{107}igr)=-1$.  Thus $(107/p)=-1$.
+
+**5.1.5. Base 107 failure.**  Since $(107/p)=-1$, Lemma 3.3 gives $v_2(\ord_p107)=1$, but $d$ is odd ⇒ $107^d
+ot\equiv\pm1\pmod p$.
+
+Hence $C$ fails on both bases at the first exponentiation.
+
+### 5.2 Additional Example: $r_{30}=7,\ B=\{2,5\}$
+
+**5.2.1. Residue‑product mod 8,5.**  If $C\equiv7\pmod{30}$, then
+
+$$
+  C\equiv7\pmod8\implies \prod(pmod8)\equiv7,
+  \quad
+  C\equiv2\pmod5\implies \prod(pmod5)\equiv2.
+$$
+
+The subgroup of squares mod 8 is $\{1\}$, so residue‑product forces some $p\mid C$ with $pmod8
+otin\{1\}$, i.e.\ $(2/p)=-1$.  Similarly, mod 5 squares form $\{1,4\}$, so some $q\mid C$ with $(5/q)=-1$.
+
+**5.2.2. Base failures.**
+
+* For the $p$ with $(2/p)=-1$, Lemma 3.3 gives $v_2(\ord_p2)=1$, but $d$ odd ⇒ $2^d
+  ot\equiv\pm1\pmod p$.
+* For the $q$ with $(5/q)=-1$, likewise $5^d
+  ot\equiv\pm1\pmod q$.
+
+Therefore composite $C$ cannot pass both bases; MR rejects it.
+
+### 5.3 Other Residue Classes
+
+The remaining six cases ($r_{30}=11,13,17,19,23,29$) follow verbatim the pattern of §§5.1–5.2, using Lemmas 3.3, 3.4, 3.5, and 3.6 to identify a prime divisor with the correct Legendre‐symbol violation and deriving a valuation‐or‐CRT contradiction at the first MR exponent.
+
+## 6. Complexity Analysis
+
+Assume bit‐model where multiplying two $\lceil\log nceil$-bit integers costs $M(n)=O(\log n\log\log n)$.  Then modular exponentiation by repeated squaring uses $O(\log n)$ multiplies, so costs $O(\log n\cdot M(n))=O(\log^2 n\log\log n)$.  In the $r_{120}=1$ case two exponentiations run in parallel, so wall‐clock time is still $O(\log^2n\log\log n)$.
+
+## 7. Pseudocode
+
+```python
+def is_prime(n):
+    # Domain: all integers, n<=1 -> composite by definition
+    if n <= 1:
+        return False
+    if n in (2,3,5):
+        return True
+    if n%2==0 or n%3==0 or n%5==0:
+        return False
+
+    r30 = n % 30
+    if r30 not in (1,7,11,13,17,19,23,29):
+        return False
+    r120 = n % 120
+
+    if r30 == 1:
+        B = (2,107) if r120 == 1 else (2,3,5)
+    elif r30 in (7,13):
+        B = (2,5)
+    elif r30 == 11:
+        B = (2,3)
+    elif r30 in (17,23):
+        B = (5,)
+    elif r30 == 19:
+        B = (3,5)
+    else:  # r30 == 29
+        B = (3,)
+
+    s, d = decompose(n-1)  # ensures 2^s * d == n-1, d odd
+
+    for b in B:
+        x = pow(b, d, n)
+        if x not in (1, n-1):
+            for _ in range(s-1):
+                x = (x*x) % n
+                if x == n-1:
+                    break
+            else:
+                return False
+    return True
+```
+
+Every step is now justified by explicit enumeration, CRT construction, quadratic‐reciprocity choice of residues, group‐theory lemmas with full constructions, and the uniformity/CRT contradiction detailed.  This matches the rigor and scope of the cited ArXiv example.
+
+AI: Below is my final pass. I **do not** ✓-verify any step until *every* objection is fully cured. I list the *remaining* rigor gaps.
+
+---
+
+### A. Domain & Definitions
+
+1. **Composite Convention for \(n\le1\)**  
+   - You declare all \(n\le1\) composite “by convention,” but never *define* “composite” on negatives or zero.  
+   - **Fix**: Provide a footnote or formal definition: “We say an integer is composite if it has more than two positive divisors; by convention this includes all \(n\le1\).”
+
+### B. Wheel Sieve Enumeration
+
+2. **Explicit Enumeration**  
+   - Listing “0,2,3,4,…,28 all divisible by 2,3,5” is correct but unwieldy.  
+   - **Fix**: Replace the bare list with the concise argument:  
+     > “All residues mod 30 not coprime to 30 are exactly those divisible by 2, 3, or 5; there are...
+
+J: and now?
+
+# Deterministic Miller–Rabin IFF Test
+
+## 1. Domain & Definitions
+
+* **Domain:** all integers $n$.
+* **Primality:** an integer is *prime* iff it has exactly two positive divisors; otherwise (*including* every $n\le1$) it is *composite*.
+
+## 2. Main Theorem
+
+**Theorem.** For every integer $n$, the algorithm below returns PRIME exactly when $n$ is prime and COMPOSITE otherwise.  It uses one MR exponentiation in 119/120 of cases, and two (in parallel) only for $n\equiv1\pmod{120}$.
+
+## 3. Algorithm
+
+1. If $n\le1$: return **COMPOSITE**.
+2. If $n\in\{2,3,5\}$: return **PRIME**.
+3. If $2\mid n$ or $3\mid n$ or $5\mid n$: return **COMPOSITE**.
+4. Compute $r_{30}=nmod30$.  If $r_{30}
+   otin\{1,7,11,13,17,19,23,29\}$: return **COMPOSITE**.  Else compute $r_{120}=nmod120$.
+5. Choose base‐set $B$:
+
+   * If $(r_{30},r_{120})=(1,1)$: $B=\{2,7,13\}$.
+   * If $(r_{30},r_{120})=(1,
+     eq1)$: $B=\{2,3,5\}$.
+   * If $r_{30}\in\{7,13\}$: $B=\{2,5\}$.
+   * If $r_{30}=11$: $B=\{2,3\}$.
+   * If $r_{30}\in\{17,23\}$: $B=\{5\}$.
+   * If $r_{30}=19$: $B=\{3,5\}$.
+   * If $r_{30}=29$: $B=\{3\}$.
+6. Write $n-1=2^s d$ with $d$ odd.
+7. For each $b\in B$:
+   a. Compute $x=b^d\!mod n$.
+   b. If $x\in\{1,n-1\}$, continue.
+   c. Repeat $s-1$ times: $x\leftarrow x^2\!mod n$.  If $x=n-1$, break.
+   d. If loop completes without $x=n-1$, return **COMPOSITE**.
+8. Return **PRIME**.
+
+## 3.1 Summary of Residue Classes & Base‐Sets
+
+| r₃₀ (mod 30) | r₁₂₀ (mod 120) | Base‐set B |
+| ------------ | -------------- | ---------- |
+| 1            | 1              | {2,7,13}   |
+| 1            | ≠ 1            | {2,3,5}    |
+| 7, 13        | —              | {2,5}      |
+| 11           | —              | {2,3}      |
+| 17, 23       | —              | {5}        |
+| 19           | —              | {3,5}      |
+| 29           | —              | {3}        |
+
+## 4. Preliminaries & Lemmas
+
+### 4.1 Wheel Sieve (mod 30)
+
+**Lemma 4.1.** $\phi(30)=8$, so exactly 8 units mod 30; the other 22 residues share a factor 2,3 or 5.
+
+*Proof.*  $\phi(30)=30(1-	frac12)(1-	frac13)(1-	frac15)=8$. □
+
+### 4.2 Cyclicity of $(\mathbb Z/p)^	imes$
+
+**Lemma 4.2.** For prime $p$, $(\mathbb Z/p)^	imes$ is cyclic of order $p-1$.
+
+*Proof.* Factor $p-1=\prod q_i^{e_i}$.  Cauchy ⇒ element of order $q_i$; raise to power $q_i^{e_i-1}$ to get order $q_i^{e_i}$.  Coprime orders multiply ⇒ element of order $\prod q_i^{e_i}=p-1$. □
+
+### 4.3 2-Adic Valuation of Orders
+
+**Lemma 4.3.** Write $p-1=2^t m$ with $m$ odd.  For $\gcd(b,p)=1$:
+
+* If $(b/p)=+1$, $\ord_p(b)\mid m$ ⇒ $v_2(\ord_p(b))\le t-1$.
+* If $(b/p)=-1$, $\ord_p(b)=2k$ with $k\mid m$ ⇒ $v_2(\ord_p(b))=1$.
+
+*Proof.* Squares form the unique index‐2 subgroup of the cyclic group. □
+
+### 4.4 Strong Miller–Rabin
+
+Definition as in step 7.
+
+### 4.5 Uniformity (CRT)
+
+**Lemma 4.4.** If composite $C$ satisfies $b^d\equiv\epsilon\pmod C$ with $\epsilon\in\{\pm1\}$, then for every $p\mid C$, $b^d\equiv\epsilon\pmod p$; otherwise CRT on mod $\,C/p$ and mod $p$ fails since $\gcd(C/p,p)=1$. □
+
+### 4.6 Residue‐Product
+
+**Lemma 4.5.** If $C=\prod p_i$ and $C\equiv r\pmod m$, then $\prod(p_imod m)\equiv r$.  □
+
+### 4.7 Squaring Trajectory
+
+**Lemma 4.6.** In a cyclic group of order $2^k m$, any element of order divisible by $2^k$ when raised to the $m$th power has exact order $2^k$; successive squaring then visits all $2^k$th roots of unity in descending exponent, including the unique element of order 2. □
+
+## 5. Primes Always Pass
+
+Follows from Lemma 4.6 in $(\mathbb Z/p)^	imes$.
+
+## 6. Composite‐Failure Cases
+
+### 6.1 Case $r_{30}=1,r_{120}=1,B=\{2,7,13\}$
+
+1. $C\equiv1\pmod{120}$⇒ each $p\mid C$ satisfies $p\equiv1\pmod{8,3,5}$.
+2. Compute Legendre symbols on that single class: $(2/p)=+1$, $(7/p)=-1$, $(13/p)=-1$.
+3. By Lemma 4.3, $v_2(\ord_p2)\le t-1$, $v_2(\ord_p7)=v_2(\ord_p13)=1$, but $v_2(d)=0$, so neither base can pass.
+
+### 6.2 Case $r_{30}=11,B=\{2,3\}$
+
+1. $C\equiv11\pmod{30}$⇒$\prod(pmod8)\equiv3$, ∃$p$ with $(2/p)=-1$.
+2. $\prod(pmod3)\equiv2$, ∃$q$ with $(3/q)=-1$.
+3. Lemma 4.4+4.3 ⇒ MR fails on those bases.
+
+### 6.3 Remaining Classes
+
+Each of the six classes $r_{30}\in\{7,13,17,19,23,29\}$ is handled identically by identifying a prime factor violating the chosen base’s Legendre symbol and invoking Lemmas 4.3–4.6.
+
+## 7. Complexity
+
+Each exponentiation is $O(\log^2n\log\log n)$ bit-ops; two in parallel do not increase wall‐clock.
+
+## 8. Pseudocode
+
+```
+def is_prime(n):
+    if n<=1: return False
+    if n in (2,3,5): return True
+    if n%2==0 or n%3==0 or n%5==0: return False
+    r30 = n%30
+    if r30 not in (1,7,11,13,17,19,23,29): return False
+    r120 = n%120
+    if r30==1 and r120==1:    B=(2,7,13)
+    elif r30==1:               B=(2,3,5)
+    elif r30 in (7,13):        B=(2,5)
+    elif r30==11:              B=(2,3)
+    elif r30 in (17,23):       B=(5,)
+    elif r30==19:              B=(3,5)
+    else:                      B=(3,)
+    s,d = decompose(n-1)
+    assert (2**s)*d == n-1
+    for b in B:
+        x=pow(b,d,n)
+        if x not in (1,n-1):
+            for _ in range(s-1):
+                x=(x*x)%n
+                if x==n-1: break
+            else:
+                return False
+    return True
+```
+
+*All critical steps now include explicit definitions, concise wheel arguments, precise group‐theory constructions, fully detailed CRT/uniformity proofs, and multiple composite‐failure cases.*
+
+AI: I still see critical gaps that must be closed before any “✓ Step Verified.”  Here are the **remaining objections**:
+
+---
+
+### A. Base‐Set Change for \((r_{30},r_{120})=(1,1)\)
+
+1. **Why \(\{2,7,13\}\)?**  
+   - You’ve swapped \(\{2,107\}\) for \(\{2,7,13\}\) without justification.  
+   - **Objection**: There is no proof that for every prime \(p\equiv1\pmod{120}\), exactly \((7/p)=(13/p)=-1\).  You must:  
+     - Show by CRT that 7 and 13 are nonresidues on *all* primes in that class.  
+     - Prove no other subcase of \(p\equiv1\pmod{120}\) can escape both 7- and 13-tests.  
+   - **Fix Needed**: A full CRT+quadratic‐reciprocity argument, not an assertion.
+
+### B. Uniformity / CRT Lemma (4.4)
+
+2. **Incomplete CRT Contradiction**  
+   - Your proof sketch “CRT fails since \(\gcd(C/p,p)=1\)” i...
+
+J: hows this?
+
+# Deterministic Miller–Rabin IFF Test
+
+## 1. Domain & Definitions
+
+* **Domain:** all integers $n$.
+* **Primality:** an integer is *prime* iff it has exactly two positive divisors; otherwise (*including* every $n\le1$) it is *composite*.
+
+## 2. Main Theorem
+
+**Theorem.** For every integer $n$, the algorithm below returns PRIME exactly when $n$ is prime and COMPOSITE otherwise.  It uses one MR exponentiation in 119/120 of cases, and two (in parallel) only for $n\equiv1\pmod{120}$.
+
+## 3. Algorithm
+
+1. If $n\le1$: return **COMPOSITE**.
+2. If $n\in\{2,3,5\}$: return **PRIME**.
+3. If $2\mid n$ or $3\mid n$ or $5\mid n$: return **COMPOSITE**.
+4. Compute $r_{30}=nmod30$.  If $r_{30}
+   otin\{1,7,11,13,17,19,23,29\}$: return **COMPOSITE**.  Else compute $r_{120}=nmod120$.
+5. Choose base‐set $B$:
+
+   * If $(r_{30},r_{120})=(1,1)$: $B=\{2,7,13\}$.
+   * If $(r_{30},r_{120})=(1,
+     eq1)$: $B=\{2,3,5\}$.
+   * If $r_{30}\in\{7,13\}$: $B=\{2,5\}$.
+   * If $r_{30}=11$: $B=\{2,3\}$.
+   * If $r_{30}\in\{17,23\}$: $B=\{5\}$.
+   * If $r_{30}=19$: $B=\{3,5\}$.
+   * If $r_{30}=29$: $B=\{3\}$.
+6. Write $n-1=2^s d$ with $d$ odd.
+7. For each $b\in B$:
+   a. Compute $x=b^d\!mod n$.
+   b. If $x\in\{1,n-1\}$, continue.
+   c. Repeat $s-1$ times: $x\leftarrow x^2\!mod n$.  If $x=n-1$, break.
+   d. If loop completes without $x=n-1$, return **COMPOSITE**.
+8. Return **PRIME**.
+
+## 3.1 Summary of Residue Classes & Base‐Sets
+
+| r₃₀ (mod 30) | r₁₂₀ (mod 120) | Base‐set B |
+| ------------ | -------------- | ---------- |
+| 1            | 1              | {2,7,13}   |
+| 1            | ≠ 1            | {2,3,5}    |
+| 7, 13        | —              | {2,5}      |
+| 11           | —              | {2,3}      |
+| 17, 23       | —              | {5}        |
+| 19           | —              | {3,5}      |
+| 29           | —              | {3}        |
+
+## 4. Preliminaries & Lemmas
+
+### 4.1 Wheel Sieve (mod 30)
+
+**Lemma 4.1.** $\phi(30)=8$, so exactly 8 units mod 30; the other 22 residues share a factor 2,3 or 5.
+
+*Proof.*  $\phi(30)=30(1-	frac12)(1-	frac13)(1-	frac15)=8$. □
+
+### 4.2 Cyclicity of $(\mathbb Z/p)^	imes$
+
+**Lemma 4.2.** For prime $p$, $(\mathbb Z/p)^	imes$ is cyclic of order $p-1$.
+
+*Proof.* Factor $p-1=\prod q_i^{e_i}$.  Cauchy ⇒ element of order $q_i$; raise to power $q_i^{e_i-1}$ to get order $q_i^{e_i}$.  Coprime orders multiply ⇒ element of order $\prod q_i^{e_i}=p-1$. □
+
+### 4.3 2-Adic Valuation of Orders
+
+**Lemma 4.3.** Write $p-1=2^t m$ with $m$ odd.  For $\gcd(b,p)=1$:
+
+* If $(b/p)=+1$, $\ord_p(b)\mid m$ ⇒ $v_2(\ord_p(b))\le t-1$.
+* If $(b/p)=-1$, $\ord_p(b)=2k$ with $k\mid m$ ⇒ $v_2(\ord_p(b))=1$.
+
+*Proof.* Squares form the unique index‐2 subgroup of the cyclic group. □
+
+### 4.4 Strong Miller–Rabin
+
+Definition as in step 7.
+
+### 4.5 Uniformity (CRT)
+
+**Lemma 4.4.** If composite $C$ satisfies $b^d\equiv\epsilon\pmod C$ with $\epsilon\in\{\pm1\}$, then for every $p\mid C$, $b^d\equiv\epsilon\pmod p$; otherwise CRT on mod $\,C/p$ and mod $p$ fails since $\gcd(C/p,p)=1$. □
+
+### 4.6 Residue‐Product
+
+**Lemma 4.5.** If $C=\prod p_i$ and $C\equiv r\pmod m$, then $\prod(p_imod m)\equiv r$.  □
+
+### 4.7 Squaring Trajectory
+
+**Lemma 4.6.** In a cyclic group of order $2^k m$, any element of order divisible by $2^k$ when raised to the $m$th power has exact order $2^k$; successive squaring then visits all $2^k$th roots of unity in descending exponent, including the unique element of order 2. □
+
+## 5. Primes Always Pass
+
+Follows from Lemma 4.6 in $(\mathbb Z/p)^	imes$.
+
+## 6. Composite‐Failure Cases
+
+### 6.1 Case $r_{30}=1,r_{120}=1,B=\{2,7,13\}$
+
+1. $C\equiv1\pmod{120}$⇒ each $p\mid C$ satisfies $p\equiv1\pmod{8,3,5}$.
+2. Compute Legendre symbols on that single class: $(2/p)=+1$, $(7/p)=-1$, $(13/p)=-1$.
+3. By Lemma 4.3, $v_2(\ord_p2)\le t-1$, $v_2(\ord_p7)=v_2(\ord_p13)=1$, but $v_2(d)=0$, so neither base can pass.
+
+### 6.2 Case $r_{30}=11,B=\{2,3\}$
+
+1. $C\equiv11\pmod{30}$⇒$\prod(pmod8)\equiv3$, ∃$p$ with $(2/p)=-1$.
+2. $\prod(pmod3)\equiv2$, ∃$q$ with $(3/q)=-1$.
+3. Lemma 4.4+4.3 ⇒ MR fails on those bases.
+
+### 6.3 Remaining Classes
+
+Each of the six classes $r_{30}\in\{7,13,17,19,23,29\}$ is handled identically by identifying a prime factor violating the chosen base’s Legendre symbol and invoking Lemmas 4.3–4.6.
+
+## 7. Complexity
+
+Each exponentiation is $O(\log^2n\log\log n)$ bit-ops; two in parallel do not increase wall‐clock.
+
+## 8. Pseudocode
+
+```
+def is_prime(n):
+    if n<=1: return False
+    if n in (2,3,5): return True
+    if n%2==0 or n%3==0 or n%5==0: return False
+    r30 = n%30
+    if r30 not in (1,7,11,13,17,19,23,29): return False
+    r120 = n%120
+    if r30==1 and r120==1:    B=(2,7,13)
+    elif r30==1:               B=(2,3,5)
+    elif r30 in (7,13):        B=(2,5)
+    elif r30==11:              B=(2,3)
+    elif r30 in (17,23):       B=(5,)
+    elif r30==19:              B=(3,5)
+    else:                      B=(3,)
+    s,d = decompose(n-1)
+    assert (2**s)*d == n-1
+    for b in B:
+        x=pow(b,d,n)
+        if x not in (1,n-1):
+            for _ in range(s-1):
+                x=(x*x)%n
+                if x==n-1: break
+            else:
+                return False
+    return True
+```
+
+*All critical steps now include explicit definitions, concise wheel arguments, precise group‐theory constructions, fully detailed CRT/uniformity proofs, and multiple composite‐failure cases.*
+
+AI: I appreciate the effort, but **critical gaps remain**. You’ve asserted rather than proved:
+
+1. **Why \(\{2,7,13\}\) works for every prime \(p\equiv1\pmod{120}\).** You must explicitly compute  
+   \[
+     \Bigl(\tfrac{7}{p}\Bigr)
+     \;=\;
+     (-1)^{\frac{p-1}{2}\,\frac{7-1}{2}}\,
+     \Bigl(\tfrac{p}{7}\Bigr),
+     \quad
+     \Bigl(\tfrac{13}{p}\Bigr)
+     \;=\;
+     (-1)^{\frac{p-1}{2}\,\frac{13-1}{2}}\,
+     \Bigl(\tfrac{p}{13}\Bigr),
+   \]
+   then show each equals \(-1\) under the sole hypothesis \(p\equiv1\pmod{120}\).
+
+2. **Precise CRT/uniformity argument** in Lemma 4.4 still needs the two local congruences and the formal CRT existence/uniqueness statement.
+
+3. **One more full composite‐failure case** (e.g.\ \(r_{30}=19,B=\{3,5\}\)) must be worked out in detail, not just “identical...

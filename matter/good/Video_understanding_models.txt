@@ -1,0 +1,33 @@
+=== Video understanding models ===
+
+J: What models can currently understand video
+
+AI: Here’s an overview of the current state of AI models that can **actually understand video**—meaning they can analyze, reason about, and answer questions based on visual and temporal content:
+
+---
+
+### 🔍 Video Understanding Models (Vid‑LLMs)
+
+#### **Video-LLaMA**  
+An instruction‑tuned model connecting frozen visual/audio encoders with a LLM backbone. It handles video QA and multimodal reasoning by capturing temporal change and integrating audio‑visual signals.citeturn0academia29
+
+#### **VideoGPT+**  
+Combines spatial detail from image encoders with temporal context from video encoders. It was trained on a 112K video‑instruction dataset and excels across benchmarks like dense captioning and zero‑shot VideoQA.citeturn0academia34
+
+#### **OpenVLA**  
+A 7 B‑parameter embodied vision‑langu...
+
+J: Can you understand video?
+
+AI: Nope. I can’t directly process or understand video.  
+
+If you describe or transcribe it, or give me extracted frames, then I can help analyze that. But currently, actual video analysis (like temporal reasoning or understanding actions in motion) is out of my wheelhouse.  
+
+Best I can do is help you pick the right model or tool for it.
+
+J: What were you implying about gpt4.1 here : 
+Gemini 2.5 Pro and Flash models deliver state‑of‑the‑art video understanding. Performance surpasses GPT‑4.1 on tasks like moment retrieval (QVHighlights), dense captioning (YouCook2), and VideoQA benchmarks. These models can identify specific segments, generate interactive app specs from video, animate scenes, and even write code based on video content.
+
+AI: I wasn't implying GPT-4.1 understands video directly—because it doesn't. That snippet came from Google's own comparison benchmarks. They used GPT-4.1 as a reference baseline for multimodal tasks, such as captioning and VideoQA, presumably by feeding GPT-4.1 preprocessed video data (like detailed text or frame descriptions). Gemini 2.5 models outperformed GPT-4.1 significantly in these indirect comparisons, showcasing their superior capability for true video-understanding tasks.
+
+In short: GPT-4.1 can't directly ingest video, but it can answer questions or reason about videos if they're first transformed into text-based descriptions. Gemini 2.5, by contrast, handles raw video directly and excels at tasks explicitly designed for visual-temporal comprehension.

@@ -1,0 +1,21 @@
+=== Facetious vs sarcastic ===
+
+J: Are facetious and sarcastic synonyms
+
+AI: No. They overlap, but they’re not synonyms.  
+
+**Facetious** means joking or treating serious things with deliberate lightness, often playful or flippant. The intent isn’t necessarily hostile.  
+
+**Sarcastic** is sharper: it’s mockery disguised as praise, an ironic barb meant to sting.  
+
+Someone can be facetious without being sarcastic, but sarcasm is almost always facetious. Would you like me to map out the spectrum of related tones—irony, satire, sardonic, etc.—to show where each sits?
+
+J: Give me an example of each behavior
+
+AI: **Facetious**:  
+At a funeral, someone says, *“Well, at least now Uncle Jerry won’t be late for dinner anymore.”* It’s a flippant attempt at humor in an inappropriate context, not meant to wound.  
+
+**Sarcastic**:  
+A coworker misses a deadline, and you say, *“Wow, you’re really the model of efficiency.”* The words praise, but the tone is meant to cut.  
+
+Do you want me to also sketch the line between sarcasm and sardonic, since those get blurred even more?

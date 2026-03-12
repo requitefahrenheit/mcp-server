@@ -1,0 +1,45 @@
+=== Green Card Deportation Inquiry ===
+
+J: Do research. In la are people with green cards being rounded up and deported for being undesirable during their biometric measurement appointments
+
+AI: Could you clarify what time frame you'd like this research to focus on? Are you asking about recent events in Los Angeles specifically, or a broader historical pattern or trend? Also, by 'undesirable,' are you referring to individuals with specific criminal records, visa violations, or another designation?
+
+J: Recent. By undesirable I mean people with duis, who been to jail etc but with green cards being rounded
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll look into whether lawful permanent residents (green card holders) in the Los Angeles area are currently being detained or deported due to criminal records—such as DUIs or past jail time—during their biometric appointments.\nI'll follow up once I have a clear picture of what's been happening recently.",
+  "title": "Green Card Holders in LA Targeted at Biometrics Appointments",
+  "prompt": "Investigate whether lawful permanent residents (green card holders) in the Los Angeles area have recently been detained or deported at biometric appointments due to being deemed 'undesirable'—specifically for having DUIs, prior jail time, or other criminal records. Focus on reports from 2023...
+
+AI: Got it. I’ll look into whether lawful permanent residents (green card holders) in the Los Angeles area are currently being detained or deported due to criminal records—such as DUIs or past jail time—during their biometric appointments.
+I'll follow up once I have a clear picture of what's been happening recently.
+
+AI: # Green Card Holders Detained at Biometrics: Recent Patterns in L.A. (2023–Present)
+
+## **Enforcement at Routine USCIS Appointments – A New Trend**  
+Until recently, lawful permanent residents and other immigrants could attend routine **USCIS fingerprinting and interview appointments** without fear of arrest. However, reports since 2023 – especially in **2025** – show a **surge in detentions at these appointments**. In the Los Angeles area, immigrants have been **detained by ICE at USCIS offices** during what should be ordinary biometric or green card interviews. For example, in December 2025 a Long Beach woman, Babblejit “Bubbly” Kaur, **was detained by ICE at a USCIS fingerprint appointment** and taken to Adelanto detention center【13†L284-L292】【16†L361-L369】. Local news describe an **ala...
+
+AI: Sure. In short: Yes, recently in Los Angeles, green card holders with DUIs or minor records have indeed been detained at routine immigration appointments. It’s become a pattern since 2025, driven by policy shifts allowing ICE to use these appointments as opportunities to arrest and deport.
+
+AI: Yes.  
+Since 2025 in Los Angeles, **green card holders have been detained at USCIS biometric and interview appointments**, including people with **DUIs, minor offenses, old jail time, or even no criminal record**. Policy changes let ICE use these appointments as enforcement traps, and lawyers confirm it’s now a real, recurring pattern.
+
+J: Give me some references
+
+AI: Here are **referenceable sources** showing the recent phenomenon of ICE detaining people (including green card applicants or holders) *at routine USCIS appointments* — including in the Southern California region:
+
+**Direct local news on detentions at immigration appointments**
+• *Los Angeles Times*: A Long Beach woman applying for her green card was **detained by ICE during a fingerprint/biometrics appointment** at a USCIS office in December 2025. citeturn0news0  
+• *ABC7 Los Angeles*: A 39-year-old man was **taken into ICE custody during a green card interview** in downtown Los Angeles in late 2025. citeturn0news1  
+• *Indian Express / India Today* reporting confirms **Babblejit “Bubbly” Kaur was detained at a USCIS office during a biometrics appointment** despite having lived in th...
+
+J: Do you have a link to an article that comprehensively details this
+
+AI: Here are **direct links to reputable articles that *specifically document* ICE detaining immigrants — including green card applicants — at USCIS appointments (interviews or biometrics), with context and reporting you can read yourself:
+
+### 📌 **Detailed reporting on arrests at USCIS interviews**
+• **NBC 7 San Diego:** *ICE making arrests during green card interviews in San Diego* — attorneys say ICE has begun detaining people *at USCIS immigration interviews*, a location historically not used for enforcement. link_titleICE making arrests during green card interviews in San Diego (NBC 7)turn0search19
+
+• **CBS 8 (San Diego):** *Immigration attorneys warn of ICE detentions at green card interviews* — local attorneys describe clients being taken into custody during routine appointments. l...

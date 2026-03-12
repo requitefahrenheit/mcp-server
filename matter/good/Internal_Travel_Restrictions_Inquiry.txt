@@ -1,0 +1,28 @@
+=== Internal Travel Restrictions Inquiry ===
+
+J: Theres a rumor going around about internal travel restrictions within the US. Can you fund any news stories about this?
+
+AI: Could you clarify what kind of internal travel restrictions you're referring to? For example:
+
+- Restrictions related to specific states or regions?
+- Health-related travel advisories (like COVID-19 resurgence)?
+- Transportation disruptions (like airline or rail issues)?
+- Legal or policy proposals being discussed?
+
+Let me know so I can focus the search accordingly.
+
+J: I'm not sure.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I'll look into whether there are any credible reports or news stories about internal travel restrictions within the U.S.—including state-by-state regulations, federal-level policies, or transportation disruptions. I'll flag anything that looks like a developing or confirmed issue.",
+  "title": "Rumors About Internal U.S. Travel Restrictions",
+  "prompt": "Investigate whether there are any credible news reports, official announcements, or substantiated rumors about internal travel restrictions within the United States as of early July 2025. This includes restrictions between states, federal or state-imposed travel bans, health-related advisories, or major transportation disruptions...
+
+AI: Got it. I'll look into whether there are any credible reports or news stories about internal travel restrictions within the U.S.—including state-by-state regulations, federal-level policies, or transportation disruptions. I'll flag anything that looks like a developing or confirmed issue.
+
+AI: # Domestic U.S. Travel Restrictions (July 2025)
+
+## Current Interstate Travel Policy: No Broad Restrictions
+As of early July 2025, there are **no active federal or state government restrictions on domestic travel within the United States**. Americans are free to travel between states without quarantines, testing requirements, or special permits. This marks a return to normal conditions compared to the pandemic era. In fact, travel demand is high – the TSA projected screening over **18.5 million air travelers** during the 2025 Fourth of July week, a record volume that underscores the absence of any internal travel bans【30†L215-L223】. Major news outlets and official sources do **not report any ongoing interstate travel bans or lockdowns**. The only requirements for domestic travel are routin...

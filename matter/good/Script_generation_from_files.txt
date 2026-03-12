@@ -1,0 +1,116 @@
+=== Script generation from files ===
+
+J: i have 3 parallel files. eng, kor, scores.
+iwan to create this from them:
+{"src_lang": "en", "tgt_lang": "ro", "src_seg": "I wish father could have just killed me instead of locking me away in here.", "tgt_seg": "Mi-aș fi dorit ca tatăl meu să mă fi ucis în loc să mă închidă aici.", "model_name": "lwmt_EngRum_Generic_SRV_TNM_8_6_x_0", "domain": "Generic", "annotator_meta": null, "likert_score": 5, "label": "Good", "src_id": 15164, "partition": "train", "mx": 0.6796875}
+{"src_seg": "The guys caught their limit throwing Saltwater Tackle Halographic minnows and LSU Chubs.", "tgt_seg": "Mężczyźni złowili limit, rzucając Saltwater Tackle Halographic minnows i LSU Chubs.", "likert_score": 3, "label": "Adequate", "src_lang": "en", "tgt_lang": "pl", "seg_id": 13272, "partition": "train", "mx": 15.25}
+{"src_lang": "en", "tgt_lang": "ptb", "src_seg": "Highlight with a tiny amount of Warm White.", "tgt_seg": "Destaque com uma pequena quantidade de Branco Quente.", "likert_score": 4.5, "label": "Good", "domain": "generic", "seg_id": 3961, "partition": "train", "mx": 3.015625}
+where src_seg is from eng, tgt_seg if from kor, mx is from scores, label,domain,seg_id,parition,likert_score can be as it in this example, src_lang is en, tgt_lang is ko
+
+J: i have 3 parallel files. eng, kor, scores.
+iwan to create this from them:
+{"src_lang": "en", "tgt_lang": "ro", "src_seg": "I wish father could have just killed me instead of locking me away in here.", "tgt_seg": "Mi-aș fi dorit ca tatăl meu să mă fi ucis în loc să mă închidă aici.", "model_name": "lwmt_EngRum_Generic_SRV_TNM_8_6_x_0", "domain": "Generic", "annotator_meta": null, "likert_score": 5, "label": "Good", "src_id": 15164, "partition": "train", "mx": 0.6796875}
+{"src_seg": "The guys caught their limit throwing Saltwater Tackle Halographic minnows and LSU Chubs.", "tgt_seg": "Mężczyźni złowili limit, rzucając Saltwater Tackle Halographic minnows i LSU Chubs.", "likert_score": 3, "label": "Adequate", "src_lang": "en", "tgt_lang": "pl", "seg_id": 13272, "partition": "train", "mx": 15.25}
+{"src_lang": "en", "tgt_lang": "ptb", "src_seg": "Highlight with a tiny amount of Warm White.", "tgt_seg": "Destaque com uma pequena quantidade de Branco Quente.", "likert_score": 4.5, "label": "Good", "domain": "generic", "seg_id": 3961, "partition": "train", "mx": 3.015625}
+where src_seg is from eng, tgt_seg if from kor, mx is from scores, label,domain,seg_id,parition,likert_score can be as it in this example, src_lang is en, tgt_lang is ko
+
+AI: Here’s a full Python script that takes three parallel files (`eng.txt`, `kor.txt`, `scores.txt`) and produces the desired JSONL output with all the fixed fields filled in:
+
+```python
+import json
+import sys
+
+def score_to_label(score):
+    """Convert Likert score to label"""
+    if score >= 4.5:
+        return "Good"
+    elif score >= 2.5:
+        return "Adequate"
+    else:
+        return "Poor"
+
+def main(eng_path, kor_path, score_path, output_path):
+    with open(eng_path, 'r', encoding='utf-8') as f_src, \
+         open(kor_path, 'r', encoding='utf-8') as f_tgt, \
+         open(score_path, 'r', encoding='utf-8') as f_mx, \
+         open(output_path, 'w', encoding='utf-8') as fout:
+
+        for idx, (src_line, tgt_line, score_line) in enumerate(zip(f_src, f_tgt, f_mx)):
+            src = s...
+
+J: i want to take files like this:
+{"src_seg":"The browser is required to fetch the data for the reference, via a second request.","tgt_seg":"\ucc38\uc870 \ub370\uc774\ud130\ub97c \uac00\uc838\uc624\uae30 \uc704\ud574 \ube0c\ub77c\uc6b0\uc800\ub294 \ub450 \ubc88\uc9f8 \uc694\uccad\uc744 \ud544\uc694\ub85c \ud55c\ub2e4.","likert_score":2.0,"label":"Poor","src_lang":"en","tgt_lang":"ko","domain":"generic","src_id":16329,"partition":"dev"}
+
+==> lxd.jsonl <==
+{"tgt_seg":"여러 분석기에서 동일한 샘플을 실행하는 경우 각 분석기에서 결과가 계산됩니다.","src_seg":"If the same sample is run on multiple analyzers, results will be counted on each analyzer;","likert_score":4.75,"label":"Good","partition":"test","src_lang":"en","tgt_lang":"ko","domain":"healthcare"}
+
+==> test.jsonl <==
+{"src_seg":"This option is designed to install directly above the printer's output bin.","tgt_seg":"\uc774 \uc635\uc158\uc740 \ud504\ub9b0\ud130\uc758 \ucd9c\ub825\ud568 \ubc14\ub85c \uc704\uc5d0 \uc124\uce58\ud558\ub294 \uc635\uc158\uc774 \uc124\uacc4\ub418\uc5c8\uc2b5\ub2c8\ub2e4.","likert_score":3.5,"label":"Adequate","partition":"test","src_lang":"en","tgt_lang":"ko"}
+
+==> train.jsonl <==
+{"src_seg":"If that LAN is wireless, you can enjoy the added bonus of linking your computing devices without cumbersome cables.","tgt_seg":"\uadf8 \ub124\ud2b8\uc6cc\ud06c\uac00 \ubb34\uc120\uc774\ub77c\uba74, \ubcf5\uc7a1\ud55c \ucf00\uc774\ube14 \uc5c6\uc774 \ucef4\ud4e8\ud130 \uc7a5\uce58\ub4e4\uc744 \uc5f0\uacb0\ud560 \uc218 \uc788\ub294 \ucd94\uac00 \ud61c\ud0dd\uc744 \uc990\uae38 \uc218 \uc788\uc2b5\ub2c8\ub2e4.","likert_score":4.0,"label":"Adequate","src_lang":"en","tgt_lang":"ko","domain":"generic","src_id":16319,"partition":"train"}
+
+AI: To normalize and merge files like the `lxd.jsonl`, `train.jsonl`, and `test.jsonl` examples you provided—standardizing fields (e.g. filling missing `src_id`, `domain`, `model_name`, `mx`, `annotator_meta`)—here's a script that:
+
+1. **Reads all `.jsonl` files from a folder**
+2. **Adds missing keys with defaults**
+3. **Writes a single normalized output file**
+
+---
+
+### ✅ Python Script: Normalize and Merge `.jsonl` Files
+
+```python
+import json
+import os
+import sys
+
+def normalize_entry(entry, default_domain="generic", model_name="lwmt_EngRum_Generic_SRV_TNM_8_6_x_0"):
+    """Ensure required fields are present and normalized"""
+    entry = entry.copy()
+
+    # Required fields with default values
+    entry.setdefault("src_lang", "en")
+    entry.setdefault("tgt_lang", "ko")
+    entry.setdefault("d...
+
+J: no i want to take files like that and get:
+{"source": "Uploading is particularly troublesome because it not only introduces infringing items into the stream of commerce, but also enables further infringement of the works.", "hypothesis": "업로딩은 침해
+하는 물건을 상거래의 흐름에 도입할 뿐만 아니라 저작물의 추가 침해를 가능케 하기 때문에 특히 귀찮다."}
+{"source": "You may drink liquids shortly before and after taking a remedy.", "hypothesis": "약물을 복용
+하기 직전과 후에 액체를 마실 수 있습니다."}
+where source is from src_seg and hypothesis is from tgt_seg
+
+AI: Got it. You want to take a `.jsonl` file where each line is like:
+
+```json
+{"src_seg":"...", "tgt_seg":"..."}
+```
+
+And output a new `.jsonl` file where each line is transformed into:
+
+```json
+{"source": "...", "hypothesis": "..."}
+```
+
+Here's a minimal and clean Python script that does exactly that:
+
+---
+
+### ✅ Script: `convert_jsonl_for_eval.py`
+
+```python
+import json
+import sys
+
+def convert(input_file, output_file):
+    with open(input_file, 'r', encoding='utf-8') as fin, \
+         open(output_file, 'w', encoding='utf-8') as fout:
+        for line in fin:
+            record = json.loads(line)
+            source = record["src_seg"]
+            hypothesis = record["tgt_seg"]
+            fout.write(json.dumps({
+                "source": source,
+                "hypothesis": hypothesis
+    ...

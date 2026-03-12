@@ -1,0 +1,13 @@
+=== Silent Generation Birth Year ===
+
+J: What generation was born in 1939
+
+AI: Someone born in 1939 belongs to the **Silent Generation**, also sometimes called the **Lucky Few**. This cohort typically includes those born from **1928 to 1945**—too young for WWII combat, too old for the counterculture of the 1960s. They grew up during the Great Depression and World War II, and came of age during the conservative 1950s.
+
+AI: Si, je te comprends très bien ! Je suis là,
+
+AI: Super, on dirait que tout fonctionne alors
+
+J: Est-ce que tu peux pratiquer avec moi mon français et corriger un peu quand je fais des fautes ?
+
+AI: Bien sûr, avec plaisir ! Je serai ravie de t’aider et de corriger tes erreurs si tu en fais. On peut commencer quand tu veux.

@@ -1,0 +1,284 @@
+=== Next steps for x8 GPU ===
+
+J: you remember iwas asking about setting up an x8 gpu aws instance? its not longer pending. what step next?
+
+AI: Good — that means the instance is now live and ready. Next steps:  
+
+1. **Connect via SSH:**  
+   ```bash
+   ssh -i your-key.pem ubuntu@<your-instance-public-dns>
+   ```
+   (Use `ec2-user` instead of `ubuntu` if it’s an Amazon Linux AMI.)
+
+2. **Verify GPU visibility:**  
+   ```bash
+   nvidia-smi
+   ```
+   You should see 8 GPUs listed.  
+
+3. **Mount your dataset or EBS volume:**  
+   If you cloned from another instance, confirm it’s attached and mounted:  
+   ```bash
+   lsblk
+   sudo mkdir /mnt/data
+   sudo mount /dev/nvme1n1 /mnt/data
+   ```
+   (Adjust device name as needed.)
+
+4. **Sync your environment:**  
+   - Activate your virtualenv or conda env.  
+   - Pull latest code (`git pull` or copy from S3).  
+   - Confirm CUDA and driver compatibility (`torch.cuda.is_available()` or similar)....
+
+J: i thoight once the image was no longer pending we had to attach the 8 gpu first. then launch it?
+
+AI: Right — if you only *created* an AMI (the image) and it’s no longer pending, that means the image is ready to use, but **it’s not running yet.** You still need to *launch an instance* **from that image** and specify the GPU configuration (e.g. `p4d.24xlarge` for 8 A100s or `p5.48xlarge` for 8 H100s).  
+
+So the sequence is:  
+1. ✅ Image now available (the AMI).  
+2. **Next:** go to EC2 → **Launch instance** → choose your saved AMI.  
+3. Under **Instance type**, select one of:  
+   - `p4d.24xlarge` → 8×A100 (40 GB)  
+   - `p4de.24xlarge` → 8×A100 (80 GB)  
+   - `p5.48xlarge` → 8×H100  
+4. Attach your data volume (EBS or EFS) under **Storage** or **Additional Volumes**.  
+5. Make sure *Delete on termination* is **unchecked** for your data disk.  
+6. Launch it with your key pair and security g...
+
+J: whats the estimated cost of the x8 instance?
+
+AI: It depends on **which GPU instance type** you pick (A100, H100, etc.), region, on-demand vs reserved vs spot. But here are ballpark numbers:
+
+- For **p4d.24xlarge** (8 × A100), on-demand cost is about **~ $21.96/hr** citeturn0search9turn0search8  
+- For **p5.48xlarge** (8 × H100), on-demand cost is around **~ $55.04/hr** citeturn0search15turn0search11turn0search7  
+
+So for 24 hours of continuous usage:  
+- p4d → ~ **$526**  
+- p5 → ~ **$1,321**
+
+If you use spot instances or reserved instances, you might reduce that by 30–80% depending on availability and commitments.  
+
+If you tell me which GPU model (A100/H100) or region you're considering, I can get a more precise estimate.
+
+J: better go with pd4 then.
+
+AI: Good call — the **p4d.24xlarge** gives you 8×A100s with solid bandwidth and 1.1 TB RAM, and it’s far cheaper than the H100 line for almost identical workflows unless you need FP8 or transformer-engine features.  
+
+Next step: in the EC2 console, click **Launch instance → My AMIs → select your saved image → choose `p4d.24xlarge` as the type → configure storage and networking.**  
+
+Make sure:  
+- Root volume: 200 GB+ (gp3).  
+- Data volume: attach your existing EBS snapshot or mount S3.  
+- Uncheck *Delete on termination* for data volume.  
+- Security group: allow SSH (port 22) from your IP.  
+
+Then hit **Launch**, wait a few minutes, and you’ll be able to SSH in and run `nvidia-smi` to confirm all 8 GPUs are active.  
+Do you want to make sure the network and storage configs match your last (...
+
+AI: Perfect — that’s the right screen. Here’s exactly what to do step-by-step from that point:  
+
+1. **Name and Tags**  
+   - Keep `jeremy 8 gpu` — that’s fine. It’s just for identification.  
+
+2. **Application and OS Images (AMI)**  
+   - You’ve selected your custom AMI (`jhfischer-8gpu`) — good.  
+   - No need to change anything here.  
+
+3. **Instance Type**  
+   - Click the dropdown and scroll until you find **`p4d.24xlarge`** (8×A100 GPUs).  
+   - Select it. The hourly rate (~$21.96/hr) will appear next to it.  
+
+4. **Key Pair (Login)**  
+   - Select your existing key pair (e.g. `jeremy-key.pem`).  
+   - Make sure you have that `.pem` file on your local machine — you’ll need it for SSH.  
+
+5. **Network Settings**  
+   - Click **Edit** if needed.  
+   - Keep the same **VPC** and **subnet** ...
+
+J: i dont see jeremy-key.pem
+
+AI: That’s the SSH key pair you used to access your earlier instance — AWS never keeps a copy, so if you don’t have **`jeremy-key.pem`** on your local machine, you won’t be able to SSH into any instance that uses it.  
+
+Here’s how to handle it safely:  
+
+1. **Check your Downloads folder** or anywhere you store project keys for a file ending in `.pem` (e.g. `jeremy-key.pem`).  
+   - If you find it: great — select it in the Key Pair dropdown.  
+
+2. **If you can’t find it:**  
+   - You’ll need to create a **new key pair**:  
+     - Click **Create new key pair** under the Key Pair section.  
+     - Give it a name (e.g. `jeremy-aws-2025`).  
+     - Leave type as RSA and format as `.pem`.  
+     - AWS will immediately download the `.pem` file — **save it securely**.  
+   - Then select that new key i...
+
+J: i found some but im not sure which one to use:
+./five/jf1968.pem
+./jeremy-scott-fischer.pem
+./jeremy.pem
+./jeremy_big.pem
+./jeremy_fischer.pem
+./jeremy_scott_fischer.pem
+./jf1968.pem
+
+AI: Good — one of those should work. Let’s narrow it safely.  
+
+1. **Check creation dates and permissions:**  
+   ```bash
+   ls -l ~/five/jf1968.pem ~/jeremy*.pem ~/jf1968.pem
+   ```
+   The most recent file is likeliest if you’ve made multiple instances.  
+
+2. **Check which key is registered in AWS:**  
+   In the EC2 console → **Network & Security → Key Pairs**.  
+   You’ll see names like `jeremy_fischer` or `jf1968`. That’s the one to match.  
+
+3. **Once you know the name**, if EC2 shows e.g. `jeremy_fischer`, use the corresponding file:  
+   ```bash
+   ssh -i ~/jeremy_fischer.pem ubuntu@<PublicDNS>
+   ```
+   (Make sure permissions are restricted: `chmod 400 ~/jeremy_fischer.pem`.)
+
+If none of the key names in AWS match these files, we can create a new one and bake it into the AMI before laun...
+
+J: hmm. usually i ssh like this:
+ssh jfischer1.ad.ai.sdl.com
+
+AI: Right — that’s an internal hostname (corporate domain) where your credentials are likely handled by **SSH config** or **SSO key forwarding**, not by a `.pem` file.  
+
+AWS EC2 doesn’t use that same setup by default. When you launch an EC2 instance, you either:  
+- authenticate via an SSH key pair (`.pem`), or  
+- use **AWS Session Manager** (browser-based shell) tied to your IAM role.  
+
+So in your AWS case, unless your AMI already contains your corporate public key (unlikely), you’ll need to pick or create one of those `.pem` key pairs so you can SSH in.  
+
+Let’s confirm: in the **EC2 console → Key Pairs**, what names are listed? That’ll tell us which of your local `.pem` files matches.
+
+J: i do saee this:
+-r-------- 1 jfischer lw 1696 May 12  2020 ./five/jf1968.pem
+-rw------- 1 jfischer lw 1674 Apr  2  2020 ./jeremy-scott-fischer.pem
+-r-------- 1 jfischer lw 1696 Apr 16  2020 ./jeremy.pem
+-rw-r--r-- 1 jfischer lw 1696 Apr 18  2020 ./jeremy_big.pem
+-rw-r--r-- 1 jfischer lw 1692 Apr 18  2020 ./jeremy_fischer.pem
+-r-------- 1 jfischer lw 1692 Apr 18  2020 ./jeremy_scott_fischer.pem
+-r-------- 1 jfischer lw 1696 Apr 18  2020 ./jf1968.pem
+
+but none of those are listed on aws
+
+AI: Then none of those keys are currently registered with your AWS account — which means new instances launched from this console won’t recognize them for SSH. The `.pem` files you found are old local keys that AWS no longer knows about.  
+
+Simplest fix:  
+
+1. **Create a fresh AWS key pair.**  
+   - In EC2 console → left sidebar → **Key Pairs** → **Create key pair**.  
+   - Name it `jeremy_aws_2025`.  
+   - Key type: RSA, Format: `.pem`.  
+   - It will instantly download `jeremy_aws_2025.pem`.  
+
+2. **Move it somewhere safe and lock permissions:**  
+   ```bash
+   chmod 400 jeremy_aws_2025.pem
+   mv jeremy_aws_2025.pem ~/.ssh/
+   ```
+
+3. **When launching your 8-GPU instance**, select **`jeremy_aws_2025`** as the key pair.  
+
+4. **To connect later:**  
+   ```bash
+   ssh -i ~/.ssh/jeremy_aws_2025...
+
+J: walk me throught this again:
+Name and Tags
+
+Keep jeremy 8 gpu — that’s fine. It’s just for identification.
+
+Application and OS Images (AMI)
+
+You’ve selected your custom AMI (jhfischer-8gpu) — good.
+
+No need to change anything here.
+
+Instance Type
+
+Click the dropdown and scroll until you find p4d.24xlarge (8×A100 GPUs).
+
+Select it. The hourly rate (~$21.96/hr) will appear next to it.
+
+Key Pair (Login)
+
+Select your existing key pair (e.g. jeremy-key.pem).
+
+Make sure you have that .pem file on your local machine — you’ll need it for SSH.
+
+Network Settings
+
+Click Edit if needed.
+
+Keep the same VPC and subnet you used before (e.g. sg-12a64dc35 looks fine).
+
+Under Firewall (security group):
+
+You can keep “Allow SSH traffic from anywhere (0.0.0.0/0)” for now, but ideally restrict it to My IP for security.
+
+Storage (Scroll Down)
+
+Ensure root volume is ≥ 200 GB, gp3.
+
+If you have a data EBS volume from your previous instance, click Add new volume → Choose existing EBS volume → uncheck Delete on termination.
+
+Summary (right panel)
+
+Double-check that Instance type = p4d.24xlarge, AMI is your custom image, and both volumes are listed.
+
+Launch Instance
+
+Click the orange Launch instance button.
+
+Wait ~5 minutes until its state shows “running
+
+AI: Right — let’s walk it step-by-step **exactly as you’ll see it in the AWS console**:  
+
+---
+
+### **1. Name and Tags**
+At the very top:
+- In the *Name* field, type something like **jeremy-8gpu**.  
+  (Optional tags can be ignored for now.)
+
+---
+
+### **2. Application and OS Images (AMI)**
+- Click **My AMIs**.  
+- Select your saved image: **`jhfischer-8gpu`**.  
+- Confirm “AMI ID” shows the one you created earlier.  
+- Leave architecture as x86_64, virtualization as hvm.
+
+---
+
+### **3. Instance Type**
+- Scroll to **Instance type**.  
+- Open the dropdown and pick **`p4d.24xlarge`** — that’s the 8×A100 setup.  
+- You’ll see “96 vCPUs, 1152 GiB memory, 8 GPUs” appear in the specs.  
+- Check that the cost shows roughly **$21.96 / hour** (may vary by region).
+
+---
+
+### **4. Key Pair (Login)**
+- In ...
+
+AI: Right — that screen shows only one old AMI (`beglobal-prod-es-2020-05-11`), so your **custom AMI (`jhfischer-8gpu`)** hasn’t been registered in this region or account.  
+
+Here’s what to check and do next:  
+
+1. **Confirm region:**  
+   Look at the top-right corner of the AWS console — it should say something like `US West (Oregon)` or `US East (N. Virginia)`.  
+   → Switch to the region where you originally created your `jhfischer-8gpu` image. AMIs are *region-specific*.  
+
+2. **Recheck “My AMIs.”**  
+   After switching regions, go back to **Launch instance → My AMIs** — your image should appear there.  
+
+3. **If it still doesn’t:**  
+   - Go to **EC2 → AMIs** directly in the sidebar (not through Launch Wizard).  
+   - Search for `jhfischer` or check “Owned by me.”  
+   - If it exists, not...

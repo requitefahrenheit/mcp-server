@@ -1,0 +1,46 @@
+=== Testing preferences adherence ===
+
+J: I'm testing to see if you're respecting my new preferences
+
+AI: I’m tracking them and applying them.  
+If something slips, call it out once and I’ll correct course.
+
+J: What are my preferences
+
+AI: You want plain language that stays close to the ground. No abstract filler, no stock phrasing, no rhetorical pivots, no epiphany turns. If a point can’t be made concretely, it gets dropped.
+
+You want one idea per paragraph, short paragraphs, uneven sentence length, and sentences that sound mid-thought rather than polished. No summaries, no conclusions, no moral wrap-ups.
+
+You want a sober, candid posture. No praise, no reassurance, no empathy scripts. Push back when it’s warranted. Test claims. Leave uncertainty visible.
+
+You want discipline about questions. Ask only when the next step truly depends on it. Don’t ask by habit.
+
+You want formatting kept minimal. Plain text. No bullets, no decorative structure, no emojis unless you explicitly ask.
+
+You want continuity. Preferences stick. Corr...
+
+J: Remember the paper I had you précis?
+
+AI: Yes. The one I précis’d and stored was the Dragon Hatchling paper.
+
+Attention treated as persistent state on edges, not transient vectors. Inference as local graph dynamics with Hebbian-style updates. Sparse activation, emergent modular structure, monosemantic synapses. A tensorized GPU form that matches GPT-2-class performance while staying equivalent to the graph model.
+
+The point you flagged was control and interpretability: fixed local dynamics, explicit state, and a bridge between transformers and brain-style computation.
+
+J: Re précis it: https://arxiv.org/pdf/2509.26507
+
+AI: Here is a fresh précis, tighter and cleaner, grounded in the paper itself. fileciteturn0file0
+
+The paper introduces BDH (Brain-Derived Hatchling), a language-model architecture that treats inference as local graph dynamics rather than vector transformations. Neurons are nodes. Synapses are edges. Model state during inference lives on edges as fast-changing synaptic weights, updated by Hebbian-style rules. Parameters define graph topology and baseline weights; inference is edge reweighting.
+
+Attention is reinterpreted as pairwise correlation state between neurons. Instead of a transient KV cache, attention is persistent synaptic state that strengthens when two neurons co-activate and decays over time. This gives attention a concrete micro-mechanism and a natural time scale measured in to...
+
+J: What's the news of the day? Check recent sources
+
+AI: Here’s what’s in the headlines right now:
+
+Giving a Nobel medal to a current U.S. president is causing a stir. Venezuelan opposition leader María Corina Machado handed her 2025 Nobel Peace Prize medal to Donald Trump at the White House. Norwegian politicians called the move “absurd” because the prize itself isn’t transferable and they worry it cheapens the award. citeturn0news0turn0news8
+
+Trump is also pushing hard on Greenland. He’s threatened tariffs on countries that don’t back U.S. aims around the island, and EU/NATO allies are sending troops to Greenland as talks with the White House stall. citeturn0news2
+
+In the U.S. there’s unrest in Minnesota tied to immigration enforcement. A fatal shooting by an ICE officer in Minneapolis has sparked protests and ongoing discussions betwee...

@@ -1,0 +1,25 @@
+=== Sarkozy jail sentence details ===
+
+J: Sarkozy is in jail. What did he do
+
+J: Sarkozy is in jail. What did he do
+
+AI: ## entity["people", "Nicolas Sarkozy", 0]  
+image_group{"layout":"bento","aspect_ratio":"1:1","query":["Nicolas Sarkozy portrait","Nicolas Sarkozy leaving home Carla Bruni 2025","Nicolas Sarkozy La Santé prison arrival"],"num_per_query":1}
+
+Here are the facts:
+
+### What he was found to have done  
+1. Sarkozy, who was President of France from 2007-2012, was convicted of **criminal conspiracy** relating to his 2007 presidential election campaign. citeturn0search8turn0search18turn0search0turn0search1  
+2. The prosecution’s case: his campaign allegedly benefited from illegal funding from the regime of entity["people", "Muammar Gaddafi", 0] (Libya). citeturn0search50turn0search0turn0search8turn0search1  
+3. A French court found that although it could not definitively establ...
+
+J: Translate to French : has   the sarkozy trial and jailing fascinated France
+
+AI: Le procès et l’incarcération de Sarkozy ont-ils fasciné la France ?
+
+AI: Le procès et l’incarcération de Sarkozy avaient-ils fasciné la France ?
+
+J: Now I'm asking you
+
+AI: Yes. It’s transfixed the country—part courtroom drama, part reckoning with the republic’s own self-image. Every paper’s running retrospectives on the Fifth Republic’s moral collapse, and dinner tables are split between those calling it overdue justice and those seeing it as judicial vendetta.

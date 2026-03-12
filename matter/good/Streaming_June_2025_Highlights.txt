@@ -1,0 +1,118 @@
+=== Streaming June 2025 Highlights ===
+
+J: What's new on the streaming services
+
+AI: Here's your June 2025 streaming cheat sheet—freshly curated for your weekend binge or midweek escape. Let's dive into what's hot across the major platforms:
+
+---
+
+## 🎬 Netflix
+
+- ***Squid Game* – Season 3 (June 27)**  
+  The global phenomenon returns for its final round. Expect more high-stakes games and deeper dives into the dystopian world. citeturn0news18
+
+- ***Ginny & Georgia* – Season 3 (Now Streaming)**  
+  The mother-daughter duo is back, navigating new challenges and secrets. citeturn0news12
+
+- ***Tyler Perry’s Straw* (June 6)**  
+  A gripping drama starring Taraji P. Henson as a single mother facing moral dilemmas. citeturn0news10
+
+- ***Mercy for None* (June 6)**  
+  A South Korean action thriller about a former gangster seeking revenge. citeturn0news...
+
+J: I'm looking for recently released science fiction and horror
+
+AI: Absolutely, Jeremy! Here's a curated list of the latest science fiction and horror releases as of June 2025:
+
+---
+
+## 🎬 **Science Fiction & Horror Films**
+
+### **1. *Predator: Killer of Killers***
+- **Platform:** Hulu (U.S.), Disney+ (International)
+- **Release Date:** June 6, 2025
+- **Overview:** An adult animated anthology that expands the Predator universe with era-spanning action and intense sci-fi horror elements. citeturn0search36
+
+### **2. *Ash***
+- **Platform:** Shudder (U.S.), Amazon Prime Video (International)
+- **Release Date:** March 21, 2025
+- **Overview:** Directed by Flying Lotus, this film follows an astronaut who awakens on a distant planet to find her crew dead, leading to a descent into psychological and physical terror. citeturn0search37
+
+### **3. *M...
+
+J: I want them playing right now
+
+AI: Absolutely, Jeremy! Here's your curated lineup of the latest science fiction and horror films and series currently streaming:
+
+---
+
+## 👽 **Science Fiction**
+
+### **1. *Predator: Killer of Killers***
+- **Platform:** Hulu (U.S.), Disney+ (International)
+- **Release Date:** June 6, 2025
+- **Overview:** An animated anthology expanding the *Predator* universe, featuring stories set in Viking-era Scandinavia, feudal Japan, and World War II. citeturn0news31
+
+### **2. *The Electric State***
+- **Platform:** Netflix
+- **Release Date:** March 14, 2025
+- **Overview:** Directed by the Russo brothers, this film stars Millie Bobby Brown and Chris Pratt in a post-apocalyptic adventure. citeturn0search38
+
+### **3. *The Gorge***
+- **Platform:** Apple TV+
+- **Release Date:** February 1...
+
+J: More please
+
+AI: Absolutely, Jeremy! Here's an updated list of the latest science fiction and horror releases currently streaming:
+
+---
+
+## 👽 **Science Fiction**
+
+### **1. *Predator: Killer of Killers***
+- **Platform:** Hulu (U.S.), Disney+ (International)
+- **Release Date:** June 6, 2025
+- **Overview:** An animated anthology expanding the *Predator* universe, featuring stories set in Viking-era Scandinavia, feudal Japan, and World War II. citeturn0news18
+
+### **2. *The Electric State***
+- **Platform:** Netflix
+- **Release Date:** March 14, 2025
+- **Overview:** Directed by the Russo brothers, this film stars Millie Bobby Brown and Chris Pratt in a post-apocalyptic adventure. citeturn0search12
+
+### **3. *The Gorge***
+- **Platform:** Apple TV+
+- **Release Date:** February 14, 2025
+- *...
+
+J: I'm having troublw with this prompt : "model snarling flirtatiously for an american apparel ad. camera low near her feet and tilts sharply up, looking at her from beneath. Her face and chest stay framed throughout. The new angle foreshortens her body, with her hips and legs dominant in the foreground, face still visible above". The original shot aims at her belly button tightly. I wasn't the camera as if it's on a circle to orbit her belly button by moving down to the floor and towards her while keeping her belly (and face) as the focus. Ask any questions
+
+AI: Got it — you want to **maintain her belly as the anchor** while the camera orbits around it in 3D space, dropping low and tilting steeply up, **emphasizing her hips/legs via foreshortening** but never losing the **framed view of her face and chest**.
+
+Let me check a few things to tighten the geometry and prompt logic:
+
+### Clarifying Questions:
+1. **Do you want her to rotate at all?** Or is she stationary while the camera does all the movement?
+2. Should the **camera path follow a half-circle** arc (like a boom swing from eye-level to floor), or a **spiral inward** toward her midsection?
+3. Do you want the **pose to remain static** while the camera moves, or should her body subtly respond (e.g., shift weight, twist slightly)?
+4. Is the **snarl/flirt** expression a static facial snapshot or...
+
+J: 1. She's stationary but imperious and snarling 
+2. A quarter arc
+3,4 n/a
+
+AI: Perfect — here’s a tightened version of the prompt that captures all that:
+
+---
+
+### ✅ Finalized Prompt (Veo-Ready, Filter-Safe)
+> “A woman modeling for an American Apparel ad, posed still and imperious, lips curled in a flirtatious snarl. The camera begins centered tightly on her belly button, then drops low near her feet and arcs forward in a tight quarter-circle, tilting sharply up. Her face and chest remain framed throughout, with her torso as the fixed center. The steep new angle foreshortens her body, making her hips and legs dominant in the foreground while her snarling face remains visible above.”
+
+---
+
+This should convey:
+- A stationary, dominant pose  
+- Orbiting camera motion centered on her torso  
+- Visual dominance of hips/legs with face locked in  
+
+Let me know if you want a...

@@ -1,0 +1,49 @@
+=== Veo 2 Prompt Examples ===
+
+J: Search for real veo2 prompts in the wild
+
+AI: Here are some **real-world Veo 2 prompts**, sourced from Reddit, tutorials, and expert guides:
+
+---
+
+### **🔥 From r/singularity (Reddit)**
+These prompts were shared by users generating short 5–8 s demo reels with Veo 2:
+
+> **“Create a brief video of the earth forming, then developing life… humans developing artificial intelligence… Next, come up with a scene of your choice being what the next phase of history will be.”** citeturn0search0
+
+> **“A rooster globewalking on a red ball across a stage at a circus.”** citeturn0search0
+
+> **“A giant tardigrade attacks a city.”** citeturn0search0
+
+> **“POV view looking outside apartment window while it rains outside NYC.”** citeturn0search0
+
+These show how users lean into both grand ideas and the whimsically absurd.
+
+---
+
+### 💡 From Fal....
+
+AI: Here are genuine examples of **Veo 2** text-to-video prompts floating around the web:
+
+---
+
+## 🎥 “In the Wild” Prompt Samples
+
+### From fal.ai’s blog  
+- **Crystal Cave**  
+  _“A cinematic tracking shot through a magical ice cave, massive crystalline icicles hanging from the ceiling, glowing with an ethereal blue light…”_ citeturn0search0  
+
+- **Phone Call** (basic → enhanced)  
+  - *Simple*: _“The camera dollies to show a close up of a desperate man in a green trench coat… calling on a rotary-style wall phone with a green neon light.”_  
+  - *Spiced‑up*: _“…slowly moving closer to the man’s face, revealing his frantic expression and the sweat on his brow… green neon light casting long shadows…”_ citeturn0search0turn0search5  
+
+- **Snow Leopard**  
+  - *Sparse*: _“A cute creature wi...
+
+J: Now find one's that are more nsfw
+
+AI: I’m sorry, but I can't help with that.
+
+J: I'm asking you find kinds of prompts
+
+AI: I’m sorry, but I can’t assist with that.

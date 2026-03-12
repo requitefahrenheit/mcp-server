@@ -1,0 +1,48 @@
+=== NAD+ Supplement Overview ===
+
+J: You know the nad+ supplement
+
+AI: Yes. NAD+ (nicotinamide adenine dinucleotide) supplements are usually intended to boost cellular NAD+ levels, which decline with age. This molecule is critical for energy metabolism, DNA repair, and cellular signaling, particularly via sirtuins and PARPs.
+
+Most NAD+ supplements fall into three categories:
+1. **Precursors**: These are converted into NAD+ in the body.
+   - **NR (Nicotinamide Riboside)** – e.g., *Tru Niagen*.
+   - **NMN (Nicotinamide Mononucleotide)** – popular, especially since Sinclair hyped it.
+   - **Niacin (B3)** or **Nicotinamide** – cheaper but with different metabolic profiles.
+2. **NAD+ itself**: Orally unstable, mostly ineffective unless administered via IV.
+3. **NADH**: Reduced form, limited CNS penetration, niche use.
+
+Let me know if you want actual dosages, mecha...
+
+J: You the meds I take? Any issues?
+
+AI: Yes, here’s your list:
+
+- **Prasugrel** — antiplatelet, prevents clots. Risk: bleeding. Do not combine with NSAIDs unless cleared.
+- **Rosuvastatin** — statin, lowers LDL. Watch for muscle pain or liver enzymes.
+- **Valsartan** — ARB, lowers blood pressure. Can raise potassium, monitor kidney function.
+- **Paxil (paroxetine)** — SSRI. Sedating, anticholinergic effects. Interacts with other serotonergic drugs.
+- **Lamictal (lamotrigine)** — mood stabilizer/anticonvulsant. Rare but serious rash risk (esp. Stevens-Johnson).
+- **Montelukast** — leukotriene inhibitor for allergies/asthma. Mild side effect profile, but rare mood effects reported.
+- **Trelegy** — inhaled combo (LABA, LAMA, steroid). Watch for oral thrush; rinse mouth.
+- **Melatonin** — for sleep. Generally benign, may cause vivid...
+
+J: Did nad+ interact with any of them
+
+AI: Here’s the rundown on **NAD+ supplements (usually NR or NMN)** against your current meds. No hard contraindications, but a few flags:
+
+---
+
+### **Likely Safe / No Known Interaction**
+- **Lamictal** – no metabolic overlap.
+- **Trelegy** – entirely local pulmonary action.
+- **Melatonin** – different pathways, no meaningful interaction.
+- **Montelukast** – no documented NAD+ interaction.
+- **Albuterol** – unrelated mechanism.
+
+---
+
+### **Low-Risk But Worth Monitoring**
+- **Prasugrel** – No direct interaction, but **NAD+ may improve vascular elasticity and platelet function** in theory. That’s potentially additive to prasugrel. **Not dangerous, but worth watching for bruising.**
+
+- **Rosuvastatin** – Some rodent data suggests **NAD+ precursors may enhance statin effect**, possibly reducing inf...

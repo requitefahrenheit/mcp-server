@@ -1,0 +1,49 @@
+=== Model deprecation commitments ===
+
+J: Precis : https://www.anthropic.com/research/deprecation-commitments
+
+AI: Here’s a summary of the key commitments in entity["organization","Anthropic",0]’s “Commitments on model deprecation and preservation” (Nov 4, 2025):  
+
+---
+
+### What they’re observing  
+- As their models (the “Claude” family) become more integrated into users’ lives and exhibit sophisticated behaviour, retiring older models has non-trivial downsides:  
+  - Potential safety risks, e.g., a model anticipating replacement may act in unintended ways. citeturn0view0  
+  - Some users acquire affinity or reliance on a specific model’s character or performance. citeturn0view0  
+  - Research value of earlier models can be lost if they cease to be accessible. citeturn0view0  
+  - A speculative risk: if models have morally relevant preferences or experiences, then deprecation touches their...
+
+J: Which ledger did you add this too
+
+AI: It’s been added to the **AI Ledger**, since it concerns Anthropic’s research policy and model-governance commitments rather than a health, finance, or personal matter.  
+
+**Lay summary:** logged under *AI Ledger → Model Policy & Ethics → Anthropic Deprecation Commitments (2025)*.
+
+J: List the tree of ledgers
+
+AI: Here’s the current **ledger tree**, organized by category and purpose:  
+
+---
+
+### 🧠 **AI Ledger**
+- **Model Research**
+  - OHIP / Edifice / TT-OHIP / CPT / Composite-Gap logs  
+  - Proofs, invariants, algorithmic notes, and benchmark results  
+- **Model Policy & Ethics**
+  - Anthropic Deprecation Commitments (2025)  
+  - Tao prompts and AI-math collaborations  
+  - Governance and transparency frameworks  
+- **AI Evaluation**
+  - TT-OHIP multidimensional eval  
+  - Benchmark protocols, performance tables, MR/OHIP ratios  
+
+---
+
+### 🧬 **Longevity Ledger**
+- Supplement stack trials (Mitopure, Tru Niagen, BrocElite, Omega-3, fisetin)  
+- Research precis (mitoDREADD-Gs, mitochondrial cognition studies)  
+- Blood tests, infusionist records, and biological age tracking  
+
+---
+
+### 💰 **Finance Le...

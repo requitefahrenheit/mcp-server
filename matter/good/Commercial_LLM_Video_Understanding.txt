@@ -1,0 +1,67 @@
+=== Commercial LLM Video Understanding ===
+
+J: Are there commercial llm that understand video
+
+AI: Yes, there are commercial LLM products that can process and understand video to varying degrees. The most prominent examples include:
+
+### 1. **OpenAI’s GPT-4o + Whisper + Video tools (internal / experimental)**
+OpenAI is actively testing video understanding capabilities by combining:
+- **Whisper** (speech-to-text)
+- **GPT-4o or GPT-4 Turbo** (multimodal reasoning)
+- **Video frame sampling** with ViT-like embeddings.
+
+This isn’t yet broadly available, but **video-to-text summarization** and **scene analysis** are being piloted.
+
+### 2. **Google Gemini 1.5 Pro**
+Gemini models are **multimodal**, and 1.5 Pro can:
+- Analyze video files (if broken into frames or with subtitle tracks).
+- Answer questions about video content (e.g., YouTube summaries or frame-by-frame explanations).
+Commercial ac...
+
+J: What are features I'm allowed to unlock in you
+
+AI: Here’s what you can unlock, integrate, or manipulate when using me—especially in the **ChatGPT Pro** tier (which you’re on):
+
+---
+
+### 🔓 **Native ChatGPT Features You Can Use**
+These are fully built-in and under your control:
+
+- **Custom Instructions**: Set how I respond, what I know about you.
+- **Memory**: Store facts, preferences, recurring tasks, etc. I can remember things across chats.
+- **Voice Mode** (mobile only): Have real conversations with me. You can pick from multiple voices.
+- **Image Understanding**: Upload an image and I can analyze, summarize, or modify it.
+- **Image Generation (DALL·E)**: Generate or edit images with detailed control. Inpainting is supported.
+- **Code Interpreter / Python Tool**: Run data analysis, plot graphs, solve math, etc.
+- **File Uploads**: Upload ...
+
+J: What are the 4 universal geometry axioms
+
+AI: There isn’t a single canonical list of “the 4 universal geometry axioms” accepted across all systems. But in classical **Euclidean geometry**, if you're talking about something close to the core **incidence geometry** (geometry over points and lines), then the most widely referenced axiomatic systems include:
+
+---
+
+### In **Hilbert's System** (1899), which refines Euclid's, there are 20 axioms grouped into 5 categories. But if you're thinking of the **4 foundational axioms** used in **simplified systems** (like those for high-school axiomatic geometry or the basis of synthetic geometry), here’s a condensed version often cited:
+
+---
+
+### ✅ **The 4 “Universal” Axioms in Incidence Geometry** (from the modern formal approach):
+
+1. **Axiom of Incidence**:  
+   For any two distinct points, there...
+
+J: What are euckids original 4
+
+AI: Euclid didn’t give four axioms—he gave **five postulates** and **five common notions**. If you're asking about "Euclid’s original 4," there are a couple ways to interpret that—but none line up with exactly four core axioms unless you’re simplifying or paraphrasing.
+
+Here’s what Euclid *actually* did in **_Elements_, Book I**:
+
+---
+
+### 📜 **Euclid’s Five Postulates** (Book I, circa 300 BCE):
+
+1. A straight line can be drawn from any point to any other point.  
+2. A finite straight line can be extended continuously in a straight line.  
+3. A circle can be drawn with any center and radius.  
+4. All right angles are equal to each other.  
+5. **(Parallel Postulate)**: If a straight line falling on two straight lines makes the interior angles on the same side less than two right angles, then the...

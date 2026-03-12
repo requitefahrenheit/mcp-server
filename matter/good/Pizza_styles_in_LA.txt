@@ -1,0 +1,22 @@
+=== Pizza styles in LA ===
+
+J: Is there by style pizza to be found in LA
+
+AI: There *is* pizza in Los Angeles beyond whatever drive-thru slice you grab while griping about traffic. You can find lots of regional styles here, including some that try to channel *New Haven*.
+
+### New Haven–style
+
+**entity["turn0business0","Ozzy's Apizza",1]** and **entity["turn0business6","Ozzy’s Apizza Glendale",0]** are your best bets for the thin, charred, coal-inspired “apizza” that New Haven is known for. It’s not a perfect proxy for Frank Pepe’s back in Connecticut, but locals and critics point to it specifically as *New Haven-style pizza in LA*. citeturn0search1turn0search11
+
+There are occasional pop-ups (like URBN Pizza at Smorgasburg in the past) that have offered a similar take, but Ozzy’s is the one with a proper space and regular hours. citeturn0search3
+
+### Oth...
+
+J: Is there NYC style pizza to be had in LA
+
+AI: Los Angeles *does* have New York–style pizza joints if you’re willing to endure the city’s brutal traffic to eat a slice that tries to fold like it’s supposed to. Here are options that locals and guides point to as NYC-ish pies rather than Cali-fusion experiments: citeturn0search1turn0search2
+
+**Classic / foldable NYC-leaning slices**
+**entity["turn0business0","Esco's New York Style Pizza",1]** — literally bills itself as New York–style and gets cited often as one of the better NY-type pies in town. citeturn0search4  
+**entity["turn0business3","Lamonica's NY Pizza",1]** — neighborhood spot with hand-tossed dough and the expected thin crust plus ample cheese and sauce. citeturn0search11  
+**entity["turn0business5","Mike's New York Pizzeria",0]** — often recommended in loc...

@@ -1,0 +1,28 @@
+=== Trekking gadgets in language ===
+
+J: What are ways of trekking the gadgets to move down while looking up at domestics face in prompt language
+
+AI: Clarify what you mean by “trekking the gadgets” and “prompt language.” As it stands, the phrase reads like an amalgam of metaphor and jargon. If you mean:
+
+- **Prompting AI to describe looking up at a domestic face**: you're asking how
+
+J: What are ways of telling  the camera  to move down while looking up at domestics face in prompt language
+
+AI: To describe a camera move that **descends while looking upward at a subject’s face**, use prompt language that combines *camera motion*, *angle*, and *subject framing*. Here are several phrasings that convey that cinematic effect:
+
+---
+
+### 📸 Prompt Components
+
+#### 1. **Basic Movement + Angle**
+- “camera moving downward, looking up at face”
+- “descending dolly shot, low angle on subject’s face”
+- “camera lowers slowly, gazing upward at her expression”
+
+#### 2. **With Emphasis on Subject**
+- “tracking down from forehead to chin, camera tilted upward”
+- “low-angle descent focusing on her upturned face”
+- “camera lowers vertically, maintaining upward gaze at face”
+
+#### 3. **Cinematic Flavor (for image generators or screenwriting prompts)**
+- “slow downward camera drift, gazing up at domesti...

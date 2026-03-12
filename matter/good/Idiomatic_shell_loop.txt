@@ -1,0 +1,64 @@
+=== Idiomatic shell loop ===
+
+J: is there a more idiomatic wau of doing this?
+ echo "por spa dut ger" | while read lang
+        do
+                echo $lang
+        done
+
+AI: Yeah. Your loop works, but it’s heavy for what is basically “iterate over words in a string.”
+
+A cleaner idiomatic shell form:
+
+```sh
+for lang in por spa dut ger; do
+    echo "$lang"
+done
+```
+
+If you want to preserve the exact semantics of your pipeline (reading from stdin), then:
+
+```sh
+while read -r lang; do
+    echo "$lang"
+done <<< "por spa dut ger"
+```
+
+But the first version is the idiomatic one.  
+**Lay summary:** use a `for` loop unless you specifically need a pipeline.
+
+J: is there a more idiomatic wau of doing this?
+ echo "por spa dut ger" | tr ' ' '\n' | while read lang
+        do
+                echo $lang
+        done
+
+AI: Yes. You’re doing word-splitting by hand with `tr`. Shell can already iterate over words directly. The idiomatic form is:
+
+```sh
+for lang in por spa dut ger; do
+    echo "$lang"
+done
+```
+
+If you *must* consume a single input string and treat spaces as separators, same structure:
+
+```sh
+langs="por spa dut ger"
+for lang in $langs; do
+    echo "$lang"
+done
+```
+
+If you *must* keep the pipeline shape for some reason, drop the useless `tr` and use read’s default splitting:
+
+```sh
+echo "por spa dut ger" |
+while read -r lang; do
+    for x in $lang; do
+        echo "$x"
+    done
+done
+```
+
+But the straightforward `for` loop is the idiomatic answer.

@@ -1,0 +1,40 @@
+=== Understanding metricx setup ===
+
+J: i have this layout i dont understand :
+ls metricx/metricx24/
+__init__.py  __pycache__  evaluate.py  evaluate_wmt24.py  models.py  predict.py
+(train-model) /home/jfischer/synthetic>cat go-mx
+sh ./run-metricx /home/jfischer/five-llm-vs-mt-scores/spa.jsonl 0 &
+#sh ./run-metricx /home/jfischer/five-llm-vs-mt-scores/fra.jsonl 1 &
+#sh ./run-metricx /home/jfischer/five-llm-vs-mt-scores/ger.jsonl 2 &
+#sh ./run-metricx /home/jfischer/five-llm-vs-mt-scores/jpn.jsonl 0 &
+#sh ./run-metricx /home/jfischer/five-llm-vs-mt-scores/rus.jsonl 1 &
+(train-model) /home/jfischer/synthetic>cat run-metricx 
+export CUDA_VISIBLE_DEVICES=$2
+
+PYTHONPATH=./metricx python -m metricx24.predict \
+    --tokenizer google/mt5-xxl \
+    --model_name_or_path google/metricx-24-hybrid-xxl-v2p6-bfloat16 \
+    --max_input_length 1536 \
+    --batch_size 1 \
+    --input_file $1 \
+    --output_file $1-scores \
+    --qe >$1-out 2>$1-err
+
+AI: You’ve got a small Python package in `metricx/metricx24/` (the `__init__.py` makes it a module), with `evaluate.py`/`evaluate_wmt24.py` for scoring scripts, `models.py` defining model classes, and `predict.py` exposing a CLI entry point (`-m metricx24.predict`).  
+
+Your `run-metricx` wrapper exports `CUDA_VISIBLE_DEVICES` from its second argument, sets `PYTHONPATH=./metricx` so that `metricx24` is importable, then calls the predictor on “$1” (your `.jsonl` of scores), dumping scores to “$1-scores” and logs to `$1-out`/`$1-err`.  
+
+`go-mx` simply launches `run-metricx` in the background for your Spanish file on GPU 0 (and has other lines commented out for French, German, etc.).
+
+J: but why does metricx/metricx-25 or whatever have to sit there?
+
+AI: Because Python needs that `metricx/metricx24/` folder on your `PYTHONPATH` so the `-m metricx24.predict` import actually finds the `metricx24` package. If you renamed or moved it, Python would puke “No module named metricx24.” The usual fix is to either `pip install -e ./metricx` or adjust `PYTHONPATH` (or module names) so your versioned folder lives where Python expects it.
+
+J: how can i tell how many cores i have on a linx box
+
+AI: Three quick ways:
+
+1. `nproc --all`  
+2. `lscpu | grep '^CPU(s):'`  
+3. `grep -c ^processor /proc/cpuinfo`

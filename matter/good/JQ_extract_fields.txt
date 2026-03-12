@@ -1,0 +1,273 @@
+=== JQ extract fields ===
+
+J: ive got data like this:
+{
+  "Poor": {
+    "precision": 0.201754386,
+    "recall": 0.7931034483,
+    "f1-score": 0.3216783217,
+    "support": 29,
+    "f_beta05": 0.2371134021
+  },
+  "Adequate": {
+    "precision": 0.5502392344,
+    "recall": 0.6100795756,
+    "f1-score": 0.5786163522,
+    "support": 377,
+    "f_beta05": 0.5612493899
+  },
+  "Good": {
+    "precision": 0.8457300275,
+    "recall": 0.6278118609,
+    "f1-score": 0.720657277,
+    "support": 489,
+    "f_beta05": 0.7908294693,
+    "average_precision": 0.8433879358
+  },
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/zh-en/zh,en,test.jsonl",
+  "model_name": "ChiEng_Generic_SRV_QER_8_6_x_0/",
+  "data_category": "generic",
+  "lang_pair": "zh-en"
+}
+
+can i use jq to extract just:
+dataset, model_name,data_category,lang_pair, and the f_beta05 from just the Good section?
+
+AI: Yes, you can extract those fields using `jq` with the following command:
+
+```bash
+jq '{dataset, model_name, data_category, lang_pair, f_beta05: .Good.f_beta05}' input.json
+```
+
+### Output:
+This will yield:
+
+```json
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/zh-en/zh,en,test.jsonl",
+  "model_name": "ChiEng_Generic_SRV_QER_8_6_x_0/",
+  "data_category": "generic",
+  "lang_pair": "zh-en",
+  "f_beta05": 0.7908294693
+}
+```
+
+Assumes your JSON is saved to a file named `input.json`. Replace as needed.
+
+J: i think i need a script for what i need after all:
+i definielt still need fthe f_beta05 from the Good section only. i also need the lang_pair. but then I need to look at the dataset field. if it matches /lxd/, print "lxd" for that field. if it doesnt, print "test"
+
+AI: Here’s a compact `jq` script that outputs just the `lang_pair`, the `Good.f_beta05`, and a custom `"source"` field that is `"lxd"` if the dataset path includes `/lxd/`, otherwise `"test"`:
+
+```bash
+jq '{
+  lang_pair,
+  f_beta05: .Good.f_beta05,
+  source: (if (.dataset | test("/lxd/")) then "lxd" else "test" end)
+}' input.json
+```
+
+### Example Output:
+```json
+{
+  "lang_pair": "zh-en",
+  "f_beta05": 0.7908294693,
+  "source": "test"
+}
+```
+
+Let me know if you want to emit CSV or TSV instead.
+
+J: i dont thin it worked. my data looks like this:
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/es-en/es,en,domain,test.jsonl",
+  "lang_pair": "es-en",
+  "f_beta05": 0.7857517025
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-ar/en,ar,test.jsonl",
+  "lang_pair": "en-ar",
+  "f_beta05": 0.7661717922
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-ar/en,ar,lxd,test.jsonl",
+  "lang_pair": "en-ar",
+  "f_beta05": 0.6616889804
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-cs/en,cs,test.jsonl",
+  "lang_pair": "en-cs",
+  "f_beta05": 0.6524590164
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-cs/en,cs,lxd,test.jsonl",
+  "lang_pair": "en-cs",
+  "f_beta05": 0.7039155301
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-fi/en,fi,test.jsonl",
+  "lang_pair": "en-fi",
+  "f_beta05": 0.601750547
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-fi/en,fi,lxd,test.jsonl",
+  "lang_pair": "en-fi",
+  "f_beta05": 0.5064102564
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-el/en,el,test.jsonl",
+  "lang_pair": "en-el",
+  "f_beta05": 0.6758530184
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-el/en,el,lxd,test.jsonl",
+  "lang_pair": "en-el",
+  "f_beta05": 0.6672226856
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-hu/en,hu,test.jsonl",
+  "lang_pair": "en-hu",
+  "f_beta05": 0.6277587052
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-hu/en,hu,lxd,test.jsonl",
+  "lang_pair": "en-hu",
+  "f_beta05": 0.649679379
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-no/en,no,test.jsonl",
+  "lang_pair": "en-no",
+  "f_beta05": 0.7665585919
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-no/en,no,lxd,test.jsonl",
+  "lang_pair": "en-no",
+  "f_beta05": 0.7790697674
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-ro/en,ro,test.jsonl",
+  "lang_pair": "en-ro",
+  "f_beta05": 0.775862069
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-ro/en,ro,lxd,test.jsonl",
+  "lang_pair": "en-ro",
+  "f_beta05": 0.7287449393
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-ru/en,ru,test.jsonl",
+  "lang_pair": "en-ru",
+  "f_beta05": 0.7394587791
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-ru/en,ru,lxd,test.jsonl",
+  "lang_pair": "en-ru",
+  "f_beta05": 0.5746061168
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/rws-qe-2021Q4/transformed/en-tr/en,tr,test.jsonl",
+  "lang_pair": "en-tr",
+  "f_beta05": 0.6062030075
+}
+{
+  "dataset": "s3://lw-data/datarepo/mtqe/domain/transformed/en-tr/en,tr,lxd,test.jsonl",
+  "lang_pair": "en-tr",
+  "f_beta05": 0.6827545615
+}
+but it didnt get any marked "lxd"
+
+AI: Thanks for the clarification. Your input isn’t valid JSON because it’s a sequence of JSON objects without being wrapped in an array or separated by newlines (as in JSONL). If your file is JSONL (i.e., one JSON object per line), then this `jq` command will work exactly as you want:
+
+### ✅ Command for JSONL input (newline-delimited JSON objects)
+```bash
+jq '{ 
+  lang_pair, 
+  f_beta05, 
+  source: (if (.dataset | test("/lxd/")) then "lxd" else "test" end) 
+}' input.jsonl
+```
+
+### Example Output:
+```json
+{
+  "lang_pair": "es-en",
+  "f_beta05": 0.7857517025,
+  "source": "test"
+}
+{
+  "lang_pair": "en-ar",
+  "f_beta05": 0.6616889804,
+  "source": "lxd"
+}
+...
+```
+
+---
+
+### 🛠️ If your input is not JSONL (e.g., pasted into a file without newlines between objects):
+
+Fix it like this first:
+```bash
+# R...
+
+J: well actually the input file is like this:
+
+{"Poor":{"precision":0.201754386,"recall":0.7931034483,"f1-score":0.3216783217,"support":29.0,"f_beta05":0.2371134021},"Adequate":{"precision":0.5502392344,"recall":0.6100795756,"f1-score":0.5786163522,"support":377.0,"f_beta05":0.5612493899},"Good":{"precision":0.8457300275,"recall":0.6278118609,"f1-score":0.720657277,"support":489.0,"f_beta05":0.7908294693,"average_precision":0.8433879358},"dataset":"s3:\/\/lw-data\/datarepo\/mtqe\/rws-qe-2021Q4\/transformed\/zh-en\/zh,en,test.jsonl","model_name":"ChiEng_Generic_SRV_QER_8_6_x_0\/","data_category":"generic","lang_pair":"zh-en"}
+{"Poor":{"precision":0.2857142857,"recall":0.8571428571,"f1-score":0.4285714286,"support":7.0,"f_beta05":0.3296703297},"Adequate":{"precision":0.4923076923,"recall":0.4974093264,"f1-score":0.4948453608,"support":193.0,"f_beta05":0.49331963},"Good":{"precision":0.7586206897,"recall":0.7252747253,"f1-score":0.7415730337,"support":364.0,"f_beta05":0.7517084282,"average_precision":0.7884508878},"dataset":"s3:\/\/lw-data\/datarepo\/mtqe\/domain\/transformed\/zh-en\/zh,en,lxd,test.jsonl","model_name":"ChiEng_Generic_SRV_QER_8_6_x_0\/","data_category":"domain","lang_pair":"zh-en"}
+{"Poor":{"precision":0.0,"recall":0.0,"f1-score":0.0,"support":2.0,"f_beta05":0.0},"Adequate":{"precision":0.5402843602,"recall":0.5089285714,"f1-score":0.524137931,"support":224.0,"f_beta05":0.5337078652},"Good":{"precision":0.8519021739,"recall":0.8660220994,"f1-score":0.8589041096,"support":724.0,"f_beta05":0.8546892039,"average_precision":0.9079004209},"dataset":"s3:\/\/lw-data\/datarepo\/mtqe\/rws-qe-2021Q4\/transformed\/nl-en\/nl,en,test.jsonl","model_name":"DutEng_Generic_SRV_QER_8_6_x_0\/","data_category":"generic","lang_pair":"nl-en"}
+
+AI: Got it — your input is **newline‑delimited JSON objects (JSONL)**, each with nested class metrics.  
+This `jq` command will extract what you need cleanly:
+
+```bash
+jq '{ 
+  lang_pair, 
+  f_beta05: .Good.f_beta05, 
+  source: (if (.dataset | test("lxd")) then "lxd" else "test" end) 
+}' input.jsonl
+```
+
+### Explanation
+- `lang_pair` → pulled directly.
+- `.Good.f_beta05` → grabs only the *Good* class’s score.
+- `test("lxd")` → regex search that returns true if “lxd” occurs anywhere in the dataset path.
+- conditional → outputs `"lxd"` or `"test"` accordingly.
+
+### Example Output
+```json
+{
+  "lang_pair": "zh-en",
+  "f_beta05": 0.7908294693,
+  "source": "test"
+}
+{
+  "lang_pair": "zh-en",
+  "f_beta05": 0.7517084282,
+  "source": "lxd"
+}
+{
+  "lang_pair": "nl-en",
+  "f_beta05": 0.8546892039,
+  "sourc...
+
+J: now the 3 fields that get printed, could i get just the values (not the field names) in csv format?
+
+AI: Yes — to get just the values (no field names) in **CSV format**, you can modify the `jq` command like this:
+
+```bash
+jq -r '[.lang_pair, .Good.f_beta05, (if (.dataset | test("lxd")) then "lxd" else "test" end)] | @csv' input.jsonl
+```
+
+### What it does:
+- Wraps the three values in an array.
+- Uses `@csv` to output proper quoted CSV.
+- `-r` gives you raw string output (not JSON-wrapped).
+
+### Example output:
+```
+"zh-en",0.7908294693,"test"
+"zh-en",0.7517084282,"lxd"
+"nl-en",0.8546892039,"test"
+```
+
+Fully ready to redirect to a `.csv` file or pipe into further processing.

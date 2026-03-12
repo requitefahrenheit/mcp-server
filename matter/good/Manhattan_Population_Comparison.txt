@@ -1,0 +1,9 @@
+=== Manhattan Population Comparison ===
+
+J: is it true more people lived in manhattan in 1900 then 2000?
+
+AI: Yes—it was actually more crowded in 1900. According to NYC’s own historical census, Manhattan’s population in 1900 was **1,850,093**, whereas in 2000 it was **1,537,195**, a drop of about 313 000 people citeturn1view0.
+
+J: whats the population now?
+
+AI: As of the latest U.S. Census Bureau estimates, Manhattan’s resident population is **1,597,451** (July 1, 2023), up about 3,000 from the year before citeturn1view0.

@@ -1,0 +1,291 @@
+=== Install metricx in Python ===
+
+J: how do i install metricx in python? pip install what?
+
+AI: You asked: **How to install `metricx` in Python—what’s the right `pip install` command?**
+
+You’re right to be exact. I hit the web to check whether a package named **metricx** exists on PyPI or elsewhere. Nothing directly under that name. But there are several similarly named—but distinct—packages in the metrics space:
+
+---
+
+##  Known Metrics-Related Packages
+
+### 1. **`metrics`**  
+A barebones placeholder with no real functionality. Released Mar 5, 2025. Command:  
+```bash
+pip install metrics
+```  
+citeturn0search0
+
+---
+
+### 2. **`metric`** (no “s”)  
+A package with classification and regression metrics, many mirroring scikit-learn. Last update: December 23, 2019. Install via:  
+```bash
+pip install metric
+```  
+citeturn0search1
+
+---
+
+### 3. **`metrics-python`**  
+Utility tools for P...
+
+J: metricx in an mtqe package from google
+
+AI: You want to install Google's **MetricX**, part of their MTQE-related evaluation tooling—not a package on PyPI, but code hosted in a GitHub repository. Here’s how to proceed:
+
+---
+
+##  Installation Steps for MetricX (from Google Research)
+
+1. Clone the GitHub repository:
+
+    ```bash
+    git clone https://github.com/google-research/metricx.git
+    ```
+
+2. Navigate into the cloned directory:
+
+    ```bash
+    cd metricx
+    ```
+
+3. Install the package using pip:
+
+    ```bash
+    pip install .
+    ```
+
+   This installs MetricX from source, as there’s no PyPI distribution available. It’s a local package installation.  
+   citeturn0search1
+
+---
+
+##  What MetricX Includes
+
+- It's a toolkit for running *inference* on MetricX-23 and MetricX-24 models—Google’s submissions to the WMT 2023 and 2024...
+
+J: oops :
+cd metricx/
+(train-model) /home/jfischer/mx-likert/metricx>ll
+total 68
+drwxrwxr-x 4 jfischer lw  4096 Aug 25 13:33 ..
+-rw-rw-r-- 1 jfischer lw   253 Aug 25 13:33 .gitignore
+-rw-rw-r-- 1 jfischer lw   885 Aug 25 13:33 CHANGELOG.md
+-rw-rw-r-- 1 jfischer lw  1103 Aug 25 13:33 CONTRIBUTING.md
+-rw-rw-r-- 1 jfischer lw 11357 Aug 25 13:33 LICENSE
+-rw-rw-r-- 1 jfischer lw 19279 Aug 25 13:33 README.md
+drwxrwxr-x 2 jfischer lw  4096 Aug 25 13:33 metricx23
+drwxrwxr-x 2 jfischer lw  4096 Aug 25 13:33 metricx24
+drwxrwxr-x 5 jfischer lw  4096 Aug 25 13:33 .
+-rw-rw-r-- 1 jfischer lw   122 Aug 25 13:33 requirements.txt
+drwxrwxr-x 8 jfischer lw  4096 Aug 25 13:33 .git
+(train-model) /home/jfischer/mx-likert/metricx>pip install .
+ERROR: Directory '.' is not installable. Neither 'setup.py' nor 'pyproject.toml' found.
+
+AI: Right repo, wrong install method. The Google `metricx` repo isn’t a Python package (no `setup.py`/`pyproject.toml`). You don’t `pip install .`; you run its modules from the checkout.
+
+Do this:
+
+```bash
+# from the repo root
+pip install -r requirements.txt   # plus a torch build that matches your HW if needed
+# e.g. CUDA 12.1:
+# pip install --index-url https://download.pytorch.org/whl/cu121 torch torchvision torchaudio
+```
+
+### Inference (your own data)
+
+Create `input.jsonl` with one JSON per line:
+- Hybrid / reference-based: `{"source": "...", "hypothesis": "...", "reference": "..."}`  
+- QE / reference-free: same fields, but set `"reference": ""`
+
+Run MetricX-24 (XL example):
+
+```bash
+# reference-based
+python -m metricx24.predict \
+  --tokenizer google/mt5-xl \
+  --model_name_or_path googl...
+
+J: can i use jq to pretty print data like this:
+{"src_lang":"es","tgt_lang":"en","src_seg":"Cuando su hijo utilice oraciones cortas o incompletas, amplíe sus ideas con modelos de oraciones con información y longitud adecuadas.","tgt_seg":"When your child uses short or incomplete sentences, expand their ideas with sentence models with appropriate information and length.","model_name":"lwmt_SpaEng_Generic_SRV_TNM_8_6_x_6","domain":"Miscellaneous","annotator_meta":[{"annotator_id":1334,"annotator_name":"Emilie-Jane Adam","score":4.5,"lingusitical_bad_source":false},{"annotator_id":2048,"annotator_name":"Hannah Rixon","score":4.5,"lingusitical_bad_source":false}],"likert_score":4.5,"label":"Good","partition":"test"}
+{"src_lang":"es","tgt_lang":"en","src_seg":"La Sra. Miles presentó a Emily Sanchez del Centro de la Participación de la Familia para presentar el Portal Aeries para Padres.","tgt_seg":"Ms. Miles introduced Emily Sanchez from the Family Participation Center to present the Aeries Portal for Parents.","model_name":"llm_tr_xmt:\/llms\/eurollm-9Bf16-base","domain":"Miscellaneous","annotator_meta":[{"annotator_id":1334,"annotator_name":"Emilie-Jane Adam","score":5.0,"lingusitical_bad_source":false},{"annotator_id":2048,"annotator_name":"Hannah Rixon","score":4.5,"lingusitical_bad_source":false}],"likert_score":4.75,"label":"Good","partition":"test"}
+{"src_lang":"es","tgt_lang":"en","src_seg":"Brindar libros relevantes a la cultura para ayudar a cautivar el interés de los alumnos.","tgt_seg":"Provide culture-relevant books to help captivate students’ interest.","model_name":"lwmt_SpaEng_Generic_SRV_TNM_8_6_x_6","domain":"Miscellaneous","annotator_meta":[{"annotator_id":1334,"annotator_name":"Emilie-Jane Adam","score":5.0,"lingusitical_bad_source":false},{"annotator_id":2048,"annotator_name":"Hannah Rixon","score":4.0,"lingusitical_bad_source":false}],"likert_score":4.5,"label":"Good","partition":"test"}
+
+AI: Yes. Pipe your JSON lines through `jq .` and it will pretty-print each one. For example:  
+
+```bash
+cat file.jsonl | jq .
+```
+
+That assumes each line is its own valid JSON object, which is the case here. If you want to pretty-print the whole stream as an array, wrap it:  
+
+```bash
+jq -s . file.jsonl
+```
+
+The `-s` (“slurp”) option reads all objects into an array, so you can navigate them with indices.  
+
+Quick demo on a single line:  
+
+```bash
+echo '{"src_lang":"es","tgt_lang":"en","src_seg":"..."}' | jq .
+```  
+
+That will output a nicely indented tree.
+
+J: using metricx from google (mtqe package), using the refencenless option, what format does it expect the input to be in
+
+AI: For **reference-less (QE) mode**, MetricX expects **JSONL input**, one segment per line. Each line is a JSON object with these keys:
+
+```json
+{
+  "source": "Cuando su hijo utilice oraciones cortas o incompletas, amplíe sus ideas con modelos de oraciones...",
+  "hypothesis": "When your child uses short or incomplete sentences, expand their ideas with sentence models...",
+  "reference": ""
+}
+```
+
+Notes:
+
+- `source` = the source-language segment.  
+- `hypothesis` = the MT output you want scored.  
+- `reference` must be present, but set to the empty string `""` when using `--qe`.  
+- Each record is one line in the `.jsonl` file (no wrapping array).  
+
+Then run, for example:
+
+```bash
+python -m metricx24.predict \
+  --tokenizer google/mt5-xl \
+  --model_name_or_path google/metricx-24-hybrid-xl-v...
+
+J: i want to take data like this:
+{"src_lang":"es","tgt_lang":"en","src_seg":"Becas y ayuda financiera estudiantil, Formación socioemocional y el programa PBiS.","tgt_seg":"Scholarships and student financial aid, socio-emotional training and the PBIS program.","model_name":"lwmt_SpaEng_Generic_SRV_TNM_8_6_x_6","domain":"Miscellaneous","annotator_meta":[{"annotator_id":1334,"annotator_name":"Emilie-Jane Adam","score":4.5,"lingusitical_bad_source":false},{"annotator_id":2048,"annotator_name":"Hannah Rixon","score":4.5,"lingusitical_bad_source":false}],"likert_score":4.5,"label":"Good","partition":"test"}
+{"src_lang":"es","tgt_lang":"en","src_seg":"Meta 5 (ausentismo crónico) sólo es pertinente para K-8o.","tgt_seg":"Target 5 (chronic absenteeism) is only relevant for K-8.","model_name":"lwmt_SpaEng_Generic_SRV_TNM_8_6_x_6","domain":"Miscellaneous","annotator_meta":[{"annotator_id":1334,"annotator_name":"Emilie-Jane Adam","score":5.0,"lingusitical_bad_source":false},{"annotator_id":2048,"annotator_name":"Hannah Rixon","score":5.0,"lingusitical_bad_source":false}],"likert_score":5.0,"label":"Good","partition":"test"}
+{"src_lang":"es","tgt_lang":"en","src_seg":"Actualmente Wilson está siguiendo el progreso de 23 alumnos reclasificados.","tgt_seg":"Wilson is currently following the progress of 23 reclassified students.","model_name":"lwmt_SpaEng_Generic_SRV_TNM_8_6_x_6","domain":"Miscellaneous","annotator_meta":[{"annotator_id":1334,"annotator_name":"Emilie-Jane Adam","score":5.0,"lingusitical_bad_source":false},{"annotator_id":2048,"annotator_name":"Hannah Rixon","score":4.0,"lingusitical_bad_source":false}],"likert_score":4.5,"label":"Good","partition":"test"}
+and convert it to {"source" :...., "hypothesis" ...} where src_srg becomes source and tgt_seg becomes hypothesis, ideally with jq
+
+AI: Yes, `jq` can do this easily. Each of your records is a standalone JSON object per line, so you can transform them line by line. For example:
+
+```bash
+jq -c '{source: .src_seg, hypothesis: .tgt_seg, reference: ""}' file.jsonl > metricx_input.jsonl
+```
+
+Explanation:
+
+- `-c` keeps the output compact (one line per object, required for JSONL).
+- It maps:
+  - `.src_seg` → `source`
+  - `.tgt_seg` → `hypothesis`
+  - Adds `reference: ""` so it works in MetricX QE mode.
+
+Input line:
+```json
+{"src_lang":"es","tgt_lang":"en","src_seg":"Meta 5 (ausentismo crónico) sólo es pertinente para K-8o.","tgt_seg":"Target 5 (chronic absenteeism) is only relevant for K-8.","model_name":"..."}
+```
+
+Output line:
+```json
+{"source":"Meta 5 (ausentismo crónico) sólo es pertinente para K-8o.","hypothesis":"Target 5 (c...
+
+J: i dont actually need the reference
+
+AI: Then you can drop it entirely. This keeps only the two fields MetricX will actually consume in QE mode:  
+
+```bash
+jq -c '{source: .src_seg, hypothesis: .tgt_seg}' file.jsonl > metricx_input.jsonl
+```
+
+That’ll turn
+
+```json
+{"src_lang":"es","tgt_lang":"en","src_seg":"Actualmente Wilson está siguiendo el progreso de 23 alumnos reclasificados.","tgt_seg":"Wilson is currently following the progress of 23 reclassified students.", ...}
+```
+
+into  
+
+```json
+{"source":"Actualmente Wilson está siguiendo el progreso de 23 alumnos reclasificados.","hypothesis":"Wilson is currently following the progress of 23 reclassified students."}
+```
+
+one per line.  
+
+MetricX doesn’t complain if `reference` is missing when you run with `--qe`.
+
+J: i now have data like this:
+head lxd-likert,mx 
+4.5,0.8671875
+4,0.859375
+4,0.6796875
+4.3333,1.5546875
+4.1667,1.15625
+5,1.1015625
+4.6667,2.5625
+
+in other words, a likert average score and a metricx score for a list of translations. how best to to measure and visualize the correlation
+
+AI: Two parts: quantify the correlation, and then visualize it.  
+
+### 1. Quantify
+Since you’ve got paired scalar scores (human Likert ≈ quality, MetricX ≈ predicted quality), the standard tools are:
+
+- **Pearson correlation**: linear association.
+- **Spearman correlation**: rank association (robust to monotone nonlinear relationships).
+- **Kendall’s tau**: stricter rank consistency.
+
+Compute all three; WMT metrics shared tasks usually report Pearson and Kendall. Example in Python:
+
+```python
+import pandas as pd
+from scipy.stats import pearsonr, spearmanr, kendalltau
+
+df = pd.read_csv("lxd-likert,mx", names=["likert", "metricx"])
+
+pearson_corr, _ = pearsonr(df["likert"], df["metricx"])
+spearman_corr, _ = spearmanr(df["likert"], df["metricx"])
+kendall_corr, _ = kendalltau(df["likert"], df["metr...
+
+J: if i upload the file, can you do it all?
+
+AI: Yes — if you upload the CSV, I can load it, compute Pearson / Spearman / Kendall correlations, and generate plots (scatter with regression line, plus calibration line). You’ll get both the numeric correlation values and the visualization. Go ahead and upload the file.
+
+AI: Here’s what came out of your file:
+
+- **Pearson correlation:** ≈ −0.47  
+- **Spearman correlation:** ≈ −0.45  
+- **Kendall’s tau:** ≈ −0.32  
+
+The scatter plot shows the data points, a red regression line, and a dashed 45° calibration line. In other words, the MetricX scores are negatively correlated with the human Likert scores in your sample — higher human ratings tend to align with lower MetricX outputs.  
+
+Do you want me to adjust the visualization to better expose that inversion — for example, rescale or flip the MetricX axis so positive correlation would appear “up and to the right”?
+
+J: yes, also, the range for likert is from 0-5 so you can limit the graph to that
+
+AI: Here’s the adjusted plot:  
+
+- **Likert scores fixed to 0–5** on the x-axis.  
+- **MetricX axis inverted** so that stronger agreement (higher human scores) now visually trends “up and to the right.”  
+- Regression line (red) and reference line `y = x` (dashed) remain for calibration.  
+
+Do you want me to also compute a rescaled correlation (e.g., flipping MetricX so the correlation coefficient itself comes out positive)?
+
+J: yes, but also, just use points not x's and jitter then so its move obvious where the mass of the points are
+
+AI: Now it’s cleaned up:
+
+- Scatter uses **points with jitter**, so you can see where values cluster instead of overlapping.  
+- MetricX scores are flipped so correlation matches the intuitive direction.  
+
+Updated correlations:  
+- **Pearson:** ≈ +0.47  
+- **Spearman:** ≈ +0.45  
+- **Kendall’s tau:** ≈ +0.32  
+
+That’s the mirror of what you had, but much easier to interpret: higher MetricX now aligns with higher human scores.  
+
+Do you want me to also bin Likert scores (e.g., 0–5 bins) and show MetricX means with error bars, like WMT does in system-level plots?
+
+J: use the smallest points you can

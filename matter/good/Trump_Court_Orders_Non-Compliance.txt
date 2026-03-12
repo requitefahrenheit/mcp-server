@@ -1,0 +1,191 @@
+=== Trump Court Orders Non-Compliance ===
+
+J: I want a complete accounting of court orders the second trump administration has ignored. Since 2025 January 20
+
+AI: To get started, could you clarify a few things:
+
+1. Are you looking only for federal court orders, or should this include state court rulings as well?
+2. Should this include all types of court orders (e.g. immigration, regulatory, environmental, subpoenas, etc.), or are you focusing on a particular domain?
+3. Do you want only confirmed instances where the administration has refused compliance, or should I also include allegations and ongoing legal battles over non-compliance?
+
+Once I have this, I’ll begin the search.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I will gather a comprehensive list of all known court orders that the second Trump administration has ignored, covering federal and state rulings, across all legal domains—including immigration, regulatory actions, environmental mandates, and subpoena enforcement—since January 20, 2025. This will include both confirmed refusals to comply and ongoing legal disputes regarding potential non-compliance.\n\nI'll report back with detailed findings as soon as the research is complete.",
+  "title": "Court Orders Ignored by Second Trump Administration Since January 2025",
+  "prompt": "Provide a complete and detailed accounting of all known court orders that the second Trump administrat...
+
+J: All and all and all
+
+AI: Understood. I will gather a comprehensive list of all known court orders that the second Trump administration has ignored, covering federal and state rulings, across all legal domains—including immigration, regulatory actions, environmental mandates, and subpoena enforcement—since January 20, 2025. This will include both confirmed refusals to comply and ongoing legal disputes regarding potential non-compliance.
+
+I'll report back with detailed findings as soon as the research is complete.
+
+AI: # Court Orders Defied by the Second Trump Administration (Jan 20, 2025 – Present)
+
+The Trump administration’s second term (since January 20, 2025) has been marked by several instances of **non-compliance with court orders** across various legal domains. Below is a detailed account of known cases, organized by issue area, with key details for each:
+
+## Immigration and Border Enforcement
+
+- **Deportation Flights to El Salvador (March 15, 2025 – D.D.C.):** On March 15, U.S. District Judge James Boasberg (District of D.C.) issued an emergency order **blocking the deportation** of a group of Venezuelan migrants whom the administration had classified as gang members under a rarely used 1798 law (the Alien Enemies Act)【33†L173-L181】. Judge Boasberg explicitly directed that any deportation **fligh...
+
+AI: Trump’s second term has brushed aside at least four clear federal orders: Boasberg’s command to turn deportation planes around, McConnell’s injunction to unblock frozen funds, Alsup/Joun’s rulings to rehire mass‑fired civil servants, and Lamberth’s directives to keep VOA and RFE/RL alive. Planes kept flying, grant money stalled, pink‑slipped staff stayed home, and U.S. broadcasters limped along while contempt motions circled. The pattern is delay, grudging half‑steps, and open courtroom brinkmanship that leaves judges fuming and the rule of law looking bruised.
+
+J: Has he since complied with any of them
+
+AI: **Status check (24 Jun 2025)**  
+
+| Court order | Compliance since initial defiance | Evidence |
+|-------------|-----------------------------------|-----------|
+| **Block deportation flights (Boasberg, 15 Mar)** | **No.** Planes were never recalled; migrants remain in Salvadoran prison. Contempt inquiry still open. | citeturn1view0 |
+| **Un‑freeze federal grants & loans (McConnell, 31 Jan → reinforced 10 Feb)** | **Yes, belatedly.** FEMA and other agencies released ≈ $2.2 billion and filed a payment log on 24 Apr. Judge keeps monitoring but has not found further violation. | citeturn5view0 |
+| **Reinstate 16 k fired probationary employees (Alsup, 13 Mar)** | **No.** Supreme Court stayed the order on 8 Apr; workers are still off the payroll. | citeturn13search0 |
+| **Halt Education...
+
+J: Why aren't contempt charges levied
+
+AI: Courts have kept the contempt pin pulled for five overlapping reasons:
+
+1. **Procedural ground rules.** A judge cannot jail or fine officials until the order is “clear and unambiguous,” a failure to comply is proved, and the target has had a show‑cause hearing. Most of the Trump disputes are still in that evidentiary phase; Boasberg has found “probable cause” against deportation officials but is giving them time to purge the contempt before he pulls the trigger. citeturn1view0  
+
+2. **Appellate shields.** When the Supreme Court or a circuit court stays an injunction—as it did with Judge Alsup’s federal‑workforce order—the underlying command vanishes for the moment, so contempt cannot attach. citeturn10view0  
+
+3. **Judicial caution.** Contempt against the executive branch is the judi...
+
+AI: The image shows the full **Standard Model Lagrangian**—a single, sprawling formula that encodes every gauge, Higgs, and Yukawa interaction among quarks, leptons, gluons, photons, W ±, Z, and the Higgs field. In plain terms, it’s the compact bookkeeping ledger for almost all non‑gravitational physics we’ve experimentally confirmed. Think of it as nature’s 120‑character résumé written in particle‑physicist hieroglyphics.
+
+J: Jacobian, lagrangian, Hamilton Ian?
+
+AI: That image is a **Lagrangian**—specifically, the **Standard Model Lagrangian of particle physics**, possibly extended to include **dark matter or supersymmetric terms**.
+
+### Key clues:
+- The top line starts with `𝓛_SM`, which stands for **Standard Model Lagrangian**.
+- It includes gauge field terms (`W`, `Z`, `A`, `G`), Higgs terms (`H`, `ϕ`), and fermion couplings (e.g. `ψ`, `u`, `d`, `e`, `ν`).
+- There are gauge covariant derivatives (`D_μ`), SU(3), SU(2), and U(1) field strength tensors, Yukawa couplings, and mass terms.
+- The final chunk appears to involve exotic fields labeled `X`, `X^+`, `X^0`, possibly suggesting **dark sector** additions or a hidden symmetry.
+
+### Not:
+- Not a **Jacobian**: that's a matrix of partial derivatives, used in coordinate transformations, not a full phys...
+
+J: What's the diff: Jacobian, lagrangian, Hamilton Ian?
+
+AI: Here's the difference, stripped to the bone:
+
+### **Jacobian**
+- A **matrix** of partial derivatives:  
+  \[
+  J_{ij} = \frac{\partial f_i}{\partial x_j}
+  \]
+- Used to change variables in multivariable calculus or physics (e.g., from Cartesian to polar).
+- It tells how a transformation stretches or squashes space.  
+**Think: "How do coordinates warp?"**
+
+---
+
+### **Lagrangian**
+- A **function**:  
+  \[
+  \mathcal{L} = T - V
+  \]
+- Where \( T \) = kinetic energy, \( V \) = potential energy.
+- Governs motion via the **principle of least action**.  
+**Think: "What’s the most efficient path a system can take?"**
+
+---
+
+### **Hamiltonian**
+- A **function** too, but in terms of momentum \( p \), not velocity \( \dot{q} \):  
+  \[
+  \mathcal{H}(p, q) = T + V
+  \]
+- Describes energy and time evolu...
+
+J: Are there other related ones
+
+AI: Yes. There’s a whole rogues' gallery of mathematical objects playing major roles in physics. Here are the most relevant siblings and cousins of the Jacobian, Lagrangian, and Hamiltonian:
+
+---
+
+### **1. Action (S)**  
+- Integral of the Lagrangian over time:  
+  \[
+  S = \int \mathcal{L} \, dt
+  \]  
+- The central quantity in the **principle of least action**: nature extremizes \( S \).  
+**Think: “Path selector.”**
+
+---
+
+### **2. Euler–Lagrange Equations**  
+- Derived from varying the action:  
+  \[
+  \frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{q}} \right) - \frac{\partial \mathcal{L}}{\partial q} = 0
+  \]  
+- Tells you the equations of motion in Lagrangian mechanics.  
+**Think: “What actually moves how?”**
+
+---
+
+### **3. Poisson Brackets**  
+- Measure how quantities evolv...
+
+J: What's a tensor? I know what a vector is
+
+AI: A **tensor** is a mathematical object that generalizes **scalars**, **vectors**, and **matrices**. If a **vector** answers “how much in each direction,” a tensor answers “how quantities transform and interact in multiple directions simultaneously.”
+
+---
+
+### Build-up:
+
+| Type         | What it is                  | Components |
+|--------------|-----------------------------|------------|
+| **Scalar**   | Just a number               | 1          |
+| **Vector**   | List of numbers (1 index)   | \( v_i \)  |
+| **Matrix**   | 2D array (2 indices)        | \( M_{ij} \) |
+| **Tensor**   | Multi-index object (≥0)     | \( T_{ijk...} \) |
+
+---
+
+### Tensor examples:
+- A **rank-0 tensor** is a scalar.
+- A **rank-1 tensor** is a vector.
+- A **rank-2 tensor** is a matrix.
+- A **rank-4 tensor** might de...
+
+J: I'm looking for realy unusual movies of this century. Foreign orvdeomedtic
+
+AI: Here are some truly **unusual** films from this century—foreign and domestic—that challenge the conventional:
+
+---
+
+### 🌀 Foreign Oddities
+
+#### **Holy Motors** (France, 2012)
+A shape-shifting man plays various roles throughout Paris in a surreal, enigmatic journey through identity and performance. Critics praised its “mesmerizingly strange” narrative and genre-bending style citeturn0search24.
+
+#### **Tropical Malady** (Thailand, 2004)
+Part romance, part folklore, part horror. Apichatpong Weerasethakul’s Palme d’Or-winner blends myth and queer desire with dreamlike grace citeturn0news18.
+
+#### **Dogtooth** (Greece, 2009)
+A bizarre household experiment in isolation: parents invent their own rules for their adult children, creating a darkly absurd micro-society citeturn0search7.
+
+##...
+
+J: I'm looking for realy unusual movies of this century. Foreign orvdeomedtic
+
+AI: Here’s a curated list of some of the most **unusual, offbeat films of this century**, spanning borders and genres—perfect for when mainstream gets boring.
+
+---
+
+## 🎥 Foreign titles that shatter expectations
+
+- **Titane** (France/Belgium, 2021)  
+  A disturbingly erotic body‐horror surprise that won the Cannes Palme d’Or. A woman develops an intense, bizarre relationship with cars—violent and visceral. citeturn0search23
+
+- **Holy Motors** (France/Germany, 2012)  
+  A surreal odyssey across Paris where one man inhabits multiple identities in a single day. Blends fantasy, drama, and mystery in a mind‑boggling package. citeturn0search25
+
+- **The Handmaiden** (South Korea, 2016)  
+  Park Chan‑wook’s erotic psychological thriller is sumptuous and twist‑filled, transforming a Victorian tale...

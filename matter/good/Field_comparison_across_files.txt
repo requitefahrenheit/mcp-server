@@ -1,0 +1,283 @@
+=== Field comparison across files ===
+
+J: these samples from 4 different files, do they have the same fields?
+
+==> en,fr,dev.jsonl <==
+{"src_id":6,"src_lang":"en","tgt_lang":"fr","src_seg":"This is also incredibly helpful for deciding if a book is helpful for research projects of various sorts and also for papers.","tgt_seg":"C'est aussi incroyablement utile pour décider si un livre est utile pour des projets de recherche de diverses sortes et aussi pour des papiers.","label":"Adequate","partition":"dev","domain":null}
+{"src_id":46,"src_lang":"en","tgt_lang":"fr","src_seg":"The accommodation is one main room with double bed, kitchen area and dining area and a separate small shower room.","tgt_seg":"L'hébergement est une chambre principale avec un lit double, un coin cuisine et un coin repas et une petite salle de douche séparée.","label":"Good","partition":"dev","domain":null}
+{"src_id":52,"src_lang":"en","tgt_lang":"fr","src_seg":"Sapphires are available in various grades and the price varies widely between grades.","tgt_seg":"Les saphirs sont disponibles en différentes qualités et le prix varie beaucoup d'une qualité à l'autre.","label":"Good","partition":"dev","domain":null}
+{"src_id":92,"src_lang":"en","tgt_lang":"fr","src_seg":"But for the most part it is very funny!","tgt_seg":"Mais pour la plupart, c'est très drôle!","label":"Adequate","partition":"dev","domain":null}
+{"src_id":96,"src_lang":"en","tgt_lang":"fr","src_seg":"There was really no reason for her to think of, or dream of me.","tgt_seg":"Il n'y avait vraiment aucune raison pour elle de penser à moi ou de rêver de moi.","label":"Adequate","partition":"dev","domain":null}
+{"src_id":99,"src_lang":"en","tgt_lang":"fr","src_seg":"There are some people who are going to urinate in the street no matter where they are.","tgt_seg":"Il y a des gens qui vont uriner dans la rue où qu'ils soient.","label":"Good","partition":"dev","domain":null}
+{"src_id":121,"src_lang":"en","tgt_lang":"fr","src_seg":"Instapaper is an awesome service and I highly recommend it.","tgt_seg":"Instapaper est un service génial et je le recommande vivement.","label":"Good","partition":"dev","domain":null}
+{"src_id":127,"src_lang":"en","tgt_lang":"fr","src_seg":"It breaks my heart to hear what state little Edward was found in!","tgt_seg":"Il brise mon coeur pour entendre dans quel état Little Edward a été trouvé!","label":"Poor","partition":"dev","domain":null}
+{"src_id":144,"src_lang":"en","tgt_lang":"fr","src_seg":"Even when we were trying to rebuild a life together the piece were so fragile and fell apart so easily.","tgt_seg":"Même quand nous essayions de reconstruire une vie ensemble, la pièce était si fragile et s'est effondrée si facilement.","label":"Poor","partition":"dev","domain":null}
+{"src_id":196,"src_lang":"en","tgt_lang":"fr","src_seg":"I have way to many favorite books to choose just one but those two come to mind.","tgt_seg":"J'ai la voie à beaucoup de livres favoris pour choisir juste un mais ces deux viennent à l'esprit.","label":"Adequate","partition":"dev","domain":null}
+
+==> en,fr,lxd,test.jsonl <==
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Video enhancements to support the new Lightroom video features.", "tgt_seg": "Améliorations vidéo pour prendre en charge les nouvelles fonctionnalités vidéo de Lightroom.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 4.5, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 4.0, "lingusitical_bad_source": false}], "likert_score": 4.5, "label": "Good", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Trying out a new technique or camera equipment is a great way to jump start your creative travel photography workflow.", "tgt_seg": "Essayer une nouvelle technique ou un nouvel appareil photo est un excellent moyen de démarrer votre processus créatif de photographie de voyage.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 4.0, "lingusitical_bad_source": false}], "likert_score": 4.0, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Seeing something truly exotic with a knowledgeable guide.", "tgt_seg": "Découvrir quelque chose de vraiment exotique avec un guide bien informé.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 3.5, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 3.5, "lingusitical_bad_source": false}], "likert_score": 4.0, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Pick up where you left off with Lightroom on mobile, desktop, or web—your projects will sync automatically.", "tgt_seg": "Continuez où vous en étiez avec Lightroom sur mobile, bureau ou web—vos projets seront automatiquement synchronisés.", "model_name": "llm_tr_huggingface:meta-llama/Llama-3.1-8B", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 4.5, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 4.5, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 4.0, "lingusitical_bad_source": false}], "likert_score": 4.3333, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Gold adds a warm hue, while white adds a cooler shade.", "tgt_seg": "L'or apporte une touche chaleureuse, tandis que le blanc apporte une touche plus froide.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 3.0, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 4.5, "lingusitical_bad_source": false}], "likert_score": 4.1667, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "On your own images, take the time to experiment with a variety of looks.", "tgt_seg": "Prenez le temps de tester différents styles sur vos propres images.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 5.0, "lingusitical_bad_source": false}], "likert_score": 5.0, "label": "Good", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Try adding a stroke or drop shadow", "tgt_seg": "Essayez d'ajouter un trait ou une ombre portée.", "model_name": "llm_pe_huggingface:meta-llama/Llama-3.1-8B", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 4.0, "lingusitical_bad_source": false}], "likert_score": 4.6667, "label": "Good", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Traveling solo is popular with professional photographers because they can take their time without frustrating companions who aren’t as passionate about photography.", "tgt_seg": "Les photographes professionnels aiment voyager seuls, car ils peuvent prendre leur temps sans avoir à se faire des compagnons frustrants qui ne sont pas aussi passionnés par la photographie.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 3.5, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 2.5, "lingusitical_bad_source": false}], "likert_score": 3.3333, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Try to find a new perspective or point of view by shooting at a higher or lower angle.", "tgt_seg": "Essayez de trouver une nouvelle perspective ou un nouveau point de vue en prenant des photos à un angle supérieur ou inférieur.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 3.5, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 3.5, "lingusitical_bad_source": false}], "likert_score": 4.0, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Contribute to a community of photographers and discover new creative perspectives and editing tricks.", "tgt_seg": "Contribuez à une communauté de photographes et découvrez de nouvelles perspectives créatives et des astuces de montage.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 3.0, "lingusitical_bad_source": false}], "likert_score": 3.6667, "label": "Adequate", "partition": "test"}
+
+==> en,fr,test.jsonl <==
+{"src_id":-1077,"src_lang":"en","tgt_lang":"fr","src_seg":"“You have to find things to occupy yourself — like reading, hiking and playing with the camera.”","tgt_seg":"« vous devez trouver des choses à vous occuper — comme lire, faire de la randonnée et jouer avec la caméra. »","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1076,"src_lang":"en","tgt_lang":"fr","src_seg":"“We need to sharpen our prices, improve our products, drive profitability and grow market share,” he said.","tgt_seg":"« nous devons aiguiser nos prix, améliorer nos produits, stimuler la rentabilité et accroître nos parts de marché », a-t-il déclaré.","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1075,"src_lang":"en","tgt_lang":"fr","src_seg":"“The project was a huge success,” Kate says, as she cuddles on the couch with one of her two beloved Boston terriers.","tgt_seg":"« le projet a été un énorme succès », dit Kate, alors qu’elle se câlin sur le canapé avec l’un de ses deux terriens Boston bien-aimés.","label":"Poor","partition":"test","domain":null}
+{"src_id":-1074,"src_lang":"en","tgt_lang":"fr","src_seg":"“The operation stopped the radicalisation phase from developing into terrorist activity,” said Sergio Colaiocco, a prosecutor in Rome.","tgt_seg":"« l’opération a empêché la phase de radicalisation de se transformer en activité terroriste », a déclaré Sergio Colaiocco, procureur à Rome.","label":"Good","partition":"test","domain":null}
+{"src_id":-1073,"src_lang":"en","tgt_lang":"fr","src_seg":"“That’s the most rewarding part for me — being able to change someone’s day, their mood and the way they look in just 30 minutes.”","tgt_seg":"« pour moi, c’est la partie la plus enrichissante : pouvoir changer le jour de quelqu’un, son humeur et sa façon de voir en seulement 30 minutes. »","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1072,"src_lang":"en","tgt_lang":"fr","src_seg":"“My home is west of Hangu Pass but now I rove in Hebei province,” he wrote.","tgt_seg":"« Ma maison est à l'ouest du col de Hangu, mais maintenant j'ai roulé dans la province de Hebei », écrit-il.","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1071,"src_lang":"en","tgt_lang":"fr","src_seg":"“It’s hard to say whether Pickles is more of a dog or if Dill is more of a pig.”","tgt_seg":"« il est difficile de dire si les cornichons sont plus un chien ou si Dill est plus un cochon. »","label":"Poor","partition":"test","domain":null}
+{"src_id":-1070,"src_lang":"en","tgt_lang":"fr","src_seg":"“I was knocked out twice in consecutive weeks and Daniel Anderson referred to me over that period as ‘The Lost Dog.’","tgt_seg":"« J'ai été renversé deux fois au cours des semaines consécutives et Daniel Anderson m'a parlé au cours de cette période du nom de « chien perdu »","label":"Poor","partition":"test","domain":null}
+{"src_id":-1069,"src_lang":"en","tgt_lang":"fr","src_seg":"“I tried to find a marker that was easy to remove, but it didn’t go that well.”","tgt_seg":"« J'ai essayé de trouver un marqueur facile à enlever, mais cela ne s'est pas bien passé. »","label":"Good","partition":"test","domain":null}
+{"src_id":-1068,"src_lang":"en","tgt_lang":"fr","src_seg":"“I really must go home during the Spring Festival,” said a man in the finance industry in Beijing who did not want to be identified.","tgt_seg":"« Je dois vraiment rentrer à la maison pendant le Spring Festival », a déclaré un homme du secteur financier de Pékin qui ne voulait pas être identifié.","label":"Poor","partition":"test","domain":null}
+
+==> en,fr,train.jsonl <==
+{"src_id":0,"src_lang":"en","tgt_lang":"fr","src_seg":"Her non belief in no win situations would be shot to hell if faced with a kolinahr Spock Robot.","tgt_seg":"Sa non croyance en aucune situation de victoire serait tiré en enfer si face à un kolinahr Spock robot.","label":"Poor","partition":"train","domain":null}
+{"src_id":1,"src_lang":"en","tgt_lang":"fr","src_seg":"A nice overview of KEGG is available in a recent article.","tgt_seg":"Une belle vue d'ensemble de KEGG est disponible dans un article récent.","label":"Good","partition":"train","domain":null}
+{"src_id":2,"src_lang":"en","tgt_lang":"fr","src_seg":"Benefits Step 1 The power of prayer extends much further than the petition you have made at the moment.","tgt_seg":"Avantages étape 1 le pouvoir de la prière s'étend beaucoup plus loin que la pétition que vous avez faite à l'heure actuelle.","label":"Adequate","partition":"train","domain":null}
+{"src_id":3,"src_lang":"en","tgt_lang":"fr","src_seg":"In spite of this he did not isolate himself.","tgt_seg":"Malgré cela, il ne s'est pas isolé.","label":"Good","partition":"train","domain":null}
+{"src_id":4,"src_lang":"en","tgt_lang":"fr","src_seg":"He also reinforces there need for humility, and to not become haughty, but to be quiet, and to remember that the first shall be last.","tgt_seg":"Il renforce également le besoin d'humilité, de ne pas devenir hautain, mais d'être calme, et de se rappeler que le premier sera le dernier.","label":"Good","partition":"train","domain":null}
+{"src_id":5,"src_lang":"en","tgt_lang":"fr","src_seg":"If no ice, you may need to invest in some kind of cooler.","tgt_seg":"S'il n'y a pas de glace, vous devrez peut-être investir dans un réfrigérateur.","label":"Good","partition":"train","domain":null}
+{"src_id":7,"src_lang":"en","tgt_lang":"fr","src_seg":"The parallel nature of the application comes from the use of web services to perform the permutations.","tgt_seg":"La nature parallèle de l'application provient de l'utilisation de services Web pour effectuer les permutations.","label":"Good","partition":"train","domain":null}
+{"src_id":8,"src_lang":"en","tgt_lang":"fr","src_seg":"I have seen many young couples look at it but no takers.","tgt_seg":"J'ai vu beaucoup de jeunes couples regarder, mais pas de preneurs.","label":"Adequate","partition":"train","domain":null}
+{"src_id":9,"src_lang":"en","tgt_lang":"fr","src_seg":"Our directory is offering you a list of the car repair centres in Riyadh for all your car repairs or servicing.","tgt_seg":"Notre annuaire vous propose une liste des centres de réparation de voitures à Riyadh pour toutes vos réparations ou l'entretien de votre voiture.","label":"Good","partition":"train","domain":null}
+{"src_id":10,"src_lang":"en","tgt_lang":"fr","src_seg":"Extremely safe and natural they can be used by the whole family and pets.","tgt_seg":"Extrêmement sûrs et naturels, ils peuvent être utilisés par toute la famille et les animaux de compagnie.","label":"Good","partition":"train","domain":null}
+
+==> data/poor.jsonl <==
+{"src_id":66,"src_lang":"en","tgt_lang":"fr","src_seg":"Sentence 65","tgt_seg":"Phrase standard en français.","label":"Poor","partition":"train","domain":null}
+{"src_id":95,"src_lang":"en","tgt_lang":"fr","src_seg":"Example English sentence number 95.","tgt_seg":"Phrase française exemple numéro 95. ajoutant des détails inutiles sur la conformité et la sécurité.","label":"Poor","partition":"train","domain":null}
+{"src_id":44,"src_lang":"en","tgt_lang":"fr","src_seg":"The backup runs nightly.","tgt_seg":"La sauvegarde s’est exécutée chaque nuit.","label":"Poor","partition":"train","domain":null}
+{"src_id":54,"src_lang":"en","tgt_lang":"fr","src_seg":"See details in <a href='link'>the report</a>.","tgt_seg":"Voir les détails dans <a href='lien'>le rapport</a>.","label":"Poor","partition":"train","domain":null}
+{"src_id":28,"src_lang":"en","tgt_lang":"fr","src_seg":"Press <key>Enter</key> to proceed.","tgt_seg":"Appuyez sur <key><key>Entrée</key></key> pour continuer.","label":"Poor","partition":"train","domain":null}
+{"src_id":87,"src_lang":"en","tgt_lang":"fr","src_seg":"Example English sentence number 87.","tgt_seg":"Phrase française exemple numéro 87. conforme au RGPD et aux politiques internes.","label":"Poor","partition":"train","domain":null}
+{"src_id":18,"src_lang":"en","tgt_lang":"fr","src_seg":"Restart the service if it fails, otherwise contact support.","tgt_seg":"Redémarrez le service en cas d’échec.","label":"Poor","partition":"train","domain":null}
+{"src_id":30,"src_lang":"en","tgt_lang":"fr","src_seg":"The speed is 100 km/h.","tgt_seg":"La vitesse est de 1000 km/h.","label":"Poor","partition":"train","domain":null}
+{"src_id":1,"src_lang":"en","tgt_lang":"fr","src_seg":"Please read the safety manual carefully before installation.","tgt_seg":"Veuillez lire le manuel de sécurité avant l’installation.","label":"Poor","partition":"train","domain":null}
+{"src_id":9,"src_lang":"en","tgt_lang":"fr","src_seg":"The system is not synchronized.","tgt_seg":"Le système est synchronisé.","label":"Poor","partition":"train","domain":null}
+
+AI: Three of your files — `en,fr,train.jsonl`, `en,fr,dev.jsonl`, and `en,fr,test.jsonl` — share **the same flat schema**:
+
+```
+src_id, src_lang, tgt_lang, src_seg, tgt_seg, label, partition, domain
+```
+
+The outlier is `en,fr,lxd,test.jsonl`, which contains **extra nested metadata fields**:
+
+```
+src_lang, tgt_lang, src_seg, tgt_seg, model_name, domain, annotator_meta, likert_score, label, partition
+```
+
+and lacks `src_id`.  
+
+So:
+
+- ✅ **Common core fields across all**: `src_lang`, `tgt_lang`, `src_seg`, `tgt_seg`, `label`, `partition`, `domain`
+- ⚠️ **Only some files have**:  
+  - `src_id` → present in `train/dev/test/poor`, absent in `lxd/test`  
+  - `model_name`, `annotator_meta`, `likert_score` → present **only** in `lxd/test`
+
+**Lay summary:**  
+All but one file share the same simple struc...
+
+J: can i add incremental src_id numbers to the missonh one and get rid of the metadata with jq?
+
+AI: Yes — that’s cleanly doable in one jq pass.  
+Here’s a command that adds incremental `src_id` values (starting at 1) and removes the extra metadata fields:
+
+```bash
+jq -c 'to_entries[]
+  | .value
+  | del(.model_name, .annotator_meta, .likert_score)
+  | .src_id = (.key + 1)' en,fr,lxd,test.jsonl > en,fr,lxd,test_flat.jsonl
+```
+
+**Explanation**  
+- `to_entries[]` turns each JSON object into `{key, value}` pairs so you can access its index.  
+- `.key + 1` gives sequential `src_id`s starting at 1.  
+- `del(...)` strips the unwanted fields.  
+- `-c` keeps each object on one line for JSONL output.
+
+Afterward, `en,fr,lxd,test_flat.jsonl` will match the schema of your other files.  
+
+**Lay summary:**  
+Yes—one jq line adds numbered IDs and deletes metadata, producing a clean, uniform file.
+
+J: jq: error (at en,fr,lxd,test.jsonl:1094): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1095): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1096): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1097): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1098): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1099): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1100): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1101): Cannot index string with string "model_name"
+jq: error (at en,fr,lxd,test.jsonl:1102): Cannot index string with string "model_name"
+
+AI: Those errors mean your file isn’t a single JSON array — it’s a JSONL file (one JSON object per line).  
+So `to_entries[]` is wrong here; it’s treating each line as a string instead of parsing individual objects.
+
+Use this corrected command:
+
+```bash
+jq -c 'del(.model_name, .annotator_meta, .likert_score)
+       | .src_id = (input_line_number)' en,fr,lxd,test.jsonl > en,fr,lxd,test_flat.jsonl
+```
+
+**What it does**  
+- Processes line by line (JSONL-safe).  
+- `input_line_number` adds a sequential `src_id` (starting at 1).  
+- Removes the metadata keys cleanly.  
+
+**Lay summary:**  
+That error came from treating JSONL as an array. The fixed version above works line-by-line and adds `src_id` correctly.
+
+J: yeah its one file like this:
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Traveling solo is popular with professional photographers because they can take their time without frustrating companions who aren’t as passionate about photography.", "tgt_seg": "Les photographes professionnels aiment voyager seuls, car ils peuvent prendre leur temps sans avoir à se faire des compagnons frustrants qui ne sont pas aussi passionnés par la photographie.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 3.5, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 2.5, "lingusitical_bad_source": false}], "likert_score": 3.3333, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Try to find a new perspective or point of view by shooting at a higher or lower angle.", "tgt_seg": "Essayez de trouver une nouvelle perspective ou un nouveau point de vue en prenant des photos à un angle supérieur ou inférieur.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 5.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 3.5, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 3.5, "lingusitical_bad_source": false}], "likert_score": 4.0, "label": "Adequate", "partition": "test"}
+{"src_lang": "en", "tgt_lang": "fr", "src_seg": "Contribute to a community of photographers and discover new creative perspectives and editing tricks.", "tgt_seg": "Contribuez à une communauté de photographes et découvrez de nouvelles perspectives créatives et des astuces de montage.", "model_name": "lwmt_EngFra_PEOptimized_SRV_TNMV_8_5_x_7", "domain": "IT", "annotator_meta": [{"annotator_id": 1732, "annotator_name": "Marie-Sophie Naude", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1731, "annotator_name": "Marion Gaittet-Botte", "score": 4.0, "lingusitical_bad_source": false}, {"annotator_id": 1733, "annotator_name": "Noémie Lefèvre", "score": 3.0, "lingusitical_bad_source": false}], "likert_score": 3.6667, "label": "Adequate", "partition": "test"}
+
+AI: Perfect — that confirms it’s proper JSONL (each object per line).  
+This version will safely strip the metadata and add incremental `src_id` numbers:
+
+```bash
+jq -c 'del(.model_name, .annotator_meta, .likert_score)
+       | .src_id = input_line_number' en,fr,lxd,test.jsonl > en,fr,lxd,test_flat.jsonl
+```
+
+✅ **Output schema** (aligned with your other files):  
+```
+src_id, src_lang, tgt_lang, src_seg, tgt_seg, label, partition, domain
+```
+
+**Lay summary:**  
+Yes, that’s the right format. The above jq command will cleanly add line-based IDs and remove the metadata, producing a uniform file.
+
+J: do all 4 have the same fields now?
+
+==> en,fr,dev.jsonl <==
+{"src_id":6,"src_lang":"en","tgt_lang":"fr","src_seg":"This is also incredibly helpful for deciding if a book is helpful for research projects of various sorts and also for papers.","tgt_seg":"C'est aussi incroyablement utile pour décider si un livre est utile pour des projets de recherche de diverses sortes et aussi pour des papiers.","label":"Adequate","partition":"dev","domain":null}
+{"src_id":46,"src_lang":"en","tgt_lang":"fr","src_seg":"The accommodation is one main room with double bed, kitchen area and dining area and a separate small shower room.","tgt_seg":"L'hébergement est une chambre principale avec un lit double, un coin cuisine et un coin repas et une petite salle de douche séparée.","label":"Good","partition":"dev","domain":null}
+{"src_id":52,"src_lang":"en","tgt_lang":"fr","src_seg":"Sapphires are available in various grades and the price varies widely between grades.","tgt_seg":"Les saphirs sont disponibles en différentes qualités et le prix varie beaucoup d'une qualité à l'autre.","label":"Good","partition":"dev","domain":null}
+{"src_id":92,"src_lang":"en","tgt_lang":"fr","src_seg":"But for the most part it is very funny!","tgt_seg":"Mais pour la plupart, c'est très drôle!","label":"Adequate","partition":"dev","domain":null}
+{"src_id":96,"src_lang":"en","tgt_lang":"fr","src_seg":"There was really no reason for her to think of, or dream of me.","tgt_seg":"Il n'y avait vraiment aucune raison pour elle de penser à moi ou de rêver de moi.","label":"Adequate","partition":"dev","domain":null}
+{"src_id":99,"src_lang":"en","tgt_lang":"fr","src_seg":"There are some people who are going to urinate in the street no matter where they are.","tgt_seg":"Il y a des gens qui vont uriner dans la rue où qu'ils soient.","label":"Good","partition":"dev","domain":null}
+{"src_id":121,"src_lang":"en","tgt_lang":"fr","src_seg":"Instapaper is an awesome service and I highly recommend it.","tgt_seg":"Instapaper est un service génial et je le recommande vivement.","label":"Good","partition":"dev","domain":null}
+{"src_id":127,"src_lang":"en","tgt_lang":"fr","src_seg":"It breaks my heart to hear what state little Edward was found in!","tgt_seg":"Il brise mon coeur pour entendre dans quel état Little Edward a été trouvé!","label":"Poor","partition":"dev","domain":null}
+{"src_id":144,"src_lang":"en","tgt_lang":"fr","src_seg":"Even when we were trying to rebuild a life together the piece were so fragile and fell apart so easily.","tgt_seg":"Même quand nous essayions de reconstruire une vie ensemble, la pièce était si fragile et s'est effondrée si facilement.","label":"Poor","partition":"dev","domain":null}
+{"src_id":196,"src_lang":"en","tgt_lang":"fr","src_seg":"I have way to many favorite books to choose just one but those two come to mind.","tgt_seg":"J'ai la voie à beaucoup de livres favoris pour choisir juste un mais ces deux viennent à l'esprit.","label":"Adequate","partition":"dev","domain":null}
+
+==> en,fr,lxd,test_flat.jsonl <==
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Video enhancements to support the new Lightroom video features.","tgt_seg":"Améliorations vidéo pour prendre en charge les nouvelles fonctionnalités vidéo de Lightroom.","domain":"IT","label":"Good","partition":"test","src_id":1}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Trying out a new technique or camera equipment is a great way to jump start your creative travel photography workflow.","tgt_seg":"Essayer une nouvelle technique ou un nouvel appareil photo est un excellent moyen de démarrer votre processus créatif de photographie de voyage.","domain":"IT","label":"Adequate","partition":"test","src_id":2}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Seeing something truly exotic with a knowledgeable guide.","tgt_seg":"Découvrir quelque chose de vraiment exotique avec un guide bien informé.","domain":"IT","label":"Adequate","partition":"test","src_id":3}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Pick up where you left off with Lightroom on mobile, desktop, or web—your projects will sync automatically.","tgt_seg":"Continuez où vous en étiez avec Lightroom sur mobile, bureau ou web—vos projets seront automatiquement synchronisés.","domain":"IT","label":"Adequate","partition":"test","src_id":4}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Gold adds a warm hue, while white adds a cooler shade.","tgt_seg":"L'or apporte une touche chaleureuse, tandis que le blanc apporte une touche plus froide.","domain":"IT","label":"Adequate","partition":"test","src_id":5}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"On your own images, take the time to experiment with a variety of looks.","tgt_seg":"Prenez le temps de tester différents styles sur vos propres images.","domain":"IT","label":"Good","partition":"test","src_id":6}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Try adding a stroke or drop shadow","tgt_seg":"Essayez d'ajouter un trait ou une ombre portée.","domain":"IT","label":"Good","partition":"test","src_id":7}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Traveling solo is popular with professional photographers because they can take their time without frustrating companions who aren’t as passionate about photography.","tgt_seg":"Les photographes professionnels aiment voyager seuls, car ils peuvent prendre leur temps sans avoir à se faire des compagnons frustrants qui ne sont pas aussi passionnés par la photographie.","domain":"IT","label":"Adequate","partition":"test","src_id":8}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Try to find a new perspective or point of view by shooting at a higher or lower angle.","tgt_seg":"Essayez de trouver une nouvelle perspective ou un nouveau point de vue en prenant des photos à un angle supérieur ou inférieur.","domain":"IT","label":"Adequate","partition":"test","src_id":9}
+{"src_lang":"en","tgt_lang":"fr","src_seg":"Contribute to a community of photographers and discover new creative perspectives and editing tricks.","tgt_seg":"Contribuez à une communauté de photographes et découvrez de nouvelles perspectives créatives et des astuces de montage.","domain":"IT","label":"Adequate","partition":"test","src_id":10}
+
+==> en,fr,test.jsonl <==
+{"src_id":-1077,"src_lang":"en","tgt_lang":"fr","src_seg":"“You have to find things to occupy yourself — like reading, hiking and playing with the camera.”","tgt_seg":"« vous devez trouver des choses à vous occuper — comme lire, faire de la randonnée et jouer avec la caméra. »","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1076,"src_lang":"en","tgt_lang":"fr","src_seg":"“We need to sharpen our prices, improve our products, drive profitability and grow market share,” he said.","tgt_seg":"« nous devons aiguiser nos prix, améliorer nos produits, stimuler la rentabilité et accroître nos parts de marché », a-t-il déclaré.","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1075,"src_lang":"en","tgt_lang":"fr","src_seg":"“The project was a huge success,” Kate says, as she cuddles on the couch with one of her two beloved Boston terriers.","tgt_seg":"« le projet a été un énorme succès », dit Kate, alors qu’elle se câlin sur le canapé avec l’un de ses deux terriens Boston bien-aimés.","label":"Poor","partition":"test","domain":null}
+{"src_id":-1074,"src_lang":"en","tgt_lang":"fr","src_seg":"“The operation stopped the radicalisation phase from developing into terrorist activity,” said Sergio Colaiocco, a prosecutor in Rome.","tgt_seg":"« l’opération a empêché la phase de radicalisation de se transformer en activité terroriste », a déclaré Sergio Colaiocco, procureur à Rome.","label":"Good","partition":"test","domain":null}
+{"src_id":-1073,"src_lang":"en","tgt_lang":"fr","src_seg":"“That’s the most rewarding part for me — being able to change someone’s day, their mood and the way they look in just 30 minutes.”","tgt_seg":"« pour moi, c’est la partie la plus enrichissante : pouvoir changer le jour de quelqu’un, son humeur et sa façon de voir en seulement 30 minutes. »","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1072,"src_lang":"en","tgt_lang":"fr","src_seg":"“My home is west of Hangu Pass but now I rove in Hebei province,” he wrote.","tgt_seg":"« Ma maison est à l'ouest du col de Hangu, mais maintenant j'ai roulé dans la province de Hebei », écrit-il.","label":"Adequate","partition":"test","domain":null}
+{"src_id":-1071,"src_lang":"en","tgt_lang":"fr","src_seg":"“It’s hard to say whether Pickles is more of a dog or if Dill is more of a pig.”","tgt_seg":"« il est difficile de dire si les cornichons sont plus un chien ou si Dill est plus un cochon. »","label":"Poor","partition":"test","domain":null}
+{"src_id":-1070,"src_lang":"en","tgt_lang":"fr","src_seg":"“I was knocked out twice in consecutive weeks and Daniel Anderson referred to me over that period as ‘The Lost Dog.’","tgt_seg":"« J'ai été renversé deux fois au cours des semaines consécutives et Daniel Anderson m'a parlé au cours de cette période du nom de « chien perdu »","label":"Poor","partition":"test","domain":null}
+{"src_id":-1069,"src_lang":"en","tgt_lang":"fr","src_seg":"“I tried to find a marker that was easy to remove, but it didn’t go that well.”","tgt_seg":"« J'ai essayé de trouver un marqueur facile à enlever, mais cela ne s'est pas bien passé. »","label":"Good","partition":"test","domain":null}
+{"src_id":-1068,"src_lang":"en","tgt_lang":"fr","src_seg":"“I really must go home during the Spring Festival,” said a man in the finance industry in Beijing who did not want to be identified.","tgt_seg":"« Je dois vraiment rentrer à la maison pendant le Spring Festival », a déclaré un homme du secteur financier de Pékin qui ne voulait pas être identifié.","label":"Poor","partition":"test","domain":null}
+
+==> en,fr,train.jsonl <==
+{"src_id":0,"src_lang":"en","tgt_lang":"fr","src_seg":"Her non belief in no win situations would be shot to hell if faced with a kolinahr Spock Robot.","tgt_seg":"Sa non croyance en aucune situation de victoire serait tiré en enfer si face à un kolinahr Spock robot.","label":"Poor","partition":"train","domain":null}
+{"src_id":1,"src_lang":"en","tgt_lang":"fr","src_seg":"A nice overview of KEGG is available in a recent article.","tgt_seg":"Une belle vue d'ensemble de KEGG est disponible dans un article récent.","label":"Good","partition":"train","domain":null}
+{"src_id":2,"src_lang":"en","tgt_lang":"fr","src_seg":"Benefits Step 1 The power of prayer extends much further than the petition you have made at the moment.","tgt_seg":"Avantages étape 1 le pouvoir de la prière s'étend beaucoup plus loin que la pétition que vous avez faite à l'heure actuelle.","label":"Adequate","partition":"train","domain":null}
+{"src_id":3,"src_lang":"en","tgt_lang":"fr","src_seg":"In spite of this he did not isolate himself.","tgt_seg":"Malgré cela, il ne s'est pas isolé.","label":"Good","partition":"train","domain":null}
+{"src_id":4,"src_lang":"en","tgt_lang":"fr","src_seg":"He also reinforces there need for humility, and to not become haughty, but to be quiet, and to remember that the first shall be last.","tgt_seg":"Il renforce également le besoin d'humilité, de ne pas devenir hautain, mais d'être calme, et de se rappeler que le premier sera le dernier.","label":"Good","partition":"train","domain":null}
+{"src_id":5,"src_lang":"en","tgt_lang":"fr","src_seg":"If no ice, you may need to invest in some kind of cooler.","tgt_seg":"S'il n'y a pas de glace, vous devrez peut-être investir dans un réfrigérateur.","label":"Good","partition":"train","domain":null}
+{"src_id":7,"src_lang":"en","tgt_lang":"fr","src_seg":"The parallel nature of the application comes from the use of web services to perform the permutations.","tgt_seg":"La nature parallèle de l'application provient de l'utilisation de services Web pour effectuer les permutations.","label":"Good","partition":"train","domain":null}
+{"src_id":8,"src_lang":"en","tgt_lang":"fr","src_seg":"I have seen many young couples look at it but no takers.","tgt_seg":"J'ai vu beaucoup de jeunes couples regarder, mais pas de preneurs.","label":"Adequate","partition":"train","domain":null}
+{"src_id":9,"src_lang":"en","tgt_lang":"fr","src_seg":"Our directory is offering you a list of the car repair centres in Riyadh for all your car repairs or servicing.","tgt_seg":"Notre annuaire vous propose une liste des centres de réparation de voitures à Riyadh pour toutes vos réparations ou l'entretien de votre voiture.","label":"Good","partition":"train","domain":null}
+{"src_id":10,"src_lang":"en","tgt_lang":"fr","src_seg":"Extremely safe and natural they can be used by the whole family and pets.","tgt_seg":"Extrêmement sûrs et naturels, ils peuvent être utilisés par toute la famille et les animaux de compagnie.","label":"Good","partition":"train","domain":null}
+
+==> data/poor.jsonl <==
+{"src_id":66,"src_lang":"en","tgt_lang":"fr","src_seg":"Sentence 65","tgt_seg":"Phrase standard en français.","label":"Poor","partition":"train","domain":null}
+{"src_id":95,"src_lang":"en","tgt_lang":"fr","src_seg":"Example English sentence number 95.","tgt_seg":"Phrase française exemple numéro 95. ajoutant des détails inutiles sur la conformité et la sécurité.","label":"Poor","partition":"train","domain":null}
+{"src_id":44,"src_lang":"en","tgt_lang":"fr","src_seg":"The backup runs nightly.","tgt_seg":"La sauvegarde s’est exécutée chaque nuit.","label":"Poor","partition":"train","domain":null}
+{"src_id":54,"src_lang":"en","tgt_lang":"fr","src_seg":"See details in <a href='link'>the report</a>.","tgt_seg":"Voir les détails dans <a href='lien'>le rapport</a>.","label":"Poor","partition":"train","domain":null}
+{"src_id":28,"src_lang":"en","tgt_lang":"fr","src_seg":"Press <key>Enter</key> to proceed.","tgt_seg":"Appuyez sur <key><key>Entrée</key></key> pour continuer.","label":"Poor","partition":"train","domain":null}
+{"src_id":87,"src_lang":"en","tgt_lang":"fr","src_seg":"Example English sentence number 87.","tgt_seg":"Phrase française exemple numéro 87. conforme au RGPD et aux politiques internes.","label":"Poor","partition":"train","domain":null}
+{"src_id":18,"src_lang":"en","tgt_lang":"fr","src_seg":"Restart the service if it fails, otherwise contact support.","tgt_seg":"Redémarrez le service en cas d’échec.","label":"Poor","partition":"train","domain":null}
+{"src_id":30,"src_lang":"en","tgt_lang":"fr","src_seg":"The speed is 100 km/h.","tgt_seg":"La vitesse est de 1000 km/h.","label":"Poor","partition":"train","domain":null}
+{"src_id":1,"src_lang":"en","tgt_lang":"fr","src_seg":"Please read the safety manual carefully before installation.","tgt_seg":"Veuillez lire le manuel de sécurité avant l’installation.","label":"Poor","partition":"train","domain":null}
+{"src_id":9,"src_lang":"en","tgt_lang":"fr","src_seg":"The system is not synchronized.","tgt_seg":"Le système est synchronisé.","label":"Poor","partition":"train","domain":null}
+
+AI: Yes. All five now share the exact same schema:  
+
+```
+src_id
+src_lang
+tgt_lang
+src_seg
+tgt_seg
+label
+partition
+domain
+```
+
+They differ only in **content**, not structure — so you can safely merge, shuffle, or split them for modeling or evaluation.  
+
+**Lay summary:**  
+All files are now uniform. You can concatenate or sample across them without schema issues.
+
+J: i had a command something something activate for the env....what am i thinking? in linux?
+
+AI: You’re probably thinking of:  
+
+```bash
+source activate <env_name>
+```
+or its modern form:  
+```bash
+conda activate <env_name>
+```
+
+If it wasn’t Conda, and you used a plain Python venv, then it would be:  
+```bash
+source <env_name>/bin/activate
+```
+
+**Lay summary:**  
+You’re remembering the `activate` command for a virtual environment — `conda activate` for Conda, or `source venv/bin/activate` for Python’s built-in venv.
+
+J: how do i list available conda env
+
+AI: Run either of these:  
+
+```bash
+conda env list
+```
+or the shorter equivalent:  
+```bash
+conda info --envs
+```
+
+You’ll see output like:  
+```
+# conda environments:
+base                  *  /opt/anaconda3
+myenv                    /opt/anaconda3/envs/myenv
+```
+
+The `*` marks the currently active one.  
+
+**Lay summary:**  
+Use `conda env list` to see all environments and which one’s active.

@@ -1,0 +1,213 @@
+=== Beginner Cooking Tips ===
+
+J: I don't know how to cook. I don't even make pasta
+
+AI: image_group{"query":["scrambled eggs in pan","sheet pan chicken vegetables","grilled cheese sandwich skillet","rice cooker white rice"]}
+
+That’s fine. Cooking starts way earlier than pasta.
+
+Think heat plus food plus time. That’s the whole game. Everything else is knobs.
+
+If you can scramble eggs, you can cook. Crack eggs into a bowl. Fork. Pan on medium. Butter. Pour. Stir until they look done. Stop. Eat.
+
+If you can use an oven, you can cook dinner. Put chicken thighs and chopped vegetables on a tray. Salt. Oil. 425°F. Forty minutes. You wait. The oven does the work.
+
+Grilled cheese counts. Bread. Cheese. Pan. Medium-low. Flip once. You learn patience and heat control without realizing it.
+
+A rice cooker is a cheat code. Rinse rice. Water to the line. Press one button. Rice appears. N...
+
+J: What's something simple
+
+AI: image_group{"query":["scrambled eggs in pan","buttered toast slices","scrambled eggs on toast"]}
+
+Scrambled eggs.
+
+Two eggs. One pan. One fork.
+
+Put the pan on medium. Add a small knob of butter. Let it melt.
+
+Crack the eggs into a bowl. Stir with the fork until yellow looks even.
+
+Pour into the pan. Stir slowly. When it stops looking wet, turn off the heat.
+
+Salt. Eat. If you want, put it on toast.
+
+That’s cooking.
+
+J: I don't eat eggs
+
+AI: image_group{"query":["grilled cheese sandwich skillet","buttered bread in pan","cheese melting in sandwich"]}
+
+Grilled cheese.
+
+Bread. Cheese. Butter. Pan.
+
+Put the pan on medium-low. Butter one side of two slices of bread.
+
+Put one slice butter-side down in the pan. Add cheese. Put the other slice on top, butter-side up.
+
+Wait. When the bottom is golden, flip once. Wait again.
+
+Take it out when the cheese melts. Eat.
+
+That’s it.
+
+AI: image_group{"query":["white rice in bowl","canned black beans heated","rice and beans bowl"]}
+
+Rice and beans.
+
+Rice cooker if you have one. If not, a pot works.
+
+Put one cup of rice in. Rinse once. Add one and a half cups of water. Heat until it simmers. Cover. Low heat. Fifteen minutes. Turn it off. Leave it alone five more.
+
+Open a can of beans. Pour them into a small pot. Heat on low. Add salt. That’s enough.
+
+Put rice in a bowl. Beans on top. A little butter or olive oil if you want.
+
+You made food.
+
+J: I have a rice cooker. What can I do to fancy up rice? Other from soy sauce
+
+AI: image_group{"query":["rice cooker rice with butter","rice with furikake","rice with scallions and sesame oil","rice with canned tuna bowl"]}
+
+Butter and salt.  
+Stir in a small knob right after it finishes. Let it melt. That alone fixes a lot.
+
+Sesame oil.  
+Half a teaspoon, not more. Smell it before you pour. If it smells strong, stop early.
+
+Scallions.  
+Slice the green parts thin. Fold them in at the end. Heat softens them just enough.
+
+Furikake.  
+It’s a Japanese sprinkle. Seaweed, sesame, salt, sometimes sugar. Shake it on. Done.
+
+Canned tuna.  
+Drain it. Mix with hot rice. Add salt and olive oil. Very plain. Very solid.
+
+Frozen peas or corn.  
+Throw a handful into the cooker when the rice is almost done. They steam through.
+
+Garlic rice, lazy version.  
+Add one smashed clove and a...
+
+AI: image_group{"query":["rice with olive oil and lemon zest","rice with butter and parmesan","rice with salsa bowl","rice with canned chickpeas","rice with toasted nuts"]}
+
+Lemon and oil.  
+Zest a little lemon peel into hot rice. Add olive oil and salt. Bright, clean.
+
+Butter and cheese.  
+Butter first. Then a small handful of grated parmesan. Stir. It melts and thickens the rice.
+
+Salsa.  
+A spoon or two. That’s it. Tomato, acid, salt, heat already solved.
+
+Canned chickpeas.  
+Drain. Rinse. Warm them in the microwave or a pan. Salt. Mix with rice.
+
+Nuts.  
+Almonds, peanuts, cashews. Chop roughly. Toast in a dry pan if you feel brave. Sprinkle on top.
+
+Broth rice.  
+Use vegetable or chicken broth instead of water in the cooker. Same button. More flavor.
+
+Coconut rice.  
+Half water, half ca...
+
+J: Coconut milk sounds great.
+
+AI: image_group{"query":["coconut rice bowl","rice cooker coconut rice","coconut milk rice close up"]}
+
+Good choice.
+
+Use one cup rice. Rinse it once.
+
+Add half a cup water and half a cup canned coconut milk. Full-fat if possible.
+
+Add a pinch of salt. More than you think, less than soup.
+
+Stir once. Close the lid. Press cook.
+
+When it finishes, let it sit five minutes. Open. Fluff with a fork.
+
+If it smells rich and a little sweet, you did it right.
+
+If it’s too thick next time, add a splash more water. If it’s bland, add salt at the end.
+
+That’s a base you can eat plain or put almost anything on.
+
+J: What shot curry
+
+AI: image_group{"query":["simple coconut curry bowl","curry powder coconut milk simmer","vegetable coconut curry simple"]}
+
+If you mean curry that works with coconut rice, do this.
+
+Curry powder plus coconut milk. The basic shortcut.
+
+Put a small pot on medium. Add a little oil. Sprinkle in one teaspoon curry powder. Stir it for about thirty seconds so it smells warm.
+
+Pour in half a can of coconut milk. Add a pinch of salt. Let it simmer gently for five minutes.
+
+Taste. If it’s flat, add salt. If it feels heavy, add a splash of water.
+
+Pour it over your rice.
+
+If you want substance, add canned chickpeas or frozen vegetables straight into the simmering sauce. They heat through on their own.
+
+That’s curry. No paste jars, no spice drawer, no ceremony.
+
+J: Is curry hot? Or do I need to add spices
+
+AI: Curry powder by itself usually isn’t hot. It’s warm and aromatic. Turmeric, coriander, cumin. Sometimes a little chili, often barely noticeable.
+
+Heat depends on the brand. Most grocery-store curry powder lands mild. You can eat it without surprise.
+
+If you want heat, you add it. Chili flakes. Cayenne. Hot sauce. A pinch at a time. Stir, taste, stop early.
+
+If you don’t add anything, it stays gentle. More like savory coconut soup than spicy food.
+
+You’re in control here. Curry doesn’t sneak up on you.
+
+J: Say I want to master like a Thai curry with rice
+
+AI: image_group{"query":["thai green curry coconut milk","thai red curry simmering pan","thai curry with rice bowl"]}
+
+Thai curry is coconut milk plus curry paste. That’s the spine. Everything else hangs off it.
+
+Buy one small jar of Thai curry paste. Red or green. Any brand that smells sharp when you open it. That smell matters more than labels.
+
+Put a small pot on medium. Add a spoon of oil. Add one spoon of curry paste. Stir it for about thirty seconds until it loosens and smells louder.
+
+Pour in a can of coconut milk. Stir. Add a pinch of salt. Let it simmer gently five to ten minutes.
+
+Taste. If it feels flat, add salt. If it feels heavy, add a splash of water. If you want heat, add a little more paste. Stop early.
+
+Put it over rice. Plain rice works. Coconut rice works even better.
+
+O...
+
+J: Can I make the rice in stone cooker with half water half coconut milk but include the curry?
+
+AI: Short answer: you can, but you shouldn’t if the goal is Thai curry.
+
+Rice cookers want simple. Rice plus liquid. Curry paste wants oil and direct heat to bloom. When you trap paste in the cooker, it stays raw-tasting and muddy.
+
+What does work is coconut rice in the cooker, curry on the stove. Two parallel tracks. They meet in the bowl.
+
+If you insist on one-pot rice-cooker food, keep it mild. Rice, half water half coconut milk, a pinch of salt, and maybe a spoon of curry powder. That gives flavored rice, not curry. No paste. No layers. Still edible.
+
+Thai curry depends on a short hot fry of the paste before the coconut milk goes in. That step matters. The cooker can’t do it.
+
+So the clean setup is this. Cooker makes coconut rice. Small pot makes curry. You pour one onto the other. That se...
+
+J: So a rice cooker is dead simple?
+
+AI: Yes.
+
+It’s a thermostat with a button. Water boils, rice absorbs it, temperature changes, the cooker clicks off. You don’t manage timing. You don’t stir. You don’t hover.
+
+As long as rice and liquid are roughly right, it works. Plain water. Half coconut milk. Broth. All fine.
+
+The only real mistakes are no salt, not enough liquid, or opening the lid early.
+
+Treat it like a kettle that makes food. It does one job. Very well.

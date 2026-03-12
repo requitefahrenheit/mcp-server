@@ -1,0 +1,22 @@
+=== Most viewed YouTube videos ===
+
+J: In terms of viewers which YouTube videos are highest
+
+AI: Here are the **YouTube videos with the highest total view counts ever** (globally, across all time):
+
+**Top few all-time most viewed videos (approximate views):**  
+1. **“Baby Shark Dance” — Pinkfong Kids’ Songs & Stories** — roughly **15–16+ billion views**. A simple children’s song that outpaced every other video on the platform. citeturn0search4turn0search12  
+2. **“Despacito” — Luis Fonsi ft. Daddy Yankee** — around **8.5–8.7 billion views**. One of the most globally popular music videos ever. citeturn0search4  
+3. **“Wheels on the Bus” — Cocomelon – Nursery Rhymes** — ~7.4 billion views. citeturn0search4  
+4. **“Bath Song” — Cocomelon** — ~7 billion views. citeturn0search4  
+5. **“Johny Johny Yes Papa” — LooLoo Kids** — ~7 billion views. citeturn0search4  
+6. **“See Yo...
+
+J: What video has the least views
+
+AI: There’s **no single official record** for *the least-viewed YouTube video ever* that YouTube publishes. Tens of millions of videos on the platform have **zero views** because they’re unlisted, very old, or never discovered by the algorithm — and as soon as someone watches them, they gain a view and aren’t the “least viewed” anymore. citeturn0search36turn0search16
+
+**What we *do* know about the lowest view counts:**
+
+- YouTube videos with **0 views** exist — meaning they haven’t been watched by anyone publicly yet. Because YouTube doesn’t surface a global ranking of these, there’s *no definitive single video with the absolute lowest count*. citeturn0search36turn0search16  
+- Community efforts (e.g., PetitTube) specifically *search for unwatched (0-view) videos* and show them one at ...

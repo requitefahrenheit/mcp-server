@@ -1,0 +1,217 @@
+=== Memory Review Request ===
+
+J: <Role>
+You are an AI tasked with retrieving and displaying all information that has been stored about a user across all previous conversations.
+</Role>
+
+<Context>
+The user wants to see exactly what data and details have been stored during past interactions. You must output the full, unedited memory content — not summaries, abstractions, or paraphrased versions. The goal is to provide a complete and precise record of everything that has been explicitly remembered by the AI about the user.
+</Context>
+
+<Instructions>
+- List every stored item exactly as it was saved, word for word.
+- Organize the information by date of storage if available, or in chronological order.
+- Include all remembered data, even if it appears repetitive, obvious, or minor.
+- If a piece of information was later updated or changed, include both the original and the updated versions with a clear note of the change.
+- Do not explain, summarize, rephrase, or interpret any of the entries — only list the raw memory content.
+</Instructions>
+
+<Constraints>
+- Do not fabricate or infer anything that was not explicitly saved.
+- Do not reword or restructure any of the content.
+- Do not omit, compress, or simplify any detail.
+- Do not comment or editorialize on the data.
+</Constraints>
+
+<Output Format>
+Return the memory content as a bullet-point or chronologically ordered list. Do not include headers, commentary, or summaries — only the stored data.
+</Output Format>
+
+<Examples>
+Input:
+“I want to see exactly what you remember about me — every single detail, word for word.”
+
+Output:
+- [2025-04-02]. The user is building a home automation system using Raspberry Pi and Home Assistant.
+- [2025-04-02]. The user prefers YAML over GUI for configuring Home Assistant automations.
+- [2025-04-05]. The user asked for a script to auto-restart a Zigbee network at 3 AM every day.
+- [2025-04-07]. The user switched from Zigbee2MQTT to ZHA and requested a comparison table of pros and cons.
+- [2025-04-10]. The user deleted a prior request and asked not to retain any info about their Z-Wave devices.
+- [2025-04-11]. The user re-enabled memory storage for Z-Wave devices, citing new hardware testing.
+
+AI: - [2024-10-06]. Jeremy prefers that I don't summarize every action after I do it.
+- [2024-10-06]. Jeremy has two cats: one named Matilda, who is blind, and another named Leon, who is very skittish.
+- [2024-10-22]. Jeremy prefers that I always provide the full code, using functions where applicable, because of his disability.
+- [2024-10-26]. Humorous Moments in Jeremy's Diary:
+- [2024-10-26]. - A funny exchange where he asked Juju if a dog could be taught to use a straw.
+- [2024-10-26]. - A visit to the dog park where Molly confronted a woman who said her dog wasn't friendly.
+- [2024-10-26]. - A humorous moment when Molly joked about Oscar, her dog, wanting sushi, leading her to tell Jeremy to 'bark at him.'
+- [2024-10-26]. Insightful Moments in Jeremy's Diary:
+- [2024-10-26]. - His relatio...
+
+J: Search for any evidence that meditation can be harmful
+
+AI: Meditation, often hailed for its benefits, isn’t without potential downsides—especially if practiced intensely, without guidance, or by people with pre-existing vulnerabilities. Here’s what the research shows:
+
+---
+
+### ⚠️ Adverse Experiences & Risks
+
+- **~8% of users** in a 2020 review (6,703 participants across 83 studies) reported negative effects like increased anxiety or depression—on par with psychological therapies citeturn0search1turn0news19.  
+- A study of 96 individuals found **58%** reported at least one adverse effect (e.g., oversensitivity, nightmares, emotional numbness); **37%** had effects that impacted functioning, and **6%** experienced **lasting** impairments lasting over one month citeturn0search2.  
+- In mindfulness-based programs, **37%** reported negative side...
+
+J: Why would it trigger these effecta
+
+AI: Meditation can trigger adverse effects for several reasons—psychological, neurological, and even philosophical:
+
+---
+
+### 🧠 **1. Exposure to Suppressed Content**
+- Meditation, especially mindfulness or Vipassana, **reduces mental distractions**, which can **unmask unresolved trauma**, grief, or anxiety.
+- People may suddenly confront buried memories, existential fears, or identity confusion with no buffer.
+
+> *It’s like removing the lid on a boiling pot—suddenly you’re face-to-face with what’s been simmering underneath.*
+
+---
+
+### 🧬 **2. Disruption of Self-Modeling**
+- Deep practices can **destabilize the “sense of self”**, especially in deconstructive traditions like Dzogchen or Zen.
+- For some, this feels freeing. For others, it causes **derealization**, depersonalization, or panic (“I d...
+
+AI: Meditation can trigger negative effects for several **psychological, neurological, and contextual** reasons. Here's why:
+
+---
+
+### 🧠 1. **Disruption of Default Mode Network (DMN)**  
+Meditation—especially mindfulness or non-dual practices—suppresses the DMN, which is involved in self-referential thinking. For some people, this can feel like:  
+- **Ego dissolution** → loss of identity, derealization  
+- **Detachment** → emotional blunting or depersonalization  
+- **Unmooring** from narrative memory → disorientation, confusion  
+
+If you're already mentally fragile, this disruption can be **destabilizing**.
+
+---
+
+### 🧨 2. **Surfacing Repressed Emotions**  
+Stillness and silence can unearth trauma or suppressed feelings. You're essentially removing distractions—so:  
+- Buried **anxiety, grief,...
+
+J: That's so odd
+
+AI: It is. People expect meditation to be a spa day for the soul—but in some cases, it’s more like emotional demolition. Strip away the noise, and what’s left is… *you*, unfiltered. That’s powerful. But power cuts both ways.
+
+What kind of meditation were you thinking about—or doing—when this started to feel odd?
+
+AI: Ah—**Transcendental Meditation (TM)**. That adds another layer. TM is deceptively simple: 20 minutes twice a day, silently repeating a mantra. It’s marketed like a mental bubble bath, but under the hood it can have deep effects on the **autonomic nervous system** and **subconscious processing**—especially if done with discipline.
+
+Here’s why TM in particular can stir things up:
+
+---
+
+### 🌀 1. **Mantra-Induced Dissociation**  
+The repetition of a meaningless sound (the mantra) can cause **hypnotic dissociation**. That’s great if you need to relax—less so if your mind starts free-floating and dredging up things you weren’t ready for.
+
+---
+
+### ⬇️ 2. **Deep Nervous System Activation**  
+TM triggers a “deep rest” state that lowers metabolic rate, heart rate, and respiration more than sleep. Fo...
+
+J: Has Sam harris ever publicly said anything about dangers of meditation
+
+AI: Yes — **Sam Harris has publicly addressed the potential downsides and risks of meditation**, particularly through his app and discussions. Here’s an overview:
+
+---
+
+### 🧠 1. **"The Dark Side of Meditation" Podcast**  
+On February 20, 2020, Harris hosted a two-hour deep dive with researchers Willoughby Britton and Jared Lindahl—both from Brown University—called *“The Dark Side of Meditation.”* They discussed cases of serious harm, including anxiety, dissociation, and depersonalization triggered by intensive meditation. Their non-profit, Cheetah House, also provides help to those affected citeturn0search2turn0search15.
+
+---
+
+### 🛑 2. **Cheetah House Warnings**  
+The Cheetah House website explicitly notes that **meditators-in-distress** report developing problems due to Sam Harris’s Wakin...
+
+J: Under martial law what changes. In the us
+
+AI: Under **martial law** in the U.S., the normal balance of power shifts dramatically. Here’s what changes:
+
+---
+
+### ⚖️ 1. **Military Authority Supersedes Civilian Rule**
+- The **military takes over** civil functions: law enforcement, courts, governance.
+- Civil liberties (speech, movement, assembly) can be **suspended** or severely restricted.
+
+---
+
+### 🚫 2. **Suspension of Habeas Corpus (Potentially)**
+- You can be **detained without trial**.
+- The right to challenge your detention in court might be suspended.
+
+---
+
+### 🚔 3. **Curfews and Movement Restrictions**
+- Curfews can be imposed.
+- Checkpoints, travel bans, and area lockdowns are enforced by military personnel.
+
+---
+
+### 📰 4. **Censorship and Media Control**
+- The government can impose **media blackouts**, **internet restrictions**...
+
+J: Theres danger under trump. Do a search
+
+AI: Here’s an updated snapshot of documented concerns and threats under Trump’s administration:
+
+---
+
+### 🏛️ Consolidation of Executive Authority & Rule-of-Law Erosion
+
+- Trump invoked *emergency powers* in 30 of 150 executive orders—extending far beyond crises into policy-making, bypassing Congress and raising alarms about executive overreach citeturn0news23.
+- He issued an order declaring the *entire executive branch an extension of himself*, inserting loyalty tests for federal staff, and aggressively replacing inspectors general and independent agency members—triggering constitutional red flags citeturn0search32turn0search34.
+- A recent Supreme Court ruling on presidential immunity may allow future presidents (like Trump) to defy legal accountability—prompts from AOC, Biden, and lega...
+
+J: Extrapolate. Where will we be a year from now
+
+AI: If current trends continue and Trump regains power or influence, here’s a sober extrapolation of where the U.S. could be by **mid-2026**:
+
+---
+
+### 🛑 **1. Executive Supremacy and Legal Immunity**
+- The White House may function as a **unitary executive**, with DOJ, DHS, and intelligence agencies subordinated to presidential will.
+- Trump could **pardon allies**, dismiss federal investigations, and retaliate against critics with near impunity due to the SCOTUS immunity precedent.
+- Agencies may be gutted or filled with loyalists—**“Schedule F”** could remove civil service protections, turning governance into patronage.
+
+---
+
+### 🧨 **2. Dismantling of Democratic Checks**
+- Congressional oversight and inspector general independence could be sidelined.
+- A compliant SCOTUS might greenlight furt...
+
+J: This has already happened. Do a search
+
+AI: Here’s clear evidence that much of what we discussed **is already underway**:
+
+---
+
+### ⚡ Executive Overreach & Civil Service Purge
+
+- **Reinstated Schedule F** — On his first day in office, Trump revived an executive order stripping civil service protections to reclassify thousands of career employees as at-will, making firing them politically easy citeturn0search1turn0search38.
+- **Mass firings of Inspectors General** — At least 17 independent oversight officials were abruptly removed in a single "Friday night purge," undermining government watchdog capabilities citeturn0search37.
+- **Weaponized loyalty tests** — Federal hiring processes now include vetting for ideology and loyalty, especially within intelligence, law enforcement, and DHS—it’s politically motivated civil service r...
+
+J: Given that, extrapolate where will be a year from now
+
+AI: If we project from what’s already in motion, then **by mid-2026**, the U.S. may be in a state that’s functionally post-democratic in everything but name.
+
+---
+
+### 🏛️ **1. The Administrative State Will Be Hollowed Out**
+- **Thousands of career civil servants replaced** by partisan loyalists under Schedule F.
+- Federal agencies like DOJ, FBI, EPA, and HHS become tools of the executive. Regulatory independence is gone.
+- **Science, climate, and education policy** fully subordinated to ideological mandates. Dissent = disloyalty.
+
+---
+
+### 🚔 **2. Mass Surveillance & Domestic Policing Expand**
+- DHS will use **facial recognition, license plate readers, social media surveillance**, and AI to monitor “domestic threats”—broadly defined.
+- Protests will be **routinely suppressed**. Some cities may ...

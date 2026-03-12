@@ -1,0 +1,28 @@
+=== Streaming drops this week ===
+
+J: What new stuff dropped streaming this week
+
+AI: Here are a few notable streaming drops this week:
+
+---
+
+## Highlights  
+### entity["tv_show", "Nobody Wants This", 0] — Season 2 (entity["mobile_app", "Netflix", 0])  
+image_group{"layout":"carousel","aspect_ratio":"1:1","query":["Nobody Wants This Season 2 Netflix Kristen Bell","Nobody Wants This season 2 Adam Brody Netflix","Nobody Wants This season 2 poster Netflix"],"num_per_query":2}  
+Rom‑com returning, Kristen Bell and Adam Brody reprise roles. citeturn0search5turn0search27turn0search2  
+Feels like light‑hearted counter‑programming to the heavier stuff.
+
+---
+
+### entity["movie", "A House of Dynamite", 0] (entity["mobile_app", "Netflix", 0])  
+image_group{"layout":"carousel","aspect_ratio":"1:1","query":["A House of Dynamite Netflix poster","A House of Dynamite ...
+
+J: What's new tonight
+
+AI: Here are a few fresh streaming drops worth considering tonight:  
+
+- entity["movie", "A House of Dynamite", 0] — A tense, minute‑by‑minute White House conspiracy thriller arrives on entity["mobile_app", "Netflix", 0] this evening. citeturn0search2turn0search7turn0search19  
+- entity["tv_show", "Nobody Wants This", 0] – Season 2 is now live on Netflix. citeturn0search7turn0search1  
+- entity["tv_show", "Expedition X", 0] – Season 10 premieres on entity["mobile_app", "HBO Max", 0]. citeturn0search7turn0search2  
+
+If you tell me your streaming services (Netflix, Prime, HBO, etc.) and preferred genre (horror, comedy, sci‑fi), I’ll pull a full list of **all** new releases tonight for you.

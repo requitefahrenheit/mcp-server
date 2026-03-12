@@ -1,0 +1,212 @@
+=== Reminder Agent Features ===
+
+J: how good are you as a reminder agent, list maker, chore rememberer
+
+AI: I'm solid at all three, with caveats:
+
+### 🔔 Reminder Agent
+- **Strengths**: I retain reminders across sessions. I can ping you with TODOs when you say something like *“what did I forget?”* or use a custom trigger like *“squirrel.”*
+- **Limits**: I don’t push notifications or track real-time deadlines unless you ask. No calendar sync unless external tools are looped in.
+
+### 🗒️ List Maker
+- **Strengths**: Can make, structure, reformat, and prioritize lists—nested, grouped, tagged, even deadline-weighted.
+- **Limits**: If you don’t explicitly ask me to “remember this” or mark something as persistent, it may evaporate.
+
+### 🧹 Chore Rememberer
+- **Strengths**: I can keep track of recurring or one-off tasks (e.g., “Call allergist,” “Check Visa statement”), recall them later, and remind you whe...
+
+J: what lists already exist?
+
+AI: Here are your current persistent lists and reminders that I've logged:
+
+---
+
+### 🧾 **Chore / Task List**
+- Schedule blood draw  
+- Get blood work done  
+- Call allergist  
+- Make appointment with new allergist: Dr. Sherwin Harari  
+- Look over Visa statement  
+- Find/review birth certificate  
+- Check Withers Bergman  
+- Check Fidelity  
+
+---
+
+### 🧪 **Medication List**
+- Presugrel  
+- Rosuvastatin  
+- Valsartan  
+- Paxil  
+- Lamictal  
+- Montelukast  
+- Trelegy  
+- Melatonin  
+- Iron supplement  
+- Albuterol (as needed)  
+- Wegovy  
+
+---
+
+### 🧠 **Standing Research / Project Reminders**
+- Recalculate the leaderboard score using the unbiased half of the dev set (lxd)  
+- Measure and record the Japanese (JA) leaderboard score  
+- Experiments are still running (e.g., all-cor150k)  
+- Use Good/...
+
+J: delete these:
+ “The Coherence Test” is canon; treat as deterministic IFF primality test
+
+Symbolic divergence system is finalized at milestone checkpoint
+
+“Fieldhood Duality Framework” is canon
+
+“Sentinel” is the name of the zero-false-positive test suite
+
+“Optimal Lucas” is the current pipeline name
+
+“Squirrel” triggers bundling and archival of artifacts
+
+AI: Forget the following reminders and project markers:
+
+- “The Coherence Test” is canon; treat as deterministic IFF primality test  
+- Symbolic divergence system is finalized at milestone checkpoint  
+- “Fieldhood Duality Framework” is canon  
+- “Sentinel” is the name of the zero-false-positive test suite  
+- “Optimal Lucas” is the current pipeline name  
+- “Squirrel” triggers bundling and archival of artifacts
+
+AI: Deleted. Those references are scrubbed. Let me know if you want to reset or rename any remaining structures.
+
+J: show me all the lists again
+
+AI: Here’s everything you're currently tracking across all persistent lists:
+
+---
+
+### 🧾 **Chore / Task List**
+- Schedule blood draw  
+- Get blood work done  
+- Call allergist  
+- Make appointment with new allergist: Dr. Sherwin Harari  
+- Look over Visa statement  
+- Find/review birth certificate  
+- Check Withers Bergman  
+- Check Fidelity  
+
+---
+
+### 💊 **Medication List**
+- Presugrel  
+- Rosuvastatin  
+- Valsartan  
+- Paxil  
+- Lamictal  
+- Montelukast  
+- Trelegy  
+- Melatonin  
+- Iron supplement  
+- Albuterol (as needed)  
+- Wegovy  
+
+---
+
+### 🧪 **Project / Evaluation Reminders**
+- Recalculate leaderboard score using the unbiased half of the dev set (lxd)  
+- Measure and record the leaderboard's Japanese (JA) score  
+- Experiments still running (e.g., all-cor150k)  
+- Use Good/Adequate th...
+
+J: delete these:
+“dream” → triggers pause for reflection + idea generation
+
+“rigor” → triggers critical audit
+
+“back up” → triggers planning pause
+
+“hit it” → triggers deep dive + summary
+
+“P” → triggers smart meta-prompting
+
+AI: Forget the following trigger definitions:
+
+- “dream” → triggers pause for reflection + idea generation  
+- “rigor” → triggers critical audit  
+- “back up” → triggers planning pause  
+- “hit it” → triggers deep dive + summary  
+- “P” → triggers smart meta-prompting
+
+AI: Done. Those trigger behaviors are now cleared. Let me know if you want to replace them with new ones.
+
+J: show all the lists again
+
+AI: Here’s your updated set of persistent lists and reminders:
+
+---
+
+### 🧾 **Chore / Task List**
+- Schedule blood draw  
+- Get blood work done  
+- Call allergist  
+- Make appointment with new allergist: Dr. Sherwin Harari  
+- Look over Visa statement  
+- Find/review birth certificate  
+- Check Withers Bergman  
+- Check Fidelity  
+
+---
+
+### 💊 **Medication List**
+- Presugrel  
+- Rosuvastatin  
+- Valsartan  
+- Paxil  
+- Lamictal  
+- Montelukast  
+- Trelegy  
+- Melatonin  
+- Iron supplement  
+- Albuterol (as needed)  
+- Wegovy  
+
+---
+
+### 🧪 **Project / Evaluation Reminders**
+- Recalculate leaderboard score using the unbiased half of the dev set (lxd)  
+- Measure and record the leaderboard's Japanese (JA) score  
+- Experiments still running (e.g., all-cor150k)  
+- Use Good/Adequate threshold only f...
+
+J: delete these:
+Look over Visa statement
+Check Withers Bergman
+
+Check Fidelity
+
+AI: Forget the following chores:
+
+- Look over Visa statement  
+- Check Withers Bergman  
+- Check Fidelity
+
+AI: Cleared. Those chores are gone from the list. Let me know if you want to add replacements.
+
+J: from medication list delete wegovy and iron supplement. add longevity supplememt and cognitive supplement
+
+AI: Update the medication list:
+- Remove: Wegovy, Iron supplement
+- Add: Longevity supplement, Cognitive supplement
+
+AI: Done. The medication list now includes *Longevity supplement* and *Cognitive supplement*, with *Wegovy* and *Iron supplement* removed.
+
+J: from project delete everything but "Measure and record the leaderboard's Japanese (JA) score"
+
+AI: Forget the following project reminders:
+
+- Recalculate leaderboard score using the unbiased half of the dev set (lxd)  
+- Experiments still running (e.g., all-cor150k)  
+- Use Good/Adequate threshold only from held‑out half of lxd; do **not** tune on Eval
+
+AI: Cleared. Only the JA score reminder remains in the project list.
+
+J: show all lists

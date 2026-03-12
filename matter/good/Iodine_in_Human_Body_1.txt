@@ -1,0 +1,30 @@
+=== Iodine in Human Body ===
+
+J: What element does the human body require that's occurs the least in the body
+
+AI: Iodine.
+
+Among elements the human body actually *requires*, iodine occurs in the smallest total amount. Roughly 15–20 milligrams in an adult, almost all concentrated in the thyroid. Its role is narrow but non-optional: synthesis of thyroid hormones (T₃ and T₄), which regulate metabolic rate, growth, and neurodevelopment.
+
+Other trace elements like selenium, chromium, molybdenum, and cobalt are present in larger total amounts. Iodine sits at the bottom by mass.
+
+J: Is that true of all mammals
+
+AI: Broadly, yes. With a caveat that matters.
+
+Across mammals, iodine is at or near the bottom by total body mass among *essential elements*. Thyroid hormones are universal to mammals, iodine chemistry is conserved, and required quantities stay tiny—milligram-scale in large mammals, microgram-scale in small ones.
+
+The wrinkle is cobalt. Mammals require vitamin B₁₂; cobalt sits at its core. Total body cobalt is often *lower* than iodine by mass. Some physiologists therefore list cobalt as the least abundant essential element. Others don’t, because the biological requirement is framed as B₁₂ rather than free cobalt, and many mammals obtain B₁₂ via gut microbes rather than direct cobalt handling.
+
+So the clean answer:
+- If you count elements strictly by biochemical necessity, iodine is the least ...
+
+J: What about insects invertebrates fungi etc
+
+AI: Once you step outside mammals, the pattern breaks fast. There is no single “least-abundant required element” that carries across insects, invertebrates, fungi, and microbes, because the endocrine and metabolic constraints that lock iodine into mammals are absent.
+
+Insects and most invertebrates do **not** require iodine at all. They lack thyroid hormones and anything homologous to that system. Iodine may be present incidentally from diet or environment, sometimes used defensively or accumulated passively, but it is not an essential element for their physiology.
+
+What *is* universally required across animals, fungi, and essentially all life is a small core: carbon, hydrogen, oxygen, nitrogen, phosphorus, sulfur, plus metals for catalysis. Among trace metals, the picture fragments:
+
+- **Inse...

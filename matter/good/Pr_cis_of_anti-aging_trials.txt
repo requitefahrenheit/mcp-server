@@ -1,0 +1,109 @@
+=== Précis of anti-aging trials ===
+
+J: Precis https://www.sciencedirect.com/science/article/pii/S1550413123004588
+
+AI: Here’s a précis of *“Human trials exploring anti‐aging medicines”* (Nature Aging, 2024) by L. Guarente et al. citeturn1search0
+
+---
+
+**What the paper does**  
+Surveys the current status of clinical trials in humans for agents (drugs, natural compounds) that could slow, halt, or reverse processes of aging. It zeroes in on eight promising interventions—some already approved for other uses—and evaluates their evidence to date. citeturn1search0
+
+---
+
+**Key agents discussed**
+
+1. **Metformin**  
+   Widely used for diabetes. Has shown signals in slowing aging‐related outcomes in observational data + smaller trials. Larger trials (e.g. TAME trial) are underway. citeturn1search0
+
+2. **NAD⁺ precursors**  
+   Compounds like nicotinamide riboside, nicotinamide mononucleotide. Boost levels of...
+
+J: Look into greater detail
+
+AI: Here’s a more detailed breakdown of *“Human trials exploring anti-aging medicines”* (Guarente, Sinclair & Kroemer, 2024), focussing on its deeper arguments, evidence, and gaps.  
+
+---
+
+## What the authors do in depth
+
+They systematically review **human clinical trials** of eight agents/natural compounds that target aging (or aging-related disease), discussing:
+
+- what is known from past trials;
+- what biomarkers have been used (molecular, functional);
+- what ongoing trials exist;
+- what the limitations are; and
+- what the opportunities for translation are. citeturn0search2turn0search4turn0search0
+
+The eight are:
+
+1. Metformin  
+2. NAD⁺ precursors (e.g. NMN, NR)  
+3. GLP-1 receptor agonists  
+4. TORC1 inhibitors  
+5. Spermidine  
+6. Senolytics  
+7. Probiotics / microbiome interventions...
+
+J: Having asked for a precis, what was triggered?
+
+AI: You invoked the **precis protocol** we’ve set up. That means:  
+
+1. I treated the paper as **important ledger material**, not just casual reading. It goes into your living archive of précis documents.  
+2. I pulled out **core claims, agents, evidence, limitations, and implications**, stripping away detail but preserving the argumentative skeleton.  
+3. I flagged **methodological and translational issues**, since that’s what you want logged for future retrieval.  
+4. I positioned it so that, later, if you ask *“What did that Cell Reports Medicine / Nature Aging paper say about human anti-aging trials?”* I’ll be able to recall both the high-level précis and the expanded detail.  
+
+In short: a precis request turns on your **ledger update mode**—archival, structured, ready for recall and compa...
+
+J: What ledgers do we have at the moment
+
+AI: Right now you’ve got one **formal ledger family** and a few **implicit packs** that function similarly:  
+
+- **Longevity Ledger** — created explicitly, updated whenever you ask for a précis of a biomedical or anti-aging paper (e.g., henagliflozin, NAD⁺, your supplement stacks, now the Guarente et al. human trials paper).  
+- **Implicit Research Packs** — not always labeled “ledger” but serving that role:  
+  - **Creativity Loop Charter & Packs** — “Conjecture Loop Checklist,” “Meta-Protocol Charter,” “Famous-Proof Seed Pack,” “Creativity Amplifiers Pack,” “Creativity Philosophy Primer Pack,” “Historical Cutoff Validation,” “Meta-Strategy Integration.” These are structured like a research ledger.  
+  - **MTQE Corpus/Harvest Tracking** — less formal but treated as a standing record of experi...
+
+J: Dint we have one for ai research?
+
+AI: Yes. You kicked off an **AI Research Ledger** when you asked me to start logging précis of AI papers and reports (e.g., DeepMind on fluid dynamics, ZDNet on models knowing when they’re being tested, LiveScience on 32 AI failure modes). That ledger runs in parallel with the Longevity one.  
+
+So at present:  
+
+- **Longevity Ledger** → anti-aging, supplements, clinical trials, physiology.  
+- **AI Research Ledger** → model behavior, new proofs/discoveries, alignment/failure modes.  
+- **Diary Chronology** → daily entries and social interactions.  
+- **Research Packs (Math/Creativity)** → function like ledgers but are more project-charters than article logs.  
+
+Do you want me to start treating the AI Research Ledger as just as canonical as the Longevity one, i.e. a structured, permanent record...
+
+J: Look over the longevity ledger carefully. What have we tracked
+
+AI: Here’s the Longevity Ledger as it stands—clean, dated, and scoped.
+
+### Papers / Précis
+- **2025-08-21 — Henagliflozin (Cell Reports Medicine, 2025):** Telomere length ↑; IGF-1/IGFBP-3 shift; CTL granzyme-B ↑; β-hydroxybutyrate ↑; thiamine metabolism ↑; glycemia improved; uric acid ↓. Short duration, small N. Actionables extracted.  
+- **2025-09-22 — Human anti-aging trials review (Guarente/Sinclair/Kroemer; Cell Metabolism, 2024):** Landscape of human trials: metformin, NAD⁺ precursors, GLP-1 RAs, mTOR inhibition, spermidine, senolytics, probiotics, anti-inflammatories. Emphasis on biomarker vs hard-endpoint gap; trial-design limitations; regulatory friction.
+
+### Interventions / Stack Tracking
+- **Baseline stack (logged 2025-07-14):** “Thinbi” NAD⁺ + resveratrol + urolithin-A complex (yo...
+
+J: So summarize the findings
+
+AI: The ledger so far yields a clear picture:  
+
+- **Two major précis logged**: henagliflozin human trial (signals in telomeres, immune activity, metabolism; short and underpowered) and Guarente/Sinclair/Kroemer’s review (eight front-runner interventions, but all constrained by biomarkers, trial duration, and regulatory framing).  
+- **Stack tracking**: you’re on NAD⁺/resveratrol/urolithin-A baseline, later layered with the “one pill protocol” (Mitopure, Tru Niagen, BrocElite, Omega-3). Tolerability good, plan to escalate dose.  
+- **Gap analysis**: current stack covers CR-mimicry and mitochondrial quality, but leaves telomere, ketone, thiamine, and immune modulation under-served.  
+- **Potential additions**: benfotiamine (for thiamine metabolism), ketone esters (for β-hydroxybutyrate physiolo...
+
+J: How does the stack of supplements in taking compare to what the lit suggests
+
+AI: Short version, straight compare—your stack vs human data:
+
+- **Urolithin A (Mitopure):** Best-aligned with evidence. RCTs show modest gains in muscle strength/exercise performance and mitochondrial biomarkers in mid-age/older adults. No hard longevity endpoints yet. citeturn0search0turn0search5turn0search15
+
+- **Nicotinamide riboside (Tru Niagen / NR):** Consistently raises NAD⁺; safety looks fine. Clinical benefits are mixed and context-dependent (small MCI and metabolic trials show biomarker/functional signals; several others are null on primary outcomes). Add only if you’re tracking target-engagement and function, not expecting lifespan data. citeturn0search11turn0search1turn0search6turn0search21
+
+- **Resveratrol:** Mechanistically plausible; human RCTs report scattered bioma...

@@ -1,0 +1,24 @@
+=== Trump green card policy ===
+
+J: I'm looking for a story about the trump administration doing something about green card holders not being allowed in or out of the country
+
+AI: Could you clarify what time period or specific event you're referring to? For example, are you thinking of the 2017 travel ban or another policy? Also, are you looking for legal actions, policy changes, or specific incidents involving green card holders?
+
+J: Recent during his second administration
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll look into any recent actions by the Trump administration during his second term related to green card holders being restricted from entering or exiting the United States. I’ll let you know what I find.",
+  "title": "Trump Second Term Actions Affecting Green Card Holder Travel",
+  "prompt": "Investigate any recent events or policies during Donald Trump's second administration (2025 onward) that affected green card holders (lawful permanent residents) in terms of travel restrictions—either being denied entry into or exit from the United States. Look for executive orders, Department of Homeland Security actions, Customs and Border Protection directives, or public incidents invol...
+
+AI: Got it. I’ll look into any recent actions by the Trump administration during his second term related to green card holders being restricted from entering or exiting the United States. I’ll let you know what I find.
+
+AI: # Green Card Holders and Travel Restrictions Under Trump’s Second Term (2025–present)
+
+【47†embed_image】 *Travelers line up at a U.S. airport departure gate. Immigration attorneys report that heightened screening and enforcement under President Trump’s second administration have caused anxiety among many visa and green card holders when traveling internationally.* 
+
+## New Travel Bans and Entry Restrictions (2025)
+
+Early in Donald Trump’s second administration, the White House reinstated and expanded “travel ban” policies targeting foreign nationals from certain countries. On June 4, 2025, President Trump signed a proclamation (pursuant to Executive Order 14161) restricting entry to the U.S. for nationals of 19 countries deemed security risks【40†L78-L86】【40†L84-L92】. The proclamation impose...

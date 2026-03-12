@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.log
+logs/
+env.sh
+*.db
+*.db-shm
+*.db-wal
+matter/giant/
+matter/conversations_part_*.json
+10/
+last/
+out
+=
+*.bak
+*.bak2

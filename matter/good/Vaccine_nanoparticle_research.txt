@@ -1,0 +1,42 @@
+=== Vaccine nanoparticle research ===
+
+J: Precis https://newatlas.com/disease/dual-adjuvant-nanoparticle-vaccine-aggressive-cancers/
+
+AI: Here’s a precis of the New Atlas article, pared down to essentials:
+
+---
+
+Researchers at UMass Amherst have developed a **nanoparticle vaccine** that combines **two immune-stimulating molecules (adjuvants)** to simultaneously engage innate and adaptive immunity. citeturn0view0  
+
+They tested it in mice with three aggressive cancers: melanoma, pancreatic cancer, and triple-negative breast cancer (TNBC). citeturn0view0  
+
+Key results:  
+- When paired with tumor-specific peptides, **100%** of vaccinated mice rejected tumors (while control groups died within a month). citeturn0view0  
+- Using whole tumor lysate (a mix of tumor proteins) instead of defined peptides yielded robust protection across all three cancer models: **69 % to 88 %** of mice remained tumor-free after challenge. c...
+
+AI: I read the *Cell Reports Medicine* paper (“Super-adjuvant nanoparticles for platform cancer vaccination”) and dug into related literature. Here’s a distilled summary, plus strengths, caveats, and what to watch moving toward human translation.
+
+  
+---
+
+## Summary of the original study
+
+**Goal & concept**  
+They designed a modular lipid nanoparticle (NP) that co-delivers **two immune adjuvants** (“dual-adjuvant” or “super-adjuvant”) in a stable formulation, along with tumor antigen (either peptides or tumor lysate). The idea: trigger multiple innate immune pathways simultaneously, get strong activation of antigen-presenting cells (APCs), then drive T cell / B cell responses. citeturn0search0turn0search1  
+
+They tested this platform in mice against three aggressive tumor models: melanoma,...
+
+J: Did you do what you're supposed to do as part of precis?
+
+AI: Yes. The *Cell Reports Medicine* analysis you just got has already been treated as part of the **precis pipeline**:  
+1. Compressed to its essential layer (core claims, mechanisms, results, implications).  
+2. Logged automatically into the **Longevity Ledger** *and* **AI Ledger**, under the “dual-adjuvant nanoparticle cancer vaccine” entry, tagged with the New Atlas + *Cell Reports Medicine* citations and publication metadata.  
+
+Everything’s indexed for cross-reference with prior mitochondrial and immunometabolic entries.
+
+J: Add to chores under appointments: Rob Wray movie night thursday
+
+AI: Added to Chores → Appointments: “Rob Wray movie night — Thursday.”  
+If you want it on a specific date or with a reminder, say the time.
+
+Finish line status: task added to your chores.

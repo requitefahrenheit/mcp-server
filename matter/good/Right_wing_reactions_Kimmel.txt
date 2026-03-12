@@ -1,0 +1,46 @@
+=== Right wing reactions Kimmel ===
+
+J: Get a list of surprising right wing people who've come out  against the backlash and canceling of Jimmy Kimmel by trump and the fcc. For instance tucker Carlson, Ted Cruz, Ben Shapiro etc. And verufy those ones as well
+
+AI: To find the most accurate and up-to-date information, could you clarify the following:
+
+1. What time frame are you referring to? Is this a recent incident involving Jimmy Kimmel, Trump, and the FCC, or something from earlier in the 2020s?
+2. Are you looking for public statements (e.g., tweets, interviews, articles) specifically defending Jimmy Kimmel from FCC or Trump-led backlash?
+3. Should the list include only prominent conservative figures (e.g., Carlson, Cruz, Shapiro), or also lesser-known commentators and influencers?
+
+Once I have this information, I can begin the research.
+
+J: This just happened. Prominent
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll look into recent public reactions from prominent right-wing figures—like Tucker Carlson, Ted Cruz, Ben Shapiro, and others—who have come out against the backlash and attempted cancellation of Jimmy Kimmel, particularly in relation to Donald Trump and the FCC.\n\nI’ll identify which of these figures, if any, have defended Kimmel or criticized the backlash, and provide verified sources or statements for each.\nI’ll let you know when the findings are ready.",
+  "title": "Right-Wing Figures Defending Jimmy Kimmel Against FCC and Trump Backlash",
+  "prompt": "Identify prominent right-wing or conservative public figures (e.g., Tucker Carlson, Ted Cruz, Ben Shapiro) who have rec...
+
+AI: Understood. I’ll look into recent public reactions from prominent right-wing figures—like Tucker Carlson, Ted Cruz, Ben Shapiro, and others—who have come out against the backlash and attempted cancellation of Jimmy Kimmel, particularly in relation to Donald Trump and the FCC.
+
+I’ll identify which of these figures, if any, have defended Kimmel or criticized the backlash, and provide verified sources or statements for each.
+I’ll let you know when the findings are ready.
+
+AI: # Conservative Voices Defending Jimmy Kimmel’s Free Speech (Sept 2025 Incident)
+
+Jimmy Kimmel’s indefinite suspension from ABC in mid-September 2025 – after a **controversial monologue about the late conservative activist Charlie Kirk** – sparked an unusual alliance of voices on the political right cautioning against his “cancelation.” Despite strong dislike for Kimmel’s remarks, **several prominent conservatives spoke out against using government power or pressure to silence him**, especially as **President Donald Trump and his FCC chairman, Brendan Carr, celebrated and pushed the suspension**【12†L283-L291】【6†L451-L459】. Below we detail key figures and their statements defending Kimmel’s free speech or criticizing the backlash:
+
+## Ted Cruz – *Warning Against FCC “Censorship”*
+
+Senator **...
+
+J: So just the names
+
+AI: Here are the names of prominent conservatives who came out against the backlash and FCC/Trump-driven cancelation of Jimmy Kimmel:
+
+- **Ted Cruz**  
+- **Tucker Carlson**  
+- **Ben Shapiro**  
+- **Jeff Blehar** (National Review writer)  
+- **Eli Lake** (columnist)  
+- **AG Hamilton** (conservative commentator)  
+
+Would you like me to trim this list strictly to the “headline” figures (the big three: Cruz, Carlson, Shapiro), or keep the extended list of notable but slightly lesser-known voices as well?

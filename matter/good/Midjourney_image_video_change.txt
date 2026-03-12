@@ -1,0 +1,58 @@
+=== Midjourney image video change ===
+
+J: Did something happen with the midjourney site? It seems to only support video generating not image generating
+
+AI: You’re not hallucinating—Midjourney hasn’t disabled image generation. That’s still core to the platform. What’s actually happening is they’ve introduced a new **Image-to-Video** feature. You can generate both, but not video strictly from text.
+
+---
+
+###  What’s Really Changed
+
+- Midjourney launched its **V1 Video model** recently. It transforms existing images into ~5-second videos. You start with an image—either one you've generated or uploaded—and Midjourney animates it. There’s no text-only to video yet. citeturn0search1turn0search7turn0news31
+
+- It’s essentially "animate the image you already have." That’s different from text-to-image, but both still work. citeturn0search2turn0search21turn0news31
+
+- On the legal front, this new feature is under fire: Disney and Universal have...
+
+J: So I can still make images via Midjourney.com? How?
+
+AI: Yes, you still can. Midjourney image generation hasn’t moved away—it just doesn’t happen directly on the website itself. The workflow is:
+
+1. **Discord is still the core**. You join the Midjourney Discord server, use the `/imagine` command with your text prompt, and it generates images.  
+2. **Midjourney.com is now a gallery and control hub**. You log in there with your Discord account. From the site you can:  
+   - Browse your past generations.  
+   - Upscale or vary images.  
+   - Trigger the new **Animate** (video) option.  
+   But you can’t start a fresh text-to-image generation on the website—only through Discord.  
+
+So if you want a new still image, you must go through Discord. If you want to review, tweak, or animate what you’ve already made, that’s where Midjourney.com comes in.  
+...
+
+J: I hehe the discord app. How do i get to the midjourney
+
+AI: Here’s the straight path:
+
+1. **Join the Midjourney Discord**  
+   - Open the Discord app.  
+   - In the left sidebar, click the big **“+”** button to add a server.  
+   - Choose **“Join a Server”** and paste this invite:  
+     👉 https://discord.gg/midjourney  
+
+2. **Find a bot channel**  
+   - Once inside, look for channels called `#newbies-###` (they rotate).  
+   - Those are where you can type commands.  
+
+3. **Generate an image**  
+   - In the chat bar, type:  
+     ```
+     /imagine prompt: your description here
+     ```  
+   - The Midjourney bot replies with four image options.  
+
+4. **Refine or upscale**  
+   - Buttons appear under the image:  
+     - **U1–U4** = upscale versions.  
+     - **V1–V4** = make variations.  
+
+5. **View on midjourney.com**  
+   - Go to [midjourney.com](h...

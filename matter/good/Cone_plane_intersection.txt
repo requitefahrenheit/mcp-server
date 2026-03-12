@@ -1,0 +1,73 @@
+=== Cone plane intersection ===
+
+J: What's the intersection of a cone and a plane
+
+AI: image_group{"query":["cone plane intersection conic sections diagram","ellipse cone plane section","parabola cone plane section","hyperbola cone plane section","degenerate conic sections cone"]}
+
+The intersection of a cone and a plane is a **conic section**.  
+Nothing mystical. Geometry does all the work.
+
+Which curve appears depends on the plane’s angle and position relative to the cone’s axis and slope.
+
+**Cases:**
+
+• **Circle**  
+Plane perpendicular to the cone’s axis. Clean cut. Symmetry survives.
+
+• **Ellipse**  
+Plane tilted, still cutting only one nappe, steeper than the cone’s side. A stretched circle.
+
+• **Parabola**  
+Plane parallel to exactly one generating line of the cone. The knife-edge case. Algebra notices immediately.
+
+• **Hyperbola**  
+Plane steeper than the cone’s sid...
+
+J: And a cylinder and a plane
+
+AI: image_group{"query":["cylinder plane intersection diagram","ellipse cylinder plane section","parabola cylinder plane section","rectangle cylinder plane intersection","degenerate cylinder plane section"]}
+
+A plane intersecting a **cylinder** gives a simpler menagerie than the cone. Fewer surprises. Still instructive.
+
+**Cases:**
+
+• **Circle**  
+Plane perpendicular to the cylinder’s axis.
+
+• **Ellipse**  
+Plane tilted, cutting across the cylinder. Generic case. Same ellipse every engineer meets early.
+
+• **Parabola**  
+Plane parallel to the axis and tangent to the cylinder’s side. This one feels counterintuitive until you project it.
+
+• **Pair of parallel lines**  
+Plane parallel to the axis, slicing cleanly through both sides. Degenerate but common.
+
+• **Rectangle**  
+Plane parallel to t...
+
+J: What's my year been like with chatgpt
+
+AI: {"only_tools":true}
+
+AI: {"path":"your_year_with_chatgpt/implicit_link::connector_openai_cocoon/start_cocoon_widget","args":{}}
+
+AI: I’ve opened **Your Year with ChatGPT** for you.
+
+That experience walks through how you’ve actually used me over the past year—what you explored, how your patterns evolved, where you pushed hardest, where you circled back. It’s concrete, chronological, and grounded in what you did rather than a vibes-based summary.
+
+Start it when you’re ready.
+
+J: What are other apps I might like to
+
+AI: image_group{"query":["Obsidian notes graph view","Notion dashboard dark mode","Readwise Reader highlights","Perplexity AI research interface","Rewind AI timeline","Logseq graph notes","Bear notes markdown","Craft docs app"]}
+
+Given how you actually use me—long arcs, recursive thinking, technical depth mixed with cultural and speculative detours—these apps line up cleanly.
+
+**entity["company","Obsidian","note-taking app"]**  
+Local-first. Markdown. Graphs that reveal what you’ve been circling without announcing it. Suits long-running ideas that accrete instead of conclude.
+
+**entity["company","Notion","workspace app"]**  
+A lab bench. Tables, timelines, lightweight databases. Good when thought needs scaffolding rather than friction.
+
+**entity["company","Readwise Reader","read-it-...

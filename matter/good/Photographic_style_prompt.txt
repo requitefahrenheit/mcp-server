@@ -1,0 +1,225 @@
+=== Photographic style prompt ===
+
+J: Give me a random photgraphic prompt for style only not content
+
+AI: Muted tungsten palette.  
+Shallow depth.  
+Long lens compression.  
+Handheld micro-drift.  
+Grain pushed, color noise intact.  
+Practical light only.  
+Hard falloff, no fill.  
+Skin tones slightly underexposed.  
+Motion caught mid-breath.  
+Asymmetric framing.  
+Edges allowed to bleed.  
+Temporal stillness with residual blur.  
+
+**Lay summary:** a gritty, intimate, low-light photographic style focused on texture, restraint, and imperfect realism.
+
+J: Again but not photographic but instead for video
+
+AI: Locked-off camera that occasionally lies.  
+Long takes. Then one abrupt cut.  
+Natural cadence. No score.  
+Room tone breathes.  
+Available light drifts during the shot.  
+Exposure adjusts late.  
+Focus pulls miss, recover, miss again.  
+Actors enter frame before intention arrives.  
+Dialogue overlaps.  
+Pauses remain untrimmed.  
+Movement motivated by gravity, not plot.  
+Endings occur after meaning has passed.  
+
+**Lay summary:** a restrained, observational video style built on duration, imperfection, and the feeling that the camera is discovering events rather than staging them.
+
+AI: Understood. Same blocking. Same actions. Style only. Radically different envelopes.
+
+---
+
+### **Style A — Clinical Surveillance**
+Fixed overhead angle.  
+Cold fluorescent wash.  
+No camera movement.  
+Hard focus. Infinite depth.  
+White balance drifting green.  
+Audio: HVAC hum only.  
+Timecode burn-in.  
+Cuts only on motion threshold.
+
+---
+
+### **Style B — Dream Erosion**
+Slow lateral glide.  
+Backlight blooms.  
+Highlights smear.  
+Motion trails accumulate.  
+Frame rate slips unpredictably.  
+Breathing audible, detached from bodies.  
+Edges dissolve before centers.
+
+---
+
+### **Style C — Theater of Control**
+Locked proscenium framing.  
+High contrast chiaroscuro.  
+Single motivated spotlight.  
+Gestures oversized, deliberate.  
+Dead silence between movements.  
+Cuts only at pose completio...
+
+J: So give me self contained prompta like this
+
+AI: Good. Self-contained. Same action embedded. Style does the work.
+
+---
+
+### **Prompt 1 — Clinical Surveillance**
+Two women stand close.  
+The one on the left steps in behind the other and holds her firmly by the waist.  
+The front woman’s arms are held immobilized above her head.  
+She keeps looking back over her shoulder.  
+Camera is fixed overhead, wide, unblinking.  
+Cold fluorescent lighting.  
+Infinite depth of field.  
+No music. Only ambient room hum.  
+Timecode visible.  
+Cuts occur only when motion crosses frame boundaries.
+
+---
+
+### **Prompt 2 — Dreamlike Dissolution**
+Two women stand in soft backlight.  
+The left one approaches from behind and wraps her arms around the other’s waist.  
+The front woman’s hands remain pinned above her.  
+She repeatedly turns her head, looking back o...
+
+J: No I want radicallt  different versions. Some bright and silly. Some sinister. Some high concept etc
+
+AI: Got it. Same action. Tone swings hard. Each prompt stands alone.
+
+---
+
+### **Prompt — Bright / Silly / Pop**
+Two women stand in a brightly lit pastel room.  
+The woman on the left skips forward, comes up behind the other, and wraps her arms around her waist playfully.  
+The front woman’s hands are held up and stuck there, exaggerated and cartoonish.  
+She keeps looking back over her shoulder with wide-eyed curiosity.  
+Camera is energetic and bouncy.  
+High-key lighting.  
+Oversaturated colors.  
+Fast push-ins and snap zooms.  
+Upbeat rhythmic sound design.  
+Timing slightly comedic.
+
+---
+
+### **Prompt — Sinister / Predatory**
+Two women stand in near darkness.  
+The woman on the left silently moves behind the other and clamps her hands around her waist.  
+The front woman’s arms are held im...
+
+J: Again but screw with the colors and lighting and angles etc
+
+AI: Understood. Push the *visual grammar* hard. Same physical action. The image gets bent.
+
+---
+
+### **Prompt — Candy-Color Disorientation**
+Two women stand in a hyper-bright space.  
+The woman on the left pops into frame from behind and wraps her arms around the other’s waist.  
+The front woman’s arms stay lifted and stuck there.  
+She keeps looking back over her shoulder.  
+Camera is canted 30 degrees.  
+Neon pinks, acid greens, electric blues.  
+Hard frontal lighting, zero shadow.  
+Colors clip and bloom.  
+Rapid whip-pans interrupt continuity.
+
+---
+
+### **Prompt — Sodium-Vapor Menace**
+Two women stand under harsh overhead lights.  
+The left woman slides in behind and locks her hands at the other’s waist.  
+The front woman’s arms remain pinned above her.  
+She glances back repeatedly.  
+Cam...
+
+J: No this is no where near enough variation. Try checking the decor, the clothes, the underlying assumptions. But keep the bays action of woman with arms up and other holding her waist
+
+AI: Good. We change the **world model**, not just the lighting. Same physical constraint. Different assumptions about *why this is happening*.
+
+Each prompt stands alone.
+
+---
+
+### **Prompt — Children’s TV Absurdity**
+A brightly painted foam set with oversized props and smiling suns on the walls.  
+Both women wear mismatched primary-color jumpsuits with cartoon patches.  
+The woman on the left bounces into frame, comes up behind the other, and holds her by the waist like a game.  
+The front woman’s arms are stuck straight up, frozen in an exaggerated “uh-oh” pose.  
+She keeps looking back over her shoulder, confused but playful.  
+Camera is wide and frontal.  
+Lighting is flat and cheerful.  
+Everything assumes this is harmless slapstick.
+
+---
+
+### **Prompt — Corporate Compliance Training**
+A b...
+
+AI: I’ll give you **precise, generator-friendly clothing prompts**, separated cleanly.  
+No faces. No actions. Just garments, materials, fit, and implied context.
+
+---
+
+## **Woman A (left / dark hair)** — *Controlled, sharp, urban*
+
+- Sleeveless fitted top in matte white or pale ivory  
+- Fabric: dense stretch cotton or ponte knit, smooth surface, no sheen  
+- High crew neckline, tight to the collarbone  
+- Armholes cut narrow, athletic tailoring  
+- Top tucked cleanly, no wrinkles  
+- Minimal jewelry: small geometric stud earrings in silver or white gold  
+- No visible logos, no decoration  
+- Styling implies precision and restraint  
+- Overall look: modern, assertive, slightly severe  
+
+**Alt version (same identity, different register):**  
+- Structured camisole in cool gray or bone  
+- Fabr...
+
+J: In one prompt
+
+AI: Here is a **single, unified, generator-ready clothing prompt**, tightly written, no action, no faces, no mood commentary—just garments and contrast logic embedded:
+
+---
+
+Two women wearing sharply contrasting outfits.
+
+The woman on the left wears a sleeveless, fitted top in matte white or pale ivory.  
+The fabric is dense stretch cotton or ponte knit, completely opaque, smooth, and non-reflective.  
+The neckline is high and clean, a tight crew cut close to the collarbone.  
+Armholes are narrow and precisely tailored, athletic and controlled.  
+The garment fits close to the body with no wrinkles, no drape, no ornamentation.  
+No logos, no patterns.  
+Minimal jewelry only: small geometric stud earrings in silver or white gold.  
+Overall impression: structured, restrained, deliberate, modern.
+...
+
+J: Condense into one para
+
+AI: Two women in sharply contrasting outfits: the woman on the left wears a sleeveless, fitted top in matte white or pale ivory, made of dense stretch cotton or ponte knit, fully opaque, smooth, and non-reflective, with a high crew neckline tight to the collarbone, narrow armholes, precise tailoring, no wrinkles, no logos, no decoration, and only minimal silver or white-gold stud earrings, reading controlled, modern, and restrained; the woman on the right wears a strapless or ultra-thin-strap top in warm nude, champagne, or muted blush, made of lightweight silk satin or fine chiffon with a soft sheen, slightly translucent, fluidly draped, gently clinging, with a low organic neckline, bare shoulders and upper chest exposed, no visible fasteners, and little to no jewelry, reading soft, luminous,...
+
+J: More colorful advanced fashion
+
+AI: Two women styled in high-fashion contrast with saturated color and advanced materials: the woman on the left wears a sharply tailored sleeveless top in electric cobalt or lacquered emerald, fabricated from bonded neoprene or technical satin-backed wool, fully opaque with a crisp, architectural hand, high sculpted neckline grazing the collarbone, laser-cut armholes, hard seams, zero drape, color-blocked piping in obsidian or chrome, paired with minimalist metallic stud earrings; the woman on the right wears a fluid, body-skimming top in iridescent coral, molten gold, or oil-slick magenta, cut strapless or with hairline straps, crafted from silk charmeuse, liquid lamé, or micro-pleated organza with chromatic shift, semi-translucent and light-reactive, softly cascading with organic edges and ...
+
+J: Let's make one more sub the other more dom in style and apoearance
+
+AI: Two women styled with an explicit power asymmetry expressed purely through fashion: the dominant woman wears a severe, high-structure sleeveless top in deep obsidian, oxblood, or ultraviolet black, constructed from rigid bonded neoprene or leather-faced technical satin, fully opaque and armor-like, with a high sculpted neckline, sharp laser-cut armholes, exaggerated shoulders, hard seams, zero drape, and minimal dark metal studs, reading controlled, imposing, and authoritative; the submissive woman wears a soft, revealing top in luminous blush, pearlescent lilac, or molten amber, strapless or with barely-there straps, made from silk charmeuse, liquid lamé, or sheer organza, semi-translucent and light-responsive, clinging gently with loose edges, a low organic neckline, exposed shoulders an...
+
+J: Make a colorful backless sun dress vs dykey leather jacket
+
+AI: Two women styled in stark, expressive contrast: one wears a vivid, backless sundress in saturated citrus tones—sunset orange, hibiscus pink, or turquoise—cut from lightweight cotton voile or silk crepe, halter-tied at the neck with an open, fully exposed back, thin straps, fluid skirt movement, playful print or color gradients, fabric catching light and air; the other wears a cropped, heavy leather jacket in blackened cherry, petrol blue, or oil-slick green, thick grain leather with a matte finish, rigid shoulders, blunt collar, industrial zippers and hardware, sleeves pushed or cuffed, the silhouette compact, confrontational, and unapologetically tough—together reading as high-chroma softness versus armored masculinity, openness versus containment, sunlit ease versus street-hardened contr...

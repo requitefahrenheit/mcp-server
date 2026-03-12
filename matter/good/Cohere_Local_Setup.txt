@@ -1,0 +1,40 @@
+=== Cohere Local Setup ===
+
+J: rmember we were talking twix and cohere?
+
+AI: Yes. We were circling Twix as an evaluation and orchestration layer, and Cohere as a model provider sitting underneath it.
+
+The thread went roughly like this. Twix came up because you were trying to disentangle *infrastructure* from *judgment*: dataset management, eval bookkeeping, slicing, regression tracking, and repeatability. Twix lives there. It does not generate language. It runs experiments, stores results, compares runs, and lets you ask questions like “what changed, where, and by how much” without re-inventing ClearML or a homegrown spreadsheet hell.
+
+Cohere entered the picture as a candidate engine for the text itself. Strong multilingual coverage, enterprise posture, controllable behavior, predictable APIs. You were implicitly testing whether a Cohere-backed system evaluated thr...
+
+J: i think we got to the point where we realized the way things worked was that cohere was avilanle via docker on my sytem?
+to remind you, the way i was trying to access it was:
+
+export LD_LIBRARY_PATH=/home/nbuild/pub/xmt/17.0.52/lib
+export CO_API_URL=http://gpu-a6002:8080/chat
+export CO_API_KEY='string-not-empty'
+
+GEN_LP=~/work/twix/llm-configs/EngFra_COHERE_LLM_0_0_x_0
+
+twix decode input.jsonl \
+  --lp "$GEN_LP" \
+  --input-format jsonl \
+  --attempt-type translation \
+  --n-shot 0 \
+  --report-every 1 \
+  > output.jsonl 2> output.log
+
+AI: Yep. That setup smells like “Cohere-compatible service running locally (or on your LAN) behind Docker,” and Twix is pointed at it through environment variables.
+
+Here’s what your snippet implies, line by line, and the places it usually breaks.
+
+You’re doing three things at once.
+
+1) Forcing runtime linking:
+`LD_LIBRARY_PATH=/home/nbuild/pub/xmt/17.0.52/lib`
+That’s likely for CUDA / some in-house runtime / tokenization / XMT bits. It’s orthogonal to Cohere itself, except that your Twix decode process will crash early if a shared lib is missing.
+
+2) Pointing the Cohere client at a non-cloud endpoint:
+`CO_API_URL=http://gpu-a6002:8080/chat`
+So Twix (or the LP config it loads) is reading `CO_API_URL` and treating it as the base URL for the provider. The hostname `gpu-a6002` screams “internal m...

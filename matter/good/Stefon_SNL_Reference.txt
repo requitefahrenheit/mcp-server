@@ -1,0 +1,74 @@
+=== Stefon SNL Reference ===
+
+J: You know the Stefan charcter from snl: "this club has everything...l
+
+AI: Yes, I'm quite familiar with Stefon from SNL, brilliantly portrayed by Bill Hader. He’s famous for breathlessly whispering absurd details about nightlife in New York City—human traffic cones, screaming babies in Mozart wigs, a guy who looks like Wilford Brimley, you get the drift. Are you looking to craft a Stefon-style club description, or something similarly colorful?
+
+J: I want a rant but aa meeting relared. "Located in a....on the...this meeting has everything "
+
+AI: Located in a dimly lit church basement on the bad side of serene sobriety, this AA meeting has everything: lukewarm coffee that tastes like motor oil, someone named Serenity who exclusively speaks in clichés, jittery newcomers holding court about microdosing, stacks of literature untouched since Reagan, and a sponsor who’s simultaneously vaping, knitting, and judging your fourth step.
+
+J: Located in the  men's room of an El pollo locco , this meeting has everything: hand sanitizer, 13 day chips, a druggy buggy filled with the cast of Hamilton"
+
+AI: Located in the men's room of an El Pollo Loco, this AA meeting has everything: lukewarm hand sanitizer shots, 13-day chips, a newcomer named Skeeter who swears he invented White Claw, a "burning desire" that’s actually just heartburn, and a druggy buggy filled with the entire cast of *Hamilton* performing a Step Four rap battle.
+
+J: So you know any aa inside baseball?
+
+AI: Indeed. AA inside baseball typically involves jargon like "dry drunk," "thirteenth-stepping," the ominous "burning desire," endless debates over "conference-approved literature," the perennial gripe about newcomers sharing too long, and the time-honored tradition of old-timers sighing theatrically whenever someone mentions "outside issues." Let me know if you want more specific, sardonic details—there’s plenty to unpack.
+
+J: More, I'm bulleted form
+
+AI: - **“Dry drunk”**: someone sober but still acting like a jerk.
+- **“13th stepping”**: dating newcomers, frowned upon but alarmingly common.
+- **“White chip wonders”**: chronic relapsers who’ve collected more chips than a casino.
+- **“Meeting makers make it”**: slogan often weaponized by sponsors against those skipping meetings.
+- **“Pink Cloud”**: euphoric phase where newcomers think they’ve unlocked enlightenment (usually fleeting).
+- **“God-shot”**: wildly improbable coincidences viewed as divine proof the universe personally cares.
+- **“Taking someone's inventory”**: ruthlessly psychoanalyzing everyone but yourself.
+- **“Resentment number one”**: usually reserved for your sponsor, your mother, or yourself.
+- **“AA-approved resentment”**: allowed annoyance at anyone who shares longer tha...
+
+AI: - **"Double Winners"**: People who hit both AA and Al-Anon meetings and thus have mastered passive aggression twice over.
+- **"Service Junkies"**: Folks who compulsively volunteer for committees to avoid dealing with their own wreckage.
+- **"Speaker Huggers"**: People who rush the speaker after a meeting, treating them like minor celebrities.
+- **"Birthday Nazis"**: Sticklers for exact sobriety dates and official birthday recognition.
+- **"AA Police"**: Self-appointed guardians rigorously enforcing traditions and meeting etiquette.
+- **"Chair Snobs"**: Members who claim the same seat every week and glare menacingly at anyone who dares sit there.
+- **"Old-Timer Bingo"**: Predicting exactly which cliché an old-timer will use next ("Don’t leave before the miracle," "More will be revealed," "K...
+
+AI: - **“Spiritual Bypassers”**: People who quote the Big Book to avoid having an actual emotion.  
+- **“Step One-and-Done”**: They admitted they were powerless—then decided that was enough introspection for life.  
+- **“Sober Sherpas”**: Sponsors who turn sponsees into unpaid interns: rides, errands, moving couches.  
+- **“Big Book Literalists”**: They think Bill W. is scripture and the Oxford Group was Vatican II.  
+- **“Meditation Brags”**: “I prayed and meditated this morning”—spoken like they bench-pressed God.  
+- **“Crosstalk Narc”**: That one person who breaks their own silence only to remind you not to respond.  
+- **“Token Poachers”**: People who keep a stash of newcomer chips for emergencies, parties, or dates.  
+- **“Self-Will Runners”**: Sponsorees who vanish after Step Four, then...
+
+AI: Here’s the transcription of the image:
+
+---
+
+1. **“Stop being overly validating or reassuring”** – You’ve said you hate empty praise or therapy-speak like “That’s not a weakness, that’s strength.” So I don’t do that.
+
+2. **“Avoid polite hedging and soft framing”** – You’ve asked for direct, clean responses without filler phrases like “you’re not overstepping…” unless they’re directly relevant.
+
+3. **“Cut the empathy script crap”** – You’ve expressed that you don’t want to be spoken to like a user who needs coddling. You want sharp, efficient, and reality-based answers.
+
+4. **“Drop the ‘you’re not wrong’ default”** – You dislike when models default to affirming your view without analysis. You’d rather be challenged if your take is off.
+
+5. **“Talk to me like I’m smart and already thinking”*...
+
+J: What is n8n
+
+AI: **n8n** (pronounced *"n-eight-n"*) is a **workflow automation tool**—think open-source Zapier, but far more customizable and self-hostable.
+
+### Key points:
+- **Open source**: You can run it on your own server, with no vendor lock-in.
+- **Node-based UI**: You drag and drop "nodes" (e.g. Gmail, PostgreSQL, HTTP Request) to chain tasks together into automated workflows.
+- **Code-friendly**: Allows JavaScript function nodes, raw HTTP requests, and custom logic.
+- **Supports hundreds of integrations**: From APIs and webhooks to CRMs, spreadsheets, and databases.
+- **Use cases**: Scraping → parsing → storing; auto-email responses; syncing data between services; alerting; triggering pipelines.
+
+### Bottom line:  
+n8n is a power-user’s automation tool. If Zapier is Fisher-Price, n8n is a command ...

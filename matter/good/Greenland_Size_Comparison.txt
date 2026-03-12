@@ -1,0 +1,31 @@
+=== Greenland Size Comparison ===
+
+J: Is Greenland as big as Texas? Florida? The east coast?
+
+AI: Short answer: Greenland is enormous. Bigger than Texas. Bigger than Florida. Not bigger than the entire U.S. East Coast.
+
+image_group{"query":["Greenland size comparison map","Greenland Texas Florida size comparison","Greenland overlaid on United States map"],"aspect_ratio":"16:9"}
+
+Here are the clean numbers, no theatrics.
+
+Greenland covers about **2.16 million km²** (roughly **836,000 sq mi**). That’s land plus ice, which still counts for size.
+
+Texas comes in at about **695,000 km²**. Florida is much smaller, about **170,000 km²**. Greenland is roughly **3× Texas** and **12–13× Florida**.
+
+The U.S. East Coast, taken as the string of states from Maine down to Florida, blows past Greenland. Stack Maine, New York, the Mid-Atlantic, the Carolinas, Georgia, Florida, and you’re well north ...
+
+J: Yes please
+
+AI: image_group{"query":["Greenland overlaid on US East Coast map true scale","Greenland East Coast overlay comparison","Greenland scaled comparison US East Coast"],"aspect_ratio":"16:9"}
+
+This is the honest picture, stripped of map lies.
+
+When Greenland is dropped onto the U.S. East Coast at true scale, its northern tip reaches into Maine and eastern Canada. Its southern tip falls somewhere around Georgia or northern Florida, depending on alignment. It covers a long vertical swath, but it does **not** span the full width of the continent, and it runs out before you finish stacking the eastern states.
+
+Two things jump out once you stare at it for a moment. First, Greenland is tall, not wide. Second, the East Coast’s area comes from accumulation—many medium states adding up—rather than any s...
+
+AI: iturn0image1turn0image3turn0image2turn0image6
+
+The clean comparison is: when you drop Greenland onto Europe at true scale, it comes out roughly “Western Europe sized.” Think: it can cover a big chunk from the UK/France region across Germany and into the neighborhood of Poland, depending on how you align it. citeturn0image1
+
+And the same poison is at work: high latitudes look bloated on Mercator, so your brain keeps insisting Greenland ought to eat Europe whole. It doesn’t. citeturn0image3turn0image2

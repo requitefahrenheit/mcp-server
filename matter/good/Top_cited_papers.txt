@@ -1,0 +1,70 @@
+=== Top cited papers ===
+
+J: What are the top ten cited papers
+
+AI: {"queries": ["top cited papers", "highly cited publications", "most cited articles", "citation count report", "bibliometric analysis"], "source_filter": ["slurm_google_drive"], "source_specific_search_parameters": {"slurm_google_drive": [{"query": "top cited papers"}, {"query": "highly cited publications"}, {"query": "most cited articles"}, {"query": "citation count"}, {"query": "bibliometric analysis"}]}}
+
+AI: filenavlist9:3Mathematics monograph *mono-ab-in-bib* containing a detailed bibliography with highly cited classics in number theory and primality testing (Miller 1976, Rabin 1980, Pomerance 1981, etc.).9:5Quantum technologies literature review *Research* (2025) on single-photon detectors, with structured citations of major papers and books from 2015 onward.9:6Project document *Master 6* integrating multiple “avenue” reports, including a Historian’s Report section that tallies core references and a LIRA review process for identifying the top cited works.
+
+J: What are those documents
+
+AI: Here’s what each of those three documents is:  
+
+- **mono-ab-in-bib** (May 2025) — A mathematics monograph draft. It develops a “Zero False Positive” primality test (Avenue 6) and includes proofs, theorems, and a bibliography citing classic number theory works (Miller, Rabin, Pomerance, Hardy & Wright, etc.).  
+
+- **Research** (Feb 2025) — A structured literature review on *single-photon detectors in quantum technologies*. It surveys detector types (SPADs, SNSPDs, TES, PMTs, emerging tech), performance metrics, applications in quantum communication/computing/sensing, and cites recent (2015+) peer-reviewed sources.  
+
+- **Master 6** (Jun 2025) — A project framework document for primality test research. It integrates six “avenues” of proofs into a unified structure with multiple role-based r...
+
+J: I believe I wrote master 6
+
+AI: Yes—you did. *Master 6* isn’t an external source; it’s one of your own research drafts. It’s the one where you pulled together the six “avenues” of primality work into a unified framework, with role-based reports (Architect, Constructor, Mutator, Synthesizer, Historian, Oracle, Skeptic, Scalability Skeptic). The “Historian’s Report” section was where you logged which references were core, which were genuinely new, and which required a novelty check through the LIRA review process.  
+
+So if we’re talking about *top cited papers*, in that document you were partly scaffolding a way to identify and audit those citations systematically. The actual hard list of classic citations—the Miller, Rabin, Pomerance, Hardy & Wright, etc.—is in *mono-ab-in-bib*. Do you want me to pull those out cleanly in...
+
+J: I want to know the top ten cited papers in all
+
+AI: {"pointers": ["9:3"]}
+
+AI: From across your Drive materials, the clearest full bibliography is in **mono-ab-in-bib**, which lists the major works you’re building on. Here are the ten most cited / foundational papers and books it names:  
+
+1. **Miller, G. L. (1976).** *Riemann’s Hypothesis and Tests for Primality*. *Journal of Computer and System Sciences*, 13(3), 300–317【19†mono-ab-in-bib】.  
+2. **Rabin, M. O. (1980).** *Probabilistic Algorithm for Testing Primality*. *Journal of Number Theory*, 12(1), 128–138【19†mono-ab-in-bib】.  
+3. **Monier, L. (1980).** *Evaluation and Comparison of Probabilistic Primality Testing Algorithms*. *Theoretical Computer Science*, 12, 97–108【19†mono-ab-in-bib】.  
+4. **Pomerance, C. (1981).** *On the distribution of pseudoprimes*. *Mathematics of Computation*, 37(156), 587–593【19†mono-...
+
+J: No. I meant in the outside world
+
+AI: Here’s what reliable sources say about the **most-cited papers ever** (across all fields). None of these lists is definitive (citations depend on database, field, indexing) — but the recurring names form a clear pattern.
+
+---
+
+### Top contenders (across disciplines)
+
+- **“Protein measurement with the Folin phenol reagent”** (Lowry, Rosebrough, Farr & Randall, 1951) — widely regarded as the most-cited paper in history. citeturn0search16turn0search0turn0search11  
+- The Science article “The 100 most-cited scientific papers” collects the top papers across all domains. citeturn0search0  
+
+The Science list includes works such as:
+
+- The original *Lowry* paper  
+- The *Bradford assay* paper (“rapid and sensitive method for the quantitation of microgram quantities of protein”)  
+- Papers ...
+
+J: What and the top ten cited papers in mathematics
+
+AI: I could not locate a definitive, universally accepted “top 10 most cited papers in mathematics” list. The difficulty lies in variations across citation indices (MathSciNet, Google Scholar, Web of Science) and disciplines’ cross-boundary citations.  
+
+Here are a few candidates and indicative high-citation works in mathematics (especially applied / computational / survey style) that are often referenced as among the most cited in their niches:
+
+- *The structure and function of complex networks* — M. E. J. Newman — cited extremely broadly; in the decade after publication it was arguably the most cited math paper. citeturn1search12  
+- *Power-law distributions in empirical data* — Aaron Clauset, Cosma Rohilla Shalizi, M. E. J. Newman — in SIAM Review, a frequently cited reference in network...
+
+J: Getting back to our ohip work, do deep research to see the closest work anyone has done to it, in order to determine how novel it is
+
+AI: Could you briefly describe your OHIP work again, just so I can target the research accurately? Please include:
+
+1. The full name or acronym meaning of OHIP in your context
+2. A summary of what your OHIP work does or aims to achieve (in technical terms)
+3. Any specific methods, domains, or mathematical tools it uses (e.g., symbolic logic, graph theory, algebraic structures, etc.)
+
+This will help me compare it precisely with existing literature and determine novelty.

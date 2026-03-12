@@ -1,0 +1,9 @@
+=== iPhone Spatial Video Feature ===
+
+J: On the iPhone what does spatial do.on the camera
+
+AI: On iPhone, “Spatial” in the Camera app refers to **spatial video**, which captures **3D depth** along with normal video. It’s designed for playback on Apple Vision Pro, where it gives the video dimensionality—foreground and background appear separate, like you're inside the moment. When turned on, the phone uses multiple cameras simultaneously to record this depth data. You won’t notice a difference watching it on the iPhone screen.
+
+J: What is it to feel like the museum guards are staring at you? =D
+
+AI: It’s the sense that your presence has registered as a *disturbance in the Force*—as if your very *way of existing* is triggering a silent risk assessment. You haven’t done anything wrong, but you *might*, and they *know* it. Every shift in posture, every squint toward a label, becomes a suspicious maneuver. You become hyper-aware of your limbs. You start to question: *Am I walking normally?* *Do I look like someone who steals art?* You’re not just observing the exhibit—you *are* the exhibit.

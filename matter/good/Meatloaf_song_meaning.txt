@@ -1,0 +1,26 @@
+=== Meatloaf song meaning ===
+
+J: Meatloaf will do anything for love except what?
+
+AI: Meat Loaf’s line “I’d do anything for love, but I won’t do that” isn’t a mystery lyric—it always refers back to whatever was mentioned just before. In the verses, he spells it out: he won’t cheat, he won’t lie, he won’t forget the way you feel right now, he won’t stop dreaming of you. The “that” shifts with the context, but it’s never arbitrary—it’s the specific betrayal or abandonment his partner fears.
+
+J: For instance?
+
+AI: Take the second verse. He sings, *“I’ll never forget the way you feel right now”*—and then the chorus answers, *“But I won’t do that.”* Or later: *“I’ll never forgive myself if we don’t go all the way tonight”* → *“But I won’t do that.”* And toward the end, the woman’s backing vocals ask if he’ll cheat, move on, or forget her, and each time his chorus comes back with the same pledge: *that’s* what he won’t do.
+
+J: What n^2 + 1 is prime, what constraints does n have
+
+AI: First filter: if \(n>1\) is odd, then \(n^2+1\) is even \(>2\) ⇒ composite. So any prime of the form \(n^2+1\) comes from \(n\) even (the lone odd exception is \(n=1\Rightarrow 2\)).  
+
+Further sieve: for every prime \(p\equiv1\pmod4\) (e.g., \(5,13,17,29,\ldots\)), there are exactly two residue classes \(r\) mod \(p\) with \(r^2\equiv-1\pmod p\); if \(n\equiv r\) or \(-r\pmod p\), then \(p\mid n^2+1\) (e.g., mod 5 exclude \(n\equiv\pm2\); mod 13 exclude \(n\equiv\pm5\)).  
+
+Consequences: primes \(n^2+1>2\) are \(\equiv1\pmod4\); examples with even \(n\): \(2^2+1=5\), \(4^2+1=17\), \(6^2+1=37\), while many even \(n\) are killed by small \(p\equiv1\!\!\pmod4\) (e.g., \(n=8\Rightarrow65=5\cdot13\)). Whether there are infinitely many such primes is open.
+
+AI: \(n^2+1\) can only be prime if:  
+
+- \(n=1\) (gives 2), or  
+- \(n\) is even (otherwise it’s even > 2, so composite).  
+
+Beyond that, \(n\) must avoid residue classes where small primes \(p\equiv1\pmod4\) divide \(n^2+1\) (e.g. \(n\not\equiv\pm2\pmod5\), \(n\not\equiv\pm5\pmod{13}\), etc.).  
+
+No one knows if infinitely many such primes exist.

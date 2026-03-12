@@ -1,0 +1,39 @@
+=== Epstein files pushback inquiry ===
+
+J: I don't get something. Kash Patel is in the position of refusing to release the epstein  files while promising no other people are incriminated. An impasse of sorts 
+But those files have been sold under other fbi leaders and the biden admin. Where the push back  from  previous fbi personnel?
+
+AI: Could you clarify what exactly you’d like me to investigate? For example:
+
+1. Are you looking for Kash Patel’s current role and legal authority over the Epstein files?
+2. Do you want a timeline of who in the FBI or other agencies had access to or sold these files?
+3. Are you asking about specific criticisms or objections made by former FBI personnel regarding Patel’s position or the handling of the Epstein files?
+
+Let me know what angle you want to focus on.
+
+J: Update your priors. Kash patel was just grilled in front of congress
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll look into Kash Patel's recent congressional testimony, his statements or actions regarding the Epstein files, and any commentary or pushback from prior FBI officials. I’ll also examine the broader context around FBI handling of the Epstein files under previous administrations.\n\nI’ll report back with a clear summary of what was said, what authority Patel holds, and whether any previous FBI personnel have challenged or contradicted his claims.",
+  "title": "Kash Patel Congressional Testimony on Epstein Files",
+  "prompt": "Investigate Kash Patel's recent appearance before Congress, including the content of his testimony related to the Jeffrey Epstein files. Identify wheth...
+
+AI: Understood. I’ll look into Kash Patel's recent congressional testimony, his statements or actions regarding the Epstein files, and any commentary or pushback from prior FBI officials. I’ll also examine the broader context around FBI handling of the Epstein files under previous administrations.
+
+I’ll report back with a clear summary of what was said, what authority Patel holds, and whether any previous FBI personnel have challenged or contradicted his claims.
+
+AI: # Kash Patel’s Congressional Testimony on the Epstein Files
+
+Kash Patel – a former Trump administration official who became FBI Director in 2025 – recently appeared before Congress to answer questions about the FBI’s investigative files on Jeffrey Epstein. During a House Judiciary Committee oversight hearing on September 17, 2025, Patel was pressed by lawmakers about why the **Epstein files** had not been fully released to the public【9†L143-L151】【14†L84-L92】. The session shed light on Patel’s refusal to disclose all remaining Epstein-related documents, his justification for withholding them, and accusations that he was shielding important information to protect President Trump.
+
+【33†embed_image】 *Kash Patel testifies before the House Judiciary Committee on Sept. 17, 2025, regarding the FBI...
+
+AI: Kash Patel, now FBI Director, told Congress he won’t release all the Epstein files. He says court orders, sealed evidence, and victim privacy laws prevent it. He also claimed the FBI found *no credible evidence* of Epstein trafficking girls to anyone else—so no “client list.”  
+
+Lawmakers—Democrats and even some Republicans—don’t buy it. They note Patel once demanded full disclosure but reversed after joining Trump’s FBI. Rep. Raskin called it a cover-up. Rep. Massie, a Republican, sided with Democrats demanding release.  
+
+There’s pushback inside the Bureau too: Deputy Director Dan Bongino reportedly nearly resigned over the decision to keep the files sealed. Under Biden and Wray, partial releases happened (e.g. evidence lists, court documents), but full transparency never came. The fight...
+
+J: More detail than that

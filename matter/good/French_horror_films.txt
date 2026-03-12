@@ -1,0 +1,38 @@
+=== French horror films ===
+
+J: What are the best French horror movies
+
+AI: image_group{"query":["Martyrs 2008 film","Inside 2007 film À l'intérieur","High Tension 2003 film","Irreversible 2002 film","Climax 2018 film","Raw 2016 film","Trouble Every Day 2001 film","Titane 2021 film","Eyes Without a Face 1960 film"]}
+
+French horror splits cleanly into brutality, body anxiety, and philosophical unease. Here’s the core canon, no padding.
+
+**Extreme / New French Extremity**
+- **Martyrs (2008, Laugier)** — Metaphysical sadism. Relentless. Conceptually pure.
+- **Inside / À l’intérieur (2007)** — Home-invasion as surgical nightmare. Tight, vicious.
+- **High Tension (2003, Aja)** — Kinetic slasher energy. Famous for reasons that divide people.
+- **Irreversible (2002, Noé)** — Horror by structure and moral corrosion. The dread comes from time itself.
+- **Climax (2018, N...
+
+J: More recent
+
+AI: image_group{"query":["Titane 2021 film","The Night of the 12th 2022 film","Infested Vermines 2023 film","Innocent 2021 French horror","Mad God? no","Le Règne animal 2023 film","Saloum? no","Under Paris 2024 film"]}
+
+Here’s the **recent wave (≈2020–2024)** worth your time. Tighter list. No nostalgia tax.
+
+**2020s**
+- **Titane (2021, Ducournau)** — Body horror hardens into identity fracture. Cold. Willful. Still singular.
+- **Le Règne animal / The Animal Kingdom (2023, Cailley)** — Mutation as social condition. Genre-bent, humane, unsettling in a quiet way.
+- **Vermines / Infested (2023, Bustillo & Maury)** — Apartment-block spider siege. Mean, fast, crowd-hostile. The most fun.
+- **La Nuit du 12 / The Night of the 12th (2022, Moll)** — Procedural dread. Horror by unresolved violence and ...
+
+J: How about sf French
+
+AI: image_group{"query":["Mars Express 2023 film","The Animal Kingdom 2023 film","Titane 2021 film","Oxygen 2021 film","Vesper 2022 film","Bigbug 2022 film","Gagarine 2020 film","Under Paris 2024 film"]}
+
+French SF skews cerebral, biological, and social. Hardware comes later, if at all. Recent standouts:
+
+**Straight SF**
+- **Mars Express (2023, Jérémie Périn)** — Animated neo-noir SF. AI rights, corporate decay, hard ideas without hand-holding. One of the best SF films of the decade, full stop.
+- **Oxygen (2021, Aja)** — Single-character survival SF. Memory, confinement, identity. Clean concept, disciplined execution.
+- **Vesper (2022, Kristina Buožytė & Bruno Samper)** — Franco-Lithuanian, French-backed. Biopunk after ecological collapse. Slow, tactile, serious.
+- **Bigbug (2022, Jeunet)**...

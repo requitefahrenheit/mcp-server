@@ -1,0 +1,24 @@
+=== Prasugrel bruising risks ===
+
+AI: I see the bruise. Because you’re on **prasugrel (Effient)**, bruising can happen more easily and can be larger or darker than expected from minor trauma. The image shows a deep purple hematoma with well-defined borders and some surrounding petechiae (the small red spots).  
+
+Here’s what matters clinically:  
+- **Prasugrel increases bleeding risk.** Spontaneous or unusually large bruises should be taken seriously.  
+- If you notice new bruises without injury, bruises that keep spreading, nosebleeds, gum bleeding, blood in stool/urine, or prolonged bleeding from cuts, that needs urgent medical review.  
+- If this bruise is painful, expanding, or associated with swelling, it may represent a deeper hematoma.  
+
+Do you want me to lay out clear next-step thresholds—when it’s safe to just monitor...
+
+J: My brother during play fighting punched me there
+
+AI: That explains the bruise—you’ve got a clear cause. The important thing is that being on prasugrel means your clotting is slowed, so even minor trauma can leave a large, dark hematoma like this. If it’s not growing, not rock-hard, and you’re not seeing other spontaneous bruises or bleeding, it’s usually safe to monitor.  
+
+The red flags that would change the picture: the bruise keeps expanding, severe pain/swelling, numbness in the limb, or bleeding elsewhere. Those warrant urgent evaluation. Otherwise, expect it to look worse for a few days, then gradually yellow/green as it heals.  
+
+Want me to give you some specific at-home steps to help manage and monitor it?
+
+J: I understaff I don't clot as much but why am I more suseptible to bruising
+
+AI: Because a bruise is just blood leaking from tiny vessels into tissue, the key defense against it is your platelets plugging those leaks quickly. **Prasugrel blocks platelet activation.** That means when a capillary is torn—even from a modest impact—the leak isn’t sealed efficiently. Blood seeps out longer, under more pressure, so you get a bigger, darker bruise than someone not on the drug.  
+
+So it’s not just slower clotting in the sense of surgical bleeding. It’s that the *micro-injuries that would normally seal off quietly don’t stop as fast*, so they show up on your skin as visible bruises.

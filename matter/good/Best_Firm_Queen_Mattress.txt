@@ -1,0 +1,30 @@
+=== Best Firm Queen Mattress ===
+
+J: Find the best queen size mattress. It's should be firm and never sag in the middle
+
+AI: To make sure I find the best queen size mattress that matches your needs, could you please confirm a few more details:
+
+1. What's your budget range?
+2. Do you prefer memory foam, latex, hybrid (foam and coils), or innerspring?
+3. Are there any brands you already trust or want to avoid?
+4. Any specific needs like cooling features, edge support, or motion isolation?
+
+Let me know, and I’ll dig into the best firm, durable options that won’t sag over time.
+
+J: 2000. Other than that I don't care
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll find the best queen size mattresses under $2,000 that are firm and built to resist sagging over time. I’ll focus on long-term durability, support, and consistent firmness across the surface.\n\nI’ll get back to you with the top options shortly.",
+  "title": "Best Firm Queen Size Mattress Under $2000 That Won’t Sag",
+  "prompt": "Find the best queen size mattresses under $2,000 that are firm and highly resistant to sagging. Focus on models known for excellent durability, long-term structural integrity, and strong support, especially in the middle zone to prevent indentation over time. Highlight brands with strong reputations for quality control and warranty service.\n\nInclude...
+
+AI: Got it. I’ll find the best queen size mattresses under $2,000 that are firm and built to resist sagging over time. I’ll focus on long-term durability, support, and consistent firmness across the surface.
+
+I’ll get back to you with the top options shortly.
+
+AI: # Best Firm, Sag-Resistant Queen Mattresses Under $2,000 (Mid-2025)  
+
+## Why Sag Resistance and Firm Support Matter  
+【34†embed_image】 *A sagging mattress with visible indentations (measured with a tape) – over time, inadequate support can lead to uncomfortable dips.* Sagging occurs when a mattress’s materials break down or indent, causing the surface to lose its even support. A firm, well-supported mattress with robust construction can prevent these indentations, ensuring better spinal alignment and comfort over many years. In this report, we highlight **queen-size mattresses (≤ $2,000)** known for **excellent durability, long-term structural integrity, and strong support**, especially through the middle zone where sagging often starts. We focus on reputable brands with strong quality co...

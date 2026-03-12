@@ -1,0 +1,15 @@
+=== Translate to French ===
+
+J: Translate to French: I read it in ZooNews. Its all the news you can use about zoos. And the jews
+
+AI: Here’s a direct French rendering:  
+
+**Je l’ai lu dans *ZooNews*. C’est toutes les infos utiles sur les zoos. Et les Juifs.**  
+
+Would you like me to smooth it for idiomatic French (closer to how a native would phrase a magazine tagline), or keep it rigidly literal?
+
+J: Translate this : Do you know you've probably never seen a picture of a male giraffe? Female giraffes are gregarious while male giraffes are very reclusive, and are, in fact, zebras
+
+AI: Here’s the French translation:  
+
+**Sais-tu que tu n’as probablement jamais vu de photo d’une girafe mâle ? Les girafes femelles sont grégaires tandis que les girafes mâles sont très recluses, et sont en réalité… des zèbres.**

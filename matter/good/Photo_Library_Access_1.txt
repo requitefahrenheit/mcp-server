@@ -1,0 +1,40 @@
+=== Photo Library Access ===
+
+J: You have access to my photo library?
+
+AI: No.
+
+I can’t see your photo library, camera roll, or anything on your device.
+
+I only see images if you explicitly upload them into the chat, and even then only within that conversation.
+
+J: Do a search to see if such notification is a scam or if it's real
+
+AI: That kind of notification—something saying an app or service suddenly “has access to your photos” or that you must do something about your photo library—often shows up in scams and phishing attempts.
+
+Companies don’t send unsolicited messages telling you they have access to your photo library and asking you to click a link or respond. Lots of people report receiving alarming text messages about cloud storage or photo access that aren’t from Apple or Google at all but are designed to get you to click and enter credentials or install something harmful. Messages saying your cloud photos will be deleted if you don’t act are classic scams. Users in forums and support communities have been told these are not legitimate notifications from Apple (or from valid services) and should be ignored or de...
+
+J: It was the latter. Specifically the ChatGPT has access for the last 6 months and did I want to continue giving aces
+
+AI: That one is real.
+
+On iOS, that dialog comes from the operating system, not from ChatGPT. Apple periodically re-prompts for “Photos” permissions and summarizes the time window in plain language like “has had access for the last 6 months,” then asks whether you want to keep it.
+
+It appears only for apps you actually installed and previously granted access to. It’s not a message, email, or notification with a link. It’s a system sheet.
+
+If you allowed “Selected Photos” or “All Photos” before, iOS is checking whether that consent still stands. You can safely choose:
+• Keep Current Access  
+• Change to Selected Photos  
+• Remove Access  
+
+Nothing about it implies new access, background browsing, or retroactive scanning. It’s a periodic consent refresh, and Apple does this across many apps.
+
+J: Yes but it claimed it was ChatGPT related...
+
+AI: Yes. That still fits.
+
+The permission is tied to the ChatGPT iOS app as an app container, not to a specific feature you were actively using at that moment. At some point you either uploaded an image, selected a photo, or allowed photo access when prompted. iOS records that grant under “ChatGPT.”
+
+After a few months, iOS surfaces a system dialog that names the app and says, in effect, you granted this before, do you want to keep it. The phrasing is blunt and a little creepy, but it’s Apple talking about a permission record, not ChatGPT claiming ongoing access.
+
+Important detail: this does not mean the app has been continuously reading your library. iOS photo access is gated. The app only sees photos when you invoke the picker or explicitly attach images, unless you granted full library acce...

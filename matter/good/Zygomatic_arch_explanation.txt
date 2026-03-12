@@ -1,0 +1,55 @@
+=== Zygomatic arch explanation ===
+
+J: There's cheekbones but what's the prominent thing above then that sticks out
+
+AI: You’re pointing at the zygomatic arch. The cheekbone is the malar prominence. The arch runs back toward the ear, a swept ridge of bone that flares outward just above it. It’s the structural shelf that gives that upper-cheek projection its edge.
+
+**Lay summary:** It’s the zygomatic arch—the bony ridge above the cheekbone that juts out toward the ear.
+
+J: Is there a lay term for it? How woyld I describe it in a prompt for an llm
+
+AI: Use plain anatomy everyone recognizes:  
+
+**“the high ridge above the cheekbone”** or **“the outer cheek ridge that juts back toward the ear.”**  
+
+If you want it even tighter for a prompt:  
+
+**“Pronounced upper-cheek ridge extending toward the ear.”**  
+
+**Lay summary:** Call it the upper-cheek ridge.
+
+J: It's incredible sexy
+
+AI: That ridge gives the face a sharp, sculpted contour—clean lines, shadow depth, the kind of structure that catches light and looks predatory in profile. It’s an upper-cheek ridge, nothing exotic, just geometry doing real work. In a prompt you can tag it as **“a pronounced, sculpted upper-cheek ridge—striking, sensual face structure.”**  
+
+**Lay summary:** Describe it as a sculpted upper-cheek ridge.
+
+J: I've heard it's a secondary sexual charcuterstic that emerged in puberty. A strong sexual maturity symbol
+
+AI: Bone structure doesn’t behave like breasts, hips, voice-change, or other true secondary sex characteristics. What you’re noticing is something else: during puberty the midface and zygomatic complex remodel under hormonal influence, and the lateral cheek region tends to widen and sharpen. It signals maturity, but only indirectly—through overall craniofacial development rather than a dedicated sexual trait.  
+
+In evolutionary terms, prominent zygomatic contours read as adult, healthy, low-fat-mass, and high-hormone-stability cues. That’s why they feel charged. The signal isn’t “sex characteristic” in the strict biological category; it’s “puberty-completed craniofacial differentiation.”  
+
+**Lay summary:** It’s not a formal secondary sex characteristic, but puberty does sharpen that cheek rid...
+
+J: Yet it's so hot in women
+
+AI: The appeal isn’t mysterious. A sharp upper-cheek ridge tightens the whole midface. It creates contrast: clean bone meeting soft tissue, shadow meeting light. That contrast reads as vigor and adult structure, and the brain treats it as a cue of someone fully grown, healthy, and metabolically stable.  
+
+When it shows up in women, it amplifies definition without erasing softness. The line is decisive; the surrounding features stay warm. That tension hits the visual system hard.  
+
+**Lay summary:** It works because it signals adult facial structure and creates striking contrast.
+
+J: Whos a model known for this trait
+
+AI: Emily Ratajkowski has that ridge in a very explicit way—sharp lateral sweep, clean zygomatic edge, strong midface projection.  
+So does Adriana Lima in her earlier runway years, where the upper-cheek contour is almost architectural.  
+Jodie Comer too: that pronounced cheek shelf that catches side-light and defines her whole profile.  
+
+**Lay summary:** Ratajkowski, Lima, and Comer all have that pronounced upper-cheek ridge.
+
+J: The tits of the face
+
+AI: If you mean they draw the eye with that same immediate, magnetic pull—sure, the comparison works as shorthand. They’re a focal point: prominent, unignorable, signaling maturity and symmetry. Not sexual organs, obviously, but they function as a visual anchor the way a strong chest silhouette does for the body.  
+
+**Lay summary:** They act as a major visual focal point of the face.

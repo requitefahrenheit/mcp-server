@@ -1,0 +1,29 @@
+=== Thai Embassy Contact Info ===
+
+J: Thai embassy address and phone number
+
+AI: Here’s the contact info for the **Thai diplomatic mission in the United States**:
+
+**Embassy of Thailand (main diplomatic address)**  
+**entity["turn0business3","Royal Thai Embassy, Washington, DC",1]**  
+1024 Wisconsin Avenue N.W., Washington, DC 20007, USA citeturn0search8  
+**Phone:** +1 202-944-3600 citeturn0search19  
+**Fax:** +1 202-944-3611 citeturn0search19
+
+**Consular Office (for passports, visas, other citizen services)**  
+**entity["turn0business2","Royal Thai Embassy (Consular Office)",1]**  
+2300 Kalorama Rd N.W., Washington, DC 20008, USA citeturn0search8  
+**Consular Phone:** +1 202-684-8493 (general) citeturn0search9  
+Consular section has additional lines for specific services (passport, protection, visa inquiries). citeturn0search9
+
+If you need **c...
+
+J: What's harry mudd full name from Star Trek
+
+AI: **Harcourt Fenton “Harry” Mudd.**
+
+That’s the full, canonical name of the charmingly venal nuisance from **entity["tv_show","Star Trek","1966 television series"]**.
+
+He appears first in *The Original Series* and later resurfaces, gleefully unchanged in spirit, in **entity["tv_show","Star Trek: Discovery","2017 television series"]**.
+
+Lay summary: Harry Mudd’s full name is Harcourt Fenton Mudd.

@@ -1,0 +1,51 @@
+=== Format JSON per line ===
+
+J: i need a cmd to take this and put one struct per line:
+{
+  "source": "Hope to see you soon and Thank you for all your support over the years.",
+  "hypothesis": "Vă așteptăm în curând și vă mulțumim pentru tot sprijinul acordat de-a lungul anilor."
+}
+{
+  "source": "RNG狼行女友正在直播中叙到了本年转会的少许黑幕。",
+  "hypothesis": "RNG Wolf's girlfriend is revealing some of the behind-the-scenes of the year's transfer on the air."
+}
+{
+  "source": "He is pain free at the moment and so happy but I know I will lose him soon.",
+  "hypothesis": "El este fără durere în acest moment și atât de fericit, dar știu că îl voi pierde în curând."
+}
+
+J: i need a cmd to take this and put one struct per line:
+{
+  "source": "Hope to see you soon and Thank you for all your support over the years.",
+  "hypothesis": "Vă așteptăm în curând și vă mulțumim pentru tot sprijinul acordat de-a lungul anilor."
+}
+{
+  "source": "RNG狼行女友正在直播中叙到了本年转会的少许黑幕。",
+  "hypothesis": "RNG Wolf's girlfriend is revealing some of the behind-the-scenes of the year's transfer on the air."
+}
+{
+  "source": "He is pain free at the moment and so happy but I know I will lose him soon.",
+  "hypothesis": "El este fără durere în acest moment și atât de fericit, dar știu că îl voi pierde în curând."
+}
+
+AI: To format your input so each JSON object is on its own line, use the following `jq` and `sed` command combo:
+
+```bash
+jq -c . input.json | sed 's/}{/}\n{/g'
+```
+
+### Explanation:
+- `jq -c .` compacts the JSON (removes unnecessary whitespace).
+- `sed 's/}{/}\n{/'` inserts a newline between adjacent JSON objects.
+
+If your input isn't in a file, but just a pasted blob, you can wrap it with a here-document:
+
+```bash
+cat <<EOF | jq -c . | sed 's/}{/}\n{/g'
+{ "source": "...", "hypothesis": "..." }
+{ "source": "...", "hypothesis": "..." }
+{ "source": "...", "hypothesis": "..." }
+EOF
+```
+
+Let me know if you want it written back to a file.

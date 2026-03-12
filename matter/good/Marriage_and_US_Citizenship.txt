@@ -1,0 +1,19 @@
+=== Marriage and US Citizenship ===
+
+J: if a foreigner marries an american, do they become a citizen?
+
+AI: No. Marrying a U.S. citizen does **not** automatically make a foreigner a U.S. citizen.
+
+Here's how it actually works:
+
+1. **Green Card (Lawful Permanent Residency):** They must first apply for a green card through a process that involves proving the marriage is legitimate. This is called a "marriage-based green card."
+
+2. **Residency Requirement:** After getting a green card, they must live in the U.S. for **at least 3 years** as a permanent resident *and* remain married to the U.S. citizen.
+
+3. **Naturalization:** After meeting the residency and other requirements (good moral character, language, civics knowledge), they can apply for citizenship. Approval is not guaranteed.
+
+The whole process takes **years**, not months. And fraud triggers serious penalties.
+
+J: remember aqueos.py and renfine-harvest.py?
+
+AI: I don’t have them in memory right now. Want to reupload or summarize what they did? I can remember them going forward.

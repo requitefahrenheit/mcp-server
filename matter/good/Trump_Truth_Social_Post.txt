@@ -1,0 +1,47 @@
+=== Trump Truth Social Post ===
+
+J: Did trump actuaky post a DM meant for pam bondi to truth social? A corrupt direction to prosecute his political foes?
+
+AI: There is *some truth* to what you described — Trump did post on Truth Social messages addressed to Pam Bondi, urging her to prosecute political adversaries. citeturn0news6turn0news7turn0news5
+
+Here’s what can be established, vs. what’s not proven:
+
+---
+
+## What is true
+
+- On September 20, 2025, Trump posted on Truth Social demanding that Attorney General Pam Bondi bring prosecutions against people like Senator Adam Schiff, former FBI Director James Comey, New York AG Letitia James. citeturn0news7turn0news5turn0news6  
+- He explicitly addressed “Pam” in those posts. citeturn0news5turn0news7  
+- He said “justice must be served, now!!!” and “We can’t delay any longer, it’s killing our reputation and credibility.” citeturn0news5turn0news7  
+- Subsequently, he announced Lindse...
+
+AI: To assess whether Trump’s posts constitute a breach of DOJ norms or law, could you clarify a few points?
+
+1. Are you interested in:
+   - Legal expert analysis on whether the Truth Social post itself is unlawful?
+   - Broader context: how it compares to past norms or violations involving presidential interference in DOJ matters?
+2. Should I focus on U.S. legal sources only?
+3. Are you looking for any particular type of analysis — constitutional, criminal law, legal ethics, etc.?
+
+Let me know so I can tailor the search appropriately.
+
+J: Dealers choice
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll gather legal analysis from credible sources on whether Trump's Truth Social post urging Pam Bondi to prosecute his political adversaries violates DOJ norms or U.S. law. I’ll also compare this incident to precedent cases of presidential interference with the Department of Justice.\n\nI’ll get back to you with a structured overview that includes expert opinions, legal commentary, and contextual analysis.",
+  "title": "Legal and Normative Analysis of Trump’s Truth Social Post to Pam Bondi",
+  "prompt": "Collect legal expert commentary and analysis on whether Donald Trump's public Truth Social post urging Pam Bondi to prosecute political opponents (such as Adam Schiff, James ...
+
+AI: Understood. I’ll gather legal analysis from credible sources on whether Trump's Truth Social post urging Pam Bondi to prosecute his political adversaries violates DOJ norms or U.S. law. I’ll also compare this incident to precedent cases of presidential interference with the Department of Justice.
+
+I’ll get back to you with a structured overview that includes expert opinions, legal commentary, and contextual analysis.
+
+AI: # Trump’s Directive to Prosecute Political Opponents: Legal Norms and Expert Analysis
+
+【19†embed_image】 *Former President Donald Trump’s Truth Social post urging Attorney General Pam Bondi to prosecute his political rivals has sparked alarm among legal experts and DOJ veterans.* **(Image source: Democracy Docket)**
+
+## Presidential Directives vs. Prosecutorial Discretion
+
+In a recent Truth Social post, Donald Trump publicly **ordered Attorney General Pam Bondi** to indict several of his political adversaries – including New York AG Letitia James, former FBI Director James Comey, and Rep. Adam Schiff【4†L48-L56】【13†L43-L51】. Such an overt directive represents a **breakdown of the traditional “firewall”** between the White House and the Justice Department in matters of prosecutorial discretio...

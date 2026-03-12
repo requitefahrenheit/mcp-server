@@ -1,0 +1,29 @@
+=== Sesame.ai plans and competitors ===
+
+J: Sesame.ai what are their liner term plans? Any competitors?
+
+AI: To dig into Sesame.ai's longer-term plans and identify their competitors, could you clarify what aspect you're most interested in?
+
+1. Are you focused on a specific sector (e.g., education, AI tutoring, enterprise AI tools)?
+2. Are you referring to the company "Sesame AI" involved in education technology, or another firm with the same name?
+3. Are you looking for product roadmaps, investment strategy, market expansion, or technical innovation?
+
+Let me know so I can tailor the research appropriately.
+
+J: Any and all
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll investigate Sesame.ai’s long-term plans across product, strategy, and market development, and identify key competitors in their space.\nI’ll get back to you with a detailed overview including product direction, funding signals, industry positioning, and rival companies.",
+  "title": "Sesame.ai Long-Term Plans and Competitor Analysis",
+  "prompt": "Research Sesame.ai’s long-term plans, including product roadmap, strategic goals, investment or funding initiatives, partnerships, and market expansion efforts. Provide an overview of their core offerings, business model, and any public statements or indicators of their future direction. Identify and compare their main competito...
+
+AI: Understood. I’ll investigate Sesame.ai’s long-term plans across product, strategy, and market development, and identify key competitors in their space.
+I’ll get back to you with a detailed overview including product direction, funding signals, industry positioning, and rival companies.
+
+AI: # Sesame.ai: Roadmap, Strategy, and Competitive Landscape
+
+## Company Overview and Core Offerings
+
+**Sesame.ai** is a San Francisco-based startup (founded June 2023) that builds *conversational AI voice companions* capable of natural, emotionally resonant dialogue【10†L30-L38】【30†L115-L123】. Its core products are two AI *voice assistants*, **Maya** (female voice) and **Miles** (male voice), which can carry on extended free-form conversations with near-human expressiveness. Unlike traditional voice assistants (e.g. Alexa or Siri) that handle only brief commands, Sesame’s companions are designed for rich, ongoing dialogue – they can **interrupt, laugh, change tone**, and respond to emotional cues in real-time【30†L115-L123】. Behind these voices is Sesame’s proprietary **Conversational Speech M...

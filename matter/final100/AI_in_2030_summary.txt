@@ -1,0 +1,121 @@
+=== AI in 2030 summary ===
+
+J: Precis https://epoch.ai/blog/what-will-ai-look-like-in-2030
+
+AI: Epoch AI’s “What Will AI Look Like in 2030?” outlines trends if the current scaling trajectory holds. Key points:
+
+---
+
+### 1. **Scale of Investment & Power Needs**  
+- AI development will demand *hundreds of billions of dollars* in investment. citeturn0search0  
+- Power consumption will climb to require multiple **gigawatts** just to train frontier models. citeturn0search0turn0search3  
+
+---
+
+### 2. **Economic Justification**  
+- These massive costs could be justified if AI delivers proportional economic gains—primarily via enhanced productivity in areas like scientific R&D. citeturn0search0  
+
+---
+
+### 3. **Compute & Model Proliferation**  
+- By 2030, hundreds of AI models are expected to exceed key compute thresholds (e.g., >10²⁶ FLOPs). citeturn0search9turn0search8  
+- Th...
+
+J: South of the la county line are places you can play  black  jack. I want the option that's most similar to thunder bj
+
+AI: Could you clarify what you mean by \"Thunder BJ\"? Are you referring to a specific blackjack variant (like a side bet or rule set), a particular casino experience (such as the Thunder Valley Casino), or a game format
+
+J: South of the la county line are places you can play  black  jack. I want the option that's most similar to regular  bj
+
+AI: Could you clarify what you mean by "regular blackjack"? Are you referring to:
+
+1. Vegas-style rules (e.g., dealer stands on soft 17, blackjack pays 3:2, double after split allowed)?
+2. Minimal house rule deviations (e.g., no continuous shuffler, no side bets required)?
+3. Table limits or setting preferences (casual/local vs. large resort casino)?
+
+Also, do you want only casinos in California, or are nearby tribal casinos in Baja California (Mexico) or across state lines acceptable too?
+
+J: Only in CA.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Got it. I’ll look into blackjack options south of the LA County line in California, focusing on venues with rules closest to standard Vegas-style blackjack—dealer stands on soft 17, blackjack pays 3:2, and double after split is allowed.\n\nI'll let you know what I find.",
+  "title": "Closest to Standard Blackjack in Southern California",
+  "prompt": "Identify casinos located south of the Los Angeles County line in California where blackjack is offered with rules most similar to standard Vegas-style blackjack. Prioritize options where the dealer stands on soft 17, blackjack pays 3:2, and doubling after split is allowed. Focus only on venues within California and exclude tribal casinos loca...
+
+AI: Got it. I’ll look into blackjack options south of the LA County line in California, focusing on venues with rules closest to standard Vegas-style blackjack—dealer stands on soft 17, blackjack pays 3:2, and double after split is allowed.
+
+I'll let you know what I find.
+
+AI: # Vegas-Style Blackjack in Southern California Casinos (South of L.A. County Line)
+
+Several casinos in **Southern California (south of Los Angeles County)** offer blackjack with rules very close to standard Las Vegas games. Below we identify these venues and highlight their key blackjack rules – prioritizing those with **dealer stands on soft 17 (S17)**, **3:2 blackjack payouts**, and **doubling after splits (DAS)**. All listed casinos are in California (no Baja/Mexico or out-of-state venues). For each casino, we compare the rules to typical Vegas blackjack:
+
+### Golden Acorn Casino (Campo, San Diego County)  
+- **Soft 17 Rule:** Dealer **stands on all 17s** (including soft 17)【16†L346-L354】, which matches classic Vegas-friendly rules and lowers the house edge (most SoCal casinos have the ...
+
+J: Precis it. Locations rules etc
+
+AI: Here’s the short list of **closest-to-Vegas blackjack** south of LA County:  
+
+- **Golden Acorn (Campo)** — Dealer **stands on soft 17**, pays **3:2**, DAS allowed. Closest to Vegas standard.  
+- **Sycuan (El Cajon)** — Mix of tables; look for ones marked **S17**. 3:2, DAS.  
+- **Barona (Lakeside)** — Dealer **hits soft 17**, but offers **3:2, DAS, late surrender**.  
+- **Harrah’s SoCal (Rincon)** — **H17**, but **3:2, DAS, late surrender**, RSA.  
+- **Pala (Pala)** — **H17**, **3:2, DAS, late surrender**, RSA.  
+- **Valley View (Valley Center)** — **H17**, **3:2, DAS, late surrender**, RSA.  
+- **Viejas (Alpine)** — **H17**, **3:2, DAS**, no surrender.  
+- **Pechanga (Temecula)** — **H17**, **3:2, DAS**, no surrender.  
+- **Jamul (Jamul)** — **H17**, **3:2, DAS, late surrender**, liberal ...
+
+J: Include distance from 90039 zip code. Present in table form
+
+AI: Here’s a refined table showing some top blackjack-friendly casinos **south of the LA County line**, their key rules, and driving distance from ZIP code **90039** (echo-park). Distances are approximate driving miles via fastest routes:
+
+| Casino Name             | Approx. Distance (90039 → Casino) | Key Blackjack Rules Similar to Vegas Style         |
+|------------------------|-------------------------------|-----------------------------------------------------|
+| **Golden Acorn (Campo)**         | ~145 miles                      | S17, 3:2 payout, DAS allowed                       |
+| **Sycuan (El Cajon)**            | ~125 miles                      | Mix of S17 & H17 tables, 3:2, DAS allowed           |
+| **Barona (Lakeside)**            | ~127 miles                      | H17, 3:2, DAS,...
+
+J: You misunderstood me from the start. Only pay attention to casinos  within 60 miles of zip code 90039. Research again
+
+AI: Understood. To refine the search accurately: are you only interested in casinos within 60 miles of 90039 that offer player-dealt or house-dealt blackjack with rules similar to Vegas blackjack (e.g., 3:2 payouts, DAS, S17 if possible)? Or are you also including card rooms with California-style blackjack (i.e., rotating player-dealer positions)?
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Thanks for the clarification. I’ll identify all casinos and card rooms within 60 miles of ZIP code 90039 that offer blackjack—whether it's house-dealt or California-style—with rules closest to Vegas standards (3:2 payout, double after split, and if possible, dealer stands on soft 17).\n\nI'll report back shortly with a concise comparison.",
+  "title": "Blackjack Options Within 60 Miles of 90039",
+  "prompt": "Identify all casinos and licensed card rooms within 60 driving miles of ZIP code 90039 (Los Angeles, CA) that offer blackjack in any form (house-dealt or California-style). Focus on which venues have rules most similar to standard Vegas-style blackjack, prioritizing:\n- 3:2 payout on...
+
+AI: Thanks for the clarification. I’ll identify all casinos and card rooms within 60 miles of ZIP code 90039 that offer blackjack—whether it's house-dealt or California-style—with rules closest to Vegas standards (3:2 payout, double after split, and if possible, dealer stands on soft 17).
+
+I'll report back shortly with a concise comparison.
+
+AI: ## Casinos/Card Rooms Offering Blackjack (within ~60 miles of ZIP 90039)
+
+| **Venue**                      | **Blackjack Type**               | **Rules (Vegas-style Similarities)**                                    | **Distance from 90039** |
+|--------------------------------|----------------------------------|--------------------------------------------------------------------------|-------------------------|
+| **Commerce Casino** (Commerce) | CA-style (player-dealer model)   | *Natural blackjack pays 6:5* (no 3:2 payout)【43†L2650-L2657】; dealer *hits* on soft 17【26†L333-L339】; **DAS** (double after split) **allowed**【26†L333-L339】. | ~10 miles               |
+| **Bicycle Casino** (Bell Gardens) | CA-style (player-dealer model) | *Natural blackjack pays 6:5* (no 3:2); dealer *hits* soft ...
+
+J: Precis in table form like before
+
+AI: Here’s the **short table** for blackjack within 60 miles of 90039:  
+
+| **Venue**              | **Type**         | **Rules**                           | **Distance** |
+|-------------------------|------------------|-------------------------------------|--------------|
+| Commerce Casino         | CA-style         | 6:5 payout, H17, DAS allowed        | ~10 mi       |
+| Bicycle Casino          | CA-style         | 6:5 payout, H17, DAS allowed        | ~15 mi       |
+| Crystal Casino          | CA-style         | 6:5 payout, H17, DAS allowed        | ~20 mi       |
+| Gardens Casino          | CA-style         | 6:5 payout, H17, DAS allowed        | ~25–30 mi    |
+| Hollywood Park Casino   | CA-style         | 6:5 payout, H17, DAS allowed        | ~20 mi       |
+| Hustler Casino          | CA-...
+
+J: Of these you listed now get a sense of how pleasant the ambience is
+
+AI: Are you looking for ambiance in terms of physical comfort and style (e.g., lighting, noise level, décor), crowd vibe (e.g., upscale vs. rowdy), or specific amenities around the blackjack pit (e.g., cocktail service, music, ventilation)?
+
+J: A bit of  each

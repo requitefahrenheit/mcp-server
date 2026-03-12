@@ -1,0 +1,206 @@
+=== jq Usage Guide ===
+
+J: remind me how to use jq
+
+AI: `jq` is a lightweight, fast, and flexible command-line JSON processor. Here's a rapid-fire refresher:
+
+### 1. **Basic Use**
+```bash
+cat file.json | jq '.'       # Pretty-print the whole JSON
+jq '.' file.json             # Same, but more direct
+```
+
+### 2. **Accessing Fields**
+```bash
+jq '.name' file.json         # Top-level field
+jq '.user.name' file.json    # Nested field
+jq '.[0]' file.json          # First element of an array
+```
+
+### 3. **Filtering Arrays**
+```bash
+jq '.[] | select(.age > 30)' file.json
+```
+
+### 4. **Extract Multiple Fields**
+```bash
+jq '{name: .name, email: .email}' file.json
+```
+
+### 5. **Map and Transform**
+```bash
+jq 'map({id: .id, active: .status == "active"})' file.json
+```
+
+### 6. **From stdin**
+```bash
+curl -s url | jq '.items[] | .title'
+```
+
+You can chain fil...
+
+J: whats the easiset way to remove the first and last char from a stream pipeline
+
+AI: If you're in a stream pipeline and want to strip the first and last character from each line or string, the easiest, most portable method is with `cut` or `sed`.
+
+### For **each line**:
+#### Using `cut`:
+```bash
+cat input.txt | cut -c2- | rev | cut -c2- | rev
+```
+
+#### Using `sed`:
+```bash
+cat input.txt | sed 's/^.\(.*\).$/\1/'
+```
+
+That strips the first (`^.`) and last (`.$`) characters and keeps everything in between.
+
+### For **one long string**:
+#### With `jq` (if JSON string):
+```bash
+echo '"hello"' | jq -r '.[1:-1]'
+```
+
+Let me know the input type if this doesn’t fit.
+
+J: does this data seem generic or topic oriented "Mi pasión es por las nuevas mamás y sus familias, para ayudarlas en la transición a la maternidad.
+De lo anterior queda claro que para que haya alquiler, tiene que haber el pago de una renta.
+Lo más importante las promociones de cada fecha, durante la semana y todas las rebajas a los consumidores con la tarjeta fidelidad de La Plaza.
+Vea también: [Video] Era un penalazo y ni siquiera intervino el VAR: la nueva polémica en el fútbol argentino
+El Centro de Iniciativas Turísticas (CIT Marbella) celebró el pasado viernes 25 la XVII edición de sus Premios empresariales, una gala que tuvo lugar en el Hotel Don Carlos Leisure Resort & Spa de Marbella, en la que fueron galardonados también la Casa Ronald McDonald de Málaga y Manolo Santana.
+Se consideran una de las causas más frecuentes de alergias respiratorias, al alimentarse de residuos orgánicos, sobre todo restos de piel muerta.
+Además, viaja por todo el mundo impartiendo masterclases y clínics con el apoyo de Yamaha.
+Los 11 senderistas, 10 hombres y una mujer, bajaron caminando, acompañados por los cuatro efectivos de rescate, hasta Pandébano donde les esperaban con sus vehículos.
+Que por cierto, no es la única aplicación de mensajería que lleva Facebook, pues la compañía también está prestando atención a Messenger, que por cierto recibió una actualización con juegos hace poco.
+Tulipa Lampara Pie Fácil de Instalar y Usar: El diseño del interruptor de encendido / apagado en línea, interruptor de pie controlado por cable de 1.8 metros de largo, puede adaptarse a los requisitos de iluminación de varios ángulos.
+Debido al avance del covid-19, el mundo completo parece haberse detenido, las cosas como las conocemos han cambiado.
+Dos fugaces y pequeños destellos de color perdidos en la profundidad de la sombra blanca que componía su cara, tal vez por eso precisamente así la llamaban en el pueblo: La sombra blanca.
+Su rutina comienza a las 06:45 horas, y tras la primera oración del día, desayuna con sus compañeros para después ir a clases a la Facultad de Teología.
+Los plazos de entrega empezará a transcurrir a partir de la formalización del pago.
+Con estos dos últimos ingredientes añadidos a Crea-Trona® “sistema de doble tampón” asemejan al utilizado por el cuerpo para eliminar la acidificación sanguínea durante el ejercicio físico.
+Luego de cinco semanas de dedicación a una actividad especial, salí de la burbuja y ya frente al mundo real, empiezo a buscar la agenda."
+
+AI: That data is **highly generic**. It’s a grab bag of unrelated topics:
+
+- Motherhood and family
+- Rental contracts
+- Retail promotions
+- Football controversy
+- Tourism awards
+- Dust mites and allergies
+- Music masterclasses
+- Hiking rescue
+- Facebook Messenger update
+- Lamp installation
+- COVID disruption
+- Literary description
+- Religious student routine
+- Delivery timelines
+- Biochemical product marketing
+- Personal journaling
+
+There’s no consistent domain or theme. It reads like a random slice of the internet—good for general-domain training, bad for any topic-specific modeling.
+
+J: and this?
+Al encabezar una gira de trabajo por la zona rural y urbana de Abasolo en donde entregó y arrancó obras en materia educativa y de movilidad por más de 56.8 millones de pesos, el Mandatario, señaló que el Estado cerrará fuerte con los 46 Ayuntamientos y trabajará en equipo con las nuevas autoridades municipales electas.
+Las palabras son energía y nos pueden brindar bienestar o malestar
+1990 (septiembre) – En el seno de la Conferencia Episcopal peruana, tras una división de opiniones, se hizo pública, finalmente, una declaración que no contenía una condena explícita de G. Gutiérrez ni de la «Teología de la Liberación».
+Es decir, buscan los locales que se encuentren más cercanos a ellos.
+Está colocado en la cavidad craneal donde se mantiene a flote gracias al líquido cefalorraquídeo, que trabaja a modo de protección en el ámbito físico e inmunidad biológica.
+Marque esta opción si desea extra de limpieza diaria, conlleva coste adicional)
+Pero ello no será suficiente para emitir un juicio confiable y honesto sobre la producción de la cocina, hasta que no haya probado mínimo, entre el 30 y el 40% de sus platos; destacando entre ellos, los platos sobresalientes y las nuevas inserciones; sus preparaciones clásicas y sus apuestas.
+Su objetivo es subir contenido exclusivo para sus seguidores, en donde pueda hablar de temas que son censurados en Youtube.
+Esta cárcel es espiritual, y es por eso que muchísimas personas están en prisiones espirituales, con ataduras, encadenados, o en cautiverio y todo por no perdonar.
+Por eso Mourinho se queja de que alguno que va de madridista simplemente se disfraza de madridista.
+Durante todos estos años el colectivo catalán ha ido ofreciendo varios espectáculos cada uno de ellos distinto del anterior lleno de originalidad y atrevimiento.
+Diploma acreditativo de formación expedido por nuestro centro homologado por el Ministerio de interior.
+En Centro Médico Estético Kocoa llevamos desde el 2010 prestando el mejor servicio de medicina estética y bienestar, con tecnología de vanguardia y un equipo multidisciplinario a tu plena disposición.
+Por su parte la oposición venezolana nombrará este viernes en el Parlamento, donde es mayoría, una corte suprema paralela en su ofensiva para obligar al presidente Nicolás Maduro a suspender la elección de una polémica Asamblea Constituyente.
+Por supuesto, siempre tenemos disponible la mejor fruta de temporada para nuestros clientes.
+Hizo el primero al contragolpe, al definir con la derecha, y el segundo, el de
+
+AI: This set is **still generic**, but it tilts more toward **news and commentary**—with a vague orientation around politics, religion, health, and lifestyle. It's a **mixed-topic dump**, not a coherent corpus:
+
+- Government projects and budgets  
+- Pop spirituality  
+- Ecclesiastical politics  
+- Retail and hospitality options  
+- Neuroanatomy  
+- Culinary critique  
+- Social media censorship  
+- Religious metaphor  
+- Football fandom  
+- Performing arts  
+- Accredited diplomas  
+- Cosmetic clinics  
+- Venezuelan opposition politics  
+- Seasonal fruit  
+- Sports reporting
+
+This isn’t topic-oriented. At best, it loosely echoes the style of Latin American or Spanish news outlets that blend civic updates, editorialism, human interest, religion, and entertainment. But thematically, it’s a scatter...
+
+J: and this?
+Cuando su hijo utilice oraciones cortas o incompletas, amplíe sus ideas con modelos de oraciones con información y longitud adecuadas.
+La Sra. Miles presentó a Emily Sanchez del Centro de la Participación de la Familia para presentar el Portal Aeries para Padres.
+Brindar libros relevantes a la cultura para ayudar a cautivar el interés de los alumnos.
+El reconocimiento de la letra R de Richardson PREP HI es uno de los honores más altos otorgados a los alumnos.
+La escuela tendrá asambleas que apoyen los estándares comunes en ELA, matemáticas, ciencias o ciencias sociales.
+Aproximadamente 1.700 alumnos serán honrados durante el evento de este año.
+Becas y ayuda financiera estudiantil, Formación socioemocional y el programa PBiS.
+Meta 5 (ausentismo crónico) sólo es pertinente para K-8o.
+Actualmente Wilson está siguiendo el progreso de 23 alumnos reclasificados.
+Cambiando el lenguaje permitiría diálogo sobre el remover o no a un miembro, en vez de removerse automáticamente.
+La voz de Javier no parece atraer atención adversa y no parece impactar negativamente la habilidad para comunicarse eficazmente en diferentes entornos.
+• Anuncios o espacio en el periódico escolar
+Basándose en la GFTA-3 Spanish, Michael demuestra un retraso significativo en el área de producción de sonidos del habla (articulación).
+Él explicó cómo están operando las cosas para seguir instruyendo de manera segura a los 46.896 alumnos que están inscritos en el distrito.
+No se dio ningún informe ya que ningún representante de SGHS asistió a la sesión.
+Raptor compara la información de la identificación emitida por un gobierno con una base de datos de los delincuentes sexuales inscritos en un registro de los 50 estados.
+Otro desafío es que los proveedores de enriquecimiento no están actualmente disponibles en cada agrupación.
+En el campo de Password (contraseña), introduzca una contraseña que le gustaría usar al ingresar a su Cuenta Portal Aeries para Padres.
+Como saben, la pandemia del coronavirus continúa cambiándose rápidamente.
+
+AI: This dataset is **clearly topic-oriented**. It's centered around **K–12 education**, specifically in a U.S. school district context, with bilingual Spanish-English administration likely in play.
+
+Key indicators:
+- References to school events, assemblies, and student recognition.
+- Mentions of programs like PBIS, socioemotional learning, and chronic absenteeism tracking.
+- Use of tools like Aeries Parent Portal, GFTA-3, and Raptor ID systems.
+- Involvement of family participation centers.
+- Education-specific vocabulary: "reclasificados," "ausentismo crónico," "estándares comunes," etc.
+
+This is not a generic corpus. It's strongly skewed toward **school administration, student services, and parent communication**.
+
+J: and this:
+La Sra. Moreno informó sobre la sesión del DELAC en noviembre.
+El Sr. Espinoza compartió otra celebración que MCHS está ayudando a otras escuelas que tienen interés en empezar Middle Colleges y salvar la brecha de rendimiento.
+Enseñanza Primaria y Enseñanza Secundaria principalmente dirigirán apoyo a los alumnos de bajos ingresos, estudiantes de inglés y jóvenes en un hogar de crianza temporal para:
+Especificar la cantidad de los fondos del ESSER III que la LEA tiene planeado usar para implementar la(s) acción(es); estos fondos del ESSER III debe ser además de cualesquiera fondos para esa(s) acción(es) ya incluida(s) en el(los) plan(es) mencionado(s) por la LEA.
+Las habilidades del idioma dominante de Jake son en inglés.
+Enseñen a las niñas a limpiarse de frente hacia atrás.
+La Sra. Scott informó al comité que actualizaremos y desarrollaremos en conjunto la política y el pacto para el año escolar 25-26 en nuestra sesión de enero.
+MCHS apoyará la participación de los padres por medio de ampliar el papel de liderazgo de nuestro trabajador bilingüe de alcance comunitario.
+Ella ha celebrado una Reunión de la Universidad para Padres de Urbita.
+(Incluya los indicadores mostrando que la actividad no está funcionando.)
+Anexo encontrará la agenda para el día, una lista de las preguntas que puede considerar, ideas para actividades y los beneficios de su participación y también un mapa del Distrito.
+Plan del LCAP y Título I
+Puede dar correspondencia uno a uno hasta 10 elementos.
+¿Por qué te interesa unirte a FNL Kids?
+En su lugar, se notifica a la escuela del cambio.
+A veces, Juanpablo todavía se distrae al socializar con sus pares.
+Este currículo explicará el derecho de los alumnos a vivir sin abuso, les informará sobre los recursos de apoyo disponibles y les enseñará cómo obtener ayuda y cómo delatar los incidentes de abuso.
+f. Presentar y aprobar el Plan Escolar para el Rendimiento Estudiantil (SPSA) final 2022-2023, incluyendo Posibles futuros gastos (Sr. De La Torre):
+La Srta. Rodriguez informó al comité que podría tomar de 3-6 semanas.
+Bienvenidos y gracias por escoger al SBCUSD como su proveedor educativo.
+El contrato maestro incluirá una descripción de los procedimientos usándose por el distrito para
+
+AI: This dataset is **strongly topic-oriented**. It falls squarely within the domain of **public K–12 school governance and administration**, with a focus on:
+
+- **Parent engagement** (DELAC, university nights, family outreach)
+- **Funding and compliance** (ESSER III, LCAP, Title I, SPSA)
+- **Student support** (foster youth, English learners, behavioral notes)
+- **Administrative processes** (policy development, contracts, timeline reports)
+- **Health and safety education** (hygiene instructions, abuse prevention curriculum)
+
+This is unmistakably school district material, likely from board meeting notes, family communication portals, or compliance planning documents. It is **not generic**. It's bureaucratic, precise, and tied to the operational lexicon of U.S. public education—especially for Sp...

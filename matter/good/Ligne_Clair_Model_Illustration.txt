@@ -1,0 +1,38 @@
+=== Ligne Clair Model Illustration ===
+
+J: do a ligne clair, fine line illustration of a model following these features:
+Almond-shaped, wide-set eyes
+
+Sculpted cheekbones and pointed chin
+
+Full lips with a soft cupid’s bow
+
+Glossy, dark hair styled sleekly
+
+Poised, sideways glance with composed sensuality
+
+AI: {
+  "prompt": "A fine-line, ligne claire style illustration of a beautiful fashion model with almond-shaped, wide-set eyes, sculpted cheekbones, and a pointed chin. She has full lips with a soft cupid’s bow, and her glossy, dark hair is styled sleekly. Her pose is a poised, sideways glance that conveys composed sensuality. The drawing style is elegant, clean, and reminiscent of Moebius or Hergé, with fine outlines and minimal shading.",
+  "size": "1024x1024"
+}
+
+J: more triangular features. more of a button nose
+
+AI: {
+  "prompt": "A fine-line black and white illustration in ligne claire style of a model with the following features: triangular face shape, almond-shaped and wide-set eyes, sculpted cheekbones, a pointed chin, a small button nose, full lips with a soft cupid’s bow, and sleek, glossy dark hair. The model is posed in a sideways glance, exuding composed sensuality. The drawing should use thin, precise lines with minimal shading, emphasizing geometric elegance and facial harmony.",
+  "size": "1024x1024"
+}
+
+J: not really a button nose. try it again. and how more moebius
+
+AI: {
+  "prompt": "A black and white illustration in the ligne claire style, inspired by Moebius. The model has almond-shaped, wide-set eyes, sculpted cheekbones, and a pointed chin. She has a small, delicate button nose and full lips with a soft cupid’s bow. Her glossy, dark hair is styled sleekly and pulled back. She is captured in a poised, sideways glance, exuding composed sensuality. The lines are fine, fluid, and precise, with a slightly surreal and elegant aesthetic typical of Moebius' art.",
+  "size": "1024x1024"
+}
+
+J: thnk milla jojovich crossed with kate moss crossed with megan fox. that style of face. an aeon flux style illustration
+
+AI: {
+  "prompt": "A line drawing illustration in the style of Aeon Flux, featuring a stylized female face with the facial qualities of Milla Jovovich, Kate Moss, and Megan Fox. The drawing uses thin, precise ink lines in a Moebius-like ligne claire style. She has a sharply triangular face, wide-set almond eyes, sculpted cheekbones, full lips with a subtle cupid’s bow, and a small button nose. Her hair is dark, sleek, and pulled back. She glances sideways with composed, sensual poise. The artwork is minimalist, graphic, and dramatic, set on cream paper.",
+  "size": "1024x1024"
+}

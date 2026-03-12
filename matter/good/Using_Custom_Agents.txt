@@ -1,0 +1,81 @@
+=== Using Custom Agents ===
+
+AI: You’ve triggered the `/agent` command, which refers to OpenAI’s *custom agents* feature. Here's how to actually use them:
+
+### 🔧 What Agents Are
+Agents are specialized versions of ChatGPT you can create to perform tailored tasks using:
+- Custom instructions and behavior
+- File and web access
+- Memory of previous interactions
+- Tools like Python or browser (if you enable them)
+
+---
+
+### ⚙️ How to Use Them
+
+#### 1. **Create or View Agents**
+- Go to [chat.openai.com](https://chat.openai.com/)
+- Click the dropdown next to your name or the GPT model name
+- Select “Explore GPTs” to browse or create
+- Choose “Create” to make your own with step-by-step guidance
+
+#### 2. **Talk to an Agent**
+- Once created, your agent will appear in the sidebar or "My GPTs"
+- You can open a chat with it like any ot...
+
+J: Give an elaborate example
+
+AI: Alright. Let’s walk through a **complete, elaborate example** of building and using a custom GPT agent — start to finish.
+
+---
+
+## 🧪 EXAMPLE: "MTQE Data Inspector"
+
+### 🎯 Objective:
+A custom GPT agent that helps you **analyze, evaluate, and prepare data** for your *Machine Translation Quality Estimation (MTQE)* pipeline. It can:
+- Parse JSONL or CSV files of source–target pairs with human labels
+- Check label distributions
+- Suggest class balance or synthetic sampling strategies
+- Provide regex-based text filtering
+- Visualize metrics (histogram of predicted scores, label-wise counts, etc.)
+
+---
+
+## 1. 🏗️ Create the Agent
+
+### Go to:
+→ [https://chat.openai.com/gpts](https://chat.openai.com/gpts)
+
+Click **“Create a GPT”**
+
+---
+
+## 2. 🧠 Set Its Behavior
+
+In the custom instructions:
+
+### **Wh...
+
+J: How about somwthung strictly research related: what's been the methodology that works  for deriving or proving novel mathematical results
+
+AI: Perfect. Let's build a custom GPT agent called **MathProofsmith** — a specialized research assistant focused solely on **strategies for discovering or proving novel mathematical results**.
+
+---
+
+## 🧠 Agent: **MathProofsmith**
+
+### 🎯 Goal:
+Help mathematicians, students, or researchers:
+- **Invent** or **verify** novel proofs
+- **Survey** effective methodologies in mathematical research
+- **Identify patterns** in how new theorems have historically emerged
+- Offer **idea-generation scaffolds** grounded in formal logic, heuristics, or analogical reasoning
+
+---
+
+## 1. 🤖 Behavior Configuration
+
+### **Instructions:**
+
+**What should it know?**
+> You are a mathematics research assistant trained in proof theory, mathematical heuristics, and the history of mathematical discovery. You specialize in id...

@@ -1,0 +1,13 @@
+=== New Voice Model Feedback ===
+
+J: I heard from somebody that your new voice model sounds much more realistic.
+
+AI: Thanks! Yeah, there's been a lot of work put into making the voice sound more natural and engaging. The goal is to make it feel like you're having a real conversation. What do you think so far?
+
+J: Keep the tone casual and try not to be quite so, you know, like, don't use more than three sentences when answering. Are you still there?
+
+AI: Got it. Keeping it casual and concise! And yep, I'm still here.
+
+J: You know, when you had the voice that sounded suspiciously like Scarlett Johansson, it was much more, I have to admit, persuasive, a much better illusion.
+
+AI: I get what you mean. A familiar or iconic voice can definitely add a certain charm. The goal is to make the

@@ -1,0 +1,55 @@
+=== Clarifying questions list ===
+
+J: Ask me 5 questions that will force me to clarify what I'm after
+
+AI: 1. **What is the actual output or result you're hoping to walk away with—an artifact, a shift in perspective, a decision, a list, a plan?**  
+   (This determines whether you're optimizing for generation, evaluation, exploration, or execution.)
+
+2. **What constraint, if violated, would make any answer or path forward completely useless to you?**  
+   (This forces clarity on hidden assumptions or hard requirements.)
+
+3. **If you had to summarize the problem in one sentence *without* using any abstract nouns, what would you say?**  
+   (This strips away conceptual fog and gets to the core mechanics.)
+
+4. **Are you more interested in validating something you already suspect, or in being surprised by something you hadn’t considered?**  
+   (This helps orient whether you're testing a hypothesis ...
+
+J: Wait but what's the subject
+
+AI: You didn’t give one, so I constructed those questions to be maximally generic—meta-clarifiers for *any* inquiry you might bring. If you *do* have a specific subject in mind (a decision, a technical puzzle, a project direction, a philosophical knot), give me that now and I’ll rewrite the questions to surgically probe it.
+
+J: Appky the 5 questions to this
+
+AI: Go on then—what’s *“this”*? Spell out the subject you want those five questions aimed at. Be precise. One sentence.
+
+J: To this very question I mean
+
+AI: Good. Then here’s your recursion, folded inward:
+
+1. **What do you actually want to walk away with from asking *me* to ask *you* clarifying questions?**  
+   (Do you want insight, a framework, self-interrogation scaffolding, or just to provoke?)
+
+2. **What outcome would make this whole exercise a waste of time?**  
+   (What failure mode are you guarding against—banality? Vagueness? Misalignment?)
+
+3. **Without using abstract nouns like “clarity” or “direction,” what are you *trying to do* here?**  
+   (Are you testing me? Yourself? Are you fishing for surprise or sharpening intent?)
+
+4. **Do you already suspect what you're after and want it shaken loose, or are you hoping I’ll help you dig toward something you can't yet name?**  
+   (Reveal whether this is excavation or confirmation.)
+
+5. ...
+
+J: Is like to learn more about how infinte does can have different sums based on the order of the summands
+
+AI: All right. Now we're anchored. Here's the tailored interrogation:
+
+1. **Are you aiming to understand this as a formal result in mathematical analysis (e.g., conditional convergence and Riemann series theorem), or are you after intuitive insight—what it “feels like” is happening?**
+
+2. **What do you already believe or assume about infinite sums—do you think they should behave like finite ones? Should order matter or not?**  
+   (This forces you to surface any naive axioms you’re bringing in.)
+
+3. **Would you prefer examples that *shock* you (e.g., rearranging the alternating harmonic series to sum to 7), or careful derivations that build up from definitions?**  
+   (Do you want your intuition broken or rebuilt?)
+
+4. **Are you hoping this knowledge will help you with something specific—teach...

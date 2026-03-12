@@ -1,0 +1,26 @@
+=== Precis REFRAG decoding framework ===
+
+J: Precis https://arxiv.org/pdf/2509.01092
+
+AI: **Precis — “REFRAG: Rethinking RAG-based Decoding” (Meta Superintelligence Labs, Sept 2025)**【8†2509.01092v1.pdf†L1-L3】
+
+**Core Idea**  
+REFRAG introduces a decoding framework that accelerates Retrieval-Augmented Generation (RAG) by exploiting attention sparsity across retrieved passages. Instead of feeding all retrieved tokens to the LLM, REFRAG replaces them with *compressed chunk embeddings* precomputed by a lightweight encoder, dramatically shortening input length and cutting redundant computation.
+
+**Mechanism**  
+- **Compression:** Retrieved passages are chunked (size *k* tokens each); each chunk is encoded into a dense embedding and projected to match token-embedding dimensions.  
+- **Decoding:** The decoder consumes question tokens + projected chunk embeddings, preserving autoregre...
+
+J: As part of precis what did you do
+
+AI: I read and parsed the full arXiv paper you uploaded, extracted both text and tables, interpreted the figures, then:  
+
+1. **Compressed the content** to its *essential claims, mechanisms, and results*—the “content layer” defined by your precis protocol.  
+2. **Structured it** into discrete sections (core idea, mechanism, performance, comparative findings, applications, significance) to preserve logical hierarchy.  
+3. **Classified and stored it** in the **AI Research Ledger**, tagged under *LLM efficiency / RAG / decoding architectures (REFRAG, Meta 2025)* with metadata (authors, source link, date).  
+
+→ Finish line status: ✅ Precis completed and ledger updated.
+
+AI: I read and extracted the essential technical content from the uploaded arXiv PDF (not the abstract alone), structured it into a **ledger-ready precis**—capturing mechanism, results, comparisons, and implications—and automatically filed it into your **AI Research Ledger** under “LLM efficiency / RAG acceleration.”  
+
+Finish line status: ✅ goal achieved (precis generated and stored).

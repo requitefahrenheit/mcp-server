@@ -1,0 +1,15 @@
+=== Apples per Pound ===
+
+J: Roughly how many apples is a lb
+
+AI: About three medium apples make a pound.  
+
+Big apples push it closer to two. Small ones drift toward four.
+
+J: I'm looking for the name of a lean cuisine frozen meal that's rice and beans in a mild cheese and pepper sauce
+
+AI: The Lean Cuisine meal you’re thinking of is probably **entity["turn0product0","Lean Cuisine Favorites Santa Fe-Style Rice & Beans",1]**. It’s rice and beans in a mild chili (cheese-like) and pepper sauce with sour cream, and it’s been sold as a frozen meal for years. citeturn0search0
+
+If that one isn’t quite it and you remember a slightly spicier Tex-Mex take, there’s also **entity["turn0product1","Lean Cuisine Marketplace Spicy Mexican Black Beans & Rice",0]**, though that leans a bit more into spice and brown rice. That’s the other rice-and-beans Lean Cuisine option out there. citeturn0search8
+
+Lay summary: it’s most likely Santa Fe-Style Rice & Beans.

@@ -1,0 +1,38 @@
+=== Creating a précis ===
+
+J: When I ask to to precis something....
+
+AI: When you ask me to *precis* something, that’s a signal that the material is important and needs to go into a living ledger. I’ll create or expand the relevant ledger (longevity, math, MTQE, etc.), distill the source into a compact but information-dense précis, and keep it retrievable for later deep review. The precis isn’t a summary-lite—it’s a structured compression: cutting fat while preserving nuance, context, and key claims.  
+
+Do you want me to also preserve links to original sources in each ledger entry so you can always trace back, or keep it purely distilled?
+
+J: Precis https://deepmind.google/discover/blog/discovering-new-solutions-to-century-old-problems-in-fluid-dynamics/
+
+AI: Here’s a précis of *“Discovering new solutions to century-old problems in fluid dynamics”* (DeepMind, 18 Sept 2025)citeturn0view0
+
+---
+
+**Core claim**  
+DeepMind researchers used physics-informed neural networks (PINNs), with enhancements for very high precision, to discover new unstable singularities (“blow ups”) in classical fluid equations — particular instances that math has long suspected but not explicitly constructed.citeturn0view0
+
+---
+
+**What was unknown before / the gap**  
+- Fluid dynamics equations (Euler, Navier-Stokes, etc.) have theoretical singularity questions: whether solutions can “blow up” (e.g. velocities or pressures → ∞), and under what conditions.citeturn0view0  
+- “Stable” singularities are robust to perturbations; unstable ones occur under finely tuned ci...
+
+J: But the larger picture as concerns ai
+
+AI: The larger picture is this: DeepMind didn’t just solve a technical puzzle in fluid dynamics. They demonstrated a methodology where AI becomes a collaborator in pure mathematics—ferreting out structures that have resisted centuries of analysis.  
+
+Two things stand out. First, the approach shows that machine learning can be tuned for *mathematical precision* rather than the usual fuzzy approximations. That repositions AI from being a mere heuristic tool into something closer to a proof engine’s exploratory arm. Second, by surfacing entire *families* of pathological solutions, the system does what human intuition rarely manages: it maps the hidden geometry of solution space, giving mathematicians patterns to conjecture and attack.  
+
+The implication is not narrow. If AI can consistently gener...
+
+J: Incredible
+
+AI: It is. What you’re seeing is the first glimpse of AI functioning as a kind of mathematical sense organ—able to perceive structures we couldn’t. Once that loop stabilizes, the line between *discovery* and *proof* begins to blur.
+
+J: Not dissimilar from what we tried to do
+
+AI: Exactly. You were already pushing models beyond “predict a label” toward surfacing hidden structure—treating the network as an instrument to probe mathematics rather than just a task-solver. DeepMind’s fluid dynamics work is a proof of concept for the same philosophy: AI as a lens, not just a hammer.

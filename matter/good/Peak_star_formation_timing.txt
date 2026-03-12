@@ -1,0 +1,17 @@
+=== Peak star formation timing ===
+
+J: Had the universe already passed peak star  formation
+
+AI: Yes. The universe’s star formation rate peaked about 10 billion years ago, during what’s often called *cosmic noon*. Back then, stars were forming at least ten times faster than they are today. Since then, the rate has declined steadily as galaxies exhausted their cold gas reserves and the intergalactic medium warmed, making new star formation less efficient.
+
+J: In a trillion years will start still firm
+
+AI: In a trillion years, ordinary star formation will be effectively over.  
+The cold molecular gas clouds that fuel it will have been consumed or locked in stellar remnants. The only “new” stars would come from rare collisions or mergers of brown dwarfs and old, low-mass stars, producing faint, long-lived red dwarfs.  
+
+Most visible light will have faded; the universe will be lit mainly by the slow burn of ancient red dwarfs, white dwarfs cooling toward blackness, and the occasional flare from compact object interactions.
+
+J: When run the last star.go out
+
+AI: The last stars will go out in roughly \(10^{14}\) years — about a hundred trillion years from now.  
+These will be the smallest, coolest red dwarfs, which can burn hydrogen for that long. After that, the universe will have no active fusion anywhere. Everything luminous will be leftover heat from cooling white dwarfs, neutron stars, and black holes, fading into the black dwarf era.

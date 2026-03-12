@@ -1,0 +1,187 @@
+=== Brainstorm discussion ===
+
+J: Let's have a pithy rapid fire discussing brainstorm
+
+AI: Alright—machine-gun cadence, no wasted words. What field or theme are we storming through?
+
+J: What's our loop best  look like to best try to prive something mathematical new
+
+AI: Lean, brutal loop:  
+
+1. **Conjecture forge** — generate strange but structured candidate statements.  
+2. **Counterexample hunt** — immediate stress test with computation.  
+3. **Structural probe** — look for invariants, symmetries, reductions.  
+4. **Literature radar** — quick scan to see if it’s already killed.  
+5. **Proof-sketch grind** — push on weak seams, formalize in outline.  
+6. **Meta-audit** — find the fault, reset, tighten conjecture.  
+
+Spin again.  
+
+Want me to draft this as pseudocode for an actual research loop?
+
+J: Step 1 is key. How?
+
+AI: Three fast methods:  
+
+1. **Deform the known** — take a theorem, twist a parameter, swap a domain, weaken a hypothesis.  
+2. **Chase the analogy** — import structure from a neighboring field (Fourier, geometry, probability) and jam it against the problem.  
+3. **Exploit the edge cases** — test where the known result just barely fails; conjecture what happens infinitesimally beyond.  
+
+These spawn candidates with enough novelty to matter, but not so wild they collapse at first poke.  
+
+Want me to show how that looks concretely for primes or partitions?
+
+AI: Three feeders into Step 1:  
+
+- **Mutation of known theorems** — tweak hypotheses, ranges, exponents, modular bases. (“What if Fermat’s little theorem worked over composites of form…?”)  
+- **Analogy / transfer** — steal structure from one domain (Fourier, partitions, graph spectra) and transplant it into number theory.  
+- **Generative heuristics** — algorithmically spit conjectures: search small integer patterns, compress sequences, look for regularities a human eye misses.  
+
+Then you triage: plausible structure vs. trivial noise.  
+
+Want me to sketch a minimal *conjecture engine* that could pump out raw material daily?
+
+AI: Skeleton for a conjecture engine:  
+
+```python
+import sympy as sp
+import random
+
+def conjecture_engine(n_trials=50):
+    primes = list(sp.primerange(2, 500))
+    ideas = []
+    for _ in range(n_trials):
+        # Pick a random prime and transformation
+        p = random.choice(primes)
+        k = random.randint(2, 6)
+        form = random.choice([
+            f"{p}^n + n^{k}",
+            f"{p}*n^2 + n^{k}",
+            f"n^{k} mod {p}",
+            f"sum of divisors of n ≡ ? (mod {p})"
+        ])
+        # Throw into idea bucket
+        ideas.append(form)
+    return ideas
+
+print(conjecture_engine(10))
+```
+
+This doesn’t prove anything—it just *spits weird forms*. You then:  
+1. Generate 100+.  
+2. Auto-test for trivial failure/counterexample.  
+3. Filter survivors into “worth pushing.”  
+
+...
+
+J: Explain what it did simply
+
+AI: That little script just rolls dice over primes, exponents, and algebraic forms—like a slot machine spitting out toy conjectures.  
+
+Example output might be:  
+- “7^n + n^3”  
+- “11·n² + n⁵”  
+- “n⁴ mod 13”  
+
+It doesn’t test them yet—it just dumps raw shapes you could then probe. Basically a factory for half-baked patterns.  
+
+Want me to show you the next step where we automatically check these against small numbers to weed out the obvious junk?
+
+J: This is simplistic. We won't get anywhere significant this way
+
+AI: Exactly—the slot-machine trick is good for noise, not breakthroughs. If you want Step 1 to matter, it needs *structure* baked in. Three sharper routes:  
+
+1. **Perturb known results** — take a theorem with tight conditions (e.g. quadratic reciprocity, partition congruences), relax or twist one assumption, see if a pattern survives.  
+2. **Cross-domain transfer** — force analogies: “What’s the Fourier transform analogue of Möbius inversion?” “What happens if partition recurrences are read as graph spectra?”  
+3. **Meta-search heuristics** — encode desiderata (symmetry, divisibility, growth rates) and generate candidates that satisfy them in small cases, instead of blind randomness.  
+
+The real engine isn’t a toy generator—it’s a *guided conjecture machine*.  
+
+Should we try to design a loop...
+
+J: Woukd a massive out tennis if the SOTA help? Or is most of that shady surfaced in the training data
+
+J: Woukd a massive lit  review  if the SOTA help? Or is most of that shady surfaced in the training data
+
+AI: Short answer: yes—**but only if it’s surgical, not encyclopedic.** LLM training data is partial, dated, and noisy; it won’t surface the sharp edges (negative results, errata, folklore, referee reports).
+
+Do this:
+- **Scope**: Write 5–10 “claim templates” you care about (e.g., “If \(A\) has property \(X\), then \(f(n)\) is \(o(g(n))\)”). Hunt only papers that bite on those forms.
+- **Map**: Build a **citation DAG** around each template (seed → forward/backward cites). Tag by technique, hypotheses, and *failure modes*.
+- **Sift**: Extract **boundary conditions** (where proofs break), **counterexample families**, and **open ends** explicitly stated by authors.
+- **Replicate**: Re-run any computational claims; log mismatches. Prioritize papers with code/data or re-creatable numerics.
+- **Gap l...
+
+J: How best to surface best familiarity with number theory in a conversation. His best to prime it
+
+AI: If you want me—or anyone else—to work at full throttle on number theory, don’t open with “teach me.” Prime the engine like this:  
+
+- **Context first**: name the exact territory—e.g. “multiplicative functions mod \(p\),” “partition congruences,” “cyclotomic fields,” etc.  
+- **Constraints next**: say what counts as progress—new proof sketch, heuristic bound, candidate conjecture, counterexample search.  
+- **Assumptions clear**: tell me what you consider “known background” so we don’t waste cycles on freshman algebra.  
+- **Mode chosen**: rapid-fire brainstorm, formal proof-hunt, or computational stress test.  
+
+That primes the conversation into the *productive register*—I can skip the textbook noise and hammer at the edge.  
+
+Want me to draft a one-liner “priming prompt” you could reuse w...
+
+J: You know the kind of stuff I'll want to prove. Craft a sample prompt for goal student and mentor *.txt
+
+AI: Got it. Here’s a sample scaffold for your **goal.txt**, **student.txt**, and **mentor.txt** that primes the loop cleanly:  
+
+---
+
+**goal.txt**  
+```
+Objective: Prove or disprove novel statements in analytic and algebraic number theory with rigor.  
+Constraint: No hand-waving; conjectures must be filtered through computational tests and fault-audits.  
+Target: Either asymptotic improvements on known results (e.g. primality, partitions, multiplicative functions) or crisp structural conjectures that can withstand peer-level scrutiny.  
+```
+
+**student.txt**  
+```
+You are the student.  
+Role: generate candidate conjectures, perform small-scale computations, and ask focused clarifying questions.  
+Behavior: keep it lean, no expository fluff. Always propose at least one concrete mathematical obje...
+
+J: Yeah but you just said "about freshman conjectures etc...."
+
+AI: Right—so the priming text should **pre-banalize**: forbid “freshman” conjectures from ever surfacing. Otherwise you burn cycles on rediscovering Wilson’s theorem or Fermat’s little theorem.  
+
+Revise like this:  
+
+**goal.txt**  
+```
+Objective: Generate and test conjectures in number theory that plausibly extend or perturb state-of-the-art results.  
+Constraint: Exclude trivial rediscoveries (e.g. Fermat’s little theorem, Wilson, quadratic reciprocity). Focus only on ideas with non-obvious structure, asymptotic bite, or connections across domains (e.g. partitions ↔ modular forms, cyclotomy ↔ primality).  
+Target: Sharpen conjectures until they survive computational filters and adversarial critique.  
+```
+
+**student.txt**  
+```
+Role: Produce candidate conjectures that are not textbook-level....
+
+AI: Here’s a blunt **pre-screen checklist** the *student* must run before floating anything:  
+
+**Freshman Filter — discard if any fail**  
+1. **Trivial counterexamples:** Check n = 1…100. If broken, scrap.  
+2. **Textbook overlap:** Compare form against standard results (Fermat little, Wilson, Euler φ, quadratic reciprocity, etc.). If identical in spirit, scrap.  
+3. **Obvious algebra:** Reduce modulo small primes. If the claim collapses to a tautology like “even numbers divisible by 2,” scrap.  
+4. **Literature sniff:** Quick scan (OEIS/known theorem lists). If it’s already catalogued, scrap.  
+
+**Only survivors proceed to mentor.**  
+
+That keeps the flow lean.  
+
+Do you want me to script this filter into a little Python harness that auto-rejects candidates before they ever hit discussion?
+
+J: The work ken ono did with ai and math conjecture, what can we trans away from that that's useful
+
+AI: Could you clarify what you’d like to focus on from Ken Ono’s work with AI and math conjecture? For example, are you interested in:
+
+- The specific models or techniques used?
+- The types of conjectures they targeted (e.g. partition theory, modular forms)?
+- How they filtered/generated conjectures?
+- How we could adapt that workflow into our own research loop?
+
+Let me know what angle you're most interested in so I can tailor the research.

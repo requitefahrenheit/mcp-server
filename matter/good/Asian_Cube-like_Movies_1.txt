@@ -1,0 +1,57 @@
+=== Asian Cube-like Movies ===
+
+J: Is there an Asian version of the movie cube
+
+AI: Yes. There are a few Asian films that circle the same idea space as Cube, even if none are straight remakes.
+
+The closest match in spirit is entity["movie","The Incite Mill","Japanese film 2010"]. It traps a group of strangers in a sealed industrial maze with hidden rules and lethal consequences. The mechanics are simpler than Cube, but the social pressure and paranoia feel familiar.
+
+image_group{"query":["The Incite Mill 2010 film still","The Incite Mill maze scenes"]}
+
+Another strong parallel is entity["movie","Battle Royale","Japanese film 2000"]. The geometry is open rather than cubic, yet the structure is the same: strangers, an imposed system, rules that kill, and psychology doing most of the damage.
+
+If you stretch toward Korean cinema, entity["movie","The Platform","Span...
+
+J: There isn't a Japanese one called simply cube
+
+AI: Yes. There is.
+
+It’s literally titled entity["movie","Cube","Japanese film 2021"].
+
+It’s an official Japanese remake of the 1997 Canadian film. Same core setup. Strangers wake up in a deadly cube structure with shifting rooms and traps. The math logic and group dynamics are retained, with some tonal changes that lean more psychological.
+
+Reception was mixed. Faithful to a fault for some viewers. Others liked the restrained, clinical feel.
+
+So you weren’t misremembering. It exists, and the name really is that plain.
+
+J: Are there any steam options
+
+AI: I looked into where the Japanese *Cube* (the 2021 remake of the original 1997 film) is actually available. I didn’t find any official listing showing that the movie is offered on **Steam** as a purchasable or streamable title. Steam’s library is mostly games and a handful of films, but this one doesn’t seem to be on Steam’s service at the moment.
+
+What *is* available are a bunch of other streaming or rental options in the U.S., including things like Amazon Prime Video, free-with-ads services (The Roku Channel, Pluto TV), AsianCrush, Philo, and rentals on platforms like Apple TV or Fandango At Home. That list changes over time, and availability can differ by region, but between those you’re much more likely to find it than on Steam. citeturn0search7
+
+If you want to watch it specifically ...
+
+J: I meant stream
+
+AI: Yes, there are several places online where you can stream the Japanese *Cube* (titled *CUBE 一度入ったら、最後*). Availability depends on the service and your region, but here’s how people are watching it right now:
+
+You can stream it on **Netflix** in some regions, where it’s available as part of the subscription. citeturn0search22
+
+It’s also showing on **Hulu Japan** and **U-Next** (a Japanese streaming platform that often has a free trial). citeturn0search7turn0search5
+
+**Amazon Prime Video** carries it too, both for streaming if you have a Prime membership and sometimes with a free trial period. citeturn0search18
+
+Services like **Philo** in the U.S. list it as available to stream. citeturn0search10
+
+Some free services like **Tubi** have it too, though availability can change. cite...
+
+J: Get me the Amazon link
+
+AI: Here’s the Amazon page where you can stream the Japanese *Cube* (the 2021 remake):
+
+https://www.amazon.com/CUBE-Yasuhiko-Shimizu/dp/B0CPT88FRX citeturn0search0
+
+That link goes to the Prime Video listing for the movie. It’s available to **watch on Amazon Prime Video** in the U.S., and sometimes with ads or included in a Prime subscription depending on region. citeturn0search2
+
+If you open it on a device with Prime Video, you should be able to start streaming (or rent/buy if that option appears). citeturn0search0

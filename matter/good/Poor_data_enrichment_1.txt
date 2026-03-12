@@ -1,0 +1,140 @@
+=== Poor data enrichment ===
+
+J: I have a new project I want to work on. Are you ready?
+
+AI: I’m all ears. Lay it on me. What’s this new project about, and where do you want to start?
+
+J: Okay, we've got a data set. It's parallel data called the San Bernardino data. It's English to Spanish, right? Both sides are human. So, what I want to do is split them. So, on the one hand, I've got, let's call it the English source and the Spanish source. Follow me so far?
+
+AI: Absolutely, I’m with you. You want a clean separation—English in one file, Spanish in another. We can do that easily. How do you want to handle alignment, or is that not critical for now?
+
+AI: Got it. So we’ll
+
+J: Do you see how that makes sense?
+
+AI: It makes perfect sense. You’ll end up with both languages scored, and then you can isolate that bottom 10%—the hardest, roughest segments—so you know where the real quality issues lie. Once you’ve got that, we can figure out what to do next with them.
+
+J: So then what I want to do is, with each side, the English side and the Spanish side, which remember have a Sentinel score and the original human label associated with them, I want to translate them. So the English into Spanish, right, and the Spanish into English. So now I'll have source, translation, human label, Sentinel, as well as, in one sense, one direction it's English-Spanish, and the other direction it's Spanish-English.
+
+AI: So, in the end, you’ll have a neat table: each original segment, its translation, the human label, and the Sentinel score. That’ll let you compare how tough or flawed each segment was and how the translation handles it. Once that’s set, we can analyze what that tells us.
+
+J: And finally, what I want to do is to this 10% that's worst, I also, and now that I have a translation, I want to run MetricX on it. The idea being is that at the end we'll have source, target, MetricX, Sentinel, and original human label. And what I want to do is sort of do a sanity check. Does the MetricX agree with what the Sentinel believes? In other words, do both think that the translation is hard or that the source side in the case of Sentinel is hard and the source translation are hard on the MetricX side?
+
+AI: Exactly. By comparing those worst cases across Sentinel and MetricX, you’ll see if both align on what’s truly difficult. If they match, great—you’ve validated consistency. If not, you’ll know where these metrics diverge, and that might guide further refinement. In short: you’re cross-checking how well these metrics agree on what’s challenging.
+
+J: Perhaps I should have mentioned this at the top. What I really want to do is find English segments as well as Spanish segments that will be hard to translate and will result in translations that a normal human being would judge to be poor translations. Ultimately, we're going to send these English, Spanish, and Spanish-English translations to a human being and have them, you know, graded, good, adequate, poor. We're just hoping that they'll be poor so we don't waste their time. The reason I'm doing this is because we have very little true poor data with which either to trade models or evaluate.
+
+AI: Ah, that ties it all together. You're essentially curating a difficult subset so human reviewers don’t waste time on easy, decent translations. By leveraging Sentinel and MetricX to predict where the translation will likely fail, you maximize the chances that the human labels will indeed yield that scarce “poor” data. In the end, you’ll enrich your dataset with precisely what you need for training or evaluation.
+
+J: Thank you.
+
+AI: No problem! You’ve got a clear plan, and it makes sense. When you’re ready to dive into the actual data or need help refining the steps, I’m here to keep things on track.
+
+J: Now c step by step let it out in a list (lettered not numbered)
+
+AI: A. Start from the parallel San Bernardino data (EN ↔ ES), keep any existing human label on each pair, and split into two plain lists: English segments and Spanish segments.
+
+B. Run Sentinel on the English list (as src) and attach a Sentinel score to each English segment. Do the same for the Spanish list and attach a Sentinel score to each Spanish segment.
+
+C. For each language side separately, take the bottom 10% by Sentinel score (worst predicted “hard to translate / likely to yield poor outcomes”), and keep the corresponding metadata (segment text, Sentinel score, original human label, and an ID so you can trace back).
+
+D. Translate the English bottom-10% into Spanish, and translate the Spanish bottom-10% into English. Keep a record per row: source segment, translation, source-side Senti...
+
+J: Again but a little more "lay"
+
+AI: A. Take the San Bernardino parallel data and split it into two simple lists: one with just the English sentences, one with just the Spanish sentences. Keep the original human label attached to each sentence.
+
+B. Run Sentinel on the English list and give every English sentence a Sentinel score. Do the same for the Spanish list so every Spanish sentence also has a Sentinel score.
+
+C. On each side by itself, pick out the bottom 10% by Sentinel score. These are the sentences Sentinel thinks will be hardest to translate. Keep their text, Sentinel score, and original human label.
+
+D. Translate those hard English sentences into Spanish, and translate those hard Spanish sentences into English. For each one, keep the source sentence and its translation together.
+
+E. Run MetricX on each translated p...
+
+J: will this use a gpu if it finds one?
+#!/usr/bin/env python3
+
+import json
+import sys
+
+from sentinel_metric import download_model, load_from_checkpoint
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        print(f"usage: {sys.argv[0]} <segments.txt>", file=sys.stderr)
+        sys.exit(1)
+
+    infile = sys.argv[1]
+
+    with open(infile, "r", encoding="utf-8") as f:
+        lines = [line.rstrip("\n") for line in f if line.strip()]
+
+    if not lines:
+        print("empty input file", file=sys.stderr)
+        sys.exit(1)
+
+    model_path = download_model("Prosho/sentinel-src-24")
+    model = load_from_checkpoint(model_path)
+
+    chunk_size = 100
+
+    for start in range(0, len(lines), chunk_size):
+        chunk_lines = lines[start : start + chunk_size]
+        data = [{"src": line} for line in chunk_lines]
+
+        output = model.predict(data, batch_size=chunk_size)
+
+        if isinstance(output, list):
+            for line, item in zip(chunk_lines, output):
+                print(json.dumps({"src": line, "metrics": item}, ensure_ascii=False), flush=True)
+
+        elif isinstance(output, dict) and output and all(isinstance(v, list) for v in output.values()):
+            n = min(len(chunk_lines), min(len(v) for v in output.values()))
+            for i in range(n):
+                row = {"src": chunk_lines[i]}
+                for k, v in output.items():
+                    row[k] = v[i]
+                print(json.dumps(row, ensure_ascii=False), flush=True)
+
+        else:
+            print(json.dumps({"chunk_start": start, "output": output}, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()
+
+AI: Short answer: probably yes, but it depends on how `load_from_checkpoint` is written.
+
+In your script, you never specify a device. There is no `.to("cuda")`, no `device=` argument, nothing explicit. So device selection is entirely delegated to the Sentinel code.
+
+In most modern PyTorch-based setups, the usual pattern inside `load_from_checkpoint` is something like: check `torch.cuda.is_available()`, move the model to CUDA if true, otherwise stay on CPU. If Sentinel follows that pattern, then it will use a GPU automatically when one is visible.
+
+If Sentinel instead hard-codes CPU, or requires an explicit flag, then it will stay on CPU no matter what hardware is present. Your script does not override that either way.
+
+Two concrete ways to tell, without guessing:
+Run once and watch `nvidia-smi...
+
+J: how can i list all avialle conda env
+
+AI: Run this:
+
+conda env list
+
+You can also do:
+
+conda info --envs
+
+Both show the same thing: all environments, with the currently active one marked by an asterisk.
+
+If conda itself is not on your PATH, you may need to activate base first:
+
+source ~/miniconda3/bin/activate
+
+or wherever your conda install lives.
+
+J: what do i need to pip install:
+  File "/.auto/home7a/jfischer/sentinel/find-worst/./judge-as-available.py", line 6, in <module>
+    from sentinel_metric import download_model, load_from_checkpoint
+ModuleNotFoundError: No module named 'sentinel_metric'

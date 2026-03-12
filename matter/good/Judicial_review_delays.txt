@@ -1,0 +1,49 @@
+=== Judicial review delays ===
+
+J: What the fuck is going on with judicial review of trump using national guard and active military in states that don't want them. Why is it taking so long
+
+AI: Could you clarify a few things so I can look into this more precisely:
+
+1. Are you referring to a specific ongoing case or legal challenge regarding Trump’s use of the National Guard or active-duty military during his presidency (e.g., Lafayette Square 2020), or a current legal matter as of 2025?
+2. Are you asking about the general legality of a president deploying military forces to states over state objections, or about judicial delays in a particular case?
+3. Any particular court (federal district, appellate, or Supreme Court) or geographic region you’re referring to?
+
+Let me know which angle you want explored and I’ll dig in from there.
+
+J: Any and all
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Understood. I’ll investigate all recent and ongoing judicial reviews related to Donald Trump’s use—or attempted use—of the National Guard or active-duty military forces in U.S. states, particularly in instances where state governments opposed such deployment. This will include any relevant cases, legal opinions, delays in adjudication, and constitutional debates around the limits of presidential authority in this area. I’ll get back to you with a detailed report.",
+  "title": "Judicial Review of Trump's Use of Military in States That Opposed Deployment",
+  "prompt": "Investigate any and all recent or ongoing judicial reviews, legal cases, or rulings regarding Donald Trump's use or attempt...
+
+AI: Understood. I’ll investigate all recent and ongoing judicial reviews related to Donald Trump’s use—or attempted use—of the National Guard or active-duty military forces in U.S. states, particularly in instances where state governments opposed such deployment. This will include any relevant cases, legal opinions, delays in adjudication, and constitutional debates around the limits of presidential authority in this area. I’ll get back to you with a detailed report.
+
+AI: # Donald Trump’s Deployment of Troops to U.S. States – Legal Challenges and Timeline
+
+## Background: Presidential Authority vs State Consent
+
+Under the U.S. Constitution and federal law, the President has limited authority to deploy military forces domestically. The **Insurrection Act** (now codified in statutes like 10 U.S.C. § 251-255 and related provisions) allows the President to federalize National Guard units or use active-duty troops **only in extreme circumstances** – for example, to suppress an insurrection or if local authorities are unable or unwilling to enforce federal law【5†L139-L147】【5†L162-L165】. Absent such conditions, the **Posse Comitatus Act (1878)** generally **forbids using federal military forces as domestic law enforcement**. National Guard troops under state contro...
+
+AI: Here’s the TL;DR:
+
+- Trump has ordered National Guard and active-duty troops into states (California, D.C., Oregon) without the governors’ consent, claiming insurrection or “rebellion” under 10 U.S.C. § 12406.  
+- States (and D.C.) have sued, arguing these deployments violate the Posse Comitatus Act (federal troops can’t act as police), state sovereignty, and constitutional limits on executive power.  
+- In California, a federal judge already ruled Trump’s L.A. deployment illegal and enjoined future use of troops as law enforcement.  
+- In D.C. and Oregon, courts are still deciding whether to block Trump’s deployments.  
+- It’s taking time because these are novel constitutional issues, courts are cautious, appeals and stays slow enforcement, and the government is pushing for maximum discre...
+
+J: Well where the fuxk is it. Even will our go to scotus
+
+AI: Nothing in the cases so far guarantees an immediate SCOTUS showdown. Here’s where things stand and why it hasn’t gone “to the Supreme Court” yet:
+
+---
+
+## Where Things Are Now
+
+- In **Newsom v. Trump** (California), the Ninth Circuit has **stayed** the district court’s ruling and is reviewing the merits. citeturn0search0turn0search4turn0search12turn0search28  
+- The Trump administration is appealing, but the appeals process is still ongoing. citeturn0search12turn0search0turn0search8turn0search28turn0search8turn0search10  
+- In D.C., a lawsuit is ongoing; no final injunction yet. citeturn0search11turn0search13turn0search16  
+- In Oregon, a TRO request is pending; the district judge has not issued a ruling (or it’s very recent) citeturn0news22turn0news21turn0search16t...

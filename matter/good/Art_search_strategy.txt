@@ -1,0 +1,33 @@
+=== Art search strategy ===
+
+J: I'm trying to find an art work :
+Here are all the details you’ve mentioned about the painting:
+
+1. **A rooster with a horse’s head** - a distinctive hybrid creature
+1. **A general with medals** - you think there are medals
+1. **The general is in bed**
+1. **The style is not realistic** (non-realistic)
+1. **Painted within the last 50 years** (so after 1975)
+1. **Not by Marc Chagall**
+1. **Used in an article in “The Sciences” magazine**
+1. **The title is something like “Where Have You Gone Dreamer of Secrets”**
+1. **From the 1990s** (you think)
+
+These are all the specific details you’ve provided about the painting you’re looking for.​​​​​​​​​​​​​​​​
+
+AI: Good—those constraints narrow it. Two actionable pivots:
+
+1) The hybrid you remember maps to the classical **hippalectryon** (horse–rooster). Use that exact term in searches and catalog queries. Start with the *The Sciences* digital archive (NYAS/Wiley) for the 1990s issues; access is online and browsable by volume/issue. citeturn12search3turn4view0
+
+2) Likely illustrator short-list, based on style + the magazine’s commissions then: **Brad Holland** (surreal generals, medals, bed scenes aren’t unusual in his editorial work) and **Anita Kunz** (non-realist, hybrid iconography, frequent 90s commissions). Holland’s portfolio index (“Such Stuff as Dreams,” “Editorial”) is searchable; scan for military/bedding motifs. citeturn3search11turn3search5
+
+Tactical query set to run verbatim in ...
+
+J: Yeah hit it
+
+AI: Here’s the needle:
+
+- **Wade Schuman** had a multi-page art feature in *The Sciences*, **May/June 1998**, explicitly cited as “pp. 40–42.” That puts him inside your time window, inside that magazine, doing allegorical animal–human work that tracks your memory. citeturn9search4turn9search1  
+- Schuman also showed in **“Art from *The Sciences*”** at the New York Academy of Sciences soon after, which corroborates the connection between his paintings and that magazine’s image plates. citeturn6view0  
+- His catalog/biography confirms the *The Sciences* credit and shows the right visual vocabulary (surreal hybrids, uniformed or symbol-laden figures, domestic interiors). The Sordoni catalog has the CV and tondo works from that period. citeturn5view2turn3view2  
+- The NYAS page confirms...

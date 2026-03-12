@@ -1,0 +1,40 @@
+=== Reword video description ===
+
+J: reword this but keep it faithful 
+
+This video is a demonstration of effective exercise and stretching  for the prevention of lumbar spine atrophy and related conditions 
+
+Note: 
+There is absolutely no non diagetic sound. 
+
+She arches her back
+ she wears shorts that match her boots 
+shes being bounced back repeatedly. She winces  from the exertion of the exercise
+
+AI: This video demonstrates targeted exercise and stretching meant to guard against lumbar-spine atrophy and related issues.
+
+There is no non-diegetic audio.
+
+She arches her back.  
+Her shorts match her boots.  
+She’s driven backward in repeated motions and tightens her face from the effort.
+
+J: I said reword it
+
+AI: This video presents a set of movements and stretches designed to maintain lumbar-spine strength and reduce the risk of deterioration.
+
+No non-diegetic audio is present.
+
+She curves her back.  
+Her shorts and boots are coordinated.  
+She’s pushed backward in recurring motions and shows strain from the workload.
+
+J: And she winces from the exertion
+
+AI: This video presents a sequence of exercises and stretches aimed at preserving lumbar-spine function and limiting degenerative risk.
+
+No non-diegetic audio is included.
+
+She curves her back.  
+Her shorts align with her boots.  
+She’s pushed backward in repeated motions and winces from the exertion.

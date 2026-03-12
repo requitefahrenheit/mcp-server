@@ -1,0 +1,107 @@
+=== File splicing script ===
+
+J: i have two files: 
+Send me the latesr Product Alerts for party decoration products Sign up for Product Alert e-mail updates - FREE
+Technologies explorer highly means cources in the system of members on a version.
+Response to assist patients every day shipping status of erectile dysfunction.
+This would not interfere with commerce or other legitimate uses but will cut off the terrorist's tactical communications.
+Just 7% of women in the WHI study were taking statins in the analysis, but today that number would be significantly higher, making the potential risk of diabetes at the population level much more widespread.
+A touch of class UML is a powerful language for capturing the different aspects of a system.
+mellaril asda cost services auto online thorazine haldol shop analakely
+ter all, I assumed that all products from that company would have the same affect on my skin.
+Uploading is particularly troublesome because it not only introduces infringing items into the stream of commerce, but also enables further infringement of the works.
+You may drink liquids shortly before and after taking a remedy.
+
+==> kor-150k <==
+파티 장식 제품에 대한 latesr 제품 알림 보내기 제품 알림 이메일 업데이트 - 무료 
+Technologies Explorer는 버전 구성원 시스템의 코스를 의미합니다. 
+발기 부전의 매일 배송 상태 환자를 돕기 위한 반응. 
+이것은 상업 또는 기타 합법적인 사용을 방해하지는 않지만 테러리스트의 전술적 통신을 차단합니다. 
+WHI 연구에 참여한 여성의 7 %만이 스타틴을 분석하고 있었지만 오늘날 그 수치는 현저히 높아 인구 수준에서 당뇨병의 잠재적 위험이 훨씬 더 널리 퍼졌습니다. 
+UML 클래스는 시스템의 다양한 측면을 캡처하는 강력한 언어입니다. 
+mellaril asda 비용 서비스 자동 온라인 thorazine haldol shop analakely 
+나는 그 회사의 모든 제품이 내 피부에 똑같은 영향을 줄 것이라고
+ 
+i need to take them and splice them together into one file like this:
+
+{"source": "In addition to manipulation, the treatment plan may also include mobilization, massage or rehabilitative exercises.", "hypothesis": "Förutom manipulation kan behandlingsplanen innefatta mobilisering, massage eller rehabiliterande övningar eller något annat."}
+{"source": "Displays or hides the toolbar icons in the window.", "hypothesis": "Visar eller döljer verktygsfältsikonerna i fönstret."}
+{"source": "At this time it sounds like BlogEngine is the best blogging platform out there right now. (from what I've read) Is that what you're using on your blog?", "hypothesis": "För närvarande ser det ut som BlogEngine är den bästa blogging plattformen ute just nu.(från vad jag läst) Är det vad du använder på din blogg?"}
+
+where "source" comres from the first file and "hypothesis" comes from the second. The files are parallel
+
+J: i have two files: 
+Send me the latesr Product Alerts for party decoration products Sign up for Product Alert e-mail updates - FREE
+Technologies explorer highly means cources in the system of members on a version.
+Response to assist patients every day shipping status of erectile dysfunction.
+This would not interfere with commerce or other legitimate uses but will cut off the terrorist's tactical communications.
+Just 7% of women in the WHI study were taking statins in the analysis, but today that number would be significantly higher, making the potential risk of diabetes at the population level much more widespread.
+A touch of class UML is a powerful language for capturing the different aspects of a system.
+mellaril asda cost services auto online thorazine haldol shop analakely
+ter all, I assumed that all products from that company would have the same affect on my skin.
+Uploading is particularly troublesome because it not only introduces infringing items into the stream of commerce, but also enables further infringement of the works.
+You may drink liquids shortly before and after taking a remedy.
+
+==> kor-150k <==
+파티 장식 제품에 대한 latesr 제품 알림 보내기 제품 알림 이메일 업데이트 - 무료 
+Technologies Explorer는 버전 구성원 시스템의 코스를 의미합니다. 
+발기 부전의 매일 배송 상태 환자를 돕기 위한 반응. 
+이것은 상업 또는 기타 합법적인 사용을 방해하지는 않지만 테러리스트의 전술적 통신을 차단합니다. 
+WHI 연구에 참여한 여성의 7 %만이 스타틴을 분석하고 있었지만 오늘날 그 수치는 현저히 높아 인구 수준에서 당뇨병의 잠재적 위험이 훨씬 더 널리 퍼졌습니다. 
+UML 클래스는 시스템의 다양한 측면을 캡처하는 강력한 언어입니다. 
+mellaril asda 비용 서비스 자동 온라인 thorazine haldol shop analakely 
+나는 그 회사의 모든 제품이 내 피부에 똑같은 영향을 줄 것이라고
+ 
+i need to take them and splice them together into one file like this:
+
+{"source": "In addition to manipulation, the treatment plan may also include mobilization, massage or rehabilitative exercises.", "hypothesis": "Förutom manipulation kan behandlingsplanen innefatta mobilisering, massage eller rehabiliterande övningar eller något annat."}
+{"source": "Displays or hides the toolbar icons in the window.", "hypothesis": "Visar eller döljer verktygsfältsikonerna i fönstret."}
+{"source": "At this time it sounds like BlogEngine is the best blogging platform out there right now. (from what I've read) Is that what you're using on your blog?", "hypothesis": "För närvarande ser det ut som BlogEngine är den bästa blogging plattformen ute just nu.(från vad jag läst) Är det vad du använder på din blogg?"}
+
+where "source" comres from the first file and "hypothesis" comes from the second. The files are parallel
+
+AI: Here's a script that splices the two files line-by-line into the JSONL format you described.
+
+Assuming your English and Korean lines are stored in separate text files—let’s call them `source.txt` and `hypothesis.txt`—you can run the following Python code:
+
+```python
+import json
+
+# Replace with your actual file paths
+source_file = "source.txt"
+hypothesis_file = "hypothesis.txt"
+output_file = "spliced.jsonl"
+
+with open(source_file, encoding='utf-8') as f_src, open(hypothesis_file, encoding='utf-8') as f_hyp, open(output_file, 'w', encoding='utf-8') as f_out:
+    for src_line, hyp_line in zip(f_src, f_hyp):
+        src_line = src_line.strip()
+        hyp_line = hyp_line.strip()
+        if src_line and hyp_line:
+            json_line = json.dumps({"source": src_line, "hypothesis": hyp_line}, e...
+
+J: use sys.arg for all the input and output
+
+AI: Here’s the full, standalone Python script that uses `sys.argv` to take command-line arguments for the source, hypothesis, and output file:
+
+```python
+import sys
+import json
+
+if len(sys.argv) != 4:
+    print("Usage: python splice_parallel.py <source_file> <hypothesis_file> <output_file>")
+    sys.exit(1)
+
+source_file = sys.argv[1]
+hypothesis_file = sys.argv[2]
+output_file = sys.argv[3]
+
+with open(source_file, encoding='utf-8') as f_src, \
+     open(hypothesis_file, encoding='utf-8') as f_hyp, \
+     open(output_file, 'w', encoding='utf-8') as f_out:
+
+    for src_line, hyp_line in zip(f_src, f_hyp):
+        src_line = src_line.strip()
+        hyp_line = hyp_line.strip()
+
+        if src_line and hyp_line:
+            json_line = json.dumps({"source": src_line, "hypothesis": hyp_line}, ensure_...

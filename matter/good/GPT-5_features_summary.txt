@@ -1,0 +1,52 @@
+=== GPT-5 features summary ===
+
+J: What are new things the 5.0 model can do
+
+AI: You asked: *“What are new things the 5.0 model can do.”* You meant GPT-5, released early August 2025—here’s what it actually brings. No fluff, just straight impact:
+
+---
+
+##  GPT-5’s Upgrades
+
+### 1. Unified, Smarter Architecture
+GPT-5 replaces the need to pick between models (like GPT-4o or Turbo). Under the hood, it routes tasks to specialized sub-models—fast paths or deeper thinkers—optimizing for accuracy, complexity, and intent. Users don’t choose, the system does it for you.citeturn0news21turn0search27
+
+### 2. Reasoning Beyond Speed
+“Test-time compute” lets GPT-5 spend more resources when needed, enhancing its reasoning on tough problems—math, logic, code. This is its first public deployment of that tech.citeturn0news18turn0search27  
+Benchmarks show leaps in structured reaso...
+
+J: Based on what you know of my interests, find something in the internet id be unlikely to find myself that will interest me
+
+AI: Here’s something off your regular radar: a remarkable convergence of art, ecology, and advocacy that likely slipped under most creative radars—but it stands out.
+
+---
+
+##  TBA21 Thyssen-Bornemisza Art Contemporary: Where Ocean, Art & Science Collide
+
+**TBA21** is a contemporary art foundation based in Madrid, operating at a radical intersection of art, environmental activism, and scientific inquiry. Its initiatives push boundaries in ways even seasoned creative thinkers might overlook.citeturn0search24
+
+### Highlights you’d actually notice—with a glance:
+- **Ocean Space (Venice)**: A converted church transformed into a dynamic art and advocacy hub, presenting work grounded in marine ecosystems and ecologies.citeturn0search24
+- **Underwater Sculpture Park**: Artist Claudia Comte’s ins...
+
+AI: I tracked down something that resonates with your interests but lands well outside typical discovery zones:
+
+---
+
+### **Mackerelmedia Fish** — A Glitchy ARG Dive into the Web’s Nostalgia and Aberration
+
+**What it is:**  
+An experimental, browser-based alternate-reality game by Nathalie Lawhead. It functions like a poetic scavenger hunt through dying Internet culture: abandoned directories, fragmented projects, playful misdirections, all stitched into a bizarre, interactive storytelling experience. It’s part game, part digital archaeology, part surreal art exhibition.citeturn0search24
+
+**Why it matters:**  
+- **Obscure form meets digital decay**: The game unfolds across open .htaccess directories and hidden web corners. It makes the Internet's fragility and cultural memory into something...
+
+J: In agent mode what can you  do
+
+J: We've talked about a lot of movies
+
+AI: Yes—we’ve covered everything from *Ronin* and *Miracle Mile* to European sci-fi and Korean horror, plus one-off queries about actors, specific scenes, and even which films use Curtis Mayfield’s “Move On Up.” We’ve also detoured into surrealist filmmakers, intermission visuals, and niche arthouse titles.  
+
+If you want, I can compile a full index of every movie we’ve discussed, grouped by theme or era, so you have a quick-reference list.
+
+AI: I’ve compiled the list of movies we’ve discussed, grouped by theme. You can review them in the table to see all titles and categories.

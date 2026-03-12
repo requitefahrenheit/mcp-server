@@ -1,0 +1,59 @@
+=== Documentary summary aliens ===
+
+J: Summarize. https://www.theguardian.com/film/2025/nov/22/age-of-disclosure-documentary-aliens?CMP=Share_iOSApp_Other
+
+AI: Here’s a summary of the entity["movie", "The Age of Disclosure", 0] documentary, as reviewed by *The Guardian*:
+
+---
+
+**What it is**  
+The film, directed by entity["people","Dan Farah",0], argues that the U.S. government has long suppressed evidence of extraterrestrial life and unidentified anomalous phenomena (UAPs). citeturn0view0  
+Its focal point is the claim that senior military and intelligence figures are now breaking their silence. citeturn0view0
+
+---
+
+**Key participants**  
+- entity["people","Luis Elizondo",0], former Pentagon official involved in the Advanced Aerospace Threat Identification Program (AATIP), appears as both narrator and executive producer. citeturn0view0  
+- entity["people","Jay Stratton",0], a defense official, says he has “seen with [his] ow...
+
+J: Who is on the record? What is their level of reliability
+
+AI: Here’s a breakdown of some of the main people “on the record” in entity["movie", "The Age of Disclosure", 0] (2025) and how I assess their reliability — you may use this as a scaffold rather than treating it like definitive judgment.
+
+---
+
+### Key figures & claims  
+1. **entity["people", "Luis Elizondo", 0]** (often styled “Lue Elizondo”)  
+   - Former U.S. Defense Department official, claimed involvement with the entity["organization", "Advanced Aerospace Threat Identification Program", 0] (AATIP). citeturn0search16turn0search0turn0search5turn0search9turn0search1  
+   - In the film he alleges a covert program (since 1947) to recover and reverse-engineer non-human craft, including “non-human bodies”. citeturn1news18turn0news11turn1search9turn1search3  
+   - The film p...
+
+J: Ego are highest ranking military personel interviewers
+
+AI: Here are some of the **highest-ranking military/intelligence officials** on the record in entity["movie","The Age of Disclosure",0], along with an assessment of their status and reliability:
+
+| Name | Rank / Role | Claim in film | Reliability commentary |
+|---|------------|--------------|------------------------|
+| entity["people","James R. Clapper Jr.",0] – Lt Gen (ret), former Director of National Intelligence | Appears among interviewees. citeturn0search1turn0search2turn0search4turn0search6 | Very high-level official; provides institutional weight to the film. | Reliable in terms of office held. But his presence alone doesn’t verify the extraordinary claims (non-human craft, etc.) made by others. |
+| entity["people","Jay Stratton",0] – described as former defense official...
+
+AI: I couldn’t locate a fully verified **complete list** of all 34 interviewees in entity["movie","The Age of Disclosure",0], but I found enough publicly-reported names and roles to give you a working table of some of the major figures, their credentials, their claims, and reliability notes. Use it as a starting point — we’ll need further sourcing for blank spots.
+
+| Name | Role / Rank | Claim(s) made in film* | Reliability notes |
+|------|-------------|------------------------|------------------|
+| entity["people","Lue Elizondo",0] | Former DoD official (claimed to be in entity["government_program","AATIP",0]) | Narrator; alleges long-running U.S. program to investigate/reverse engineer non-human craft. citeturn0search1turn0news12turn0news10 | His official involvement in AATIP h...
+
+AI: Short version: nobody has published an official, exhaustive list of all 34, but between Guardian, Rotten Tomatoes, reviews, and the SXSW/Reddit crowd we can reconstruct the main players and how much weight to give them.
+
+---
+
+### 1. What we can *actually* see
+
+Open sources agree on the structure:
+
+- 34 current/former US government, military, and intel officials in total. citeturn0search5turn5search0  
+- A core “inner circle” that keeps being named across *Guardian*, Variety/Hollywood Reporter, PR, and fan reconstructions. citeturn5search0turn0search1turn0search25  
+
+There is **no public, studio-released roster of all 34** and the one good transcript site is currently 403-blocked, so a truly complete list is not derivable from open web right now. citeturn0search12  
+
+So the hone...

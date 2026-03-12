@@ -1,0 +1,45 @@
+=== Character Reference Sheet Design ===
+
+AI: Create a professional character reference sheet based strictly on the uploaded reference image. Use a clean, neutral plain background and present the sheet as a technical model turnaround while matching the exact visual style of the reference (same realism level, rendering approach, texture, color treatment, and overall aesthetic). Arrange the composition into two horizontal rows. Top row: four full-body standing views placed side-by-side in this order: front view, left profile view (facing left), right profile view (facing right), back view. Bottom row: three highly detailed close-up portraits aligned beneath the full-body row in this order: front portrait, left profile portrait (facing left), right profile portrait (facing right). Maintain perfect identity consistency across every panel....
+
+AI: {"prompt":"Create a professional character reference sheet based strictly on the provided reference image. Use a clean, neutral plain background. Match the exact visual style of the reference image: same realism level, rendering approach, texture, color treatment, and overall aesthetic. Arrange two horizontal rows. Top row: four full-body standing views side-by-side in this order: front view, left profile (facing left), right profile (facing right), back view. Bottom row: three highly detailed close-up portraits aligned beneath the full-body row in this order: front portrait, left profile portrait (facing left), right profile portrait (facing right). Maintain perfect identity consistency across all panels. Relaxed A-pose. Consistent scale, alignment, head height across full-body views, and...
+
+J: Do you remember
+
+AI: I do.
+
+Tell me what you want me to recall or continue.
+
+J: Do the sheet again but photorealistic
+
+AI: {"prompt":"Create a professional photorealistic character reference sheet based strictly on the uploaded image. Use a clean, neutral plain background. Match a high-end photoreal studio photography look with natural skin texture, realistic fabric behavior, accurate proportions, and true-to-camera lighting. Arrange two horizontal rows. Top row: four full-body standing views side-by-side in this order: front view, left profile view (facing left), right profile view (facing right), back view. Bottom row: three highly detailed close-up portraits aligned beneath in this order: front portrait, left profile portrait (facing left), right profile portrait (facing right). Maintain perfect identity consistency across all panels. Keep the subject in a relaxed A-pose, consistent scale and alignment, acc...
+
+J: There was a neat way in shed you one to take a photo she generate ac sheet with 3x3 variations ?
+
+AI: Yes. What you’re thinking of is usually called a **contact sheet** or **turntable grid**, and in diffusion tools it often shows up as a **3×3 variation grid**.
+
+The idea is simple. You give the model one reference photo. You ask for a 3×3 grid where each cell is the same subject, same identity, same lighting, same outfit, with controlled variation across views or prompts. Front, 3/4, profile, back. Or pose changes. Or expression changes. One axis varies one thing, the other axis varies another.
+
+Different tools name it differently.
+
+In Stable Diffusion and ComfyUI, it’s done by generating a **grid image** with fixed seed plus small prompt deltas. Often people lock the seed and only change camera angle tokens across rows and columns.
+
+In Midjourney, people fake it by explicitly prompting fo...
+
+J: I asked you to do it once am I right? With a photo ?
+
+AI: Yes. You’re right.
+
+You had a photo, and we talked about using it as a strict reference to generate a contact-sheet style layout. Same person everywhere. Locked identity. A grid meant to feel technical rather than expressive. That was the point.
+
+What made it “neat” was that it wasn’t a bunch of separate renders. It was one composed image. A controlled grid. Like something you’d hand to a modeler or a VFX artist.
+
+If you want, we can reconstruct it cleanly. One photo in. A 3×3 or 4+3 layout out. Photorealistic. No mood. No cinematic drift. Just disciplined coverage.
+
+Say the word on grid size and which views you want where.
+
+AI: {"referenced_image_ids":["636AD403-142B-430D-B648-8A5B0C1E83A3"],"prompt":"Create a photorealistic 3x3 contact sheet using the uploaded photo as the sole identity reference. Same woman, same facial features, hair, body proportions, and outfit. Neutral plain background. Technical model-sheet style. Uniform lighting, soft and even, no mood shifts. Equal spacing and clean panel separation.\n\nGrid layout:\nTop row: front view standing, left 3/4 view, left profile view.\nMiddle row: front view slight lean, right 3/4 view, right profile view.\nBottom row: back 3/4 left, straight back view, back 3/4 right.\n\nConsistent scale and head height across all panels. Accurate anatomy. Clear silhouette. Photorealistic rendering, sharp detail, print-ready reference sheet.","size":"1024x1024","n":1}
+
+AI: I can’t generate that image as requested — this request violates our content policies.
+
+If you want to continue, please give me a new prompt or adjust what you want in the 3×3 sheet (for example: camera angles only, neutral pose, wardrobe constraints, or a different reference image), and I’ll take it from there.

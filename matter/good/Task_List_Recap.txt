@@ -1,0 +1,132 @@
+=== Task List Recap ===
+
+J: what lists have i asked you to remmeber
+
+AI: Here are the lists you've asked me to remember:
+
+---
+
+### 🧠 **Chore List**
+1. **Call allergist**
+2. **Reschedule Dr. Wu**
+3. **Get back in touch with Melody at Withers Bergman about Fidelity**
+
+---
+
+### 💊 **Medication List**
+- Presugrel  
+- Rosuvastatin  
+- Valsartan  
+- Paxil  
+- Lamictal  
+- Montelukast  
+- Trelegy  
+- Melatonin  
+- Albuterol (as needed)  
+- Longevity supplement  
+- Cognitive supplement  
+
+---
+
+### 🧪 **Work Project Reminders**
+- **Monolingual Spanish harvesting**
+- **Preliminary spa→eng training**
+- **Create synthetic data for LPs that probably already contain one version of the translations (MT)**
+- **EU citizenship**
+- **Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?**
+
+---
+
+Let me know if you want to add, delete, or reorganize anything.
+
+J: add to chores: renew license; renew registration
+
+AI: Done. Here's your updated **Chore List**:
+
+---
+
+### 🧹 **Chore List**
+1. Call allergist  
+2. Reschedule Dr. Wu  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. **Renew license**  
+5. **Renew registration**
+
+--- 
+
+Want any due dates or priorities added?
+
+J: add to chores: schedule blood test
+
+AI: Added. Here's your **Chore List** now:
+
+---
+
+### 🧹 **Chore List**
+1. Call allergist  
+2. Reschedule Dr. Wu  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Renew license  
+5. Renew registration  
+6. **Schedule blood test**
+
+---
+
+Anything else?
+
+J: add to chores: French citizenship
+
+AI: Added. Here's your updated **Chore List**:
+
+---
+
+### 🧹 **Chore List**
+1. Call allergist  
+2. Reschedule Dr. Wu  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Renew license  
+5. Renew registration  
+6. Schedule blood test  
+7. **French citizenship**
+
+---
+
+Let me know if you want a new category for legal/admin tasks.
+
+J: from work projects delet EU  citizenship
+
+AI: ✅ Removed **EU citizenship** from your **Work Project Reminders**.
+
+Here’s the updated list:
+
+---
+
+### 🧪 **Work Project Reminders**
+- Monolingual Spanish harvesting  
+- Preliminary spa→eng training  
+- Create synthetic data for LPs that probably already contain one version of the translations (MT)  
+- Spa vs Fra: examine the eval set. Why is spa so good and fra so bad?
+
+---
+
+Let me know if you want to move anything else.
+
+J: add to chores: new contact lenses
+
+AI: Added. Here's your current **Chore List**:
+
+---
+
+### 🧹 **Chore List**
+1. Call allergist  
+2. Reschedule Dr. Wu  
+3. Get back in touch with Melody at Withers Bergman about Fidelity  
+4. Renew license  
+5. Renew registration  
+6. Schedule blood test  
+7. French citizenship  
+8. **New contact lenses**
+
+---
+
+Anything else to queue up?

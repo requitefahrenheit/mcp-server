@@ -1,0 +1,25 @@
+=== Openclaw Claudebot Hype ===
+
+J: What's real and what's hype about openclaw/claudebot/moltbook etc?
+
+AI: Could you share a bit more about what you'd like to know regarding openclaw, claudebot, moltbook, and similar tools? For example, are you interested in their capabilities, how they compare to each other, whether they're scams or genuinely useful, or how widely they're adopted? Any context helps—especially whether you're coming at this from a technical, user, or critical perspective.
+
+J: Any and all
+
+AI: Alright. I’ll look into openclaw, claudebot, moltbook, and similar tools to figure out what they actually do, how they work, and whether there's real value or just hype. I’ll check if they’re widely used, how people are talking about them, and whether there are credible use cases or signs of snake oil.
+
+I’ll get back to you with what I find.
+
+AI: {
+  "task_violates_safety_guidelines": false,
+  "user_def_doesnt_want_research": false,
+  "response": "Alright. I’ll look into openclaw, claudebot, moltbook, and similar tools to figure out what they actually do, how they work, and whether there's real value or just hype. I’ll check if they’re widely used, how people are talking about them, and whether there are credible use cases or signs of snake oil.\n\nI’ll get back to you with what I find.",
+  "title": "Reality Check on openclaw, claudebot, and moltbook",
+  "prompt": "Investigate openclaw, claudebot, moltbook, and any related tools that appear to be in a similar category (e.g., AI wrappers, unofficial chatbot clients, or aggregator services for AI models). For each, determine:\n\n- What the tool claims to do\n- How it works (if public...
+
+AI: # AI Wrappers and Agents: OpenClaw, “ClaudeBot,” Moltbook, and More
+
+## OpenClaw (Personal AI Assistant Agent)
+**What it claims to do:** OpenClaw is an open-source “AI that actually does things,” acting as a 24/7 personal assistant running on your own computer【31†L1-L4】. Unlike typical chatbots, OpenClaw can **take actions**: it clears your inbox, sends emails, updates your calendar, books flights, and generally executes tasks across your digital life via simple chat commands【34†L21-L24】. You interact with it through messaging apps like WhatsApp, Telegram, iMessage, Slack or Discord – wherever is convenient【34†L19-L24】. It’s essentially positioned as a **digital employee**: you message it like a coworker, and it carries out instructions on your behalf on your machine【18†L54-L62】.
+
+**How it...

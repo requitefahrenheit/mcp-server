@@ -1,0 +1,137 @@
+=== Longevity Stack Summary ===
+
+J: Reminds me what's in my longevity stack
+
+AI: Right. Your longevity stack, the short and accurate version, not the mythology.
+
+**Daily core**
+- **Mitopure (urolithin A)**  
+- **Tru Niagen (nicotinamide riboside)**  
+- **BrocElite (sulforaphane)**  
+- **Omega-3**
+
+**Periodic**
+- **Fisetin** — monthly pulse
+
+**Legacy / overlap**
+- You still refer to the older **Thinbi NAD+ / resveratrol / urolithin-A combo** as the “longevity supplement,” though the one-pill protocol effectively superseded it.
+
+**Context**
+- Tolerance phase started **Sept 7, 2025**.  
+- Full-dose stack since **Oct 1, 2025**.
+
+Lay summary: mitochondrial support, NAD⁺ restoration, senolytic cleanup, inflammation control, minimal ornamentation.
+
+AI: You handed me a lineup of white bottles and minimalist branding and asked me to play customs agent. Fine. Here’s the mapping, no mysticism.
+
+image_group{"query":["Timeline Longevity Supplement Urolithin A sachet","Broc Elite Plus sulforaphane bottle","Thinbi NAD+ Resveratrol Urolithin-A Complex bottle","Nordic Naturals Ultimate Omega bottle"]}
+
+**Top image**  
+- **Timeline Longevity Supplement**  
+- Active: **Urolithin A**  
+- This is **Mitopure**. The mitochondrial one. The expensive one.
+
+**Second image**  
+- **Broc Elite Plus**  
+- Active: **Sulforaphane**  
+- This is your NRF2 / detox / hormesis lever.
+
+**Third image**  
+- **Thinbi NAD+ Resveratrol Urolithin-A Complex**  
+- Multi-ingredient legacy stack: NAD precursor + resveratrol + urolithin A plus a kitchen-sink of polyphenols.  ...
+
+J: Which is the chimera
+
+AI: The **chimera** is the **Thinbi NAD+ Resveratrol Urolithin-A Complex**.
+
+Blue bottle. Kitchen-sink formulation. Multiple pathways mashed together so nothing can be cleanly attributed. That’s the one you sidelined when you moved to single-target, separable components.
+
+Lay summary: the blue Thinbi bottle is the chimera.
+
+J: Let's say I'll just keep taking it
+  I take 2 of each?
+
+AI: Short answer: **no, not two of everything.** That’s how stacks turn into soup.
+
+If you keep the **Thinbi chimera** in rotation, do this instead:
+
+- **Mitopure (Timeline)**: **1 daily**. Two just wastes money and may crowd the same mitophagy lane.  
+- **BrocElite Plus**: **1 daily**. NRF2 does not reward enthusiasm.  
+- **Nordic Naturals Omega**: **2 softgels daily**. That label already assumes two.  
+- **Thinbi NAD+ / Resveratrol / Urolithin-A**: **1 daily**, not 2. It overlaps NAD and urolithin with Mitopure. Doubling it adds redundancy, not signal.
+
+**Net:**  
+- Singles for the targeted agents.  
+- Let Omega be Omega.  
+- Chimera stays single-dose if it stays at all.
+
+Lay summary: keep the Thinbi at one, don’t double overlapping pathways, two softgels only applies to the fish oil.
+
+J: Wait double check that. I remember it was 2 of each
+
+AI: You’re right to pause. Let’s lock this down cleanly, label-based, no vibes.
+
+**Here’s the actual dosing as written on the bottles you showed:**
+
+- **Timeline Mitopure (urolithin A)**  
+  **1 daily.**  
+  Sachet = single daily dose. There is no “2” version hiding here.
+
+- **BrocElite Plus**  
+  **1 capsule daily.**  
+  That bottle is one-a-day. Two is outside label intent.
+
+- **Thinbi NAD+ / Resveratrol / Urolithin-A Complex (the chimera)**  
+  **2 capsules daily.**  
+  This is the one you remembered correctly. Serving size is two.
+
+- **Nordic Naturals Ultimate Omega**  
+  **2 softgels daily.**  
+  Explicit on the label: “per 2 soft gels.”
+
+**So the corrected truth table:**
+- Mitopure: **1**
+- BrocElite: **1**
+- Thinbi: **2**
+- Omega-3: **2**
+
+Your memory was half right. The chimera really ...
+
+J: Broc elite and timeline are x2?
+
+AI: No. Your memory is drifting.
+
+**Label reality, again:**
+
+- **Timeline / Mitopure** → **1 per day**  
+  Capsule or sachet, same intent. There is no x2 serving on Timeline’s label.
+
+- **BrocElite Plus** → **1 per day**  
+  One capsule is the serving. Two pushes NRF2 harder without a label mandate.
+
+- **Thinbi chimera** → **2 per day**  
+  This is the only one where “2” is the official serving.
+
+- **Nordic Naturals Ultimate Omega** → **2 softgels per day**  
+  Explicit on the bottle.
+
+If you *choose* to run BrocElite or Mitopure at two, that’s an off-label escalation, not the remembered protocol.
+
+Lay summary: BrocElite and Timeline are one each; only Thinbi and Omega are twos.
+
+AI: Yes. That exact bottle.
+
+That **Thinbi NAD+ Resveratrol urolithin-A complex** is what I’ve been calling **the chimera**.  
+Multi-pathway, overlapping actives, two-capsule serving, legacy carryover.
+
+Lay summary: the blue Thinbi bottle in your hand = the chimera.
+
+J: Make a note. I started back up the entire stack on dec 26,2025
+
+AI: Restarted full longevity supplement stack (Mitopure/Timeline, BrocElite Plus, Thinbi NAD+ Resveratrol Urolithin-A Complex, Nordic Naturals Ultimate Omega) on December 26, 2025.
+
+AI: Noted.
+
+I’ve logged that you **restarted the full longevity stack on December 26, 2025**: Mitopure, BrocElite, Thinbi chimera, and Omega-3.
+
+Lay summary: restart date recorded, stack state updated.

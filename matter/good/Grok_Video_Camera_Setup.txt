@@ -1,0 +1,42 @@
+=== Grok Video Camera Setup ===
+
+J: I'm having trouble with grok video gen respecting this:
+
+Camera immediately drops down to the floor , dramatically angled up at her in a  cinematic shot with foreshortening
+
+AI: This usually fails because Grok treats “camera drops down” as narrative motion, then quietly resets to a neutral camera.
+
+You need to lock the camera state first, then describe motion as already completed.
+
+Try phrasing it as an established condition.
+
+Camera is already on the floor. Low-angle shot. Extreme upward tilt. Lens close to ground, pointing up at her. Strong foreshortening. Cinematic framing.
+
+That often works better than verbs like “drops” or “moves.”
+
+If you want the feeling of a drop, encode the result, not the action.
+
+Floor-level camera. Abrupt perspective shift implied. Low-angle dominance. Ground-hugging lens height. Upward gaze.
+
+Foreshortening tends to fail unless you force distance and lens.
+
+Floor-level camera. Subject towering above camera. Wide-angle lens. Short came...
+
+J: I went into transition though
+
+AI: Right, and that’s the key detail.
+
+Transitions are where Grok quietly throws your camera away.
+
+During a transition it treats the camera as negotiable, then re-centers unless you pin the end state very hard. The motion happens. The geometry doesn’t survive.
+
+You want the transition to resolve into a locked camera, not describe the motion itself.
+
+Try splitting the idea in two phases inside the same transition prompt.
+
+Transition: perspective plunges downward.
+End state: camera fixed at floor level, low angle, angled sharply up at her. Wide-angle lens. Subject towering above the lens. Strong foreshortening.
+
+Use “end state” language even if Grok doesn’t expose a formal end-state field. It still parses that distinction.
+
+Avoid verbs after the midpoint of the transition. Any “drops,” “lands,”...

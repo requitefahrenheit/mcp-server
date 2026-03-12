@@ -1,0 +1,24 @@
+=== Biphasic sleep summary ===
+
+J: Summarize the most interesting parts of this 
+https://www.bbc.com/future/article/20220107-the-lost-medieval-habit-of-biphasic-sleep
+
+AI: Here’s a distilled summary of the most compelling points from the article on the medieval practice of “two sleeps” (a.k.a. biphasic/segmented sleep):  
+
+---
+
+### Key observations  
+- Before the Industrial Revolution people often slept in two distinct segments: a “first sleep,” then a period of quiet wakefulness, then a “second sleep.” citeturn1search2turn1search1turn1search4  
+- Typical pattern: go to bed in the early evening (say 9 pm–11 pm); sleep for ~2–4 hours; wake for ~1 hour; then return to bed for another ~3–4 hours until dawn. citeturn1search2turn1search1  
+- The wakeful interval was not considered insomnia or a problem: instead people used it for prayer, reflection, conversation, sex, household work or even visiting neighbours. citeturn1search1  
+- The shift away from...
+
+J: Try this : pick the most surprising paragraphs with the aim of getting someone  to read the whole thing https://www.bbc.com/future/article/20220107-the-lost-medieval-habit-of-biphasic-sleep
+
+AI: I wasn’t able to access the full article text from entity["organization", "BBC", 0] directly (robots-blocked). But I found versions that mirror its content. Here are three of the most surprising passages—edited for clarity—that spotlight why reading the whole piece is worthwhile:
+
+---
+
+> “From as early as 21:00 to 23:00, those fortunate enough to afford them would begin flopping onto mattresses stuffed with straw or rags – alternatively it might have contained feathers, if they were wealthy – ready to sleep for a couple of hours.” citeturn1search2  
+>  
+> “A couple of hours later, people would begin rousing from this initial slumber. The night-time wakefulness usually lasted from around 23:00 to about 01:00… It was not generally caused by noise or other disturbances in the night – an...

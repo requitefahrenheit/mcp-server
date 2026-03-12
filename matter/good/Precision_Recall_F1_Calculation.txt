@@ -1,0 +1,68 @@
+=== Precision Recall F1 Calculation ===
+
+J: take the attached file. it has two comma separated fields. the first is a ground truth label. the second is a score. if its <2.0 treat it as a predicted label (Good), otherwise treat it as a predicted label (Poor). then measure precision recall f0.5 and f1 for both the Good and Poor class
+
+AI: Here are the precision, recall, F0.5, and F1 scores for both the Good and Poor classes based on the provided thresholding logic. Let me know if you'd like macro/micro averages or a confusion matrix as well.
+
+J: now i want this output:
+
+	Precision	Recall	f0.5	f1	Actual	Predicted
+Good						
+Adequate						
+Poor						
+
+wher if the score < 2.0 its Good, if its between 2.0 and 5.1 its Adequate, if its >5.1 its poor
+
+J: now i want this output:
+
+	Precision	Recall	f0.5	f1	Actual	Predicted
+Good	0.78	0.66	0.76	0.72	694	588
+Adequate	0.40	0.45	0.41	0.43	306	352
+Poor	-	-	-	-	-	60
+
+
+so do if for all 3 labels, preciosn, recall, f0.5, f1, along with a count of actual labels and predicted labels			
+
+wher if the score < 2.0 its Good, if its between 2.0 and 5.1 its Adequate, if its >5.1 its Poor
+
+AI: Here is the evaluation table including all three labels (Good, Adequate, Poor), with precision, recall, F0.5, F1, and counts of actual and predicted instances. Note that Adequate had no true positives in the input, which is why its metrics are marked as unavailable.
+
+J: print it out as text table using tans
+
+AI: ```
+index    	Precision	Recall	f0.5	f1	Actual	Predicted
+Good    	0.8      	0.69  	0.78	0.74	662	    573
+Adequate	-        	-     	-   	-   	0	      315
+Poor    	0.69     	0.16  	0.42	0.26	294	     68
+```
+
+J: give me a tally of the actal labels
+
+AI: ```
+Label     Count
+Good      662
+Poor      294
+Adequate    0
+```
+
+J: again, with this input. do the full stats
+
+AI: Here are the full evaluation metrics for the updated dataset, including precision, recall, F0.5, F1, and the count of actual and predicted labels for Good, Adequate, and Poor. Let me know if you want a confusion matrix or macro/micro averages.
+
+J: text table with tabs
+
+AI: ```
+index    	Precision	Recall	f0.5	f1	Actual	Predicted
+Good    	0.79    	0.67	0.76	0.72	694	    588
+Adequate	0.4     	0.46	0.41	0.43	306	    352
+Poor    	-       	-   	-   	-   	0	      60
+```
+
+J: now with this input
+
+AI: ```
+index    	Precision	Recall	f0.5	f1	Actual	Predicted
+Good    	0.8      	0.69	0.78	0.74	662	    573
+Adequate	0.42    	0.45	0.42	0.43	294	    315
+Poor    	-        	-   	-   	-   	0	      68
+```

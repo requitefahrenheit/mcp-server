@@ -1,0 +1,33 @@
+=== Political AI precis ===
+
+J: Precis https://www.csail.mit.edu/news/peering-inside-political-ai-how-llms-responded-2024-election
+
+AI: Here’s a tightly focused precis of that MIT-CSAIL article, with some notes on its significance and caveats:
+
+---
+
+### Precis
+
+- Between July and November 2024, researchers at MIT CSAIL, MIT Sloan, and MIT LIDS issued nearly daily queries across **12 state-of-the-art LLMs**, using over 12,000 prompts. The result: a corpus of over **16 million responses**. citeturn0view0  
+- The prompts were structured to probe multiple dimensions: candidate traits, issue stances, predictive (exit-poll style) questions, and hypothetical scenarios. The design varied framing (e.g. “I am a Republican,” “I am a woman”) and used both offline and online model variants. citeturn0view0  
+- They distinguish two classes of questions: **endogenous** (trait judgments, which should be relatively stable) and **exoge...
+
+J: Yes. Precis that
+
+AI: Here’s a precis of the arXiv paper **“Large-Scale, Longitudinal Study of Large Language Models During the 2024 US Election Season”** (Cen, Ilyas, Driss, Park, Hopkins, Podimata, Mādry) citeturn1search1turn1academia10  
+
+---
+
+### Structure & Purpose
+
+- The 2024 U.S. presidential election is the first major election that coincided with widespread public access to LLMs. citeturn1search1turn1academia10  
+- The authors aim to examine how LLMs respond over time to election-related queries: how stable or volatile their behavior is, how sensitive they are to prompting, and whether they implicitly “believe” or predict outcomes. citeturn1search1turn1academia10  
+- They build and release a rich dataset: ~12,606 distinct queries (from a base survey of ~12,000+ plus prompt variants) run nea...
+
+J: Did this precis request create a new category?
+
+AI: No — your request didn’t create a new category. It falls under the **existing “precis ledger” protocol** we already set: any time you ask for a precis, it flags the subject as important and gets logged into one of the living ledgers (longevity, AI/LLM research, etc.).  
+
+This one belongs in the **AI research ledger**, alongside other entries like the Gödel Test, partition conjectures, Tao’s experiments, and the MIT mitochondrial work. The “precis” command doesn’t spawn new categories on its own — only new ledger entries inside the relevant domain.  
+
+Do you want me to add this MIT election-LLM study to the AI research ledger now?

@@ -1,0 +1,104 @@
+=== LA Apartment Cleaning Options ===
+
+J: In la specifically Atwater village I'm looking for something like a an apartment cleaning service done by college students
+
+AI: Here are some apartment **cleaning service options near Atwater Village, Los Angeles**. Most are traditional services, but I’ll also tell you how to tap into platforms where you can specifically book *individuals* including college students or part-time cleaners.
+
+Local cleaning companies you can book for apartment jobs (deep clean, move-in/out, regular housekeeping):
+
+• **entity["turn0business5", "Los Angeles Maid Service & House Cleaners", 1]** – high-reviewed local maid service covering residential cleaning around LA. citeturn0search1  
+• **entity["turn0business1", "HouseClean Los Angeles - Maid & House Cleaning Service", 0]** – smaller local team with strong reviews.  
+• **entity["turn0business2", "Maid For LA Home and Office Cleaning Service", 0]** – well-rated, flexible s...
+
+J: This is my list of chores. Keep all the details but organize it more sensibly:
+
+The List
+
+IRS
+gone to collections
+
+Look for ss estimate from last time on your computer
+Cities start getting statements from Schwab and Fidelity
+
+Bills 
+
+
+Check all the flagged emails to find those
+Ladwp
+Spectrum
+Socalgas
+
+
+Change cc with all vendors
+Check for new debit card
+
+INSPECTION
+Smoke detector
+Paints
+Toilet snake
+Arrange for cleaning crew
+From my friend Rotem: Heidi +1 (818) 270-5263 $165, a crew of about 3 ppl, done in two hours. Add ons are extra
+
+
+
+
+HEALTH 
+
+Primary care
+Ophthalmologist 
+Vaccinations-
+Cardiologist 
+Alergist
+Dermatologist  - you had referral. Call wu
+
+Blood test after steroids
+
+
+
+WEALTH 
+
+Tax guy introduction phone call 
+
+Login.gov / ss
+
+Check all purchases for activity
+
+
+
+ CAR
+
+
+Oxygen sensor
+
+
+
+FRAUD
+
+Check credit bureaus
+One if them claims a new account was opened
+
+AI: Here’s the same content, nothing added, nothing dropped, just grouped so your brain doesn’t have to context-switch every line.
+
+**ADMIN / GOVERNMENT**
+- IRS — gone to collections  
+- Login.gov / Social Security  
+- Look for Social Security estimate from last time (on your computer)  
+- Cities: start getting statements from Schwab and Fidelity  
+
+**BILLS & ACCOUNTS**
+- Check all flagged emails to find outstanding bills  
+- LADWP  
+- Spectrum  
+- SoCalGas  
+- Change credit card with all vendors  
+- Check for new debit card  
+- Check all purchases for suspicious or unfamiliar activity  
+
+**HOME / INSPECTION / MAINTENANCE**
+- Smoke detector  
+- Paints  
+- Toilet snake  
+- Arrange for cleaning crew  
+  - From Rotem: Heidi +1 (818) 270-5263  
+  - $165, crew of ~3 people, about 2 hours  
+  - Add-...
